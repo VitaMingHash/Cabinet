@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="60px"
+        android:text="浙江大学第一附属医院"
+        android:textColor="@color/color_262A30"
+        android:textSize="50px" />
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="40px">
+
+
+        <RelativeLayout
+            android:id="@+id/pwd_rl"
+            android:layout_width="260px"
+            android:layout_height="340px"
+            android:padding="10px">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@mipmap/main_fragment_btn_bg"
+                android:orientation="vertical"
+                android:padding="40px">
+
+                <ImageView
+                    android:layout_width="160px"
+                    android:layout_height="160px"
+                    android:src="@mipmap/pwd_icon" />
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:layout_weight="1" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_horizontal"
+                    android:text="密码"
+                    android:textColor="@color/color_262A30"
+                    android:textSize="40px" />
+            </LinearLayout>
+        </RelativeLayout>
+
+        <View
+            android:layout_width="40px"
+            android:layout_height="0dp" />
+
+        <RelativeLayout
+            android:id="@+id/finger_rl"
+            android:layout_width="260px"
+            android:layout_height="340px"
+            android:padding="10px">
+
+            <LinearLayout
+                android:id="@+id/finger_ll"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@mipmap/main_fragment_btn_bg"
+                android:orientation="vertical"
+                android:padding="40px">
+
+                <ImageView
+                    android:layout_width="160px"
+                    android:layout_height="160px"
+                    android:src="@mipmap/finger_btn" />
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:layout_weight="1" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_horizontal"
+                    android:text="指纹"
+                    android:textColor="@color/color_262A30"
+                    android:textSize="40px" />
+            </LinearLayout>
+        </RelativeLayout>
+
+        <View
+            android:layout_width="40px"
+            android:layout_height="0dp" />
+
+
+        <RelativeLayout
+            android:id="@+id/face_rl"
+            android:layout_width="260px"
+            android:layout_height="340px"
+            android:padding="10px">
+
+            <LinearLayout
+                android:id="@+id/face_ll"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@mipmap/main_fragment_btn_bg"
+                android:orientation="vertical"
+                android:padding="40px">
+
+                <ImageView
+                    android:layout_width="160px"
+                    android:layout_height="160px"
+                    android:src="@mipmap/face_icon" />
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:layout_weight="1" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_horizontal"
+                    android:text="人脸"
+                    android:textColor="@color/color_262A30"
+                    android:textSize="40px" />
+            </LinearLayout>
+        </RelativeLayout>
+
+    </LinearLayout>
+
+    <View
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <RelativeLayout
+        android:id="@+id/login_rl"
+        android:layout_width="256px"
+        android:layout_height="56px"
+        android:layout_gravity="center_horizontal"
+        android:background="@mipmap/main_login_btn" />
+
+    <View
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+</LinearLayout>

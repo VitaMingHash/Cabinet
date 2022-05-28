@@ -1,0 +1,388 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/color_E9EEF9"
+    android:orientation="vertical"
+    android:paddingLeft="52px"
+    android:paddingTop="10px"
+    android:paddingRight="52px">
+
+    <LinearLayout
+        android:id="@+id/back"
+        android:layout_width="wrap_content"
+        android:layout_height="48px"
+        android:orientation="horizontal"
+        android:paddingRight="20px">
+
+        <RelativeLayout
+            android:layout_width="48px"
+            android:layout_height="48px"
+            android:background="@drawable/item_radius_10_white">
+
+            <ImageView
+                android:layout_width="32px"
+                android:layout_height="32px"
+                android:layout_centerInParent="true"
+                android:src="@mipmap/back_icon" />
+        </RelativeLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:layout_marginLeft="20px"
+            android:text="返回"
+            android:textSize="24px"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="400px"
+        android:layout_marginTop="20px"
+        android:background="@drawable/item_radius_40_white">
+
+        <LinearLayout
+            android:id="@+id/finger_pl"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="40px"
+                android:text="指纹登录"
+                android:textColor="@color/color_297FF9"
+                android:textSize="24px" />
+
+            <RelativeLayout
+                android:id="@+id/trl"
+                android:layout_width="200px"
+                android:layout_height="200px"
+                android:layout_marginTop="30px"
+                android:clickable="false">
+
+
+                <ImageView
+                    android:layout_width="120px"
+                    android:layout_height="132px"
+                    android:layout_centerInParent="true"
+                    android:src="@mipmap/finger_center" />
+
+                <FrameLayout
+                    android:id="@+id/finger_fl"
+                    android:layout_width="90px"
+                    android:layout_height="120px"
+                    android:layout_alignParentBottom="true"
+                    android:layout_centerInParent="true"
+                    android:layout_marginBottom="40px"
+                    android:background="@color/color_80_white" />
+
+                <TextView
+                    android:id="@+id/finger_reload"
+                    android:layout_width="148px"
+                    android:layout_height="50px"
+                    android:layout_alignParentBottom="true"
+                    android:layout_centerHorizontal="true"
+                    android:layout_marginBottom="14px"
+                    android:background="@drawable/reload"
+                    android:gravity="center"
+                    android:text="重新获取"
+                    android:textColor="@color/white"
+                    android:textSize="20px"
+                    android:visibility="gone" />
+
+
+                <ImageView
+                    android:layout_width="200px"
+                    android:layout_height="200px"
+                    android:src="@mipmap/finger_bg2" />
+            </RelativeLayout>
+
+            <TextView
+                android:id="@+id/finger_tv"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20px"
+                android:text="请在指纹识别处放置手指"
+                android:textColor="@color/color_ADB0B8"
+                android:textSize="20px" />
+
+            <TextView
+                android:id="@+id/finger_loading"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20px"
+                android:text="指纹识别中..."
+                android:textColor="@color/color_297FF9"
+                android:textSize="20px"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:id="@+id/finger_err"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20px"
+                android:orientation="horizontal"
+                android:visibility="gone">
+
+                <ImageView
+                    android:layout_width="32px"
+                    android:layout_height="32px"
+                    android:src="@mipmap/err_icon" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:gravity="center_vertical"
+                    android:text="指纹识别失败"
+                    android:textColor="@color/color_DC5C1C"
+                    android:textSize="20px" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/finger_success"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20px"
+                android:orientation="horizontal"
+                android:visibility="gone">
+
+                <ImageView
+                    android:layout_width="32px"
+                    android:layout_height="32px"
+                    android:src="@mipmap/success_icon" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:layout_marginLeft="10px"
+                    android:gravity="center_vertical"
+                    android:text="指纹识别成功"
+                    android:textColor="@color/color_297FF9"
+                    android:textSize="20px" />
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <View
+            android:id="@+id/finger_view"
+            android:layout_width="2px"
+            android:layout_height="320px"
+            android:layout_gravity="center_vertical"
+            android:background="@color/color_297FF9" />
+
+        <LinearLayout
+            android:id="@+id/face_pl"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="40px"
+                android:text="人脸登录"
+                android:textColor="@color/color_297FF9"
+                android:textSize="24px" />
+
+            <RelativeLayout
+                android:id="@+id/tr2"
+                android:layout_width="200px"
+                android:layout_height="200px"
+                android:layout_marginTop="30px"
+                android:clickable="false">
+
+                <RelativeLayout
+                    android:id="@+id/face_fl"
+                    android:layout_width="match_parent"
+                    android:layout_height="30px"
+                    android:layout_marginBottom="40px"
+                    android:background="@drawable/face_load">
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="2px"
+                        android:layout_alignParentBottom="true"
+                        android:background="@color/color_297FF9" />
+                </RelativeLayout>
+
+                <TextView
+                    android:id="@+id/face_reload"
+                    android:layout_width="148px"
+                    android:layout_height="50px"
+                    android:layout_alignParentBottom="true"
+                    android:layout_centerHorizontal="true"
+                    android:layout_marginBottom="14px"
+                    android:background="@drawable/reload"
+                    android:gravity="center"
+                    android:text="重新获取"
+                    android:textColor="@color/white"
+                    android:textSize="20px"
+                    android:visibility="gone" />
+
+                <ImageView
+                    android:layout_width="200px"
+                    android:layout_height="200px"
+                    android:src="@mipmap/face_bg2" />
+
+            </RelativeLayout>
+
+            <TextView
+                android:id="@+id/face_tv"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20px"
+                android:text="请将人脸对准摄像头"
+                android:textColor="@color/color_ADB0B8"
+                android:textSize="20px" />
+
+
+            <TextView
+                android:id="@+id/face_loading"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20px"
+                android:text="人脸识别中..."
+                android:textColor="@color/color_297FF9"
+                android:textSize="20px"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:id="@+id/face_err"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20px"
+                android:orientation="horizontal"
+                android:visibility="gone">
+
+                <ImageView
+                    android:layout_width="32px"
+                    android:layout_height="32px"
+                    android:src="@mipmap/err_icon" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:gravity="center_vertical"
+                    android:text="人脸识别失败"
+                    android:textColor="@color/color_DC5C1C"
+                    android:textSize="20px" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <View
+            android:id="@+id/face_view"
+            android:layout_width="2px"
+            android:layout_height="320px"
+            android:layout_gravity="center_vertical"
+            android:background="@color/color_297FF9" />
+
+        <LinearLayout
+            android:id="@+id/pwd_pl"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="40px"
+                android:text="账号登录"
+                android:textColor="@color/color_297FF9"
+                android:textSize="24px" />
+
+            <LinearLayout
+                android:layout_width="380px"
+                android:layout_height="48px"
+                android:layout_marginTop="30px"
+                android:background="@drawable/item_radius_10_black"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="24px"
+                    android:layout_height="24px"
+                    android:layout_gravity="center_vertical"
+                    android:layout_marginLeft="20px"
+                    android:src="@mipmap/username" />
+
+                <EditText
+                    android:id="@+id/username_edit"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_marginLeft="10px"
+                    android:background="@null"
+                    android:hint="请输入用户名"
+                    android:text=""
+                    android:textColor="@color/color_262A30"
+                    android:textColorHint="@color/color_ADB0B8"
+                    android:textSize="20px" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="380px"
+                android:layout_height="48px"
+                android:layout_marginTop="30px"
+                android:background="@drawable/item_radius_10_black"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="24px"
+                    android:layout_height="24px"
+                    android:layout_gravity="center_vertical"
+                    android:layout_marginLeft="20px"
+                    android:src="@mipmap/pwd" />
+
+                <EditText
+                    android:id="@+id/pwd_edit"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginLeft="10px"
+                    android:layout_weight="1"
+                    android:background="@null"
+                    android:hint="请输入密码"
+                    android:inputType="textPassword"
+                    android:text=""
+                    android:textColor="@color/color_262A30"
+                    android:textColorHint="@color/color_ADB0B8"
+                    android:textSize="20px" />
+
+                <ImageView
+                    android:id="@+id/see_pwd"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:padding="8px"
+                    android:src="@mipmap/unsee" />
+            </LinearLayout>
+
+
+            <TextView
+                android:id="@+id/login_btn"
+                android:layout_width="380px"
+                android:layout_height="48px"
+                android:layout_marginTop="80px"
+                android:background="@drawable/item_radius_10_blue"
+                android:gravity="center"
+                android:text="登录"
+                android:textColor="@color/white"
+                android:textSize="20px" />
+
+        </LinearLayout>
+    </LinearLayout>
+
+</LinearLayout>

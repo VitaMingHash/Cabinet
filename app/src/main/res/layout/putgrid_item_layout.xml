@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/gridbg"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="10dp"
+    android:background="@drawable/item_radius_10_white_2_e9ecf0"
+    android:orientation="vertical">
+
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="10px"
+        android:layout_marginTop="10px"
+        android:layout_marginBottom="10px"
+        android:orientation="vertical">
+
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:text="格号"
+                android:textColor="@color/color_959BA3"
+                android:textSize="10px" />
+
+            <TextView
+                android:id="@+id/code"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="10px"
+                android:gravity="center_vertical"
+                android:text="01"
+                android:textColor="@color/color_262A30"
+                android:textSize="10px" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10px"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:text="批号"
+                android:textColor="@color/color_959BA3"
+                android:textSize="10px" />
+
+            <TextView
+                android:id="@+id/batch"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="10px"
+                android:gravity="center_vertical"
+                android:text="01"
+                android:textColor="@color/color_262A30"
+                android:textSize="10px" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10px"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:text="效期"
+                android:textColor="@color/color_959BA3"
+                android:textSize="10px" />
+
+            <TextView
+                android:id="@+id/validity"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="10px"
+                android:gravity="center_vertical"
+                android:text="01"
+                android:textColor="@color/color_262A30"
+                android:textSize="10px" />
+        </LinearLayout>
+
+        <RelativeLayout
+            android:layout_width="wrap_content"
+            android:layout_height="31px"
+            android:layout_marginTop="10px"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:text="厂家"
+                android:textColor="@color/color_959BA3"
+                android:textSize="10px" />
+
+            <TextView
+                android:id="@+id/factory"
+                android:layout_width="40px"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:maxLines="2"
+                android:textColor="@color/color_262A30"
+                android:textSize="10px" />
+        </RelativeLayout>
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/putTV"
+        android:layout_width="70px"
+        android:layout_height="24px"
+        android:layout_alignParentRight="true"
+        android:background="@drawable/cabinet_toprigth"
+        android:gravity="center"
+        android:text="已放置药品"
+        android:textColor="@color/white"
+        android:textSize="12px"
+        android:visibility="gone" />
+
+    <ImageView
+        android:id="@+id/check_img"
+        android:layout_width="24px"
+        android:layout_height="24px"
+        android:layout_alignParentRight="true"
+        android:layout_marginTop="6px"
+        android:layout_marginRight="6px"
+        android:src="@mipmap/checkedicon"
+        android:visibility="gone" />
+</RelativeLayout>

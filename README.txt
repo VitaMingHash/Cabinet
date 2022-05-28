@@ -1,0 +1,116 @@
+https://www.yuque.com/docs/share/78cebdcd-782c-4560-81d8-bf1787ff8afd?#
+
+
+
+数据库操作
+TestDatabase.instance.getTestDao().getTest().observe(MainActivity@ this) {
+    toastLong(it)
+}
+
+
+btn.setOnClickListener {
+    pool{
+        var test = Test(1, null, T2("12312", "城市"))
+        var dao = TestDatabase.instance.getTestDao()
+        dao.insertAll(test)
+    }
+}
+
+提示框
+AlertUtil.Builder(this)
+        .setTitle("标题")
+        .setContent("内容内容内容")
+        .setLeft("左侧")
+        .setRight("右侧")
+        .setLeftClickListener {
+            LogUtil.e("左侧")
+        }
+        .setRightClickListener {
+            LogUtil.e("右侧")
+        }
+        .build()
+        .show()
+
+
+
+
+关联查询
+
+一对一查询
+查询Test表，是否有Test的name与 Test3表的name相同的值 保存到TALL列表中
+class TAll(
+        @Embedded val t1: Test,
+        @Relation(
+                parentColumn = "name",
+                entityColumn = "name"
+        )
+        val test3: Test3
+)
+
+@Transaction
+@Query("SELECT * FROM test")
+fun getCpm():LiveData<List<TAll>>
+
+
+一对多查询
+一个Test的name对应多个Test3的name
+class TAll(
+        @Embedded val t1: Test,
+        @Relation(
+                parentColumn = "name",
+                entityColumn = "name"
+        )
+        val test3: List<Test3>
+)
+
+@Transaction
+@Query("SELECT * FROM test")
+fun getCpm():LiveData<List<TAll>>
+
+
+
+
+
+二级列表
+
+class TestAdapter : BaseSecondListAdapter<ChildBean>() {
+    override fun setLayout(): Int {
+        return R.layout.item1
+    }
+
+    override fun setSecondLayout(): Int {
+        return R.layout.item2
+    }
+
+    override fun onBind(holder: ViewHolder, position: Int, viewType: Int) {
+        when (viewType) {
+            FIRST -> {
+                var bean = showList[position] as TestBean<ChildBean>
+                holder.setText(R.id.name, bean.name)
+                holder.setText(R.id.age, bean.age.toString())
+            }
+
+            SECOND -> {
+                var bean = showList[position] as ChildBean
+                holder.setText(R.id.address, bean.address)
+                holder.setText(R.id.city, bean.city)
+
+            }
+        }
+    }
+}
+
+
+var adapter = TestAdapter()
+recyclerview.adapter = adapter
+adapter.setData(list.toMutableList())
+
+
+
+数据库
+
+pool{
+    var test = Test(1, "123", T2("1街道", "城市"))
+    var dao = TestDatabase.instance.getTestDao()
+    dao.insertAll(test)
+}

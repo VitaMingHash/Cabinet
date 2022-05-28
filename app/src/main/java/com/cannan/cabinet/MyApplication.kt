@@ -1,0 +1,23 @@
+package com.cannan.cabinet
+
+import com.cannan.lib.framework.BaseApplication
+import kotlin.properties.Delegates
+
+/**
+ * @author Ming
+ * 2022/5/6
+ *
+ */
+class MyApplication : BaseApplication() {
+
+    companion object {
+        var instance: MyApplication by Delegates.notNull()
+    }
+
+    override fun onCreate() {
+        super.onCreate()
+        instance = this
+        Bs.instance
+    }
+
+}

@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/over_img"
+    android:layout_marginTop="20px"
+    android:layout_width="340px"
+    android:layout_height="104px"
+    android:background="@drawable/item_radius_10_white_2_e9ecf0">
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingLeft="10px"
+        android:paddingTop="10px">
+
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5px">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="批号"
+                android:textColor="@color/color_959BA3"
+                android:textSize="11px" />
+
+            <TextView
+                android:id="@+id/batch"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="10px"
+                android:text="芬太尼"
+                android:textColor="@color/color_262A30"
+                android:textSize="11px" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5px">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="效期"
+                android:textColor="@color/color_959BA3"
+                android:textSize="11px" />
+
+            <TextView
+                android:id="@+id/validity"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="10px"
+                android:text="芬太尼"
+                android:textColor="@color/color_262A30"
+                android:textSize="11px" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="30px"
+        android:layout_marginBottom="20px"
+        android:layout_marginLeft="10px"
+        android:layout_alignParentBottom="true">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="厂家"
+            android:textColor="@color/color_959BA3"
+            android:textSize="11px" />
+
+        <TextView
+            android:id="@+id/factory"
+            android:maxLines="2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="\t芬太尼"
+            android:textColor="@color/color_262A30"
+            android:textSize="11px" />
+    </RelativeLayout>
+
+    <TextView
+        android:id="@+id/num"
+        android:layout_width="63px"
+        android:layout_height="24px"
+        android:layout_alignParentRight="true"
+        android:background="@drawable/cabinet_toprigth"
+        android:gravity="center"
+        android:text="该批号+4"
+        android:textColor="@color/white"
+        android:textSize="10px" />
+</RelativeLayout>

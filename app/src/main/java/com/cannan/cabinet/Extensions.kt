@@ -1,0 +1,121 @@
+package com.cannan.cabinet
+
+import android.app.Activity
+import androidx.fragment.app.Fragment
+import androidx.fragment.app.FragmentActivity
+import com.cannan.lib.framework.BaseActivity
+import com.cannan.lib.framework.BaseFragment
+import com.cannan.lib.framework.BasePresenter
+import com.cannan.lib.threadpool.Pool
+import com.cannan.lib.view.alert.ToastUtil
+import java.util.concurrent.ScheduledFuture
+
+/**
+ * @author Ming
+ * 2022/5/7
+ * 扩展类
+ */
+
+
+/**
+ * 单次执行
+ */
+fun BasePresenter.pool(runnable: Runnable) {
+    if (this.v is Activity) {
+        Pool.instance.schedule(this.v as FragmentActivity, runnable)
+    } else if (this.v is Fragment) {
+        Pool.instance.schedule(this.v as Fragment, runnable)
+    }
+
+}
+
+/**
+ * 单次执行
+ */
+fun BaseActivity.pool(runnable: Runnable) {
+    Pool.instance.schedule(this, runnable)
+}
+
+/**
+ * 单次执行
+ */
+fun BaseFragment.pool(runnable: Runnable) {
+    Pool.instance.schedule(this, runnable)
+}
+
+/**
+ * 单次定时执行
+ */
+fun BaseActivity.pool(delay: Long, runnable: Runnable) {
+    Pool.instance.schedule(this, delay, runnable)
+}
+
+/**
+ * 单次定时执行
+ */
+fun BaseFragment.pool(delay: Long, runnable: Runnable) {
+    Pool.instance.schedule(this, delay, runnable)
+}
+
+/**
+ * 单次执行
+ */
+fun BaseFragment.poolMain(delay: Long, runnable: Runnable): ScheduledFuture<*> {
+   return Pool.instance.scheduleMain(this, delay, runnable)
+}
+
+/**
+ * 单次主线程定时执行
+ */
+fun BaseActivity.poolMain(delay: Long, runnable: Runnable) {
+    Pool.instance.scheduleMain(this, delay, runnable)
+}
+
+/**
+ * 重复任务 子线程 任务之间没有关联
+ */
+fun BaseActivity.poolAt(initialDelay: Long, delay: Long, runnable: Runnable) {
+    Pool.instance.scheduleAtFixedRate(this, initialDelay, delay, runnable)
+}
+
+/**
+ * 重复任务 子线程 任务之间没有关联
+ */
+fun BaseFragment.poolAt(initialDelay: Long, delay: Long, runnable: Runnable) {
+    Pool.instance.scheduleAtFixedRate(this, initialDelay, delay, runnable)
+}
+
+/**
+ * 重复任务 子线程 上一个任务执行后再定时执行
+ */
+fun BaseActivity.poolWith(initialDelay: Long, delay: Long, runnable: Runnable) {
+    Pool.instance.scheduleWithFixedDelay(this, initialDelay, delay, runnable)
+}
+
+/**
+ * 重复任务 主线程 任务之间没有关联
+ */
+fun BaseActivity.poolMainAt(initialDelay: Long, delay: Long, runnable: Runnable) {
+    Pool.instance.scheduleMainAtFixedRate(this, initialDelay, delay, runnable)
+}
+
+/**
+ * 重复任务 主线程 上一个任务执行后再定时执行
+ */
+fun BaseActivity.poolMainWith(initialDelay: Long, delay: Long, runnable: Runnable) {
+    Pool.instance.scheduleMainWithFixedDelay(this, initialDelay, delay, runnable)
+}
+
+
+fun BaseFragment.poolMainWith(initialDelay: Long, delay: Long, runnable: Runnable): ScheduledFuture<*> {
+   return Pool.instance.scheduleMainWithFixedDelay(this, initialDelay, delay, runnable)
+}
+
+
+fun BaseActivity.toastShort(any: Any) {
+    ToastUtil().shortToast(MyApplication.instance, any)
+}
+
+fun BaseActivity.toastLong(any: Any) {
+    ToastUtil().longToast(MyApplication.instance, any)
+}

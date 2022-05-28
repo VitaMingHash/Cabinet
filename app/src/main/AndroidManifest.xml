@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.cannan.cabinet">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+
+    <application
+        android:name=".MyApplication"
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/AppTheme">
+
+        <activity
+            android:name=".main.SplashActivity"
+            android:exported="true"
+            android:theme="@style/AppTheme.SplashTheme">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+        </activity>
+        <activity
+            android:name=".add.activity.ChoiceActivity"
+            android:exported="false" />
+        <activity
+            android:name=".main.HomeActivity"
+            android:exported="true">
+
+        </activity>
+        <activity
+            android:name=".pick.activity.CreatePickActivity"
+            android:exported="false" />
+        <activity
+            android:name=".pick.activity.PickMainActivity"
+            android:exported="false" />
+        <activity
+            android:name=".inventory.InventoryActivity"
+            android:exported="false" />
+        <activity
+            android:name=".add.activity.PutDetailActivity"
+            android:exported="false" />
+        <activity
+            android:name=".add.activity.DrawerActivity"
+            android:exported="false" />
+        <activity
+            android:name=".add.activity.AddActivity"
+            android:exported="false" />
+        <activity
+            android:name=".add.activity.CreateAddBillActivity"
+            android:exported="true" />
+        <activity
+            android:name=".add.activity.AddBillRecordDetailActivity"
+            android:exported="false" />
+        <activity
+            android:name=".add.activity.AddBillActivity"
+            android:exported="true"
+            android:theme="@style/dialog_style" />
+        <activity
+            android:name=".MainActivity2"
+            android:exported="true">
+            <!--            <intent-filter>-->
+            <!--                <action android:name="android.intent.action.MAIN" />-->
+
+            <!--                <category android:name="android.intent.category.LAUNCHER" />-->
+            <!--            </intent-filter>-->
+        </activity>
+        <activity
+            android:name=".main.MainActivity"
+            android:exported="true" />
+        <activity
+            android:name=".pick.activity.PickActivity"
+            android:exported="false" />
+        <activity
+            android:name=".system.activity.SystemMainActivity"
+            android:exported="false" />
+        <activity
+            android:name=".add.activity.VerifyActivity"
+            android:theme="@style/dialog_style" />
+        <activity
+            android:name=".add.activity.AddBillDetailActivity"
+            android:theme="@style/dialog_style" />
+        <activity
+            android:name=".add.activity.DrugMsgActivity"
+            android:theme="@style/dialog_style" />
+    </application>
+
+</manifest>
