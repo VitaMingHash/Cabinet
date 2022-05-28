@@ -321,7 +321,10 @@
             android:layout_marginLeft="20px"
             android:background="@drawable/item_radius_10_white"
             android:orientation="horizontal"
-            android:padding="10px" />
+            android:paddingLeft="5px"
+            android:paddingTop="10px"
+            android:paddingRight="5px"
+            android:paddingBottom="10px" />
 
     </LinearLayout>
 </LinearLayout>

@@ -31,6 +31,7 @@ class StartDrawerGridAdapter(var activity: MainActivity, var clickItem: (DrawerB
     lateinit var future2: ScheduledFuture<*>
 
     fun setData(emptyNum: Int, list: MutableList<DrawerBean>) {
+        LogUtil.e("33333", list)
         this.list = list
         this.emptyNum = emptyNum
         removeFutrue()
@@ -71,31 +72,37 @@ class StartDrawerGridAdapter(var activity: MainActivity, var clickItem: (DrawerB
             holder.name.text = list[position].drugName
             holder.kind.text = "${list[position].kindName} (${list[position].unitName})"
 
-            var b1 = BigDecimal(9)
-            var b2 = BigDecimal(8)
-            var b3 = b1.divide(b2).setScale(2, BigDecimal.ROUND_HALF_UP).multiply(BigDecimal(100))
-            holder.progress.progress = b3.toInt()
+
+            var proNum = 0
+            if (list[position].allNum != 0) {
+                val b1 = BigDecimal(list[position].converNum)
+                val b2 = BigDecimal(list[position].allNum)
+                val b3 = b1.divide(b2).setScale(2, BigDecimal.ROUND_HALF_UP).multiply(BigDecimal(100))
+                proNum = b3.toInt()
+            }
+            holder.progress.progress = proNum
             holder.content.text = "${list[position].converNum}/${list[position].allNum}"
             if (list[position].emptyNum == 0) {
                 holder.full.visibility = View.VISIBLE
             } else {
                 holder.full.visibility = View.GONE
             }
-        }
 
-
-        if (list[position].checked) {
-            itemMove(holder.bg)
-            holder.bg.background = ContextCompat.getDrawable(holder.itemView.context, R.drawable.drawer_load)
-        } else {
-            holder.bg.setBackgroundColor(ContextCompat.getColor(holder.itemView.context, R.color.color_E9ECF0))
-        }
-        holder.itemView.setOnClickListener {
             if (list[position].checked) {
-                activity.openDrawer(1)
-                clickItem.invoke(list[position])
+                itemMove(holder.bg)
+                holder.bg.background = ContextCompat.getDrawable(holder.itemView.context, R.drawable.drawer_load)
+            } else {
+                holder.bg.setBackgroundColor(ContextCompat.getColor(holder.itemView.context, R.color.color_E9ECF0))
+            }
+            holder.itemView.setOnClickListener {
+                if (list[position].checked) {
+                    activity.openDrawer(1)
+                    clickItem.invoke(list[position])
+                }
             }
         }
+
+
     }
 
     override fun getItemCount(): Int {

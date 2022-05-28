@@ -47,7 +47,7 @@ class DrawerFragment(var drawerBean: DrawerBean, var unAddBillBean: UnAddBillBea
 
 
     override fun initData() {
-        var manager = LinearLayoutManager(activity)
+        val manager = LinearLayoutManager(activity)
         getGridStatus()
         manager.orientation = LinearLayoutManager.HORIZONTAL
         recycler.layoutManager = manager
@@ -56,6 +56,7 @@ class DrawerFragment(var drawerBean: DrawerBean, var unAddBillBean: UnAddBillBea
         p?.getCabinetList(drawerBean, cabinetList)
 
         drawerlist.layoutManager = GridLayoutManager(activity, drawerBean.width)
+//        drawerlist.addItemDecoration(GridAdapterItemDecoration())
         adapter2 = DrawerGridAdapter()
         drawerlist.adapter = adapter2
         p?.getGridList(drawerBean)
@@ -87,7 +88,7 @@ class DrawerFragment(var drawerBean: DrawerBean, var unAddBillBean: UnAddBillBea
                     if (b) {
                         //模拟格子
                         if (index > 41) {
-                            var bean = adapter2.list[index - 42]
+                            val bean = adapter2.list[index - 42]
                             if (!bean.put && !bean.finish && bean.batch == "" && bean.validity == "" && bean.factory == "") {
                                 bean.put = true
                             }
@@ -113,9 +114,9 @@ class DrawerFragment(var drawerBean: DrawerBean, var unAddBillBean: UnAddBillBea
         super.onActivityResult(requestCode, resultCode, data)
         if (requestCode == 1) {
             if (resultCode == 1) {
-                var batch = data?.getStringExtra("batch")
-                var validity = data?.getStringExtra("validity")
-                var factory = data?.getStringExtra("factory")
+                val batch = data?.getStringExtra("batch")
+                val validity = data?.getStringExtra("validity")
+                val factory = data?.getStringExtra("factory")
                 adapter2.list.forEach {
                     if (it.put || it.clicked) {
                         it.batch = batch.toString()
@@ -142,7 +143,7 @@ class DrawerFragment(var drawerBean: DrawerBean, var unAddBillBean: UnAddBillBea
     }
 
     fun startVerfy(list: GridBeanList) {
-        var intent = Intent(activity, VerifyActivity::class.java)
+        val intent = Intent(activity, VerifyActivity::class.java)
         intent.putExtra(DATA, list)
         intent.putExtra(DATA2, drawerBean)
         intent.putExtra(DATA3, unAddBillBean)

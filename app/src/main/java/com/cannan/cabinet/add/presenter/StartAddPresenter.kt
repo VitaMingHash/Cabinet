@@ -22,9 +22,9 @@ class StartAddPresenter : BasePresenter() {
 
     fun getList(billCode: String) {
         pool {
-            var emptyNum = DataData().getEmptyNum()
-            var bean = Bs.instance.getAddBillDao().getUnAddedByCode(billCode)
-            var addedBean = Bs.instance.getAddDetailDao().getDetailByCode(billCode)
+            val emptyNum = DataData().getEmptyNum()
+            val bean = Bs.instance.getAddBillDao().getUnAddedByCode(billCode)
+            val addedBean = Bs.instance.getAddDetailDao().getDetailByCode(billCode)
             bean.detailList.forEach { un ->
                 addedBean.forEach {
                     if (un.drugCode == it.drugCode) {
@@ -33,49 +33,51 @@ class StartAddPresenter : BasePresenter() {
                 }
             }
 
-            var drugMap = DrugData().getDrugMap()
-            var parMap = ParameterData().getValueToParameterMapIntMap()
-            var dataMap = DataData().getDrawerToData()
+            val drugMap = DrugData().getDrugMap()
+            val parMap = ParameterData().getValueToParameterMapIntMap()
+            val dataMap = DataData().getDrawerToData()
             MainLooper.runOnUiThread {
                 (v as StartAddFragment).showDrugList(bean, drugMap, parMap)
             }
             bean.detailList[0].clicked = true
 
-            var cabinetData = CabinetData().getData()
+            val cabinetData = CabinetData().getData()
             var cabinetList = mutableListOf<CabinetBean>()
             cabinetData.cabinetSet.forEach {
-                var cabinetBean = CabinetBean()
+                val cabinetBean = CabinetBean()
                 cabinetBean.cabinetCode = cabinetData.cabinetCodeToBean[it]!!.deviceCode
                 cabinetBean.cabinetName = cabinetData.cabinetCodeToBean[it]!!.deviceName
-                var drawerList = mutableListOf<DrawerBean>()
+                val drawerList = mutableListOf<DrawerBean>()
                 cabinetData.cabinetToDrawerListMap[it]?.forEach {
-                    var drawerBean = DrawerBean()
+                    val drawerBean = DrawerBean()
                     drawerBean.cabinetCode = it.paramCode
-                    drawerBean.type = it.type
                     drawerBean.cabinetName = cabinetData.cabinetCodeToBean[it.paramCode]!!.deviceName
-                    drawerBean.drugCode = it.drugCode
-                    drawerBean.drugName = drugMap[it.drugCode]!!.name
-                    drawerBean.paramCode = it.paramCode
                     drawerBean.drawerCode = it.deviceCode
                     drawerBean.drawerName = it.deviceName
-                    drawerBean.kind = drugMap[it.drugCode]!!.kind
-                    drawerBean.unit = drugMap[it.drugCode]!!.unit
-                    drawerBean.kindName = parMap.get(KIND)?.get(drugMap[it.drugCode]!!.kind)?.key.toString()
-                    drawerBean.unitName = parMap.get(UNIT)?.get(drugMap[it.drugCode]!!.unit)?.key.toString()
-                    drawerBean.allNum = it.width * it.height
-                    drawerBean.width = it.width
-                    drawerBean.height = it.height
-                    var list = dataMap[it.deviceCode]
-                    if (list != null) {
-                        drawerBean.dataList = list
+                    drawerBean.type = it.type
+                    if (it.type == 2 || it.type == 3) {
+                        drawerBean.drugCode = it.drugCode
+                        drawerBean.drugName = drugMap[it.drugCode]!!.name
+                        drawerBean.paramCode = it.paramCode
+                        drawerBean.kind = drugMap[it.drugCode]!!.kind
+                        drawerBean.unit = drugMap[it.drugCode]!!.unit
+                        drawerBean.kindName = parMap.get(KIND)?.get(drugMap[it.drugCode]!!.kind)?.key.toString()
+                        drawerBean.unitName = parMap.get(UNIT)?.get(drugMap[it.drugCode]!!.unit)?.key.toString()
+                        drawerBean.allNum = it.width * it.height
+                        drawerBean.width = it.width
+                        drawerBean.height = it.height
+                        val list = dataMap[it.deviceCode]
+                        if (list != null) {
+                            drawerBean.dataList = list
+                        }
+                        val num = dataMap[it.deviceCode]?.size
+                        if (num != null) {
+                            drawerBean.converNum = num.toInt()
+                        } else {
+                            drawerBean.converNum = 0
+                        }
+                        drawerBean.emptyNum = drawerBean.allNum - drawerBean.converNum
                     }
-                    var num = dataMap[it.deviceCode]?.size
-                    if (num != null) {
-                        drawerBean.converNum = num.toInt()
-                    } else {
-                        drawerBean.converNum = 0
-                    }
-                    drawerBean.emptyNum = drawerBean.allNum - drawerBean.converNum
                     drawerList.add(drawerBean)
                 }
                 cabinetBean.drawerList = drawerList

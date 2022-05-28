@@ -22,7 +22,7 @@ class CabinetData {
     var cabinetToDrawerListMap = mutableMapOf<String, MutableList<CabinetBean>>()
 
     fun getData(): CabinetData {
-        var drawList = Bs.instance.getCabinetDao().getAll()
+        val drawList = Bs.instance.getCabinetDao().getAll()
 
         drawList.forEach {
             if (it.type == 0 || it.type == 1) {
@@ -30,7 +30,7 @@ class CabinetData {
                 cabinetCodeToBean[it.deviceCode] = it
             }
 
-            if (it.type == 2) {
+            if (it.type == 2||it.type == 3||it.type == 4) {
                 drawerSet.add(it.deviceCode)
                 drawerList.add(it)
                 drawerCodeToBean[it.deviceCode] = it
@@ -46,7 +46,7 @@ class CabinetData {
             drawerList.forEach {
                 if (it.paramCode == cabinetCode) {
                     if (cabinetToDrawerListMap[cabinet?.deviceCode] == null) {
-                        var drawerList = mutableListOf<CabinetBean>()
+                        val drawerList = mutableListOf<CabinetBean>()
                         drawerList.add(it)
                         cabinetToDrawerListMap[cabinet!!.deviceCode] = drawerList
                     } else {

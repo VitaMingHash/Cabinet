@@ -4,6 +4,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
+import android.widget.LinearLayout
 import android.widget.RelativeLayout
 import android.widget.TextView
 import androidx.core.content.ContextCompat
@@ -43,6 +44,16 @@ class DrawerGridAdapter() : RecyclerView.Adapter<DrawerGridAdapter.Holder>() {
         holder.validity.text = list[position].validity
         holder.factory.text = "     ${list[position].factory}"
 
+        if (list[position].batch == "" && list[position].validity == "" && list[position].factory == "") {
+            holder.detailll.visibility = View.GONE
+            holder.emptytv.visibility = View.VISIBLE
+            holder.gridbg.setBackgroundColor(ContextCompat.getColor(holder.itemView.context,R.color.color_F7F8FA))
+        } else {
+            holder.detailll.visibility = View.VISIBLE
+            holder.emptytv.visibility = View.GONE
+            holder.gridbg.setBackgroundColor(ContextCompat.getColor(holder.itemView.context,R.color.white))
+        }
+
         if (list[position].finish) {
             holder.check_img.visibility = View.VISIBLE
             if (list[position].clicked) {
@@ -51,15 +62,15 @@ class DrawerGridAdapter() : RecyclerView.Adapter<DrawerGridAdapter.Holder>() {
                 holder.check_img.setImageDrawable(ContextCompat.getDrawable(holder.itemView.context, R.mipmap.checkedicon))
             }
             holder.putTV.visibility = View.GONE
-            holder.gridbg.background = ContextCompat.getDrawable(holder.itemView.context, R.drawable.item_radius_10_2_27c777)
+//            holder.gridbg.background = ContextCompat.getDrawable(holder.itemView.context, R.drawable.item_radius_10_2_27c777)
         } else if (list[position].put) {
             holder.check_img.visibility = View.GONE
             holder.putTV.visibility = View.VISIBLE
-            holder.gridbg.background = ContextCompat.getDrawable(holder.itemView.context, R.drawable.item_radius_10_2_27c777)
+//            holder.gridbg.background = ContextCompat.getDrawable(holder.itemView.context, R.drawable.item_radius_10_2_27c777)
         } else {
             holder.check_img.visibility = View.GONE
             holder.putTV.visibility = View.GONE
-            holder.gridbg.background = ContextCompat.getDrawable(holder.itemView.context, R.drawable.item_radius_10_white_2_e9ecf0)
+//            holder.gridbg.background = ContextCompat.getDrawable(holder.itemView.context, R.drawable.item_radius_10_white_2_e9ecf0)
         }
 
 
@@ -85,5 +96,7 @@ class DrawerGridAdapter() : RecyclerView.Adapter<DrawerGridAdapter.Holder>() {
         var putTV = itemView.findViewById<TextView>(R.id.putTV)
         var gridbg = itemView.findViewById<RelativeLayout>(R.id.gridbg)
         var check_img = itemView.findViewById<ImageView>(R.id.check_img)
+        var detailll = itemView.findViewById<LinearLayout>(R.id.detailll)
+        var emptytv = itemView.findViewById<TextView>(R.id.emptytv)
     }
 }

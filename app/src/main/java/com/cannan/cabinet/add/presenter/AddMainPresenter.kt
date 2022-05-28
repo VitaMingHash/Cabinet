@@ -28,17 +28,17 @@ class AddMainPresenter : BasePresenter() {
 
     fun addBill() {
         pool {
-            var drugList = Bs.instance.getDrugDao().getDrugAll()
+            val drugList = Bs.instance.getDrugDao().getDrugAll()
             drugList.forEach {
                 LogUtil.e("11111", it)
             }
 
-            var addBillBean = AddBillBean(TimeUtil.getCurrentTime(), MainActivity.personCode, MainActivity.personName, MainActivity.personCode, 0, 0, 0, 1, 0)
+            val addBillBean = AddBillBean(TimeUtil.getCurrentTime(), MainActivity.personCode, MainActivity.personName, MainActivity.personCode, 0, 0, 0, 1, 0)
             Bs.instance.getAddBillDao().insert(addBillBean)
 
-            var unList = mutableListOf<UnAddBillBean>()
+            val unList = mutableListOf<UnAddBillBean>()
             drugList.forEach {
-                var unBillBean = UnAddBillBean(addBillBean.addBillCode, MainActivity.personCode, it.drugCode, it.name, it.kind, it.unit, 2, 0)
+                val unBillBean = UnAddBillBean(addBillBean.addBillCode, MainActivity.personCode, it.drugCode, it.name, it.kind, it.unit, 2, 0)
                 unList.add(unBillBean)
             }
             Bs.instance.getUnAddBillDao().insert(unList)
@@ -48,11 +48,10 @@ class AddMainPresenter : BasePresenter() {
 
     fun getAddBill() {
         pool {
-            var list = Bs.instance.getAddBillDao().getUnAddedBill(MainActivity.personCode)
-            var map = DrugData().getDrugMap()
+            val list = Bs.instance.getAddBillDao().getUnAddedBill(MainActivity.personCode)
+            val map = DrugData().getDrugMap()
             MainLooper.runOnUiThread {
                 list.observe(v as AddMainFragment){
-                    LogUtil.e("获取")
                     (v as AddMainFragment).showAddBillList(it, map)
                 }
             }
