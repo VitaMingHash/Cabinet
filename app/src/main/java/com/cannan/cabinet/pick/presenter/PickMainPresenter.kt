@@ -1,15 +1,18 @@
 package com.cannan.cabinet.pick.presenter
 
 import com.cannan.cabinet.Bs
-import com.cannan.cabinet.add.bean.AddBillMainBean
-import com.cannan.cabinet.pick.activity.PickMainActivity
-import com.cannan.cabinet.pick.bean.PickBillMainBean
+import com.cannan.cabinet.add.fragments.AddMainFragment
+import com.cannan.cabinet.data.DrugData
+import com.cannan.cabinet.main.MainActivity
+import com.cannan.cabinet.pick.fragment.PickMainFragment
 import com.cannan.cabinet.pool
 import com.cannan.cabinet.room.bean.UnAddBillBean
 import com.cannan.cabinet.room.bean.UnPickBillBean
 import com.cannan.lib.framework.BasePresenter
 import com.cannan.lib.utils.DtUtil
+import com.cannan.lib.utils.LogUtil
 import com.cannan.lib.utils.MainLooper
+import com.cannan.lib.utils.TimeUtil
 
 /**
  * @author Ming
@@ -18,74 +21,15 @@ import com.cannan.lib.utils.MainLooper
  */
 class PickMainPresenter : BasePresenter() {
 
-    fun getUnPickList() {
+    fun getAddBill() {
         pool {
-            val list = Bs.instance.getPickBillDao().getUnPickBill("00001")
-
-            var mutList = mutableListOf<PickBillMainBean<UnPickBillBean>>()
-
-            list.forEach {
-                var hasCode = false
-                it.detailList.forEach {
-                    if (it.status == 0) {
-                        hasCode = true
-                        return@forEach
-                    }
-                }
-                if (hasCode) {
-                    var bean = PickBillMainBean<UnPickBillBean>()
-                    bean.addBillCode = it.billBean.pickBillCode
-                    bean.personName = it.billBean.personName
-                    bean.billCreatePerson = it.billBean.billCreatePerson
-                    bean.billCreateTime = it.billBean.createTime
-                    bean.addTime = it.billBean.pickTime
-                    bean.createTime = it.billBean.createTime
-                    bean.type = it.billBean.type
-                    var drugSet: MutableSet<String> = mutableSetOf()
-                    it.detailList?.forEach {
-                        drugSet.add(UnAddBillBean@ it.name)
-                    }
-                    bean.drug = DtUtil.converToString(drugSet)
-                    bean.list = it.detailList.toMutableList()
-                    mutList.add(bean)
-                }
-            }
+            val list = Bs.instance.getPickBillDao().getUnPickBillLive(MainActivity.personCode)
+            val map = DrugData().getDrugMap()
             MainLooper.runOnUiThread {
-                (v as PickMainActivity).showList(mutList)
+                list.observe(v as PickMainFragment){
+                    (v as PickMainFragment).showPickBillList(it, map)
+                }
             }
-
         }
     }
-
-    fun getRecordList() {
-        pool {
-            val dao = Bs.instance.getPickBillDao()
-            val drawerList = dao.getPickedBill("00001")
-
-            val drugCodeSet = mutableSetOf<String>()
-            drawerList.forEach {
-                it.detailList.forEach {
-                    drugCodeSet.add(it.drugCode)
-                }
-            }
-            val drugDao = Bs.instance.getDrugDao()
-            val drugList = drugDao.getDrugList(drugCodeSet)
-
-
-            var drugMap = drugList.map {
-                it.drugCode to it
-            }.toMap()
-
-            drawerList.forEach {
-                it.detailList.forEach {
-                    it.drugBean = drugMap.get(it.drugCode)!!
-                }
-            }
-            MainLooper.runOnUiThread {
-                (v as PickMainActivity).showRecordList(drawerList.toMutableList())
-            }
-        }
-
-    }
-
 }

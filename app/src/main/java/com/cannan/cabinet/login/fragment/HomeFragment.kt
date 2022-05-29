@@ -5,6 +5,7 @@ import android.view.View
 import com.cannan.cabinet.R
 import com.cannan.cabinet.add.fragments.AddMainFragment
 import com.cannan.cabinet.main.MainActivity
+import com.cannan.cabinet.pick.fragment.PickMainFragment
 import com.cannan.lib.framework.BaseFragment
 import kotlinx.android.synthetic.main.home_fragment.*
 
@@ -22,6 +23,10 @@ class HomeFragment : BaseFragment() {
         add.setOnClickListener {
             (activity as MainActivity).showFragment(AddMainFragment())
         }
+        pick.setOnClickListener {
+            (activity as MainActivity).showFragment(PickMainFragment())
+        }
+
     }
 
     override fun initData() {

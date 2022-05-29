@@ -85,7 +85,7 @@ class AddMainFragment : BaseMVPFragment<AddMainPresenter>() {
         p?.getAddBill()
     }
 
-    fun showAddBillList(list: List<UnAddBillAll>, map: MutableMap<String, DrugBean>) {
+    fun showAddBill(list: List<UnAddBillAll>, map: MutableMap<String, DrugBean>) {
         adapter.setData(list.toMutableList(), map)
     }
 

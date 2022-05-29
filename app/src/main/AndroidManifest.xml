@@ -88,6 +88,9 @@
         <activity
             android:name=".add.activity.DrugMsgActivity"
             android:theme="@style/dialog_style" />
+        <activity
+            android:name=".pick.activity.PickBillActivity"
+            android:theme="@style/dialog_style" />
     </application>
 
 </manifest>

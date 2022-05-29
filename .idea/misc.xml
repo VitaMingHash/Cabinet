@@ -114,6 +114,7 @@
         <entry key="app/src/main/res/layout/activity_main.xml" value="0.31440588853838064" />
         <entry key="app/src/main/res/layout/activity_main2.xml" value="0.2183698296836983" />
         <entry key="app/src/main/res/layout/activity_main3.xml" value="0.45316301703163014" />
+        <entry key="app/src/main/res/layout/activity_pick_main.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/activity_put_detail.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/activity_verify.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/addactivity_item_layout.xml" value="0.45316301703163014" />
@@ -135,6 +136,7 @@
         <entry key="app/src/main/res/layout/fragment_drug.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/fragment_parameter.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/fragment_person.xml" value="0.45316301703163014" />
+        <entry key="app/src/main/res/layout/fragment_pick_main.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/fragment_start_add.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/home_fragment.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/item1.xml" value="0.45316301703163014" />

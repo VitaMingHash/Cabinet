@@ -1,19 +1,12 @@
 package com.cannan.cabinet.add.presenter
 
-import android.app.AlertDialog
-import android.view.Gravity
-import android.view.View
-import android.widget.FrameLayout
-import android.widget.LinearLayout
 import com.cannan.cabinet.Bs
-import com.cannan.cabinet.R
 import com.cannan.cabinet.add.fragments.AddMainFragment
 import com.cannan.cabinet.data.DrugData
 import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.pool
 import com.cannan.cabinet.room.bean.AddBillBean
 import com.cannan.cabinet.room.bean.UnAddBillBean
-import com.cannan.lib.framework.BaseFragment
 import com.cannan.lib.framework.BasePresenter
 import com.cannan.lib.utils.LogUtil
 import com.cannan.lib.utils.MainLooper
@@ -52,7 +45,7 @@ class AddMainPresenter : BasePresenter() {
             val map = DrugData().getDrugMap()
             MainLooper.runOnUiThread {
                 list.observe(v as AddMainFragment){
-                    (v as AddMainFragment).showAddBillList(it, map)
+                    (v as AddMainFragment).showAddBill(it, map)
                 }
             }
         }

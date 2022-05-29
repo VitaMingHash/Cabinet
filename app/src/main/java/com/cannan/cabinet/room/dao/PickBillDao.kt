@@ -20,6 +20,11 @@ interface PickBillDao {
 
     @Transaction
     @Query("SELECT * FROM pickBill where personCode = :personCode and status = 0 order by id desc")
+    fun getUnPickBillLive(personCode: String): LiveData<List<UnPickBillAll>>
+
+
+    @Transaction
+    @Query("SELECT * FROM pickBill where personCode = :personCode and status = 0 order by id desc")
     fun getUnPickBill(personCode: String): List<UnPickBillAll>
 
     @Transaction
