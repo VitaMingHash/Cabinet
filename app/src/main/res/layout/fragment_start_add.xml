@@ -112,7 +112,7 @@
         </LinearLayout>
 
         <LinearLayout
-            android:layout_width="580px"
+            android:layout_width="match_parent"
             android:layout_height="528px"
             android:layout_marginLeft="20px"
             android:background="@drawable/item_radius_10_white"

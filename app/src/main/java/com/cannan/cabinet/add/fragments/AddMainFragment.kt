@@ -68,6 +68,10 @@ class AddMainFragment : BaseMVPFragment<AddMainPresenter>() {
         add_bill.setOnClickListener {
             activity?.startActivity(Intent(activity, AddBillActivity::class.java))
         }
+
+        directAdd.setOnClickListener {
+            (activity as MainActivity).showFragment(StartAddFragment(null))
+        }
     }
 
     override fun initData() {

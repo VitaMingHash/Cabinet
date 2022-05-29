@@ -15,12 +15,8 @@ import com.cannan.cabinet.room.bean.DrugBean
 import com.cannan.cabinet.room.bean.ParameterBean
 import com.cannan.cabinet.room.bean.UnAddBillAll
 import com.cannan.cabinet.room.bean.UnAddBillBean
-import com.cannan.cabinet.view.SpaceItemDecoration
 import com.cannan.lib.framework.BaseMVPFragment
-import com.cannan.lib.utils.LogUtil
 import kotlinx.android.synthetic.main.fragment_start_add.*
-import kotlinx.android.synthetic.main.fragment_start_add.code
-import kotlinx.android.synthetic.main.item_addbill_grid.*
 
 /**
  * @author Ming
@@ -42,7 +38,7 @@ class StartAddFragment(var bean: UnAddBillAll?) : BaseMVPFragment<StartAddPresen
         code.text = bean?.billBean?.addBillCode
 
         add_bill.setOnClickListener {
-            p?.complete(bean!!)
+            p?.complete(bean)
         }
     }
 
@@ -63,7 +59,7 @@ class StartAddFragment(var bean: UnAddBillAll?) : BaseMVPFragment<StartAddPresen
         cabinet_ll.adapter = adapterCabinet
 
         recyclerview2.layoutManager = GridLayoutManager(activity, 2)
-        adapterDrawer = StartDrawerGridAdapter(activity as MainActivity) {
+        adapterDrawer = StartDrawerGridAdapter(bean,activity as MainActivity) {
             var unAdd: UnAddBillBean? = null
             bean?.detailList?.forEach {
                 if (it.clicked) {
@@ -79,7 +75,11 @@ class StartAddFragment(var bean: UnAddBillAll?) : BaseMVPFragment<StartAddPresen
 
     override fun onResume() {
         super.onResume()
-        p?.getList(bean?.billBean!!.addBillCode)
+        if (bean == null) {
+            p?.getList("")
+        } else {
+            p?.getList(bean?.billBean!!.addBillCode)
+        }
     }
 
     fun showDrugList(bean: UnAddBillAll, map: MutableMap<String, DrugBean>, parMap: MutableMap<String, MutableMap<Int, ParameterBean>>) {

@@ -10,12 +10,14 @@ import com.cannan.cabinet.add.adapter.VerifyAdapter
 import com.cannan.cabinet.add.bean.*
 import com.cannan.cabinet.add.fragments.StartAddFragment
 import com.cannan.cabinet.main.MainActivity
+import com.cannan.cabinet.room.bean.AddBillBean
 import com.cannan.cabinet.room.bean.AddDetailBean
 import com.cannan.cabinet.room.bean.DataBean
 import com.cannan.cabinet.room.bean.UnAddBillBean
 import com.cannan.lib.fc
 import com.cannan.lib.framework.BaseActivity
 import com.cannan.lib.utils.MainLooper
+import com.cannan.lib.utils.TimeUtil
 import kotlinx.android.synthetic.main.activity_verify.*
 import org.greenrobot.eventbus.EventBus
 
@@ -23,7 +25,7 @@ class VerifyActivity : BaseActivity() {
     lateinit var adapter: VerifyAdapter
     lateinit var gridBeanList: GridBeanList
     lateinit var drawerBean: DrawerBean
-    lateinit var unAddBillBean: UnAddBillBean
+    var unAddBillBean: UnAddBillBean? = null
 
     override fun getLayoutId(): Int {
         return R.layout.activity_verify
@@ -50,7 +52,9 @@ class VerifyActivity : BaseActivity() {
         kind.text = drawerBean.kindName
         unit.text = drawerBean.unitName
 
-        need_add_num.text = (unAddBillBean.num - unAddBillBean.addedNum).toString()
+        if (unAddBillBean != null) {
+            need_add_num.text = (unAddBillBean!!.num - unAddBillBean!!.addedNum).toString()
+        }
         added_num.text = gridBeanList.list.size.toString()
 
         recyclerview.layoutManager = LinearLayoutManager(this)
@@ -88,31 +92,45 @@ class VerifyActivity : BaseActivity() {
 
     private fun success() {
         pool {
-            //添加数据到Data表、AddDetail表
-            var dataList = mutableListOf<DataBean>()
-            var addDetailList = mutableListOf<AddDetailBean>()
-            gridBeanList.list.forEach {
-                var dataBean = DataBean(unAddBillBean.addBillCode, drawerBean.cabinetCode, drawerBean.drawerCode, it.code, drawerBean.drugCode, "1", 1, "", it.batch, it.validity, it.factory, System.currentTimeMillis(), MainActivity.personCode)
-                dataList.add(dataBean)
+            if (unAddBillBean != null) {
+                //添加数据到Data表、AddDetail表
+                var dataList = mutableListOf<DataBean>()
+                var addDetailList = mutableListOf<AddDetailBean>()
+                gridBeanList.list.forEach {
+                    var dataBean = DataBean(unAddBillBean!!.addBillCode, drawerBean.cabinetCode, drawerBean.drawerCode, it.code, drawerBean.drugCode, "1", 1, "", it.batch, it.validity, it.factory, System.currentTimeMillis(), MainActivity.personCode)
+                    dataList.add(dataBean)
 
-                var addDetail = AddDetailBean()
-                addDetail.addBillCode = unAddBillBean.addBillCode
-                addDetail.cabinetCode = drawerBean.cabinetCode
-                addDetail.cabinetName = drawerBean.cabinetName
-                addDetail.drawerCode = drawerBean.drawerCode
-                addDetail.drawerName = drawerBean.drawerName
-                addDetail.gridCode = it.code.toString()
-                addDetail.gridName = it.code.toString()
-                addDetail.drugCode = drawerBean.drugCode
-                addDetail.createTime = System.currentTimeMillis()
-                addDetail.num = 1
-                addDetail.batch = it.batch
-                addDetail.validity = it.validity
-                addDetail.factory = it.factory
-                addDetailList.add(addDetail)
+                    var addDetail = AddDetailBean()
+                    addDetail.addBillCode = unAddBillBean!!.addBillCode
+                    addDetail.cabinetCode = drawerBean.cabinetCode
+                    addDetail.cabinetName = drawerBean.cabinetName
+                    addDetail.drawerCode = drawerBean.drawerCode
+                    addDetail.drawerName = drawerBean.drawerName
+                    addDetail.gridCode = it.code.toString()
+                    addDetail.gridName = it.code.toString()
+                    addDetail.drugCode = drawerBean.drugCode
+                    addDetail.createTime = System.currentTimeMillis()
+                    addDetail.num = 1
+                    addDetail.batch = it.batch
+                    addDetail.validity = it.validity
+                    addDetail.factory = it.factory
+                    addDetailList.add(addDetail)
+                }
+                Bs.instance.getDataDao().insertList(dataList)
+                Bs.instance.getAddDetailDao().insertList(addDetailList)
+            } else {
+                var addBillBean = AddBillBean(TimeUtil.getCurrentTime(), MainActivity.personCode, MainActivity.personName, MainActivity.personName, System.currentTimeMillis(), 0, System.currentTimeMillis(), 1, 0)
+                Bs.instance.getAddBillDao().insert(addBillBean)
+                var addNum = 0
+                gridBeanList.list.forEach {
+                    if (it.finish) {
+                        addNum++
+                    }
+                }
+                var unAddBillBean = UnAddBillBean(addBillBean.addBillCode, MainActivity.personCode, drawerBean.drugCode, drawerBean.drugName, drawerBean.kind, drawerBean.unit, addNum, addNum, 1)
+                Bs.instance.getUnAddBillDao().insert(unAddBillBean)
             }
-            Bs.instance.getDataDao().insertList(dataList)
-            Bs.instance.getAddDetailDao().insertList(addDetailList)
+
 
             MainLooper.runOnUiThread {
                 EventBus.getDefault().post(RemoveBean())

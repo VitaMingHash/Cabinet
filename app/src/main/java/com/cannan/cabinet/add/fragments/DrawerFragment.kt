@@ -27,12 +27,16 @@ import kotlinx.android.synthetic.main.fragment_drawer_add.*
 class DrawerFragment(var drawerBean: DrawerBean, var unAddBillBean: UnAddBillBean?, var cabinetList: MutableList<CabinetBean>) : BaseMVPFragment<DrawerPresenter>() {
     lateinit var adapter: DrawerFragmentCabinetListAdapter
     lateinit var adapter2: DrawerGridAdapter
-    var needAddNum = unAddBillBean?.num!! - unAddBillBean?.addedNum!!
+    var needAddNum = 0
+
     override fun getLayoutId(): Int {
         return R.layout.fragment_drawer_add
     }
 
     override fun initView(view: View, savedInstanceState: Bundle?) {
+        if(unAddBillBean!=null){
+            needAddNum = unAddBillBean?.num!! - unAddBillBean?.addedNum!!
+        }
         need_add_num.text = needAddNum.toString()
         all.text = drawerBean.allNum.toString()
         empty.text = drawerBean.emptyNum.toString()
@@ -91,6 +95,16 @@ class DrawerFragment(var drawerBean: DrawerBean, var unAddBillBean: UnAddBillBea
                             val bean = adapter2.list[index - 42]
                             if (!bean.put && !bean.finish && bean.batch == "" && bean.validity == "" && bean.factory == "") {
                                 bean.put = true
+                            }
+                        }
+                    } else {
+                        if (index > 41) {
+                            val bean = adapter2.list[index - 42]
+                            if (bean.put && !bean.finish && bean.batch != "" && bean.validity != "" && bean.factory != "") {
+                                bean.batch = ""
+                                bean.validity = ""
+                                bean.factory = ""
+                                bean.put = false
                             }
                         }
                     }

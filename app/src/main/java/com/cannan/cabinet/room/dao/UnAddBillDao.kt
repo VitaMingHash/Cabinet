@@ -15,6 +15,9 @@ interface UnAddBillDao {
     @Insert
     fun insert(list: List<UnAddBillBean>)
 
+    @Insert
+    fun insert(bean: UnAddBillBean)
+
     @Query("select * from unAddBill where addBillCode = :addBillCode")
     fun getAddBillCode(addBillCode: String): List<UnAddBillBean>
 

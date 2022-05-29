@@ -13,6 +13,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.cannan.cabinet.*
 import com.cannan.cabinet.add.bean.DrawerBean
 import com.cannan.cabinet.main.MainActivity
+import com.cannan.cabinet.room.bean.UnAddBillAll
 import com.cannan.lib.threadpool.Pool
 import com.cannan.lib.utils.LogUtil
 import kotlinx.android.synthetic.main.login_fragment.*
@@ -24,14 +25,13 @@ import java.util.concurrent.ScheduledFuture
  * 2022/5/10
  *
  */
-class StartDrawerGridAdapter(var activity: MainActivity, var clickItem: (DrawerBean) -> Unit) : RecyclerView.Adapter<StartDrawerGridAdapter.Holder>() {
+class StartDrawerGridAdapter(var bean: UnAddBillAll?, var activity: MainActivity, var clickItem: (DrawerBean) -> Unit) : RecyclerView.Adapter<StartDrawerGridAdapter.Holder>() {
     var emptyNum = 0
     var list: MutableList<DrawerBean> = mutableListOf()
     lateinit var future: ScheduledFuture<*>
     lateinit var future2: ScheduledFuture<*>
 
     fun setData(emptyNum: Int, list: MutableList<DrawerBean>) {
-        LogUtil.e("33333", list)
         this.list = list
         this.emptyNum = emptyNum
         removeFutrue()
@@ -95,7 +95,7 @@ class StartDrawerGridAdapter(var activity: MainActivity, var clickItem: (DrawerB
                 holder.bg.setBackgroundColor(ContextCompat.getColor(holder.itemView.context, R.color.color_E9ECF0))
             }
             holder.itemView.setOnClickListener {
-                if (list[position].checked) {
+                if (list[position].checked || bean == null) {
                     activity.openDrawer(1)
                     clickItem.invoke(list[position])
                 }

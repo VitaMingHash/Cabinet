@@ -8,6 +8,7 @@ import com.cannan.cabinet.data.CabinetData
 import com.cannan.cabinet.data.DataData
 import com.cannan.cabinet.data.DrugData
 import com.cannan.cabinet.data.ParameterData
+import com.cannan.cabinet.room.bean.AddDetailBean
 import com.cannan.cabinet.room.bean.UnAddBillAll
 import com.cannan.cabinet.room.bean.UnAddBillBean
 import com.cannan.lib.framework.BasePresenter
@@ -23,23 +24,26 @@ class StartAddPresenter : BasePresenter() {
     fun getList(billCode: String) {
         pool {
             val emptyNum = DataData().getEmptyNum()
-            val bean = Bs.instance.getAddBillDao().getUnAddedByCode(billCode)
-            val addedBean = Bs.instance.getAddDetailDao().getDetailByCode(billCode)
-            bean.detailList.forEach { un ->
-                addedBean.forEach {
-                    if (un.drugCode == it.drugCode) {
-                        un.addedNum++
-                    }
-                }
-            }
-
+            var bean: UnAddBillAll? = null
+            var addedBean: List<AddDetailBean>?
             val drugMap = DrugData().getDrugMap()
             val parMap = ParameterData().getValueToParameterMapIntMap()
             val dataMap = DataData().getDrawerToData()
-            MainLooper.runOnUiThread {
-                (v as StartAddFragment).showDrugList(bean, drugMap, parMap)
+            if (billCode != "") {
+                bean = Bs.instance.getAddBillDao().getUnAddedByCode(billCode)
+                addedBean = Bs.instance.getAddDetailDao().getDetailByCode(billCode)
+                bean.detailList.forEach { un ->
+                    addedBean.forEach {
+                        if (un.drugCode == it.drugCode) {
+                            un.addedNum++
+                        }
+                    }
+                }
+                MainLooper.runOnUiThread {
+                    (v as StartAddFragment).showDrugList(bean, drugMap, parMap)
+                }
+                bean.detailList[0].clicked = true
             }
-            bean.detailList[0].clicked = true
 
             val cabinetData = CabinetData().getData()
             var cabinetList = mutableListOf<CabinetBean>()
@@ -83,8 +87,10 @@ class StartAddPresenter : BasePresenter() {
                 cabinetBean.drawerList = drawerList
                 cabinetList.add(cabinetBean)
             }
-            cabinetList = refreshList(bean.detailList[0], cabinetList)
-            cabinetList[0].clicked = true
+            if(billCode != ""){
+                cabinetList = refreshList(bean!!.detailList[0], cabinetList)
+                cabinetList[0].clicked = true
+            }
             MainLooper.runOnUiThread {
                 (v as StartAddFragment).showCabinet(emptyNum, cabinetList)
             }
@@ -100,18 +106,20 @@ class StartAddPresenter : BasePresenter() {
         return list
     }
 
-    fun complete(bean: UnAddBillAll) {
+    fun complete(bean: UnAddBillAll?) {
         pool {
-            bean.billBean.status = 1
-            bean.billBean.addTime = System.currentTimeMillis()
-            bean.detailList.forEach {
-                it.status = 1
-                it.realNum = it.addedNum
-            }
-            Bs.instance.getAddBillDao().update(bean.billBean)
-            Bs.instance.getUnAddBillDao().update(bean.detailList)
-            MainLooper.runOnUiThread {
-                (v as StartAddFragment).activity?.onBackPressed()
+            if (bean != null) {
+                bean.billBean.status = 1
+                bean.billBean.addTime = System.currentTimeMillis()
+                bean.detailList.forEach {
+                    it.status = 1
+                    it.realNum = it.addedNum
+                }
+                Bs.instance.getAddBillDao().update(bean.billBean)
+                Bs.instance.getUnAddBillDao().update(bean.detailList)
+                MainLooper.runOnUiThread {
+                    (v as StartAddFragment).activity?.onBackPressed()
+                }
             }
         }
     }
