@@ -15,6 +15,9 @@ interface PickBillDao {
     @Insert
     fun insert(bean: PickBillBean)
 
+    @Update
+    fun update(bean: PickBillBean)
+
     @Insert
     fun insert(bean: List<PickBillBean>)
 
@@ -22,6 +25,9 @@ interface PickBillDao {
     @Query("SELECT * FROM pickBill where personCode = :personCode and status = 0 order by id desc")
     fun getUnPickBillLive(personCode: String): LiveData<List<UnPickBillAll>>
 
+    @Transaction
+    @Query("SELECT * FROM pickBill where pickBillCode = :pickBillCode and status = 0 order by id desc")
+    fun getUnPickedByCode(pickBillCode: String): UnPickBillAll
 
     @Transaction
     @Query("SELECT * FROM pickBill where personCode = :personCode and status = 0 order by id desc")

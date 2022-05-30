@@ -1,0 +1,169 @@
+package com.cannan.cabinet.pick.fragment
+
+import android.content.Intent
+import android.os.Bundle
+import android.view.View
+import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.LinearLayoutManager
+import com.cannan.cabinet.*
+import com.cannan.cabinet.add.activity.VerifyActivity
+import com.cannan.cabinet.add.adapter.*
+import com.cannan.cabinet.add.bean.*
+import com.cannan.cabinet.main.MainActivity
+import com.cannan.cabinet.pick.activity.VerifyPickActivity
+import com.cannan.cabinet.pick.adapter.DrawerPickGridAdapter
+import com.cannan.cabinet.pick.presenter.PickDrawerPresenter
+import com.cannan.cabinet.room.bean.UnPickBillBean
+import com.cannan.lib.framework.BaseMVPFragment
+import com.cannan.lib.utils.ActivityStackManager
+import com.cannan.lib.utils.LogUtil
+import com.cannan.lib.utils.MainLooper
+import kotlinx.android.synthetic.main.fragment_drawer_pick.*
+import java.util.concurrent.ScheduledFuture
+
+/**
+ * @author Ming
+ * 2022/5/20
+ *
+ */
+class PickDrawerFragment(var drawerBean: DrawerBean, var unPickBillBean: UnPickBillBean?, var cabinetList: MutableList<CabinetBean>) : BaseMVPFragment<PickDrawerPresenter>() {
+    lateinit var adapter: DrawerFragmentCabinetListAdapter
+    lateinit var adapter2: DrawerPickGridAdapter
+    lateinit var future: ScheduledFuture<*>
+    var gridList = arrayListOf<Boolean>()
+    var needAddNum = 0
+
+    override fun getLayoutId(): Int {
+        return R.layout.fragment_drawer_pick
+    }
+
+    override fun initView(view: View, savedInstanceState: Bundle?) {
+        if (unPickBillBean != null) {
+            needAddNum = unPickBillBean?.num!! - unPickBillBean?.pickedNum!!
+        }
+        need_add_num.text = needAddNum.toString()
+        all.text = drawerBean.allNum.toString()
+        empty.text = drawerBean.emptyNum.toString()
+
+        name.text = drawerBean.drugName
+        kind.text = "${drawerBean.kindName}(${drawerBean.unitName})"
+    }
+
+
+    override fun initData() {
+        val manager = LinearLayoutManager(activity)
+        getGridStatus()
+        manager.orientation = LinearLayoutManager.HORIZONTAL
+        recycler.layoutManager = manager
+        adapter = DrawerFragmentCabinetListAdapter()
+        recycler.adapter = adapter
+        p?.getCabinetList(drawerBean, cabinetList)
+
+        drawerlist.layoutManager = GridLayoutManager(activity, drawerBean.width)
+        drawerlist.addItemDecoration(GridAdapterItemDecoration())
+        adapter2 = DrawerPickGridAdapter()
+        drawerlist.adapter = adapter2
+        p?.getGridList(drawerBean)
+    }
+
+
+    fun showCabinetList(list: MutableList<DrawerFragmentCabinetBean>) {
+        adapter.setData(list)
+    }
+
+    fun showGridList(list: MutableList<GridBean>) {
+        adapter2.setData(list)
+    }
+
+    fun getGridStatus() {
+        var pickNum = 0
+        future = poolAt(0, 1000) {
+            (activity as MainActivity).getGridStatus {
+                if (adapter2.list.size == 0) {
+                    return@getGridStatus
+                }
+                if (gridList.size > 0 && it.size > 0 && (gridList.toString() == it.toString())) {
+                    return@getGridStatus
+                }
+                gridList = it
+                pickNum = 0
+                it.forEachIndexed { index, b ->
+                    if (index > 41) {
+                        LogUtil.e(adapter2.list.size, it.size)
+                        val bean = adapter2.list[index - 42]
+                        if (bean.batch != "" && bean.validity != "" && bean.factory != "") {
+                            bean.put = !b
+                        }
+                    }
+                }
+                adapter2.list.forEach {
+                    if (it.put) {
+                        pickNum++
+                    }
+                }
+
+                MainLooper.runOnUiThread {
+                    if (added_num.text.toString().toInt() != pickNum) {
+                        added_num.text = pickNum.toString()
+                    }
+                    adapter2.notifyDataSetChanged()
+                }
+            }
+            (activity as MainActivity).getDrawerStatus {
+                if (!ActivityStackManager.instance.containActivity(VerifyPickActivity::class.java)) {
+                    if (it[1]) {
+                        p?.verify()
+                    }
+                }
+            }
+        }
+    }
+
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == 1) {
+            if (resultCode == 1) {
+                val batch = data?.getStringExtra("batch")
+                val validity = data?.getStringExtra("validity")
+                val factory = data?.getStringExtra("factory")
+                adapter2.list.forEach {
+                    if (it.put || it.clicked) {
+                        it.batch = batch.toString()
+                        it.validity = validity.toString()
+                        it.factory = factory.toString()
+                        it.put = false
+                        it.finish = true
+                    }
+                }
+                adapter2.notifyDataSetChanged()
+            }
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        var num = 0
+        adapter2?.list.forEach {
+            if (it.finish) {
+                num++
+            }
+        }
+        added_num.text = num.toString()
+    }
+
+    fun startVerfy(list: GridBeanList) {
+        val intent = Intent(activity, VerifyPickActivity::class.java)
+        intent.putExtra(DATA, list)
+        intent.putExtra(DATA2, drawerBean)
+        intent.putExtra(DATA3, unPickBillBean)
+        startActivity(intent)
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        if (::future.isInitialized) {
+            future.cancel(false)
+        }
+    }
+}

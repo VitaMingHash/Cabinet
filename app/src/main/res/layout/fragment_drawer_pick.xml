@@ -1,0 +1,299 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/color_E9EEF9"
+    android:orientation="vertical">
+
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="60px"
+        android:layout_marginLeft="40px"
+        android:layout_marginTop="20px"
+        android:layout_marginRight="40px"
+        android:background="@drawable/item_radius_10_white"
+        android:gravity="center_vertical">
+
+        <ImageView
+            android:layout_width="40px"
+            android:layout_height="40px"
+            android:layout_marginLeft="13px"
+            android:src="@mipmap/addicon" />
+
+        <TextView
+            android:id="@+id/code"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="10px"
+            android:text="取出药品中"
+            android:textColor="@color/color_262A30"
+            android:textSize="20px"
+            android:textStyle="bold" />
+
+    </LinearLayout>
+
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="548px"
+        android:orientation="horizontal"
+        android:paddingLeft="40px"
+        android:paddingTop="20px"
+        android:paddingRight="40px">
+
+        <LinearLayout
+            android:layout_width="160px"
+            android:layout_height="match_parent"
+            android:background="@drawable/item_radius_10_white"
+            android:orientation="vertical"
+            android:paddingLeft="20px"
+            android:paddingTop="20px"
+            android:paddingRight="20px">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="药品信息"
+                android:textColor="@color/color_262A30"
+                android:textSize="16px"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="118px"
+                android:layout_height="186px"
+                android:layout_marginTop="10px"
+                android:background="@drawable/item_radius_10_white_2_e9ecf0"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="10px"
+                    android:layout_marginTop="10px"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="品类"
+                        android:textColor="@color/color_959BA3"
+                        android:textSize="12px" />
+
+                    <TextView
+                        android:id="@+id/name"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="10px"
+                        android:text="芬太尼"
+                        android:textColor="@color/black"
+                        android:textSize="12px" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="10px"
+                    android:layout_marginTop="10px"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="规格"
+                        android:textColor="@color/color_959BA3"
+                        android:textSize="12px" />
+
+                    <TextView
+                        android:id="@+id/kind"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="10px"
+                        android:text="西林(支)"
+                        android:textColor="@color/black"
+                        android:textSize="12px" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="98px"
+                    android:layout_height="50px"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="10px"
+                    android:background="@drawable/item_radius_10_297ff9"
+                    android:orientation="vertical">
+
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10px">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginLeft="25px"
+                            android:text="待取数量"
+                            android:textColor="@color/color_959BA3"
+                            android:textSize="10px" />
+
+                        <ImageView
+                            android:layout_width="8px"
+                            android:layout_height="8px"
+                            android:layout_centerVertical="true"
+                            android:layout_marginLeft="12px"
+                            android:src="@drawable/drawer_point1" />
+                    </RelativeLayout>
+
+                    <TextView
+                        android:id="@+id/need_add_num"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="25px"
+                        android:gravity="center"
+                        android:textColor="@color/color_297FF9"
+                        android:textSize="18px"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="98px"
+                    android:layout_height="50px"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="10px"
+                    android:background="@drawable/item_radius_10_27c777"
+                    android:orientation="vertical">
+
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10px">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginLeft="25px"
+                            android:text="实取数量"
+                            android:textColor="@color/color_959BA3"
+                            android:textSize="10px" />
+
+                        <ImageView
+                            android:layout_width="8px"
+                            android:layout_height="8px"
+                            android:layout_centerVertical="true"
+                            android:layout_marginLeft="12px"
+                            android:src="@drawable/drawer_point2" />
+                    </RelativeLayout>
+
+                    <TextView
+                        android:id="@+id/added_num"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="25px"
+                        android:gravity="center"
+                        android:textColor="@color/color_27C777"
+                        android:textSize="18px"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20px"
+                android:text="当前位置"
+                android:textColor="@color/color_262A30"
+                android:textSize="16px"
+                android:textStyle="bold" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recycler"
+                android:layout_width="match_parent"
+                android:layout_height="90px"
+                android:layout_marginTop="10px" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20px"
+                android:text="抽屉情况"
+                android:textColor="@color/color_262A30"
+                android:textSize="16px"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="54px"
+                android:layout_marginTop="10px"
+                android:background="@drawable/item_radius_10_white_2_e9ecf0"
+                android:orientation="vertical"
+                android:paddingLeft="10px">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10px"
+                    android:orientation="horizontal">
+
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="总格数"
+                        android:textColor="@color/color_959BA3"
+                        android:textSize="10px" />
+
+                    <TextView
+                        android:id="@+id/all"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="10px"
+                        android:text="20"
+                        android:textColor="@color/color_297FF9"
+                        android:textSize="10px" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10px"
+                    android:orientation="horizontal">
+
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="空闲格数"
+                        android:textColor="@color/color_959BA3"
+                        android:textSize="10px" />
+
+                    <TextView
+                        android:id="@+id/empty"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="10px"
+                        android:text="13"
+                        android:textColor="@color/color_27C777"
+                        android:textSize="10px" />
+
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/drawerlist"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginLeft="20px"
+            android:background="@drawable/item_radius_10_white"
+            android:orientation="horizontal"
+            android:paddingLeft="5px"
+            android:paddingTop="10px"
+            android:paddingRight="5px"
+            android:paddingBottom="10px" />
+
+    </LinearLayout>
+</LinearLayout>

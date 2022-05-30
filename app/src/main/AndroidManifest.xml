@@ -91,6 +91,12 @@
         <activity
             android:name=".pick.activity.PickBillActivity"
             android:theme="@style/dialog_style" />
+        <activity
+            android:name=".pick.activity.PickBillDetailActivity"
+            android:theme="@style/dialog_style" />
+        <activity
+            android:name=".pick.activity.VerifyPickActivity"
+            android:theme="@style/dialog_style" />
     </application>
 
 </manifest>

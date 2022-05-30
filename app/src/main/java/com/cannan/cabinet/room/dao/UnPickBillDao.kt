@@ -17,4 +17,10 @@ interface UnPickBillDao {
 
     @Insert
     fun insert(bean: List<UnPickBillBean>)
+
+    @Update
+    fun update(list: List<UnPickBillBean>)
+
+    @Update
+    fun update(bean: UnPickBillBean)
 }

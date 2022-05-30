@@ -7,13 +7,15 @@ import com.cannan.cabinet.R
 import com.cannan.cabinet.add.adapter.AddBillGridAdapter
 import com.cannan.cabinet.add.bean.AddBillListBean
 import com.cannan.cabinet.add.presenter.AddBillPresenter
+import com.cannan.cabinet.pick.adapter.PickBillGridAdapter
+import com.cannan.cabinet.pick.bean.PickBillListBean
 import com.cannan.cabinet.pick.presenter.PickBillPresenter
 import com.cannan.cabinet.utils.aop.AlertUtil
 import com.cannan.lib.framework.BaseMVPActivity
 import kotlinx.android.synthetic.main.activity_add_bill.*
 
 class PickBillActivity : BaseMVPActivity<PickBillPresenter>() {
-    lateinit var adapter: AddBillGridAdapter
+    lateinit var adapter: PickBillGridAdapter
 
     override fun getLayoutId(): Int {
         return R.layout.activity_add_bill
@@ -71,7 +73,7 @@ class PickBillActivity : BaseMVPActivity<PickBillPresenter>() {
     }
 
     private fun createBill() {
-        var removeList = mutableListOf<AddBillListBean>()
+        var removeList = mutableListOf<PickBillListBean>()
         adapter.list.forEach {
             if (it.num == 0) {
                 removeList.add(it)
@@ -84,7 +86,7 @@ class PickBillActivity : BaseMVPActivity<PickBillPresenter>() {
     override fun initData() {
         p?.getDrugList()
         recycler.layoutManager = GridLayoutManager(this, 4)
-        adapter = AddBillGridAdapter {
+        adapter = PickBillGridAdapter {
             refreshData()
         }
         recycler.adapter = adapter
@@ -100,7 +102,7 @@ class PickBillActivity : BaseMVPActivity<PickBillPresenter>() {
         win.setAttributes(lp);
     }
 
-    fun showList(list: MutableList<AddBillListBean>) {
+    fun showList(list: MutableList<PickBillListBean>) {
         adapter.setData(list)
     }
 

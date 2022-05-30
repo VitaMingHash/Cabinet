@@ -75,9 +75,9 @@ class StartDrawerGridAdapter(var bean: UnAddBillAll?, var activity: MainActivity
 
             var proNum = 0
             if (list[position].allNum != 0) {
-                val b1 = BigDecimal(list[position].converNum)
+                val b1 = BigDecimal(list[position].converNum * 100)
                 val b2 = BigDecimal(list[position].allNum)
-                val b3 = b1.divide(b2).setScale(2, BigDecimal.ROUND_HALF_UP).multiply(BigDecimal(100))
+                val b3 = b1.divide(b2, BigDecimal.ROUND_HALF_UP)
                 proNum = b3.toInt()
             }
             holder.progress.progress = proNum

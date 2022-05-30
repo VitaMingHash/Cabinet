@@ -1,6 +1,7 @@
 package com.cannan.cabinet.add.bean
 
 import android.os.Parcelable
+import com.cannan.cabinet.room.bean.DataBean
 import java.io.Serializable
 
 /**
@@ -24,11 +25,12 @@ class GridBean : Serializable {
 
     var clicked = false
 
-    override fun toString(): String {
-        return "GridBean(batch='$batch', validity='$validity', factory='$factory', code=$code)"
-    }
-
+    var dataBean: DataBean? = null
     fun detail(): String {
         return batch + validity + factory
+    }
+
+    override fun toString(): String {
+        return "GridBean(code=$code, put=$put)"
     }
 }

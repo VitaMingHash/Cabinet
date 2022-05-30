@@ -1,9 +1,6 @@
 package com.cannan.cabinet.room.bean
 
-import androidx.room.ColumnInfo
-import androidx.room.Entity
-import androidx.room.Index
-import androidx.room.PrimaryKey
+import androidx.room.*
 import java.io.Serializable
 
 /**
@@ -51,6 +48,11 @@ data class UnPickBillBean(
         var num: Int,
 
         /**
+         * 实际数量
+         */
+        var realNum: Int = 0,
+
+        /**
          * 是否执行过
          */
         var status: Int = 0,
@@ -59,8 +61,14 @@ data class UnPickBillBean(
     @PrimaryKey(autoGenerate = true)
     @ColumnInfo(name = "id")
     var id: Int = 0
+
+    @Ignore
+    var pickedNum = 0
+
+    @Ignore
+    var clicked = false
     override fun toString(): String {
-        return "UnAddBillBean(pickBillCode='$pickBillCode', personCode='$personCode', drugCode='$drugCode', name='$name', kind=$kind, unit=$unit, num=$num, status=$status, id=$id)"
+        return "UnPickBillBean(pickBillCode='$pickBillCode', personCode='$personCode', pickedNum=$pickedNum)"
     }
 
 

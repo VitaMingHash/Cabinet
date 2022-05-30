@@ -42,16 +42,22 @@ class DrawerGridAdapter() : RecyclerView.Adapter<DrawerGridAdapter.Holder>() {
         }
         holder.batch.text = list[position].batch
         holder.validity.text = list[position].validity
-        holder.factory.text = "     ${list[position].factory}"
+        holder.factory.text = "${list[position].factory}"
 
         if (list[position].batch == "" && list[position].validity == "" && list[position].factory == "") {
             holder.detailll.visibility = View.GONE
             holder.emptytv.visibility = View.VISIBLE
-            holder.gridbg.setBackgroundColor(ContextCompat.getColor(holder.itemView.context,R.color.color_F7F8FA))
+            holder.title_bg.setBackgroundColor(ContextCompat.getColor(holder.itemView.context, R.color.white))
+            holder.gridbg.setBackgroundColor(ContextCompat.getColor(holder.itemView.context, R.color.color_F7F8FA))
+        } else if (!list[position].finish && !list[position].put) {
+            holder.detailll.visibility = View.VISIBLE
+            holder.emptytv.visibility = View.GONE
+            holder.title_bg.setBackgroundColor(ContextCompat.getColor(holder.itemView.context, R.color.white))
+            holder.gridbg.setBackgroundColor(ContextCompat.getColor(holder.itemView.context, R.color.white))
         } else {
             holder.detailll.visibility = View.VISIBLE
             holder.emptytv.visibility = View.GONE
-            holder.gridbg.setBackgroundColor(ContextCompat.getColor(holder.itemView.context,R.color.white))
+            holder.title_bg.setBackgroundColor(ContextCompat.getColor(holder.itemView.context, R.color.color_10_27C777))
         }
 
         if (list[position].finish) {
@@ -62,10 +68,12 @@ class DrawerGridAdapter() : RecyclerView.Adapter<DrawerGridAdapter.Holder>() {
                 holder.check_img.setImageDrawable(ContextCompat.getDrawable(holder.itemView.context, R.mipmap.checkedicon))
             }
             holder.putTV.visibility = View.GONE
+            holder.emptytv.visibility = View.GONE
 //            holder.gridbg.background = ContextCompat.getDrawable(holder.itemView.context, R.drawable.item_radius_10_2_27c777)
         } else if (list[position].put) {
             holder.check_img.visibility = View.GONE
             holder.putTV.visibility = View.VISIBLE
+            holder.emptytv.visibility = View.GONE
 //            holder.gridbg.background = ContextCompat.getDrawable(holder.itemView.context, R.drawable.item_radius_10_2_27c777)
         } else {
             holder.check_img.visibility = View.GONE
@@ -74,7 +82,6 @@ class DrawerGridAdapter() : RecyclerView.Adapter<DrawerGridAdapter.Holder>() {
         }
 
 
-        //模拟光电
         holder.itemView.setOnClickListener {
             if (!list[position].finish) {
                 return@setOnClickListener
@@ -95,6 +102,7 @@ class DrawerGridAdapter() : RecyclerView.Adapter<DrawerGridAdapter.Holder>() {
         var factory = itemView.findViewById<TextView>(R.id.factory)
         var putTV = itemView.findViewById<TextView>(R.id.putTV)
         var gridbg = itemView.findViewById<RelativeLayout>(R.id.gridbg)
+        var title_bg = itemView.findViewById<RelativeLayout>(R.id.title_bg)
         var check_img = itemView.findViewById<ImageView>(R.id.check_img)
         var detailll = itemView.findViewById<LinearLayout>(R.id.detailll)
         var emptytv = itemView.findViewById<TextView>(R.id.emptytv)

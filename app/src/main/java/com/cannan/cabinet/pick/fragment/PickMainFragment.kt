@@ -21,6 +21,7 @@ import com.cannan.cabinet.add.presenter.AddPresenter
 import com.cannan.cabinet.login.fragment.LoginFragment
 import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.pick.activity.PickBillActivity
+import com.cannan.cabinet.pick.activity.PickBillDetailActivity
 import com.cannan.cabinet.pick.adapter.PickFragmentMainListAdapter
 import com.cannan.cabinet.pick.presenter.PickMainPresenter
 import com.cannan.cabinet.room.bean.AddBillAll
@@ -78,7 +79,7 @@ class PickMainFragment : BaseMVPFragment<PickMainPresenter>() {
     override fun initData() {
         recycler_add.layoutManager = LinearLayoutManager(activity)
         adapter = PickFragmentMainListAdapter {
-            var intent = Intent(activity, AddBillDetailActivity::class.java)
+            var intent = Intent(activity, PickBillDetailActivity::class.java)
             intent.putExtra(DATA, it)
             activity?.startActivity(intent)
         }

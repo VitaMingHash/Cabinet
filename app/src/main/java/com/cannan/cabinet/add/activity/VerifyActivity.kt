@@ -40,6 +40,7 @@ class VerifyActivity : BaseActivity() {
         }
         success.setOnClickListener {
             success()
+            finish()
         }
     }
 

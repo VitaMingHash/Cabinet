@@ -3,11 +3,12 @@
     android:id="@+id/gridbg"
     android:layout_width="match_parent"
     android:layout_height="130px"
-    android:orientation="vertical"
     android:background="@color/color_EBF2FD"
+    android:orientation="vertical"
     android:padding="0.5px">
 
     <RelativeLayout
+        android:id="@+id/title_bg"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:background="@color/white"
@@ -99,37 +100,37 @@
             </LinearLayout>
 
         </LinearLayout>
-
-        <TextView
-            android:id="@+id/putTV"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_alignParentRight="true"
-            android:background="@color/color_10_27C777"
-            android:gravity="center"
-            android:text="已放置药品\n待输入信息"
-            android:textColor="@color/color_27C777"
-            android:textSize="12px"
-            android:visibility="gone" />
-
-        <ImageView
-            android:id="@+id/check_img"
-            android:layout_width="24px"
-            android:layout_height="24px"
-            android:layout_alignParentRight="true"
-            android:layout_marginTop="6px"
-            android:layout_marginRight="6px"
-            android:src="@mipmap/checkedicon"
-            android:visibility="gone" />
-
-        <TextView
-            android:id="@+id/emptytv"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:gravity="center"
-            android:text="空格子"
-            android:textColor="@color/color_959BA3"
-            android:textSize="12px"
-            android:visibility="gone" />
     </RelativeLayout>
+
+    <TextView
+        android:id="@+id/putTV"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_alignParentRight="true"
+        android:background="@color/color_10_27C777"
+        android:gravity="center"
+        android:text="已放置药品\n待输入信息"
+        android:textColor="@color/color_27C777"
+        android:textSize="12px"
+        android:visibility="gone" />
+
+    <ImageView
+        android:id="@+id/check_img"
+        android:layout_width="24px"
+        android:layout_height="24px"
+        android:layout_alignParentRight="true"
+        android:layout_marginTop="6px"
+        android:layout_marginRight="6px"
+        android:src="@mipmap/checkedicon"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/emptytv"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:text="空格子"
+        android:textColor="@color/color_959BA3"
+        android:textSize="12px"
+        android:visibility="gone" />
 </RelativeLayout>

@@ -24,6 +24,7 @@ abstract class Bs : RoomDatabase() {
     abstract fun getAddBillDao(): AddBillDao
     abstract fun getUnAddBillDao(): UnAddBillDao
     abstract fun getAddDetailDao(): AddDetailDao
+    abstract fun getPickDetailDao(): PickDetailDao
     abstract fun getDataDao(): DataDao
     abstract fun getPutMsgDao(): PutMsgDao
     abstract fun getUnPickBillDao(): UnPickBillDao

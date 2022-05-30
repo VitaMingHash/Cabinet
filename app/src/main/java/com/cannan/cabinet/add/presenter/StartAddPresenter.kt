@@ -11,6 +11,7 @@ import com.cannan.cabinet.data.ParameterData
 import com.cannan.cabinet.room.bean.AddDetailBean
 import com.cannan.cabinet.room.bean.UnAddBillAll
 import com.cannan.cabinet.room.bean.UnAddBillBean
+import com.cannan.cabinet.room.bean.UnPickBillAll
 import com.cannan.lib.framework.BasePresenter
 import com.cannan.lib.utils.MainLooper
 
@@ -87,7 +88,7 @@ class StartAddPresenter : BasePresenter() {
                 cabinetBean.drawerList = drawerList
                 cabinetList.add(cabinetBean)
             }
-            if(billCode != ""){
+            if (billCode != "") {
                 cabinetList = refreshList(bean!!.detailList[0], cabinetList)
                 cabinetList[0].clicked = true
             }
@@ -100,6 +101,14 @@ class StartAddPresenter : BasePresenter() {
     fun refreshList(bean: UnAddBillBean, list: MutableList<CabinetBean>): MutableList<CabinetBean> {
         list.forEach {
             it.drawerList.forEach {
+                if (it.emptyNum <= 0) {
+                    return@forEach
+                }
+                if(bean.addedNum>=bean.num){
+                    return@forEach
+                }
+
+
                 it.checked = it.drugCode == bean.drugCode
             }
         }

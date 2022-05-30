@@ -34,7 +34,7 @@ class DrawerFragment(var drawerBean: DrawerBean, var unAddBillBean: UnAddBillBea
     }
 
     override fun initView(view: View, savedInstanceState: Bundle?) {
-        if(unAddBillBean!=null){
+        if (unAddBillBean != null) {
             needAddNum = unAddBillBean?.num!! - unAddBillBean?.addedNum!!
         }
         need_add_num.text = needAddNum.toString()
@@ -60,7 +60,7 @@ class DrawerFragment(var drawerBean: DrawerBean, var unAddBillBean: UnAddBillBea
         p?.getCabinetList(drawerBean, cabinetList)
 
         drawerlist.layoutManager = GridLayoutManager(activity, drawerBean.width)
-//        drawerlist.addItemDecoration(GridAdapterItemDecoration())
+        drawerlist.addItemDecoration(GridAdapterItemDecoration())
         adapter2 = DrawerGridAdapter()
         drawerlist.adapter = adapter2
         p?.getGridList(drawerBean)

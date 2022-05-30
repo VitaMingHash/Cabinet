@@ -10,6 +10,7 @@ import com.cannan.cabinet.data.DataData
 import com.cannan.cabinet.data.ParameterData
 import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.pick.activity.PickBillActivity
+import com.cannan.cabinet.pick.bean.PickBillListBean
 import com.cannan.cabinet.room.bean.*
 import com.cannan.lib.framework.BasePresenter
 import com.cannan.lib.utils.LogUtil
@@ -30,14 +31,25 @@ class PickBillPresenter : BasePresenter() {
 
             var datslist = Bs.instance.getDataDao().getAllDrug()
             var drugCodeSet = mutableSetOf<String>()
+            var drugCodeMap = mutableMapOf<String, Int>()
             datslist.forEach {
                 drugCodeSet.add(it.drugCode)
+            }
+
+            datslist.forEach {
+                var i = drugCodeMap[it.drugCode]
+                if (i == null) {
+                    i = 1
+                } else {
+                    i++
+                }
+                drugCodeMap[it.drugCode] = i
             }
 
             var currentList = mutableListOf<DrugBean>()
             drugCodeSet.forEach { drugCode ->
                 list.forEach {
-                    if(drugCode == it.drugCode){
+                    if (drugCode == it.drugCode) {
                         currentList.add(it)
                         return@forEach
                     }
@@ -46,13 +58,14 @@ class PickBillPresenter : BasePresenter() {
 
             var parameter = ParameterData()
             var map = parameter.getValueToParameterMapIntMap()
-            var drugList = mutableListOf<AddBillListBean>()
+            var drugList = mutableListOf<PickBillListBean>()
             currentList.forEach {
-                var bean = AddBillListBean()
+                var bean = PickBillListBean()
                 bean.drugCode = it.drugCode
                 bean.kind = it.kind
                 bean.kindName = map?.get(KIND)?.get(it.kind)!!.key
                 bean.name = it.name
+                bean.allNum = drugCodeMap[it.drugCode]!!
                 bean.unit = it.unit
                 bean.unitName = map?.get(UNIT)?.get(it.unit)!!.key
                 drugList.add(bean)
@@ -66,12 +79,12 @@ class PickBillPresenter : BasePresenter() {
     /**
      * 添加药单
      */
-    fun addBill(list: MutableList<AddBillListBean>) {
+    fun addBill(list: MutableList<PickBillListBean>) {
         if (list.size == 0) {
             return
         }
         pool {
-            var pickBillBean = PickBillBean(TimeUtil.getCurrentTime(), MainActivity.personCode, MainActivity.personName, MainActivity.personCode, System.currentTimeMillis(), 0, System.currentTimeMillis(), 1, 1)
+            var pickBillBean = PickBillBean(TimeUtil.getCurrentTime(), MainActivity.personCode, MainActivity.personName, MainActivity.personCode, System.currentTimeMillis(), 0, System.currentTimeMillis(), 0, 1)
             Bs.instance.getPickBillDao().insert(pickBillBean)
 
             var unpickList = mutableListOf<UnPickBillBean>()

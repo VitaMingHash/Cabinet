@@ -1,0 +1,82 @@
+package com.cannan.cabinet.pick.adapter
+
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.ImageView
+import android.widget.LinearLayout
+import android.widget.RelativeLayout
+import android.widget.TextView
+import androidx.core.content.ContextCompat
+import androidx.recyclerview.widget.RecyclerView
+import com.cannan.cabinet.R
+import com.cannan.cabinet.add.bean.GridBean
+import com.cannan.cabinet.add.bean.PutBean
+import com.cannan.lib.utils.LogUtil
+import com.cannan.lib.view.dialog.ClickBean
+import com.cannan.lib.view.dialog.ContentType
+import com.cannan.lib.view.dialog.DialogTool
+
+/**
+ * @author Ming
+ * 2022/5/10
+ *
+ */
+class DrawerPickGridAdapter() : RecyclerView.Adapter<DrawerPickGridAdapter.Holder>() {
+    var list: MutableList<GridBean> = mutableListOf()
+
+
+    fun setData(list: MutableList<GridBean>) {
+        this.list = list
+        notifyDataSetChanged()
+    }
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): DrawerPickGridAdapter.Holder {
+        return Holder(LayoutInflater.from(parent.context).inflate(R.layout.pick_putgrid_item_layout, parent, false))
+    }
+
+    override fun onBindViewHolder(holder: DrawerPickGridAdapter.Holder, position: Int) {
+        if (list[position].code < 10) {
+            holder.code.text = "0${list[position].code}"
+        } else {
+            holder.code.text = list[position].code.toString()
+        }
+        holder.batch.text = list[position].batch
+        holder.validity.text = list[position].validity
+        holder.factory.text = "${list[position].factory}"
+
+
+
+        if (list[position].batch == "" && list[position].validity == "" && list[position].factory == "") {
+            holder.emptytv.visibility = View.VISIBLE
+            holder.putTV.visibility = View.GONE
+            holder.detailll.visibility = View.GONE
+        } else {
+            if (list[position].put) {
+                holder.emptytv.visibility = View.GONE
+                holder.putTV.visibility = View.VISIBLE
+                holder.detailll.visibility = View.GONE
+            } else {
+                holder.emptytv.visibility = View.GONE
+                holder.putTV.visibility = View.GONE
+                holder.detailll.visibility = View.VISIBLE
+            }
+        }
+
+    }
+
+    override fun getItemCount(): Int {
+        return list.size
+    }
+
+    class Holder(itemView: View) : RecyclerView.ViewHolder(itemView) {
+        var code = itemView.findViewById<TextView>(R.id.code)
+        var batch = itemView.findViewById<TextView>(R.id.batch)
+        var validity = itemView.findViewById<TextView>(R.id.validity)
+        var factory = itemView.findViewById<TextView>(R.id.factory)
+        var putTV = itemView.findViewById<TextView>(R.id.putTV)
+        var emptytv = itemView.findViewById<TextView>(R.id.emptytv)
+        var detailll = itemView.findViewById<LinearLayout>(R.id.detailll)
+
+    }
+}
