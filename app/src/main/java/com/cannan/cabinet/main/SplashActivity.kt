@@ -74,10 +74,10 @@ class SplashActivity : BaseActivity() {
 //            userDao.insert(user)
 
             //添加药品
-            val drugBean1 = DrugBean("0001", "芬太尼", 1, 1, 25.236f, System.currentTimeMillis(), System.currentTimeMillis(), "张三", "张三", 1)
-            val drugBean2 = DrugBean("0002", "芬太尼", 2, 1, 3.825f, System.currentTimeMillis(), System.currentTimeMillis(), "张三", "张三", 1)
-            val drugBean3 = DrugBean("0003", "芬太尼", 1, 2, 13.9f, System.currentTimeMillis(), System.currentTimeMillis(), "张三", "张三", 1)
-            val drugBean4 = DrugBean("0004", "芬太尼", 2, 2, 13.9f, System.currentTimeMillis(), System.currentTimeMillis(), "张三", "张三", 1)
+            val drugBean1 = DrugBean("0001",0,"", "芬太尼", 1, 1, 25.236f, System.currentTimeMillis(), System.currentTimeMillis(), "张三", "张三", 1)
+            val drugBean2 = DrugBean("0002", 0,"","芬太尼", 2, 1, 3.825f, System.currentTimeMillis(), System.currentTimeMillis(), "张三", "张三", 1)
+            val drugBean3 = DrugBean("0003", 0,"","芬太尼", 1, 2, 13.9f, System.currentTimeMillis(), System.currentTimeMillis(), "张三", "张三", 1)
+            val drugBean4 = DrugBean("0004", 0,"","芬太尼", 2, 2, 13.9f, System.currentTimeMillis(), System.currentTimeMillis(), "张三", "张三", 1)
             val drugDao = Bs.instance.getDrugDao()
             val drugList = mutableListOf<DrugBean>().apply {
                 this.add(drugBean1)
@@ -126,28 +126,28 @@ class SplashActivity : BaseActivity() {
             cabinetDao.insert(cabinetList)
 
 
-            val addBillBean = AddBillBean("202205100001", "001", "张三", "李四", System.currentTimeMillis(), System.currentTimeMillis(), System.currentTimeMillis(), 1, 1)
-            val addBillDao = Bs.instance.getAddBillDao()
-            addBillDao.insert(addBillBean)
+//            val addBillBean = AddBillBean("202205100001", "001", "张三", "李四", System.currentTimeMillis(), System.currentTimeMillis(), System.currentTimeMillis(), 1, 1)
+//            val addBillDao = Bs.instance.getAddBillDao()
+//            addBillDao.insert(addBillBean)
 
 
-            val unaddBillBean1 = UnAddBillBean("202205100001", "001", "0001", "芬太尼", 1, 1, 2, 0)
-            val unaddBillBean2 = UnAddBillBean("202205100001", "002", "0001", "芬太尼", 1, 1, 2, 0)
-            val unaddBillDao = Bs.instance.getUnAddBillDao()
-            val unaddBillDaoList = mutableListOf<UnAddBillBean>().apply {
-                this.add(unaddBillBean1)
-                this.add(unaddBillBean2)
-            }
-            unaddBillDao.insert(unaddBillDaoList)
+//            val unaddBillBean1 = UnAddBillBean("202205100001", "001", "0001", "芬太尼", 1, 1, 2, 0)
+//            val unaddBillBean2 = UnAddBillBean("202205100001", "002", "0001", "芬太尼", 1, 1, 2, 0)
+//            val unaddBillDao = Bs.instance.getUnAddBillDao()
+//            val unaddBillDaoList = mutableListOf<UnAddBillBean>().apply {
+//                this.add(unaddBillBean1)
+//                this.add(unaddBillBean2)
+//            }
+//            unaddBillDao.insert(unaddBillDaoList)
 
-            val detail1 = AddDetailBean("202205100001", "01", "1号柜子", "0101", "1号抽屉", "0101001", "1号抽屉", "0001", System.currentTimeMillis(), 1, "001", "2022/5/13", "万孚生物")
-            val detail2 = AddDetailBean("202205100001", "01", "1号柜子", "0101", "1号抽屉", "0101002", "1号抽屉", "0001", System.currentTimeMillis(), 1, "001", "2022/5/13", "万孚生物")
-            val addDetailDao = Bs.instance.getAddDetailDao()
-            val addDetailList = mutableListOf<AddDetailBean>().apply {
-                this.add(detail1)
-                this.add(detail2)
-            }
-            addDetailDao.insertList(addDetailList)
+//            val detail1 = AddDetailBean("202205100001", "01", "1号柜子", "0101", "1号抽屉", "0101001", "1号抽屉", "0001", System.currentTimeMillis(), 1, "001", "2022/5/13", "万孚生物")
+//            val detail2 = AddDetailBean("202205100001", "01", "1号柜子", "0101", "1号抽屉", "0101002", "1号抽屉", "0001", System.currentTimeMillis(), 1, "001", "2022/5/13", "万孚生物")
+//            val addDetailDao = Bs.instance.getAddDetailDao()
+//            val addDetailList = mutableListOf<AddDetailBean>().apply {
+//                this.add(detail1)
+//                this.add(detail2)
+//            }
+//            addDetailDao.insertList(addDetailList)
 
         }
     }

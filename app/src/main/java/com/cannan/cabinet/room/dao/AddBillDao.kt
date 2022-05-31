@@ -23,8 +23,16 @@ interface AddBillDao {
     fun getUnAddedBill(personCode: String): LiveData<List<UnAddBillAll>>
 
     @Transaction
+    @Query("SELECT * FROM addBill where personCode = :personCode and status = 1 order by id desc")
+    fun getAddBill(personCode: String): LiveData<List<UnAddBillAll>>
+
+    @Transaction
     @Query("SELECT * FROM addBill where addBillCode = :addBillCode and status = 0 order by id desc")
     fun getUnAddedByCode(addBillCode: String): UnAddBillAll
+
+    @Transaction
+    @Query("SELECT * FROM addBill where addBillCode = :addBillCode and status = 1 order by id desc")
+    fun getAddedByCode(addBillCode: String): UnAddBillAll
 
     @Transaction
     @Query("SELECT * FROM addBill where addBillCode = :addBillCode and status = 0 order by id desc")

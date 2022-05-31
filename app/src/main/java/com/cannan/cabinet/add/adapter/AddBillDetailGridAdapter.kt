@@ -38,7 +38,7 @@ class AddBillDetailGridAdapter() : RecyclerView.Adapter<AddBillDetailGridAdapter
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): AddBillDetailGridAdapter.Holder {
-        return Holder(LayoutInflater.from(parent.context).inflate(R.layout.item_addbill_detail_grid, parent, false))
+        return Holder(LayoutInflater.from(parent.context).inflate(R.layout.item_addbill_detail_record_grid, parent, false))
     }
 
     override fun onBindViewHolder(holder: AddBillDetailGridAdapter.Holder, @SuppressLint("RecyclerView") position: Int) {

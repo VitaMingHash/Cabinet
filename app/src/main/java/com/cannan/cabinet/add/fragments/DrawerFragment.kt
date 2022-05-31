@@ -28,6 +28,7 @@ class DrawerFragment(var drawerBean: DrawerBean, var unAddBillBean: UnAddBillBea
     lateinit var adapter: DrawerFragmentCabinetListAdapter
     lateinit var adapter2: DrawerGridAdapter
     var needAddNum = 0
+    var gridList = arrayListOf<Boolean>()
 
     override fun getLayoutId(): Int {
         return R.layout.fragment_drawer_add
@@ -78,6 +79,13 @@ class DrawerFragment(var drawerBean: DrawerBean, var unAddBillBean: UnAddBillBea
     fun getGridStatus() {
         poolAt(0, 1000) {
             (activity as MainActivity).getGridStatus {
+                if (adapter2.list.size == 0) {
+                    return@getGridStatus
+                }
+                if (gridList.size > 0 && it.size > 0 && (gridList.toString() == it.toString())) {
+                    return@getGridStatus
+                }
+                gridList = it
 
                 var addNum = 0
                 adapter2.list.forEach {
@@ -85,12 +93,12 @@ class DrawerFragment(var drawerBean: DrawerBean, var unAddBillBean: UnAddBillBea
                         addNum++
                     }
                 }
-                if (addNum >= needAddNum) {
+                if (unAddBillBean != null && addNum >= needAddNum) {
                     return@getGridStatus
                 }
+
                 it.forEachIndexed { index, b ->
                     if (b) {
-                        //模拟格子
                         if (index > 41) {
                             val bean = adapter2.list[index - 42]
                             if (!bean.put && !bean.finish && bean.batch == "" && bean.validity == "" && bean.factory == "") {

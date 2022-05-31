@@ -16,6 +16,7 @@ import com.cannan.cabinet.room.bean.DataBean
 import com.cannan.cabinet.room.bean.UnAddBillBean
 import com.cannan.lib.fc
 import com.cannan.lib.framework.BaseActivity
+import com.cannan.lib.utils.LogUtil
 import com.cannan.lib.utils.MainLooper
 import com.cannan.lib.utils.TimeUtil
 import kotlinx.android.synthetic.main.activity_verify.*
@@ -48,7 +49,7 @@ class VerifyActivity : BaseActivity() {
         changeWindow()
         gridBeanList = intent.getSerializableExtra(DATA) as GridBeanList
         drawerBean = intent.getSerializableExtra(DATA2) as DrawerBean
-        unAddBillBean = intent.getSerializableExtra(DATA3) as UnAddBillBean
+        unAddBillBean = intent.getSerializableExtra(DATA3) as UnAddBillBean?
         code.text = drawerBean.drugCode
         kind.text = drawerBean.kindName
         unit.text = drawerBean.unitName
@@ -93,10 +94,10 @@ class VerifyActivity : BaseActivity() {
 
     private fun success() {
         pool {
+            var dataList = mutableListOf<DataBean>()
+            var addDetailList = mutableListOf<AddDetailBean>()
             if (unAddBillBean != null) {
                 //添加数据到Data表、AddDetail表
-                var dataList = mutableListOf<DataBean>()
-                var addDetailList = mutableListOf<AddDetailBean>()
                 gridBeanList.list.forEach {
                     var dataBean = DataBean(unAddBillBean!!.addBillCode, drawerBean.cabinetCode, drawerBean.drawerCode, it.code, drawerBean.drugCode, "1", 1, "", it.batch, it.validity, it.factory, System.currentTimeMillis(), MainActivity.personCode)
                     dataList.add(dataBean)
@@ -124,12 +125,31 @@ class VerifyActivity : BaseActivity() {
                 Bs.instance.getAddBillDao().insert(addBillBean)
                 var addNum = 0
                 gridBeanList.list.forEach {
-                    if (it.finish) {
-                        addNum++
-                    }
+                    var dataBean = DataBean(addBillBean.addBillCode, drawerBean.cabinetCode, drawerBean.drawerCode, it.code, drawerBean.drugCode, "1", 1, "", it.batch, it.validity, it.factory, System.currentTimeMillis(), MainActivity.personCode)
+                    dataList.add(dataBean)
+                    addNum++
+                    var addDetail = AddDetailBean()
+                    addDetail.addBillCode = addBillBean.addBillCode
+                    addDetail.cabinetCode = drawerBean.cabinetCode
+                    addDetail.cabinetName = drawerBean.cabinetName
+                    addDetail.drawerCode = drawerBean.drawerCode
+                    addDetail.drawerName = drawerBean.drawerName
+                    addDetail.gridCode = it.code.toString()
+                    addDetail.gridName = it.code.toString()
+                    addDetail.drugCode = drawerBean.drugCode
+                    addDetail.createTime = System.currentTimeMillis()
+                    addDetail.num = 1
+                    addDetail.batch = it.batch
+                    addDetail.validity = it.validity
+                    addDetail.factory = it.factory
+                    addDetailList.add(addDetail)
                 }
+                Bs.instance.getDataDao().insertList(dataList)
                 var unAddBillBean = UnAddBillBean(addBillBean.addBillCode, MainActivity.personCode, drawerBean.drugCode, drawerBean.drugName, drawerBean.kind, drawerBean.unit, addNum, addNum, 1)
+
+                Bs.instance.getAddDetailDao().insertList(addDetailList)
                 Bs.instance.getUnAddBillDao().insert(unAddBillBean)
+                EventBus.getDefault().post(addBillBean)
             }
 
 

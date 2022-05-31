@@ -24,6 +24,7 @@ data class LogBean(
          */
         var personCode: String,
 
+
         /**
          * 详情
          */

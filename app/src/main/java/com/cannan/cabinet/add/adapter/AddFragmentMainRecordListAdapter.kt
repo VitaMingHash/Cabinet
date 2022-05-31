@@ -1,0 +1,71 @@
+package com.cannan.cabinet.add.adapter
+
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.TextView
+import androidx.core.content.ContextCompat
+import androidx.recyclerview.widget.RecyclerView
+import com.cannan.cabinet.R
+import com.cannan.cabinet.add.bean.PutAddBean
+import com.cannan.cabinet.data.DrugData
+import com.cannan.cabinet.room.bean.AddBillAll
+import com.cannan.cabinet.room.bean.DrugBean
+import com.cannan.cabinet.room.bean.UnAddBillAll
+import com.cannan.lib.threadpool.Pool
+import com.cannan.lib.toKind
+import com.cannan.lib.toUnit
+import com.cannan.lib.utils.DtUtil
+import com.cannan.lib.utils.TimeUtil
+import com.cannan.lib.view.bubblewindow.OnItemClick
+
+/**
+ * @author Ming
+ * 2022/5/10
+ *
+ */
+class AddFragmentMainRecordListAdapter(var onClick: (UnAddBillAll) -> Unit) : RecyclerView.Adapter<AddFragmentMainRecordListAdapter.Holder>() {
+    var list: MutableList<UnAddBillAll> = mutableListOf()
+    var drug = mutableMapOf<String, DrugBean>()
+
+    fun setData(list: MutableList<UnAddBillAll>, map: MutableMap<String, DrugBean>) {
+        this.list.clear()
+        this.list.addAll(list)
+        this.drug = map
+        notifyDataSetChanged()
+    }
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): AddFragmentMainRecordListAdapter.Holder {
+        return Holder(LayoutInflater.from(parent.context).inflate(R.layout.addfragment_main_item_layout, parent, false))
+    }
+
+    override fun onBindViewHolder(holder: AddFragmentMainRecordListAdapter.Holder, position: Int) {
+        holder.position.text = (position + 1).toString()
+        holder.time.text = TimeUtil.getYMD(list[position].billBean.billCreateTime)
+        holder.code.text = list[position].billBean.addBillCode
+
+        var set = mutableSetOf<String>()
+        list[position].detailList.forEach {
+            set.add(drug[it.drugCode]!!.name)
+        }
+        var name = DtUtil.converToString(set)
+        holder.name.text = name
+        holder.person.text = list[position].billBean.personName
+        holder.click.setOnClickListener {
+            onClick.invoke(list[position])
+        }
+    }
+
+    override fun getItemCount(): Int {
+        return list.size
+    }
+
+    class Holder(itemView: View) : RecyclerView.ViewHolder(itemView) {
+        var position = itemView.findViewById<TextView>(R.id.position)
+        var time = itemView.findViewById<TextView>(R.id.time)
+        var code = itemView.findViewById<TextView>(R.id.code)
+        var name = itemView.findViewById<TextView>(R.id.name)
+        var person = itemView.findViewById<TextView>(R.id.person)
+        var click = itemView.findViewById<TextView>(R.id.click)
+    }
+}

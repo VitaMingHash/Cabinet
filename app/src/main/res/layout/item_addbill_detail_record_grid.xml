@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="150px"
+    android:layout_height="198px"
+    android:background="@mipmap/addbill_icon">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="15px"
+        android:orientation="vertical">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="63px">
+
+            <ImageView
+                android:src="@mipmap/drugicon"
+                android:layout_width="56px"
+                android:layout_height="64px" />
+        </RelativeLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="12px"
+                android:gravity="center_vertical"
+                android:text="编号"
+                android:textColor="@color/color_70_white"
+                android:textSize="10px" />
+
+            <TextView
+                android:id="@+id/position"
+                android:layout_width="wrap_content"
+                android:layout_height="14px"
+                android:layout_marginLeft="10px"
+                android:gravity="center_vertical"
+                android:textColor="@color/white"
+                android:textSize="12px"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8px"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="12px"
+                android:gravity="center_vertical"
+                android:text="代码"
+                android:textColor="@color/color_70_white"
+                android:textSize="10px" />
+
+            <TextView
+                android:id="@+id/code"
+                android:layout_width="wrap_content"
+                android:layout_height="14px"
+                android:layout_marginLeft="10px"
+                android:gravity="center_vertical"
+                android:textColor="@color/white"
+                android:textSize="12px"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8px"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="12px"
+                android:gravity="center_vertical"
+                android:text="品类"
+                android:textColor="@color/color_70_white"
+                android:textSize="10px" />
+
+            <TextView
+                android:id="@+id/name"
+                android:layout_width="wrap_content"
+                android:layout_height="14px"
+                android:layout_marginLeft="10px"
+                android:gravity="center_vertical"
+                android:textColor="@color/white"
+                android:textSize="12px"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8px"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="12px"
+                android:gravity="center_vertical"
+                android:text="规格"
+                android:textColor="@color/color_70_white"
+                android:textSize="10px" />
+
+            <TextView
+                android:id="@+id/kind"
+                android:layout_width="wrap_content"
+                android:layout_height="14px"
+                android:layout_marginLeft="10px"
+                android:gravity="center_vertical"
+                android:textColor="@color/white"
+                android:textSize="12px"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8px"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="12px"
+                android:gravity="center_vertical"
+                android:text="已加数量"
+                android:textColor="@color/color_70_white"
+                android:textSize="10px" />
+
+            <TextView
+                android:id="@+id/num"
+                android:layout_width="wrap_content"
+                android:layout_height="14px"
+                android:layout_marginLeft="10px"
+                android:gravity="center_vertical"
+                android:textColor="@color/white"
+                android:textSize="12px"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+    </LinearLayout>
+
+</RelativeLayout>

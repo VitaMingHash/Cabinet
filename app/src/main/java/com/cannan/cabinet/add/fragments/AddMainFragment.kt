@@ -13,8 +13,10 @@ import com.cannan.cabinet.DATA
 import com.cannan.cabinet.R
 import com.cannan.cabinet.add.activity.AddBillActivity
 import com.cannan.cabinet.add.activity.AddBillDetailActivity
+import com.cannan.cabinet.add.activity.AddBillRecordDetailActivity
 import com.cannan.cabinet.add.adapter.AddBillGridAdapter
 import com.cannan.cabinet.add.adapter.AddFragmentMainListAdapter
+import com.cannan.cabinet.add.adapter.AddFragmentMainRecordListAdapter
 import com.cannan.cabinet.add.presenter.AddMainPresenter
 import com.cannan.cabinet.add.presenter.AddPresenter
 import com.cannan.cabinet.login.fragment.LoginFragment
@@ -37,6 +39,7 @@ import kotlinx.android.synthetic.main.fragment_add_main.add_bill
 class AddMainFragment : BaseMVPFragment<AddMainPresenter>() {
     var clicked = 1
     lateinit var adapter: AddFragmentMainListAdapter
+    lateinit var adapter2: AddFragmentMainRecordListAdapter
 
     override fun getLayoutId(): Int {
         return R.layout.fragment_add_main
@@ -70,7 +73,11 @@ class AddMainFragment : BaseMVPFragment<AddMainPresenter>() {
         }
 
         directAdd.setOnClickListener {
-            (activity as MainActivity).showFragment(StartAddFragment(null))
+            (activity as MainActivity).showFragment(DirectAddFragment())
+        }
+
+        back.setOnClickListener {
+            activity?.onBackPressed()
         }
     }
 
@@ -82,11 +89,24 @@ class AddMainFragment : BaseMVPFragment<AddMainPresenter>() {
             activity?.startActivity(intent)
         }
         recycler_add.adapter = adapter
+
+
+        recycler_record_add.layoutManager = LinearLayoutManager(activity)
+        adapter2 = AddFragmentMainRecordListAdapter {
+            var intent = Intent(activity, AddBillRecordDetailActivity::class.java)
+            intent.putExtra(DATA, it)
+            activity?.startActivity(intent)
+        }
+        recycler_record_add.adapter = adapter2
         p?.getAddBill()
     }
 
     fun showAddBill(list: List<UnAddBillAll>, map: MutableMap<String, DrugBean>) {
         adapter.setData(list.toMutableList(), map)
+    }
+
+    fun showAddedBill(list: List<UnAddBillAll>, map: MutableMap<String, DrugBean>) {
+        adapter2.setData(list.toMutableList(), map)
     }
 
 }

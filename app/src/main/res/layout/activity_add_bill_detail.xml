@@ -35,7 +35,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginLeft="8px"
                 android:layout_marginRight="8px"
-                android:text="取药清单"
+                android:text="加药清单"
                 android:textColor="@color/color_E7FAFF"
                 android:textSize="24px"
                 android:textStyle="bold" />
@@ -70,7 +70,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginLeft="19px"
-                android:text="药单待取药品: "
+                android:text="药单待加药品: "
                 android:textColor="@color/color_5C626B"
                 android:textSize="20px" />
 
@@ -113,7 +113,7 @@
                 android:layout_marginRight="10px"
                 android:background="@drawable/item_radius_5_29"
                 android:gravity="center"
-                android:text="开始取药"
+                android:text="开始加药"
                 android:textColor="@color/white"
                 android:textSize="20px" />
         </LinearLayout>

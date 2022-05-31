@@ -40,6 +40,10 @@ class StartAddFragment(var bean: UnAddBillAll?) : BaseMVPFragment<StartAddPresen
         add_bill.setOnClickListener {
             p?.complete(bean)
         }
+
+        back.setOnClickListener {
+            activity?.onBackPressed()
+        }
     }
 
     override fun initData() {
@@ -59,7 +63,7 @@ class StartAddFragment(var bean: UnAddBillAll?) : BaseMVPFragment<StartAddPresen
         cabinet_ll.adapter = adapterCabinet
 
         recyclerview2.layoutManager = GridLayoutManager(activity, 2)
-        adapterDrawer = StartDrawerGridAdapter(bean,activity as MainActivity) {
+        adapterDrawer = StartDrawerGridAdapter(bean, activity as MainActivity) {
             var unAdd: UnAddBillBean? = null
             bean?.detailList?.forEach {
                 if (it.clicked) {

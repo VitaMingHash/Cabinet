@@ -20,6 +20,17 @@ data class DrugBean(
         var drugCode: String,
 
         /**
+         * 换算值
+         */
+        var conversionNum :Int,
+
+
+        /**
+         * 换算药品
+         */
+        var conversionCode :String,
+
+        /**
          * 品名
          */
         var name: String,

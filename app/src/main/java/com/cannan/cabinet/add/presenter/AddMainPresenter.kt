@@ -48,6 +48,14 @@ class AddMainPresenter : BasePresenter() {
                     (v as AddMainFragment).showAddBill(it, map)
                 }
             }
+
+            val addList = Bs.instance.getAddBillDao().getAddBill(MainActivity.personCode)
+            val addmap = DrugData().getDrugMap()
+            MainLooper.runOnUiThread {
+                addList.observe(v as AddMainFragment){
+                    (v as AddMainFragment).showAddedBill(it, addmap)
+                }
+            }
         }
     }
 }

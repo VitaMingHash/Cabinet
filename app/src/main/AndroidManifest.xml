@@ -56,7 +56,8 @@
             android:exported="true" />
         <activity
             android:name=".add.activity.AddBillRecordDetailActivity"
-            android:exported="false" />
+            android:exported="false"
+            android:theme="@style/dialog_style" />
         <activity
             android:name=".add.activity.AddBillActivity"
             android:exported="true"
@@ -97,6 +98,16 @@
         <activity
             android:name=".pick.activity.VerifyPickActivity"
             android:theme="@style/dialog_style" />
+
+        <activity
+            android:name=".main.Camera2Activity"
+            android:exported="true">
+            <!--            <intent-filter>-->
+            <!--                <action android:name="android.intent.action.MAIN" />-->
+
+            <!--                <category android:name="android.intent.category.LAUNCHER" />-->
+            <!--            </intent-filter>-->
+        </activity>
     </application>
 
 </manifest>
