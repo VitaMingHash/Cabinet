@@ -29,7 +29,7 @@ import org.greenrobot.eventbus.EventBus
 class AddBillRecordDetailActivity : BaseActivity() {
     var bean: UnAddBillAll? = null
 
-    lateinit var adapter: AddBillDetailGridAdapter
+    lateinit var adapter: AddBillRecordDetailListAdapter
 
     override fun getLayoutId(): Int {
         return R.layout.activity_add_bill_record_detail
@@ -55,7 +55,7 @@ class AddBillRecordDetailActivity : BaseActivity() {
         drugAllTV.text = drugAll.toString()
         showList(bean)
         recycler.layoutManager = GridLayoutManager(this, 4)
-        adapter = AddBillDetailGridAdapter()
+        adapter = AddBillRecordDetailListAdapter()
         recycler.adapter = adapter
     }
 

@@ -108,6 +108,9 @@
             <!--                <category android:name="android.intent.category.LAUNCHER" />-->
             <!--            </intent-filter>-->
         </activity>
+        <activity
+            android:name=".pick.activity.PickBillRecordDetailActivity"
+            android:theme="@style/dialog_style" />
     </application>
 
 </manifest>

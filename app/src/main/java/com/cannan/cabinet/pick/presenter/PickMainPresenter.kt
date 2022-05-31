@@ -30,6 +30,14 @@ class PickMainPresenter : BasePresenter() {
                     (v as PickMainFragment).showPickBillList(it, map)
                 }
             }
+
+            val addList = Bs.instance.getPickBillDao().getPickBillLive(MainActivity.personCode)
+            val addmap = DrugData().getDrugMap()
+            MainLooper.runOnUiThread {
+                addList.observe(v as PickMainFragment){
+                    (v as PickMainFragment).showPickedBill(it, addmap)
+                }
+            }
         }
     }
 }

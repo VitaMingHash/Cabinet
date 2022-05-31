@@ -1,12 +1,18 @@
 package com.cannan.cabinet.add.adapter
 
+import android.annotation.SuppressLint
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
+import com.cannan.cabinet.KIND
 import com.cannan.cabinet.R
+import com.cannan.cabinet.UNIT
 import com.cannan.cabinet.add.bean.AddBillDetailBean
+import com.cannan.cabinet.room.bean.DrugBean
+import com.cannan.cabinet.room.bean.ParameterBean
+import com.cannan.cabinet.room.bean.UnAddBillBean
 
 /**
  * @author Ming
@@ -14,30 +20,27 @@ import com.cannan.cabinet.add.bean.AddBillDetailBean
  *
  */
 class AddBillRecordDetailListAdapter : RecyclerView.Adapter<AddBillRecordDetailListAdapter.Holder>() {
-    var list: MutableList<AddBillDetailBean> = mutableListOf()
+    var list: MutableList<UnAddBillBean> = mutableListOf()
+    var map = mutableMapOf<String, DrugBean>()
+    var parMap = mutableMapOf<String, MutableMap<Int, ParameterBean>>()
 
-
-    fun setData(list: MutableList<AddBillDetailBean>) {
+    fun setData(list: MutableList<UnAddBillBean>, map: MutableMap<String, DrugBean>, parMap: MutableMap<String, MutableMap<Int, ParameterBean>>) {
         this.list = list
+        this.map = map
+        this.parMap = parMap
         notifyDataSetChanged()
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): AddBillRecordDetailListAdapter.Holder {
-        return Holder(LayoutInflater.from(parent.context).inflate(R.layout.addbillrecorddetail_layout, parent, false))
+        return Holder(LayoutInflater.from(parent.context).inflate(R.layout.item_addbill_detail_record_grid, parent, false))
     }
 
-    override fun onBindViewHolder(holder: AddBillRecordDetailListAdapter.Holder, position: Int) {
-        holder.position.text = (position + 1).toString()
-        holder.drugCode.text = list[position].drugCode
+    override fun onBindViewHolder(holder: AddBillRecordDetailListAdapter.Holder, @SuppressLint("RecyclerView") position: Int) {
+        holder.position.text = "00${position + 1}"
+        holder.code.text = list[position].drugCode
         holder.name.text = list[position].name
-        holder.kind.text = list[position].kind
-        holder.unit.text = list[position].unit
+        holder.kind.text = "${parMap[KIND]?.get(map[list[position].drugCode]?.kind)?.key} (${parMap[UNIT]?.get(map[list[position].drugCode]?.unit)?.key})"
         holder.num.text = list[position].num.toString()
-        holder.batch.text = list[position].batch
-        holder.validity.text = list[position].validity
-        holder.factory.text = list[position].factory
-        holder.location.text = list[position].location
-
     }
 
     override fun getItemCount(): Int {
@@ -46,14 +49,11 @@ class AddBillRecordDetailListAdapter : RecyclerView.Adapter<AddBillRecordDetailL
 
     class Holder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         var position = itemView.findViewById<TextView>(R.id.position)
-        var drugCode = itemView.findViewById<TextView>(R.id.drugCode)
+        var code = itemView.findViewById<TextView>(R.id.code)
         var name = itemView.findViewById<TextView>(R.id.name)
         var kind = itemView.findViewById<TextView>(R.id.kind)
-        var unit = itemView.findViewById<TextView>(R.id.unit)
         var num = itemView.findViewById<TextView>(R.id.num)
-        var batch = itemView.findViewById<TextView>(R.id.batch)
-        var validity = itemView.findViewById<TextView>(R.id.validity)
-        var factory = itemView.findViewById<TextView>(R.id.factory)
-        var location = itemView.findViewById<TextView>(R.id.location)
     }
+
+
 }
