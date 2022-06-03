@@ -1,13 +1,17 @@
-package com.cannan.cabinet.login.fragment
+package com.cannan.cabinet.main.fragment
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
+import com.cannan.cabinet.Bs
 import com.cannan.cabinet.R
 import com.cannan.cabinet.add.fragments.AddMainFragment
 import com.cannan.cabinet.main.MainActivity
+import com.cannan.cabinet.main.WarnActivity
 import com.cannan.cabinet.pick.fragment.PickMainFragment
 import com.cannan.cabinet.reback.fragment.RebackMainFragment
 import com.cannan.lib.framework.BaseFragment
+import com.cannan.lib.utils.MainLooper
 import kotlinx.android.synthetic.main.home_fragment.*
 
 /**
@@ -30,9 +34,23 @@ class HomeFragment : BaseFragment() {
         reback.setOnClickListener {
             (activity as MainActivity).showFragment(RebackMainFragment())
         }
+        warning.setOnClickListener {
+            var intent = Intent(activity, WarnActivity::class.java)
+            startActivity(intent)
+        }
     }
 
     override fun initData() {
         (activity as MainActivity).loginSuccess()
+
+        Bs.instance.getWarningDao().getAll().observe(this) {
+            var num = 0
+            it.forEach {
+                if (it.status == 0) {
+                    num++
+                }
+            }
+            warning_num.text = num.toString()
+        }
     }
 }

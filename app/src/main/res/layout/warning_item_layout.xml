@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:gravity="center_horizontal"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="20px"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:id="@+id/bg"
+        android:layout_width="240px"
+        android:layout_height="120px"
+        android:background="@drawable/item_radius_10_white_2_e9ecf0"
+        android:orientation="vertical"
+        android:padding="10px">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="1号柜子 故障报警"
+            android:textColor="@color/color_262A30"
+            android:textSize="18px"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5px"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="处置状态"
+                android:textColor="@color/color_959BA3"
+                android:textSize="10px" />
+
+            <ImageView
+                android:id="@+id/status_img"
+                android:layout_width="10px"
+                android:layout_height="10px"
+                android:layout_marginLeft="10px"
+                android:src="@drawable/drawer_point3" />
+
+            <TextView
+                android:id="@+id/status"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="5px"
+                android:text="未处置"
+                android:textColor="@color/color_DC5C1C"
+                android:textSize="10px" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="11px"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="报警时间"
+                android:textColor="@color/color_959BA3"
+                android:textSize="10px" />
+
+            <TextView
+                android:id="@+id/time"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="10px"
+                android:text="未处置"
+                android:textColor="@color/color_262A30"
+                android:textSize="10px" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="11px"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="报警原因"
+                android:textColor="@color/color_959BA3"
+                android:textSize="10px" />
+
+            <TextView
+                android:id="@+id/detail"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="10px"
+                android:text="未处置"
+                android:textColor="@color/color_262A30"
+                android:textSize="10px" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

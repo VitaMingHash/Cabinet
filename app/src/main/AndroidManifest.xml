@@ -114,6 +114,10 @@
         <activity
             android:name=".login.activity.FingerRegisterActivity"
             android:theme="@style/dialog_style" />
+
+        <activity
+            android:name=".main.WarnActivity"
+            android:theme="@style/dialog_style" />
     </application>
 
 </manifest>

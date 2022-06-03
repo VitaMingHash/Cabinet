@@ -4,21 +4,16 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
-import android.util.Log
 import android.view.View
 import android.widget.TextView
-import android.widget.Toast
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
-import com.cannan.cabinet.MainActivity2
+import com.cannan.cabinet.Bs
 import com.cannan.cabinet.R
 import com.cannan.cabinet.add.bean.RemoveBean
-import com.cannan.cabinet.data.CabinetData
-import com.cannan.cabinet.login.activity.FingerRegisterActivity
 import com.cannan.cabinet.login.fragment.MainFragment
 import com.cannan.cabinet.pool
-import com.cannan.cabinet.poolMain
-import com.cannan.cabinet.utils.aop.AlertUtil
+import com.cannan.cabinet.room.bean.WarnBillBean
 import com.cannan.lib.framework.BaseActivity
 import com.cannan.lib.framework.BaseFragment
 import com.cannan.lib.utils.LogUtil
@@ -57,7 +52,24 @@ class MainActivity : BaseActivity() {
     override fun initView() {
         time = findViewById(R.id.time)
         system.setOnClickListener {
-            startActivity(Intent(this, FingerRegisterActivity::class.java))
+            pool{
+                var list = mutableListOf<WarnBillBean>()
+                var bean1 = WarnBillBean(MainActivity.personCode,"测试内容测试内容11111",1,1,"测试",0,System.currentTimeMillis())
+                var bean2 = WarnBillBean(MainActivity.personCode,"测试内容测试内容22222",1,1,"测试",1,System.currentTimeMillis())
+                var bean3 = WarnBillBean(MainActivity.personCode,"测试内容测试内容33333",1,1,"测试",1,System.currentTimeMillis())
+                var bean4 = WarnBillBean(MainActivity.personCode,"测试内容测试内容44444",1,1,"测试",0,System.currentTimeMillis())
+                var bean5 = WarnBillBean(MainActivity.personCode,"测试内容测试内容55555",1,1,"测试",1,System.currentTimeMillis())
+                var bean6 = WarnBillBean(MainActivity.personCode,"测试内容测试内容66666",1,1,"测试",1,System.currentTimeMillis())
+                var bean7 = WarnBillBean(MainActivity.personCode,"测试内容测试内容77777",1,1,"测试",0,System.currentTimeMillis())
+                list.add(bean1)
+                list.add(bean2)
+                list.add(bean3)
+                list.add(bean4)
+                list.add(bean5)
+                list.add(bean6)
+                list.add(bean7)
+                Bs.instance.getWarningDao().insert(list)
+            }
         }
     }
 
@@ -304,6 +316,40 @@ class MainActivity : BaseActivity() {
             SmartControlEntrance.getInstance().sendMessage(SmartSendInfo.Builder().getTemperatureHumidity(cabinetList[0]).build()
             )
         }
+    }
+
+    fun openCabinet(){
+        if (cabinetList.size > 0) {
+            SmartControlEntrance.getInstance().sendMessage(SmartSendInfo.Builder().lockControl(cabinetList[0], 7, 1).build())
+        }
+    }
+
+    /**
+     * 开红灯
+     */
+    fun openRedLight(){
+        warning(2)
+    }
+
+    /**
+     * 开绿灯
+     */
+    fun openGreenLight(){
+        warning(4)
+    }
+
+    /**
+     * 开柜子灯
+     */
+    fun openCabinetLight(){
+        warning(1)
+    }
+
+    /**
+     * 关所有灯
+     */
+    fun closeLight(){
+        warning(7)
     }
 
     /**

@@ -1,35 +1,19 @@
 package com.cannan.cabinet.login.fragment
 
-import android.app.Activity
-import android.app.Activity.RESULT_OK
-import android.app.AlertDialog
-import android.content.Context
-import android.content.Intent
 import android.os.Bundle
 import android.text.InputType
 import android.util.Base64
-import android.view.Gravity
 import android.view.View
-import android.view.inputmethod.EditorInfo
-import android.widget.EditText
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
 import com.cannan.cabinet.*
-import com.cannan.cabinet.add.fragments.AddMainFragment
-import com.cannan.cabinet.login.activity.FingerRegisterActivity
 import com.cannan.cabinet.main.MainActivity
+import com.cannan.cabinet.main.fragment.HomeFragment
 import com.cannan.cabinet.room.bean.UserBean
 import com.cannan.lib.framework.BaseFragment
-import com.cannan.lib.utils.DtUtil
 import com.cannan.lib.utils.LogUtil
 import com.cannan.lib.utils.MainLooper
-import com.cannan.lib.utils.ToastUtil
-import com.cannan.lib.view.dialog.ClickBean
-import com.cannan.lib.view.dialog.ContentType
-import com.cannan.lib.view.dialog.DialogTool
 import com.wbliot.finger.ZKFingerEntrance
 import com.zkteco.android.biometric.module.fingerprintreader.ZKFingerService
-import kotlinx.android.synthetic.main.activity_main2.*
 import kotlinx.android.synthetic.main.login_fragment.*
 import java.util.concurrent.ScheduledFuture
 
@@ -125,22 +109,9 @@ class LoginFragment(var list: MutableList<Int>) : BaseFragment() {
 //                    login()
 //                }
 //            }
-
-//            loginSuccess()
-            var intent = Intent(activity, FingerRegisterActivity::class.java)
-            intent.putExtra(DATA, "1112")
-            requestDataLauncher.launch(intent)
-
+            loginSuccess()
         }
     }
-
-    private val requestDataLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
-        if (result.resultCode == FINGER_CODE) {
-            val data = result.data?.getStringExtra(DATA)
-            ToastUtil().longToast(activity as Activity, data.toString())
-        }
-    }
-
 
     /**
      * 登录
