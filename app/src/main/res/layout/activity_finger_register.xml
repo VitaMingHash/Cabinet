@@ -5,6 +5,7 @@
     android:layout_width="440px"
     android:layout_height="382px"
     android:background="@drawable/item_radius_40_white"
+    android:gravity="center_horizontal"
     android:orientation="vertical"
     android:paddingLeft="30px"
     android:paddingRight="30px"
@@ -18,5 +19,47 @@
         android:text="指纹录入"
         android:textColor="@color/color_297FF9"
         android:textSize="22px" />
+
+    <RelativeLayout
+
+        android:id="@+id/trl"
+        android:layout_width="200px"
+        android:layout_height="200px"
+        android:layout_marginTop="30px"
+        android:clickable="false">
+
+
+        <ImageView
+            android:layout_width="120px"
+            android:layout_height="132px"
+            android:layout_centerInParent="true"
+            android:src="@mipmap/finger_center" />
+
+        <FrameLayout
+            android:id="@+id/finger_fl"
+            android:layout_width="90px"
+            android:layout_height="120px"
+            android:layout_alignParentBottom="true"
+            android:layout_centerInParent="true"
+            android:layout_marginBottom="40px"
+            android:background="@color/color_80_white" />
+
+
+
+
+        <ImageView
+            android:layout_width="200px"
+            android:layout_height="200px"
+            android:src="@mipmap/finger_bg2" />
+    </RelativeLayout>
+
+    <TextView
+        android:id="@+id/tv"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20px"
+        android:text="请在指纹识别处放置手指"
+        android:textColor="@color/color_ADB0B8"
+        android:textSize="18px" />
 
 </LinearLayout>

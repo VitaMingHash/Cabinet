@@ -1,5 +1,17 @@
 https://www.yuque.com/docs/share/78cebdcd-782c-4560-81d8-bf1787ff8afd?#
 
+录入指纹 xxx为user表的id  data为finger_token
+var intent = Intent(activity, FingerRegisterActivity::class.java)
+intent.putExtra(DATA, "xxx")
+requestDataLauncher.launch(intent)
+
+private val requestDataLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+    if (result.resultCode == FINGER_CODE) {
+        val data = result.data?.getStringExtra(DATA)
+
+    }
+}
+
 
 
 数据库操作

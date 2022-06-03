@@ -1,7 +1,10 @@
 package com.cannan.cabinet.login.fragment
 
+import android.app.Activity
+import android.app.Activity.RESULT_OK
 import android.app.AlertDialog
 import android.content.Context
+import android.content.Intent
 import android.os.Bundle
 import android.text.InputType
 import android.util.Base64
@@ -9,15 +12,18 @@ import android.view.Gravity
 import android.view.View
 import android.view.inputmethod.EditorInfo
 import android.widget.EditText
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
 import com.cannan.cabinet.*
 import com.cannan.cabinet.add.fragments.AddMainFragment
+import com.cannan.cabinet.login.activity.FingerRegisterActivity
 import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.room.bean.UserBean
 import com.cannan.lib.framework.BaseFragment
 import com.cannan.lib.utils.DtUtil
 import com.cannan.lib.utils.LogUtil
 import com.cannan.lib.utils.MainLooper
+import com.cannan.lib.utils.ToastUtil
 import com.cannan.lib.view.dialog.ClickBean
 import com.cannan.lib.view.dialog.ContentType
 import com.cannan.lib.view.dialog.DialogTool
@@ -87,14 +93,14 @@ class LoginFragment(var list: MutableList<Int>) : BaseFragment() {
                         if (identifyNum > 0) {
                             val strRes = String(bufids).split("\t".toRegex()).toTypedArray()
                             fingerUserBean = Bs.instance.getUserDao().getUser(strRes[0])
-                            poolMain(1900){
+                            poolMain(1900) {
                                 successFinger()
                                 if (!pwdLogin && username_edit.text.toString() == "") {
                                     username_edit.setText(fingerUserBean?.userName)
                                 }
                             }
                         } else {
-                            poolMain(1900){
+                            poolMain(1900) {
                                 errFinger()
                             }
                         }
@@ -119,7 +125,19 @@ class LoginFragment(var list: MutableList<Int>) : BaseFragment() {
 //                    login()
 //                }
 //            }
-            loginSuccess()
+
+//            loginSuccess()
+            var intent = Intent(activity, FingerRegisterActivity::class.java)
+            intent.putExtra(DATA, "1112")
+            requestDataLauncher.launch(intent)
+
+        }
+    }
+
+    private val requestDataLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        if (result.resultCode == FINGER_CODE) {
+            val data = result.data?.getStringExtra(DATA)
+            ToastUtil().longToast(activity as Activity, data.toString())
         }
     }
 

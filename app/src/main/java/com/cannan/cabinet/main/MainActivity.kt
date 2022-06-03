@@ -14,6 +14,7 @@ import com.cannan.cabinet.MainActivity2
 import com.cannan.cabinet.R
 import com.cannan.cabinet.add.bean.RemoveBean
 import com.cannan.cabinet.data.CabinetData
+import com.cannan.cabinet.login.activity.FingerRegisterActivity
 import com.cannan.cabinet.login.fragment.MainFragment
 import com.cannan.cabinet.pool
 import com.cannan.cabinet.poolMain
@@ -56,7 +57,7 @@ class MainActivity : BaseActivity() {
     override fun initView() {
         time = findViewById(R.id.time)
         system.setOnClickListener {
-            getRecycleCount()
+            startActivity(Intent(this, FingerRegisterActivity::class.java))
         }
     }
 
@@ -298,7 +299,7 @@ class MainActivity : BaseActivity() {
 //        }
     }
 
-    fun getTem(){
+    fun getTem() {
         if (cabinetList.size > 0) {
             SmartControlEntrance.getInstance().sendMessage(SmartSendInfo.Builder().getTemperatureHumidity(cabinetList[0]).build()
             )
@@ -326,7 +327,7 @@ class MainActivity : BaseActivity() {
         }
     }
 
-    fun getRecycleCount(){
+    fun getRecycleCount() {
         SmartControlEntrance.getInstance().sendMessage(SmartSendInfo.Builder().getRecycleCount(cabinetList[0], 6).build())
     }
 
