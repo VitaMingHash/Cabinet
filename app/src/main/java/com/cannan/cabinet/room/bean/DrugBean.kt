@@ -18,7 +18,6 @@ data class DrugBean(
          * 药品代码
          */
         var drugCode: String,
-
         /**
          * 换算值
          */

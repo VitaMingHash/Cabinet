@@ -8,7 +8,7 @@ import androidx.room.*
  * 用户表
  */
 
-@Entity(tableName = "user", indices = [Index(value = ["codeName"], unique = true)])
+@Entity(tableName = "user", indices = [Index(value = ["code"], unique = false)])
 class UserBean(
         /**
          * 用户名

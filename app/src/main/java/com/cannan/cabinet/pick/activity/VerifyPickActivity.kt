@@ -19,6 +19,7 @@ class VerifyPickActivity : BaseActivity() {
     lateinit var adapter: VerifyAdapter
     lateinit var gridBeanList: GridBeanList
     lateinit var drawerBean: DrawerBean
+    var position: Int = -1
     var unPickBillBean: UnPickBillBean? = null
 
     override fun getLayoutId(): Int {
@@ -43,6 +44,7 @@ class VerifyPickActivity : BaseActivity() {
         gridBeanList = intent.getSerializableExtra(DATA) as GridBeanList
         drawerBean = intent.getSerializableExtra(DATA2) as DrawerBean
         unPickBillBean = intent.getSerializableExtra(DATA3) as UnPickBillBean
+        position = intent.getIntExtra(DATA4, -1)
         code.text = drawerBean.drugCode
         kind.text = drawerBean.kindName
         unit.text = drawerBean.unitName
@@ -95,7 +97,7 @@ class VerifyPickActivity : BaseActivity() {
 //                    dataList.add(dataBean)
 
                     var dataBean = it.dataBean
-                    if(dataBean!=null){
+                    if (dataBean != null) {
                         dataBean?.type = "2"
                         dataList.add(dataBean)
                     }
@@ -134,7 +136,11 @@ class VerifyPickActivity : BaseActivity() {
 
 
             MainLooper.runOnUiThread {
-                EventBus.getDefault().post(RemoveBean())
+                var removeBean = RemoveBean()
+                if (position != -1) {
+                    removeBean.position = position
+                }
+                EventBus.getDefault().post(removeBean)
             }
         }
 

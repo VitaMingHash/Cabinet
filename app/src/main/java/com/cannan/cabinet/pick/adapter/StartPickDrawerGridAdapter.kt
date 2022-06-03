@@ -26,7 +26,7 @@ import java.util.concurrent.ScheduledFuture
  * 2022/5/10
  *
  */
-class StartPickDrawerGridAdapter(var bean: UnPickBillAll?, var activity: MainActivity, var clickItem: (DrawerBean) -> Unit) : RecyclerView.Adapter<StartPickDrawerGridAdapter.Holder>() {
+class StartPickDrawerGridAdapter(var bean: UnPickBillAll?, var activity: MainActivity, var clickItem: (DrawerBean, Int) -> Unit) : RecyclerView.Adapter<StartPickDrawerGridAdapter.Holder>() {
     var emptyNum = 0
     var list: MutableList<DrawerBean> = mutableListOf()
     lateinit var future: ScheduledFuture<*>
@@ -97,8 +97,9 @@ class StartPickDrawerGridAdapter(var bean: UnPickBillAll?, var activity: MainAct
             }
             holder.itemView.setOnClickListener {
                 if (list[position].checked || bean == null) {
-                    activity.openDrawer(1)
-                    clickItem.invoke(list[position])
+                    activity.openDrawer(position)
+                    activity.openDrawer(7)
+                    clickItem.invoke(list[position], position)
                 }
             }
         }

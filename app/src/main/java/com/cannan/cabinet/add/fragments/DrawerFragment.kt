@@ -13,22 +13,25 @@ import com.cannan.cabinet.add.bean.*
 import com.cannan.cabinet.add.presenter.DrawerPresenter
 import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.room.bean.UnAddBillBean
+import com.cannan.cabinet.utils.aop.CabinetConversion
 import com.cannan.lib.framework.BaseMVPFragment
 import com.cannan.lib.utils.ActivityStackManager
 import com.cannan.lib.utils.LogUtil
 import com.cannan.lib.utils.MainLooper
 import kotlinx.android.synthetic.main.fragment_drawer_add.*
+import java.lang.StringBuilder
 
 /**
  * @author Ming
  * 2022/5/20
  *
  */
-class DrawerFragment(var drawerBean: DrawerBean, var unAddBillBean: UnAddBillBean?, var cabinetList: MutableList<CabinetBean>) : BaseMVPFragment<DrawerPresenter>() {
+class DrawerFragment(var position: Int, var drawerBean: DrawerBean, var unAddBillBean: UnAddBillBean?, var cabinetList: MutableList<CabinetBean>) : BaseMVPFragment<DrawerPresenter>() {
     lateinit var adapter: DrawerFragmentCabinetListAdapter
     lateinit var adapter2: DrawerGridAdapter
     var needAddNum = 0
     var gridList = arrayListOf<Boolean>()
+    var lock = true
 
     override fun getLayoutId(): Int {
         return R.layout.fragment_drawer_add
@@ -78,14 +81,28 @@ class DrawerFragment(var drawerBean: DrawerBean, var unAddBillBean: UnAddBillBea
 
     fun getGridStatus() {
         poolAt(0, 1000) {
-            (activity as MainActivity).getGridStatus {
+            (activity as MainActivity).getGridStatus(position + 1) {
+                var butten = StringBuilder()
+                it.forEachIndexed { index, b ->
+                    if (!b) {
+                        butten.append(index.toString() + ",")
+                    }
+                }
+
+                var calculateList: MutableList<Boolean>
+                if (drawerBean.width == 2 && drawerBean.height == 9) {
+                    calculateList = CabinetConversion(CabinetConversion.Type.A).calculate(it)
+                } else {
+                    calculateList = it
+                }
+
                 if (adapter2.list.size == 0) {
                     return@getGridStatus
                 }
-                if (gridList.size > 0 && it.size > 0 && (gridList.toString() == it.toString())) {
+                if (gridList.size > 0 && calculateList.size > 0 && (gridList.toString() == calculateList.toString())) {
                     return@getGridStatus
                 }
-                gridList = it
+                gridList = calculateList
 
                 var addNum = 0
                 adapter2.list.forEach {
@@ -97,36 +114,42 @@ class DrawerFragment(var drawerBean: DrawerBean, var unAddBillBean: UnAddBillBea
                     return@getGridStatus
                 }
 
-                it.forEachIndexed { index, b ->
-                    if (b) {
-                        if (index > 41) {
-                            val bean = adapter2.list[index - 42]
-                            if (!bean.put && !bean.finish && bean.batch == "" && bean.validity == "" && bean.factory == "") {
-                                bean.put = true
-                            }
-                        }
-                    } else {
-                        if (index > 41) {
-                            val bean = adapter2.list[index - 42]
-                            if (bean.put && !bean.finish && bean.batch != "" && bean.validity != "" && bean.factory != "") {
-                                bean.batch = ""
-                                bean.validity = ""
-                                bean.factory = ""
-                                bean.put = false
-                            }
+                var list = adapter2.list
+                calculateList.forEachIndexed { index, b ->
+                    if (index <= list.size) {
+                        val bean = list[index]
+                        if (!bean.put && !bean.finish && bean.batch != "" && bean.validity != "" && bean.factory != "") {
+
+                        } else if (bean.finish && !b) {
+                            bean.batch = ""
+                            bean.validity = ""
+                            bean.factory = ""
+                            bean.put = false
+                            bean.finish = false
+                        } else if (bean.put && !b) {
+                            bean.batch = ""
+                            bean.validity = ""
+                            bean.factory = ""
+                            bean.put = false
+                            bean.finish = false
+                        } else {
+                            bean.put = b
                         }
                     }
-                }
-                MainLooper.runOnUiThread {
-                    adapter2.notifyDataSetChanged()
+                    MainLooper.runOnUiThread {
+                        adapter2.setData(list)
+                    }
                 }
             }
+
+
             (activity as MainActivity).getDrawerStatus {
                 if (!ActivityStackManager.instance.containActivity(VerifyActivity::class.java)) {
-                    if (it[1]) {
+                    if (it[position] && !lock) {
                         p?.verify()
                     }
                 }
+                lock = it[position]
             }
         }
     }
@@ -169,6 +192,7 @@ class DrawerFragment(var drawerBean: DrawerBean, var unAddBillBean: UnAddBillBea
         intent.putExtra(DATA, list)
         intent.putExtra(DATA2, drawerBean)
         intent.putExtra(DATA3, unAddBillBean)
+        intent.putExtra(DATA4, position - 1)
         startActivity(intent)
     }
 }

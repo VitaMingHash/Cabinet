@@ -50,24 +50,24 @@ class PickBillActivity : BaseMVPActivity<PickBillPresenter>() {
                         .show()
                 return@setOnClickListener
             }
-            adapter.list.forEach {
-                if (it.num == 0) {
-                    AlertUtil.Builder(this)
-                            .setContent("待加数量为0，是否完成添加药单")
-                            .setLeft("取消")
-                            .setRight("确认")
-                            .setLeftClickListener {
-                                it.cancel()
-                            }
-                            .setRightClickListener {
-                                it.cancel()
-                                createBill()
-                            }
-                            .build()
-                            .show()
-                    return@setOnClickListener
-                }
-            }
+//            adapter.list.forEach {
+//                if (it.num == 0) {
+//                    AlertUtil.Builder(this)
+//                            .setContent("待加数量为0，是否完成添加药单")
+//                            .setLeft("取消")
+//                            .setRight("确认")
+//                            .setLeftClickListener {
+//                                it.cancel()
+//                            }
+//                            .setRightClickListener {
+//                                it.cancel()
+//                                createBill()
+//                            }
+//                            .build()
+//                            .show()
+//                    return@setOnClickListener
+//                }
+//            }
             createBill()
         }
     }

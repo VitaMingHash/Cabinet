@@ -33,14 +33,7 @@ import com.cannan.cabinet.room.bean.DrugBean
 import com.cannan.cabinet.room.bean.UnAddBillAll
 import com.cannan.cabinet.room.bean.UnPickBillAll
 import com.cannan.lib.framework.BaseMVPFragment
-import kotlinx.android.synthetic.main.fragment_add_main.*
 import kotlinx.android.synthetic.main.fragment_pick_main.*
-import kotlinx.android.synthetic.main.fragment_pick_main.content1
-import kotlinx.android.synthetic.main.fragment_pick_main.content2
-import kotlinx.android.synthetic.main.fragment_pick_main.directAdd
-import kotlinx.android.synthetic.main.fragment_pick_main.ll1
-import kotlinx.android.synthetic.main.fragment_pick_main.ll2
-import kotlinx.android.synthetic.main.fragment_pick_main.recycler_add
 
 /**
  * @author Ming
@@ -84,7 +77,11 @@ class PickMainFragment : BaseMVPFragment<PickMainPresenter>() {
         }
 
         directAdd.setOnClickListener {
-            (activity as MainActivity).showFragment(StartAddFragment(null))
+            (activity as MainActivity).showFragment(StartPickFragment(null))
+        }
+
+        back.setOnClickListener {
+            activity?.onBackPressed()
         }
     }
 

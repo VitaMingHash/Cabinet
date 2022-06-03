@@ -63,7 +63,7 @@ class StartAddFragment(var bean: UnAddBillAll?) : BaseMVPFragment<StartAddPresen
         cabinet_ll.adapter = adapterCabinet
 
         recyclerview2.layoutManager = GridLayoutManager(activity, 2)
-        adapterDrawer = StartDrawerGridAdapter(bean, activity as MainActivity) {
+        adapterDrawer = StartDrawerGridAdapter(bean, activity as MainActivity) { drawerBean, position ->
             var unAdd: UnAddBillBean? = null
             bean?.detailList?.forEach {
                 if (it.clicked) {
@@ -71,7 +71,7 @@ class StartAddFragment(var bean: UnAddBillAll?) : BaseMVPFragment<StartAddPresen
                 }
             }
 
-            (activity as MainActivity).showFragment(DrawerFragment(it, unAdd, list))
+            (activity as MainActivity).showFragment(DrawerFragment(position, drawerBean, unAdd, list))
         }
 
         recyclerview2.adapter = adapterDrawer

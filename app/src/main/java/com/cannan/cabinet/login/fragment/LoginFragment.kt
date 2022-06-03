@@ -87,14 +87,14 @@ class LoginFragment(var list: MutableList<Int>) : BaseFragment() {
                         if (identifyNum > 0) {
                             val strRes = String(bufids).split("\t".toRegex()).toTypedArray()
                             fingerUserBean = Bs.instance.getUserDao().getUser(strRes[0])
-                            MainLooper.runOnUiThread {
+                            poolMain(1900){
                                 successFinger()
                                 if (!pwdLogin && username_edit.text.toString() == "") {
                                     username_edit.setText(fingerUserBean?.userName)
                                 }
                             }
                         } else {
-                            MainLooper.runOnUiThread {
+                            poolMain(1900){
                                 errFinger()
                             }
                         }
@@ -156,6 +156,7 @@ class LoginFragment(var list: MutableList<Int>) : BaseFragment() {
      * 登录成功
      */
     fun loginSuccess() {
+        LogUtil.e("00000")
         (activity as MainActivity).showFragment(HomeFragment())
     }
 

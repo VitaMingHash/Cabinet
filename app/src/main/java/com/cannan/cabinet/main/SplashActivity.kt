@@ -68,7 +68,7 @@ class SplashActivity : BaseActivity() {
     fun initDa() {
         pool {
             //添加用户
-//            var user = UserBean("zhangsan", "张三", 1, 1, "11", true, "123", "123", System.currentTimeMillis(), System.currentTimeMillis(), "123", "123")
+//            var user = UserBean("admin", "管理员", 1, 1, "123456", true, "123", "123", System.currentTimeMillis(), System.currentTimeMillis(), "123", "123")
 //            user.codeName = "001"
 //            var userDao = Bs.instance.getUserDao()
 //            userDao.insert(user)
@@ -91,11 +91,11 @@ class SplashActivity : BaseActivity() {
             val cabinetBean1 = CabinetBean("01", "1号柜子", 0, "", "", 1, 1, 0, 0, System.currentTimeMillis(), System.currentTimeMillis(), "张三", "张三")
 //            var cabinetBean2 = CabinetBean("02", "2号柜子", 1, "", "", 1, 1, 0, 0, System.currentTimeMillis(), System.currentTimeMillis(), "张三", "张三")
 
-            val cabinetBean3 = CabinetBean("0101", "1号抽屉", 2, "0004", "01", 1, 1, 9, 7, System.currentTimeMillis(), System.currentTimeMillis(), "张三", "张三")
-            val cabinetBean4 = CabinetBean("0102", "2号抽屉", 2, "0002", "01", 1, 1, 9, 2, System.currentTimeMillis(), System.currentTimeMillis(), "张三", "张三")
+            val cabinetBean3 = CabinetBean("0101", "1号抽屉", 2, "0001", "01", 1, 1, 9, 7, System.currentTimeMillis(), System.currentTimeMillis(), "张三", "张三")
+            val cabinetBean4 = CabinetBean("0102", "2号抽屉", 2, "0002", "01", 1, 1, 9, 7, System.currentTimeMillis(), System.currentTimeMillis(), "张三", "张三")
             val cabinetBean5 = CabinetBean("0103", "3号抽屉", 2, "0003", "01", 1, 1, 9, 7, System.currentTimeMillis(), System.currentTimeMillis(), "张三", "张三")
-            val cabinetBean6 = CabinetBean("0104", "4号抽屉", 3, "0004", "01", 1, 1, 9, 2, System.currentTimeMillis(), System.currentTimeMillis(), "张三", "张三")
-            val cabinetBean7 = CabinetBean("0105", "5号抽屉", 3, "0001", "01", 1, 1, 9, 7, System.currentTimeMillis(), System.currentTimeMillis(), "张三", "张三")
+            val cabinetBean6 = CabinetBean("0104", "4号抽屉", 2, "0004", "01", 1, 1, 9, 7, System.currentTimeMillis(), System.currentTimeMillis(), "张三", "张三")
+            val cabinetBean7 = CabinetBean("0105", "5号抽屉", 2, "0001", "01", 1, 1, 9, 7, System.currentTimeMillis(), System.currentTimeMillis(), "张三", "张三")
             val cabinetBean8 = CabinetBean("0106", "6号抽屉", 4, "", "01", 1, 1, 0, 0, System.currentTimeMillis(), System.currentTimeMillis(), "张三", "张三")
 
 //            var cabinetBean9 = CabinetBean("0201", "1号抽屉", 2, "0001", "02", 1, 1, 3, 5, System.currentTimeMillis(), System.currentTimeMillis(), "张三", "张三")

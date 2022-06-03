@@ -54,6 +54,7 @@
                 android:layout_height="255px">
 
                 <ImageView
+                    android:id="@+id/reback"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:src="@mipmap/home_return" />

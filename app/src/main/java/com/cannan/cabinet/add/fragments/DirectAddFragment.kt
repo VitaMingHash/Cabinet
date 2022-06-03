@@ -72,14 +72,14 @@ class DirectAddFragment() : BaseMVPFragment<DirectAddPresenter>() {
         cabinet_ll.adapter = adapterCabinet
 
         recyclerview2.layoutManager = GridLayoutManager(activity, 2)
-        adapterDrawer = StartDirectDrawerGridAdapter(null, activity as MainActivity) {
+        adapterDrawer = StartDirectDrawerGridAdapter(null, activity as MainActivity) { drawerBean, position ->
             var unAdd: UnAddBillBean? = null
             bean?.detailList?.forEach {
                 if (it.clicked) {
                     unAdd = it
                 }
             }
-            (activity as MainActivity).showFragment(DrawerFragment(it, unAdd, list))
+            (activity as MainActivity).showFragment(DrawerFragment(position, drawerBean, unAdd, list))
 
         }
         recyclerview2.adapter = adapterDrawer

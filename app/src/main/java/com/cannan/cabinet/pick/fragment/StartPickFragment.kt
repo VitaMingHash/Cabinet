@@ -63,7 +63,7 @@ class StartPickFragment(var bean: UnPickBillAll?) : BaseMVPFragment<StartPickPre
         cabinet_ll.adapter = adapterCabinet
 
         recyclerview2.layoutManager = GridLayoutManager(activity, 2)
-        adapterDrawer = StartPickDrawerGridAdapter(bean,activity as MainActivity) {
+        adapterDrawer = StartPickDrawerGridAdapter(bean, activity as MainActivity) { drawerBean, position ->
             var unAdd: UnPickBillBean? = null
             bean?.detailList?.forEach {
                 if (it.clicked) {
@@ -71,7 +71,7 @@ class StartPickFragment(var bean: UnPickBillAll?) : BaseMVPFragment<StartPickPre
                 }
             }
 
-            (activity as MainActivity).showFragment(PickDrawerFragment(it, unAdd, list))
+            (activity as MainActivity).showFragment(PickDrawerFragment(position, drawerBean, unAdd, list))
         }
 
         recyclerview2.adapter = adapterDrawer

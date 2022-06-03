@@ -40,7 +40,7 @@ class AddBillRecordDetailListAdapter : RecyclerView.Adapter<AddBillRecordDetailL
         holder.code.text = list[position].drugCode
         holder.name.text = list[position].name
         holder.kind.text = "${parMap[KIND]?.get(map[list[position].drugCode]?.kind)?.key} (${parMap[UNIT]?.get(map[list[position].drugCode]?.unit)?.key})"
-        holder.num.text = list[position].num.toString()
+        holder.num.text = list[position].realNum.toString()
     }
 
     override fun getItemCount(): Int {

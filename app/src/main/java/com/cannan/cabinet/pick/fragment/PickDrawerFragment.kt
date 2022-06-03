@@ -14,6 +14,7 @@ import com.cannan.cabinet.pick.activity.VerifyPickActivity
 import com.cannan.cabinet.pick.adapter.DrawerPickGridAdapter
 import com.cannan.cabinet.pick.presenter.PickDrawerPresenter
 import com.cannan.cabinet.room.bean.UnPickBillBean
+import com.cannan.cabinet.utils.aop.CabinetConversion
 import com.cannan.lib.framework.BaseMVPFragment
 import com.cannan.lib.utils.ActivityStackManager
 import com.cannan.lib.utils.LogUtil
@@ -26,12 +27,13 @@ import java.util.concurrent.ScheduledFuture
  * 2022/5/20
  *
  */
-class PickDrawerFragment(var drawerBean: DrawerBean, var unPickBillBean: UnPickBillBean?, var cabinetList: MutableList<CabinetBean>) : BaseMVPFragment<PickDrawerPresenter>() {
+class PickDrawerFragment(var position: Int, var drawerBean: DrawerBean, var unPickBillBean: UnPickBillBean?, var cabinetList: MutableList<CabinetBean>) : BaseMVPFragment<PickDrawerPresenter>() {
     lateinit var adapter: DrawerFragmentCabinetListAdapter
     lateinit var adapter2: DrawerPickGridAdapter
     lateinit var future: ScheduledFuture<*>
     var gridList = arrayListOf<Boolean>()
     var needAddNum = 0
+    var lock = true
 
     override fun getLayoutId(): Int {
         return R.layout.fragment_drawer_pick
@@ -78,25 +80,33 @@ class PickDrawerFragment(var drawerBean: DrawerBean, var unPickBillBean: UnPickB
     fun getGridStatus() {
         var pickNum = 0
         future = poolAt(0, 1000) {
-            (activity as MainActivity).getGridStatus {
+            (activity as MainActivity).getGridStatus(position + 1) {
+                var calculateList: MutableList<Boolean>
+                if (drawerBean.width == 2 && drawerBean.height == 9) {
+                    calculateList = CabinetConversion(CabinetConversion.Type.A).calculate(it)
+                } else {
+                    calculateList = it
+                }
                 if (adapter2.list.size == 0) {
                     return@getGridStatus
                 }
                 if (gridList.size > 0 && it.size > 0 && (gridList.toString() == it.toString())) {
                     return@getGridStatus
                 }
-                gridList = it
+                gridList = calculateList
                 pickNum = 0
-                it.forEachIndexed { index, b ->
-                    if (index > 41) {
-                        LogUtil.e(adapter2.list.size, it.size)
-                        val bean = adapter2.list[index - 42]
-                        if (bean.batch != "" && bean.validity != "" && bean.factory != "") {
-                            bean.put = !b
-                        }
+
+                var list = adapter2.list
+                calculateList.forEachIndexed { index, b ->
+//                    if (index > 41) {
+                    LogUtil.e(list.size, it.size)
+                    val bean = list[index]
+                    if (bean.batch != "" && bean.validity != "" && bean.factory != "") {
+                        bean.put = !b
                     }
+//                    }
                 }
-                adapter2.list.forEach {
+                list.forEach {
                     if (it.put) {
                         pickNum++
                     }
@@ -106,15 +116,17 @@ class PickDrawerFragment(var drawerBean: DrawerBean, var unPickBillBean: UnPickB
                     if (added_num.text.toString().toInt() != pickNum) {
                         added_num.text = pickNum.toString()
                     }
-                    adapter2.notifyDataSetChanged()
+                    adapter2.setData(list)
+//                    adapter2.notifyDataSetChanged()
                 }
             }
             (activity as MainActivity).getDrawerStatus {
                 if (!ActivityStackManager.instance.containActivity(VerifyPickActivity::class.java)) {
-                    if (it[1]) {
+                    if (it[position - 1] && !lock) {
                         p?.verify()
                     }
                 }
+                lock = it[position - 1]
             }
         }
     }
@@ -157,6 +169,7 @@ class PickDrawerFragment(var drawerBean: DrawerBean, var unPickBillBean: UnPickB
         intent.putExtra(DATA, list)
         intent.putExtra(DATA2, drawerBean)
         intent.putExtra(DATA3, unPickBillBean)
+        intent.putExtra(DATA4, position)
         startActivity(intent)
     }
 

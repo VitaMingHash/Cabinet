@@ -8,4 +8,5 @@ import com.cannan.lib.framework.BaseFragment
  *
  */
 class RemoveBean {
+    var position: Int? = null
 }

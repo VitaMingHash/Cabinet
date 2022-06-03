@@ -10,6 +10,7 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
+import com.cannan.cabinet.MainActivity2
 import com.cannan.cabinet.R
 import com.cannan.cabinet.add.bean.RemoveBean
 import com.cannan.cabinet.data.CabinetData
@@ -55,19 +56,7 @@ class MainActivity : BaseActivity() {
     override fun initView() {
         time = findViewById(R.id.time)
         system.setOnClickListener {
-            AlertUtil.Builder(this)
-                    .setTitle("标题")
-                    .setContent("内容内容内容")
-                    .setLeft("左侧")
-                    .setRight("右侧")
-                    .setLeftClickListener {
-                        LogUtil.e("左侧")
-                    }
-                    .setRightClickListener {
-                        LogUtil.e("右侧")
-                    }
-                    .build()
-                    .show()
+            getRecycleCount()
         }
     }
 
@@ -153,105 +142,198 @@ class MainActivity : BaseActivity() {
     @Subscribe(threadMode = ThreadMode.MAIN)
     fun Event2(removeBean: RemoveBean) {
         onBackPressed()
+        if (removeBean.position != null) {
+            closeDrawer(removeBean.position!!)
+        }
     }
 
     private val mSmartDeviceInfoListener = object : SmartDeviceInfoListener {
+
+        /**
+         * 设备注册 获取设备编号回复
+         */
         override fun onRegistered(deviceId: String, deviceVersionNumber: String?, deviceRemoteAddress: String?) {
             if (!cabinetList.contains(deviceId)) {
                 cabinetList.add(deviceId)
             }
         }
 
+        /**
+         * 心跳
+         */
         override fun onHeartbeat(deviceId: String?) {
 
         }
 
+        /**
+         * 设备掉线
+         */
         override fun onRemoved(deviceId: String?) {
 
         }
 
+        /**
+         * 版本信息
+         */
         override fun onVersionInformation(deviceId: String?, softwareVersion: String?, hardwareVersion: String?) {
         }
 
         override fun onSetDeviceId(deviceId: String?, success: Boolean) {
-
+            LogUtil.e("onSetDeviceId", success.toString())
         }
 
         override fun onDeviceRestart(deviceId: String?, success: Boolean) {
-
+            LogUtil.e("onDeviceRestart", success.toString())
         }
 
         override fun onDeviceTest(deviceId: String?, success: Boolean) {
-
+            LogUtil.e("onTimeSynchronization", success.toString())
         }
 
         override fun onTimeSynchronization(deviceId: String?, success: Boolean) {
-
+            LogUtil.e("onTimeSynchronization", success.toString())
         }
     }
 
 
     private val mSmartDeviceControlListener = object : SmartDeviceControlListener {
-        override fun onLockControl(deviceId: String?, success: Boolean) {
 
+
+        /**
+         * 锁控制
+         */
+        override fun onLockControl(deviceId: String?, success: Boolean) {
+            LogUtil.e("onLockControl", success.toString())
         }
 
+        /**
+         * 获取锁状态
+         */
         override fun onGetLockState(deviceId: String?, lockStateList: ArrayList<Boolean>) {
+            LogUtil.e("onGetLockState", lockStateList.toString())
             if (::drawerListener.isInitialized) {
                 drawerListener.invoke(lockStateList)
             }
         }
 
+        /**
+         * 获取是否在位状态
+         */
         override fun onGetStoreState(deviceId: String?, boxNumber: Int, storeStateList: ArrayList<Boolean>) {
             if (::gridListener.isInitialized) {
                 gridListener.invoke(storeStateList)
             }
         }
 
+
+        /**
+         * 灯控制
+         */
         override fun onLightControl(deviceId: String?, success: Boolean) {
-
+            LogUtil.e("onLightControl", success.toString())
         }
 
+
+        /**
+         * 称重重量
+         */
         override fun onGetWeightValue(deviceId: String?, weight: Float) {
-
+            LogUtil.e("onGetWeightValue", weight.toString())
         }
 
+
+        /**
+         * 称重去皮回复
+         */
         override fun onSetPeelWeight(deviceId: String?, success: Boolean) {
-
+            LogUtil.e("onSetPeelWeight", success.toString())
         }
 
+        /**
+         * 回收数量回复
+         */
         override fun onGetRecycleCount(deviceId: String?, count: Int) {
-
+            LogUtil.e("0000", deviceId.toString())
+            LogUtil.e("1111", count.toString())
         }
 
         override fun onSetTemperatureHumidity(deviceId: String?, success: Boolean) {
-
+            LogUtil.e("onSetTemperatureHumidity", success.toString())
         }
 
         override fun onGetTemperatureHumidity(deviceId: String?, temperature: Float, humidity: Float) {
-
+            LogUtil.e("onGetTemperatureHumidity", deviceId.toString())
         }
 
+        /**
+         * 灯亮
+         */
         override fun onWarningLight(deviceId: String?, success: Boolean) {
-
-
+            LogUtil.e("onWarningLight", success.toString())
         }
 
+        /**
+         * 红外感应1，微动2，正常0
+         */
         override fun onWarningControl(deviceId: String?, message: Int) {
-
+//            LogUtil.e("onWarningControl", message.toString())
         }
     }
 
+    /**
+     * 开锁
+     */
     fun openDrawer(position: Int) {
         if (cabinetList.size > 0) {
-            SmartControlEntrance.getInstance().sendMessage(SmartSendInfo.Builder().lockControl(cabinetList[0], 1, 0).build())
+            SmartControlEntrance.getInstance().sendMessage(SmartSendInfo.Builder().lockControl(cabinetList[0], position, 1).build())
         }
     }
 
-    fun getGridStatus(gridListener: (ArrayList<Boolean>) -> Unit) {
+    /**
+     * 关锁
+     */
+    fun closeDrawer(position: Int) {
+//        if (cabinetList.size > 0) {
+//            SmartControlEntrance.getInstance().sendMessage(SmartSendInfo.Builder().lockControl(cabinetList[0], position, 1).build())
+//        }
+    }
+
+    fun getTem(){
+        if (cabinetList.size > 0) {
+            SmartControlEntrance.getInstance().sendMessage(SmartSendInfo.Builder().getTemperatureHumidity(cabinetList[0]).build()
+            )
+        }
+    }
+
+    /**
+     * 7全亮 0不亮 1灯
+     */
+    fun warning(position: Int) {
+        if (cabinetList.size > 0) {
+            SmartControlEntrance.getInstance().sendMessage(SmartSendInfo.Builder().warningLight(cabinetList[0], position, 1).build())
+        }
+    }
+
+    fun tem(tem: Int, hum: Int) {
+        if (cabinetList.size > 0) {
+            SmartControlEntrance.getInstance().sendMessage(
+                    SmartSendInfo.Builder().setTemperatureHumidity(
+                            cabinetList[0],
+                            tem.toFloat(),
+                            hum.toFloat()
+                    ).build()
+            )
+        }
+    }
+
+    fun getRecycleCount(){
+        SmartControlEntrance.getInstance().sendMessage(SmartSendInfo.Builder().getRecycleCount(cabinetList[0], 6).build())
+    }
+
+    fun getGridStatus(position: Int, gridListener: (ArrayList<Boolean>) -> Unit) {
         this.gridListener = gridListener
         if (cabinetList.size > 0) {
-            SmartControlEntrance.getInstance().sendMessage(SmartSendInfo.Builder().getStoreState(cabinetList[0], 1).build())
+            SmartControlEntrance.getInstance().sendMessage(SmartSendInfo.Builder().getStoreState(cabinetList[0], position).build())
         }
     }
 

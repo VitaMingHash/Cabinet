@@ -4,6 +4,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.util.Base64
 import androidx.appcompat.app.AppCompatActivity
+import com.cannan.cabinet.main.SplashActivity
 import com.cannan.cabinet.room.bean.UserBean
 import com.cannan.lib.utils.DtUtil
 import com.cannan.lib.utils.LogUtil
@@ -32,9 +33,15 @@ class MainActivity2 : AppCompatActivity() {
             if (position == 1) {
                 byte1 = it
                 position++
+                MainLooper.runOnUiThread {
+                    tv.text = "再录入两次"
+                }
             } else if (position == 2) {
                 byte2 = it
                 position++
+                MainLooper.runOnUiThread {
+                    tv.text = "再录入一次"
+                }
             } else if (position == 3) {
                 byte3 = it
                 var byte = ByteArray(1024 * 3)
@@ -44,20 +51,21 @@ class MainActivity2 : AppCompatActivity() {
                     val strFeature = Base64.encodeToString(byte, 0, mergeNum, Base64.NO_WRAP)
                     add(strFeature)
                 }
+                MainLooper.runOnUiThread {
+                    tv.text = "录入成功"
+                }
             } else if (position == 4) {
                 val bufids = ByteArray(256)
                 ZKFingerService.identify(it, bufids, 70, 1)
                 val strRes = String(bufids).split("\t".toRegex()).toTypedArray()
                 MainLooper.runOnUiThread {
-                    tv.text = DtUtil.converToString(strRes)
+//                    tv.text = DtUtil.converToString(strRes)
                 }
                 LogUtil.e("1111", strRes)
             }
         }
 
         //人脸
-
-
 
 
         btn.setOnClickListener {
@@ -71,17 +79,12 @@ class MainActivity2 : AppCompatActivity() {
         btn3.setOnClickListener {
             ZKFingerEntrance.getInstance().stopCapture()
             ZKFingerEntrance.getInstance().close()
-        }
-
-
-
-        face1.setOnClickListener {
-            startActivityForResult(Intent(this,FaceActiveActivity::class.java), 2000)
+            startActivity(Intent(this, SplashActivity::class.java))
         }
     }
 
     fun add(str: String) {
-        var user = UserBean("zhangsan", "张三", 1, 1, "11", true, "123", str, System.currentTimeMillis(), System.currentTimeMillis(), "123", "123")
+        var user = UserBean(username.text.toString(), "管理员", 1, 1, pwd.text.toString(), true, "123", str, System.currentTimeMillis(), System.currentTimeMillis(), "123", "123")
         user.codeName = "001"
         var userDao = Bs.instance.getUserDao()
         userDao.insert(user)

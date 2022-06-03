@@ -26,6 +26,7 @@ class VerifyActivity : BaseActivity() {
     lateinit var adapter: VerifyAdapter
     lateinit var gridBeanList: GridBeanList
     lateinit var drawerBean: DrawerBean
+    var position: Int = -1
     var unAddBillBean: UnAddBillBean? = null
 
     override fun getLayoutId(): Int {
@@ -50,6 +51,8 @@ class VerifyActivity : BaseActivity() {
         gridBeanList = intent.getSerializableExtra(DATA) as GridBeanList
         drawerBean = intent.getSerializableExtra(DATA2) as DrawerBean
         unAddBillBean = intent.getSerializableExtra(DATA3) as UnAddBillBean?
+        position = intent.getIntExtra(DATA4, -1)
+
         code.text = drawerBean.drugCode
         kind.text = drawerBean.kindName
         unit.text = drawerBean.unitName
@@ -154,7 +157,11 @@ class VerifyActivity : BaseActivity() {
 
 
             MainLooper.runOnUiThread {
-                EventBus.getDefault().post(RemoveBean())
+                var removeBean = RemoveBean()
+                if (position != -1) {
+                    removeBean.position = position
+                }
+                EventBus.getDefault().post(removeBean)
             }
         }
 

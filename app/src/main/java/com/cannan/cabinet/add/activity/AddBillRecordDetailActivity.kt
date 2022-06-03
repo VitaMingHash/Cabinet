@@ -45,7 +45,6 @@ class AddBillRecordDetailActivity : BaseActivity() {
 
     override fun initData() {
         bean = intent.getSerializableExtra(DATA) as UnAddBillAll
-        LogUtil.e("1111", bean.toString())
         var drugNum = 0
         var drugAll = 0
         bean?.detailList?.forEach {
