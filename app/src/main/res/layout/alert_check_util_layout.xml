@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/dialog_ll"
+    android:layout_width="480px"
+    android:paddingTop="10px"
+    android:paddingBottom="10px"
+    android:paddingLeft="15px"
+    android:paddingRight="15px"
+    android:layout_height="280px"
+    android:background="@drawable/item_radius_10_white"
+    android:orientation="vertical">
+
+</LinearLayout>

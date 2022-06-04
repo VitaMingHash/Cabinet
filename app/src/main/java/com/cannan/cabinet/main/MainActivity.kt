@@ -14,6 +14,7 @@ import com.cannan.cabinet.add.bean.RemoveBean
 import com.cannan.cabinet.login.fragment.MainFragment
 import com.cannan.cabinet.pool
 import com.cannan.cabinet.room.bean.WarnBillBean
+import com.cannan.cabinet.utils.aop.AlertCheckUtil
 import com.cannan.lib.framework.BaseActivity
 import com.cannan.lib.framework.BaseFragment
 import com.cannan.lib.utils.LogUtil
@@ -38,6 +39,7 @@ class MainActivity : BaseActivity() {
     var cabinetList = mutableListOf<String>()
     lateinit var gridListener: (ArrayList<Boolean>) -> Unit?
     lateinit var drawerListener: (ArrayList<Boolean>) -> Unit?
+    lateinit var al: AlertCheckUtil
 
     companion object {
         var personCode = "001"
@@ -52,24 +54,6 @@ class MainActivity : BaseActivity() {
     override fun initView() {
         time = findViewById(R.id.time)
         system.setOnClickListener {
-            pool{
-                var list = mutableListOf<WarnBillBean>()
-                var bean1 = WarnBillBean(MainActivity.personCode,"测试内容测试内容11111",1,1,"测试",0,System.currentTimeMillis())
-                var bean2 = WarnBillBean(MainActivity.personCode,"测试内容测试内容22222",1,1,"测试",1,System.currentTimeMillis())
-                var bean3 = WarnBillBean(MainActivity.personCode,"测试内容测试内容33333",1,1,"测试",1,System.currentTimeMillis())
-                var bean4 = WarnBillBean(MainActivity.personCode,"测试内容测试内容44444",1,1,"测试",0,System.currentTimeMillis())
-                var bean5 = WarnBillBean(MainActivity.personCode,"测试内容测试内容55555",1,1,"测试",1,System.currentTimeMillis())
-                var bean6 = WarnBillBean(MainActivity.personCode,"测试内容测试内容66666",1,1,"测试",1,System.currentTimeMillis())
-                var bean7 = WarnBillBean(MainActivity.personCode,"测试内容测试内容77777",1,1,"测试",0,System.currentTimeMillis())
-                list.add(bean1)
-                list.add(bean2)
-                list.add(bean3)
-                list.add(bean4)
-                list.add(bean5)
-                list.add(bean6)
-                list.add(bean7)
-                Bs.instance.getWarningDao().insert(list)
-            }
         }
     }
 
@@ -318,7 +302,7 @@ class MainActivity : BaseActivity() {
         }
     }
 
-    fun openCabinet(){
+    fun openCabinet() {
         if (cabinetList.size > 0) {
             SmartControlEntrance.getInstance().sendMessage(SmartSendInfo.Builder().lockControl(cabinetList[0], 7, 1).build())
         }
@@ -327,28 +311,28 @@ class MainActivity : BaseActivity() {
     /**
      * 开红灯
      */
-    fun openRedLight(){
+    fun openRedLight() {
         warning(2)
     }
 
     /**
      * 开绿灯
      */
-    fun openGreenLight(){
+    fun openGreenLight() {
         warning(4)
     }
 
     /**
      * 开柜子灯
      */
-    fun openCabinetLight(){
+    fun openCabinetLight() {
         warning(1)
     }
 
     /**
      * 关所有灯
      */
-    fun closeLight(){
+    fun closeLight() {
         warning(7)
     }
 

@@ -136,6 +136,8 @@
         <entry key="app/src/main/res/layout/addbill_title_layout.xml" value="0.4189453125" />
         <entry key="app/src/main/res/layout/addbillrecorddetail_layout.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/addfragment_main_item_layout.xml" value="0.375" />
+        <entry key="app/src/main/res/layout/alert_check_item_util_layout.xml" value="0.435546875" />
+        <entry key="app/src/main/res/layout/alert_check_util_layout.xml" value="0.435546875" />
         <entry key="app/src/main/res/layout/alert_util_layout.xml" value="0.75" />
         <entry key="app/src/main/res/layout/cabinet_fragment_item_layout.xml" value="2.0" />
         <entry key="app/src/main/res/layout/create_pick_item_layout.xml" value="0.45316301703163014" />

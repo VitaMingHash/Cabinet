@@ -1,5 +1,10 @@
 https://www.yuque.com/docs/share/78cebdcd-782c-4560-81d8-bf1787ff8afd?#
 
+多选弹窗
+var alert = AlertCheckUtil.Builder(this).setCheckedPosition(1).addItem("全部").addItem("未处置").addItem("已处置").build(system)
+alert.show()
+
+
 录入指纹 xxx为user表的id  data为finger_token
 var intent = Intent(activity, FingerRegisterActivity::class.java)
 intent.putExtra(DATA, "xxx")
