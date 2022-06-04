@@ -2,24 +2,13 @@ package com.cannan.cabinet.main
 
 import android.view.Gravity
 import android.view.WindowManager
-import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.cannan.cabinet.*
-import com.cannan.cabinet.add.adapter.AddActivityListAdapter
-import com.cannan.cabinet.add.adapter.AddBillGridAdapter
-import com.cannan.cabinet.add.adapter.VerifyAdapter
-import com.cannan.cabinet.add.bean.*
-import com.cannan.cabinet.add.fragments.StartAddFragment
-import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.main.adapter.WarningListAdapter
 import com.cannan.cabinet.main.presneter.WarnPresenter
 import com.cannan.cabinet.room.bean.*
 import com.cannan.cabinet.utils.aop.AlertCheckUtil
-import com.cannan.lib.fc
-import com.cannan.lib.framework.BaseActivity
 import com.cannan.lib.framework.BaseMVPActivity
-import com.cannan.lib.utils.LogUtil
-import kotlinx.android.synthetic.main.activity_add.*
 import kotlinx.android.synthetic.main.activity_warn.*
 
 class WarnActivity : BaseMVPActivity<WarnPresenter>() {
@@ -36,6 +25,7 @@ class WarnActivity : BaseMVPActivity<WarnPresenter>() {
                 .addItem("未处置")
                 .addItem("已处置")
                 .setSize(172)
+                .hideDimAmount(true)
                 .setOnItemClickListener { s, i ->
                     add.text = s
                 }
@@ -60,6 +50,7 @@ class WarnActivity : BaseMVPActivity<WarnPresenter>() {
 
     private fun changeWindow() {
         var win = this.window
+        win.setDimAmount(0f)
         win.decorView.setPadding(0, 0, 0, 0)
         var lp: WindowManager.LayoutParams = win.attributes
         lp.width = 400

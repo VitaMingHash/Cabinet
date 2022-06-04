@@ -19,6 +19,7 @@ import com.cannan.cabinet.R
 class AlertCheckUtil(var context: Context) {
     var width = 172
     var checkPosition = -1
+    var isDimAmout = false
     var itemList = mutableListOf<String>()
     var imgList = mutableListOf<ImageView>()
     lateinit var dialog: AlertDialog
@@ -49,8 +50,16 @@ class AlertCheckUtil(var context: Context) {
         /**
          * item点击监听
          */
-        fun setOnItemClickListener(onClick: (String, Int) -> Unit) : Builder{
+        fun setOnItemClickListener(onClick: (String, Int) -> Unit): Builder {
             alertUtil.onClick = onClick
+            return this
+        }
+
+        /**
+         * 是否去除蒙版
+         */
+        fun hideDimAmount(isDimAmout:Boolean): Builder {
+            alertUtil.isDimAmout = isDimAmout
             return this
         }
 
@@ -114,7 +123,9 @@ class AlertCheckUtil(var context: Context) {
         view.getLocationOnScreen(windowLocation)
         attr.x = windowLocation[0]
         attr.y = windowLocation[1]
-        window.setDimAmount(0f)
+        if(isDimAmout){
+            window.setDimAmount(0f)
+        }
         window.setAttributes(attr)
         dialog.show()
         var lp = dialog_ll?.layoutParams as FrameLayout.LayoutParams
