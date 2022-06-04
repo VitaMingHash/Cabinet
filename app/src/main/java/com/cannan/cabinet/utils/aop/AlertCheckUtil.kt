@@ -25,7 +25,7 @@ class AlertCheckUtil(var context: Context) {
     lateinit var dialog: AlertDialog
     lateinit var dialog_ll: LinearLayout
     lateinit var view: View
-    lateinit var onClick: (String, Int) -> Unit
+    lateinit var onClick: (String, Int, AlertDialog) -> Unit
 
 
     class Builder(context: Context) {
@@ -50,7 +50,7 @@ class AlertCheckUtil(var context: Context) {
         /**
          * item点击监听
          */
-        fun setOnItemClickListener(onClick: (String, Int) -> Unit): Builder {
+        fun setOnItemClickListener(onClick: (String, Int, AlertDialog) -> Unit): Builder {
             alertUtil.onClick = onClick
             return this
         }
@@ -58,7 +58,7 @@ class AlertCheckUtil(var context: Context) {
         /**
          * 是否去除蒙版
          */
-        fun hideDimAmount(isDimAmout:Boolean): Builder {
+        fun hideDimAmount(isDimAmout: Boolean): Builder {
             alertUtil.isDimAmout = isDimAmout
             return this
         }
@@ -94,7 +94,7 @@ class AlertCheckUtil(var context: Context) {
             textView.text = s
             itemView.setOnClickListener {
                 if (::onClick.isInitialized) {
-                    onClick.invoke(s, index)
+                    onClick.invoke(s, index, dialog)
                 }
                 checkPosition = index
                 changeClickedItem()
@@ -123,7 +123,7 @@ class AlertCheckUtil(var context: Context) {
         view.getLocationOnScreen(windowLocation)
         attr.x = windowLocation[0]
         attr.y = windowLocation[1]
-        if(isDimAmout){
+        if (isDimAmout) {
             window.setDimAmount(0f)
         }
         window.setAttributes(attr)

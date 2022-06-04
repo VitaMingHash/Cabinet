@@ -14,6 +14,7 @@ import kotlinx.android.synthetic.main.activity_warn.*
 class WarnActivity : BaseMVPActivity<WarnPresenter>() {
     lateinit var alert: AlertCheckUtil
     lateinit var adapter: WarningListAdapter
+    var list = listOf<WarnBillBean>()
 
     override fun getLayoutId(): Int {
         return R.layout.activity_warn
@@ -26,8 +27,10 @@ class WarnActivity : BaseMVPActivity<WarnPresenter>() {
                 .addItem("已处置")
                 .setSize(172)
                 .hideDimAmount(true)
-                .setOnItemClickListener { s, i ->
+                .setOnItemClickListener { s, i, dialog ->
+                    getType(i)
                     add.text = s
+                    dialog.dismiss()
                 }
                 .setCheckedPosition(0)
                 .build(add)
@@ -60,6 +63,7 @@ class WarnActivity : BaseMVPActivity<WarnPresenter>() {
     }
 
     fun showList(list: List<WarnBillBean>) {
+        this.list = list
         var num = 0
         list.forEach {
             if (it.status == 0) {
@@ -67,8 +71,32 @@ class WarnActivity : BaseMVPActivity<WarnPresenter>() {
             }
         }
         warning_num.text = num.toString()
-        adapter.setData(list.toMutableList())
+        getType(alert.checkPosition)
     }
 
+    fun getType(type: Int) {
+        var showList = mutableListOf<WarnBillBean>()
+        when (type) {
+            0 -> {
+                showList.addAll(list)
+            }
 
+            1 -> {
+                list.forEach {
+                    if (it.status == 0) {
+                        showList.add(it)
+                    }
+                }
+            }
+
+            2 -> {
+                list.forEach {
+                    if (it.status == 1) {
+                        showList.add(it)
+                    }
+                }
+            }
+        }
+        adapter.setData(showList)
+    }
 }
