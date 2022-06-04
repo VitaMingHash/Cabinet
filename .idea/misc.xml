@@ -130,6 +130,7 @@
         <entry key="app/src/main/res/layout/activity_system_main.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/activity_verify.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/activity_verify_pick.xml" value="0.45316301703163014" />
+        <entry key="app/src/main/res/layout/activity_verify_reback.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/activity_warn.xml" value="0.4588235294117647" />
         <entry key="app/src/main/res/layout/addactivity_item_layout.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/addbill_main_item2.xml" value="0.45316301703163014" />
@@ -151,6 +152,7 @@
         <entry key="app/src/main/res/layout/fragment_cabinet.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/fragment_drawer_add.xml" value="0.625" />
         <entry key="app/src/main/res/layout/fragment_drawer_pick.xml" value="0.45316301703163014" />
+        <entry key="app/src/main/res/layout/fragment_drawer_reback.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/fragment_drug.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/fragment_parameter.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/fragment_person.xml" value="0.45316301703163014" />
@@ -159,6 +161,7 @@
         <entry key="app/src/main/res/layout/fragment_start_add.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/fragment_start_direct.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/fragment_start_pick.xml" value="0.45316301703163014" />
+        <entry key="app/src/main/res/layout/fragment_start_reback_direct.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/home_fragment.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/item1.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/item2.xml" value="0.45316301703163014" />

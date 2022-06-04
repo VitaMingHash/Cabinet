@@ -15,6 +15,10 @@ class DrugMsgActivity : BaseActivity() {
     }
 
     override fun initView() {
+        close.setOnClickListener {
+            finish()
+        }
+
         ok.setOnClickListener {
             var intent = Intent()
             intent.putExtra("batch", batchEd.text.toString())

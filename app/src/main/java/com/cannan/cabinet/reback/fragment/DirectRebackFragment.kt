@@ -1,0 +1,124 @@
+package com.cannan.cabinet.reback.fragment
+
+import android.os.Bundle
+import android.view.View
+import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.LinearLayoutManager
+import com.cannan.cabinet.Bs
+import com.cannan.cabinet.R
+import com.cannan.cabinet.add.adapter.*
+import com.cannan.cabinet.add.bean.CabinetBean
+import com.cannan.cabinet.add.presenter.DirectAddPresenter
+import com.cannan.cabinet.main.MainActivity
+import com.cannan.cabinet.pool
+import com.cannan.cabinet.reback.presenter.DirectRebackPresenter
+import com.cannan.cabinet.room.bean.*
+import com.cannan.lib.framework.BaseMVPFragment
+import kotlinx.android.synthetic.main.fragment_start_direct.*
+import org.greenrobot.eventbus.EventBus
+import org.greenrobot.eventbus.Subscribe
+import org.greenrobot.eventbus.ThreadMode
+
+/**
+ * @author Ming
+ * 2022/5/30
+ *
+ */
+class DirectRebackFragment() : BaseMVPFragment<DirectRebackPresenter>() {
+    var bean: UnAddBillAll? = null
+
+    companion object {
+        var addBillCode = ""
+    }
+
+    lateinit var adapterDrug: StartDirectDrugGridAdapter
+    lateinit var adapterCabinet: StartDrugContentListAdapter
+    lateinit var adapterDrawer: StartDirectDrawerGridAdapter
+    var list = mutableListOf<CabinetBean>()
+    var emptyNum = 0
+
+    override fun getLayoutId(): Int {
+        return R.layout.fragment_start_reback_direct
+    }
+
+    override fun initView(view: View, savedInstanceState: Bundle?) {
+        back.setOnClickListener {
+            activity?.onBackPressed()
+        }
+
+        add_bill.setOnClickListener {
+            if (addBillCode != "") {
+                p?.complete(bean)
+            }
+        }
+    }
+
+    override fun initData() {
+        EventBus.getDefault().register(this)
+        recyclerview1.layoutManager = GridLayoutManager(activity, 2)
+        adapterDrug = StartDirectDrugGridAdapter {
+            var list = p?.refreshList(it, adapterCabinet.list)
+            adapterDrawer.setData(emptyNum, list?.get(0)!!.drawerList)
+        }
+        recyclerview1.adapter = adapterDrug
+
+        var layoutManager = LinearLayoutManager(activity)
+        layoutManager.orientation = LinearLayoutManager.HORIZONTAL
+        cabinet_ll.layoutManager = layoutManager
+        adapterCabinet = StartDrugContentListAdapter {
+            adapterDrawer.setData(emptyNum, list[it].drawerList)
+        }
+        cabinet_ll.adapter = adapterCabinet
+
+        recyclerview2.layoutManager = GridLayoutManager(activity, 2)
+        adapterDrawer = StartDirectDrawerGridAdapter(null, activity as MainActivity) { drawerBean, position ->
+            var unAdd: UnAddBillBean? = null
+            bean?.detailList?.forEach {
+                if (it.clicked) {
+                    unAdd = it
+                }
+            }
+            (activity as MainActivity).showFragment(DrawerRebackFragment(position, drawerBean, unAdd, list))
+
+        }
+        recyclerview2.adapter = adapterDrawer
+        p?.getList(addBillCode)
+    }
+
+    fun showDrugList(list: List<UnAddBillBean>, map: MutableMap<String, DrugBean>, parMap: MutableMap<String, MutableMap<Int, ParameterBean>>) {
+        if (list.isEmpty()) {
+            return
+        }
+        adapterDrug.setData(list.toMutableList(), map, parMap)
+    }
+
+    fun showCabinet(emptyNum: Int, list: MutableList<CabinetBean>) {
+        this.emptyNum = emptyNum
+        if (list.isEmpty()) {
+            return
+        }
+        this.list = list
+        adapterCabinet.setData(list)
+        adapterDrawer.setData(emptyNum, list[0].drawerList)
+    }
+
+
+    @Subscribe(threadMode = ThreadMode.MAIN)
+    fun Event(addBillBean: AddBillBean) {
+        addBillCode = addBillBean.addBillCode
+        back.visibility = View.GONE
+        pool {
+            bean = Bs.instance.getAddBillDao().getUnAddedByCode(addBillBean.addBillCode)
+            p?.getList(addBillBean.addBillCode)
+        }
+    }
+
+
+    override fun onDestroy() {
+        super.onDestroy()
+        if (EventBus.getDefault().isRegistered(this)) {
+            EventBus.getDefault().unregister(this);
+        }
+        adapterDrawer.removeFutrue()
+    }
+}

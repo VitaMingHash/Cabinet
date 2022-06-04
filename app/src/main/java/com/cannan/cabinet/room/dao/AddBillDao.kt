@@ -19,27 +19,31 @@ interface AddBillDao {
     fun update(bean: AddBillBean)
 
     @Transaction
-    @Query("SELECT * FROM addBill where personCode = :personCode and status = 0 order by id desc")
+    @Query("SELECT * FROM addBill where personCode = :personCode and status = 0 and type = 1 order by id desc")
     fun getUnAddedBill(personCode: String): LiveData<List<UnAddBillAll>>
 
     @Transaction
-    @Query("SELECT * FROM addBill where personCode = :personCode and status = 1 order by id desc")
+    @Query("SELECT * FROM addBill where personCode = :personCode and status = 1 and type = 1 order by id desc")
     fun getAddBill(personCode: String): LiveData<List<UnAddBillAll>>
 
     @Transaction
-    @Query("SELECT * FROM addBill where addBillCode = :addBillCode and status = 0 order by id desc")
+    @Query("SELECT * FROM addBill where personCode = :personCode and status = 1 and type = 2 order by id desc")
+    fun getRebackBill(personCode: String): LiveData<List<UnAddBillAll>>
+
+    @Transaction
+    @Query("SELECT * FROM addBill where addBillCode = :addBillCode and status = 0 and type = 1 order by id desc")
     fun getUnAddedByCode(addBillCode: String): UnAddBillAll
 
     @Transaction
-    @Query("SELECT * FROM addBill where addBillCode = :addBillCode and status = 1 order by id desc")
+    @Query("SELECT * FROM addBill where addBillCode = :addBillCode and status = 1 and type = 1 order by id desc")
     fun getAddedByCode(addBillCode: String): UnAddBillAll
 
     @Transaction
-    @Query("SELECT * FROM addBill where addBillCode = :addBillCode and status = 0 order by id desc")
+    @Query("SELECT * FROM addBill where addBillCode = :addBillCode and status = 0 and type = 1 order by id desc")
     fun getUnAddedBillByCode(addBillCode: String): List<UnAddBillAll>
 
     @Transaction
-    @Query("SELECT * FROM addBill where personCode = :personCode and status = 1 order by id desc")
+    @Query("SELECT * FROM addBill where personCode = :personCode and status = 1 and type = 1 order by id desc")
     fun getAddedBill(personCode: String): List<AddBillAll>
 
     @Transaction

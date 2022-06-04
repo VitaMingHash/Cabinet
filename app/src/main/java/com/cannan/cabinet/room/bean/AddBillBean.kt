@@ -51,7 +51,7 @@ data class AddBillBean(
         var createTime: Long = System.currentTimeMillis(),
 
         /**
-         * 类型(1.加药 0.周转药)
+         * 类型(1.加药 2.退药)
          */
         var type: Int = 0,
 

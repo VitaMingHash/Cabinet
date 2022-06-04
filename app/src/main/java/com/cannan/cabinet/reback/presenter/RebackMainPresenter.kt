@@ -19,37 +19,10 @@ import com.cannan.lib.utils.TimeUtil
  */
 class RebackMainPresenter : BasePresenter() {
 
-    fun addBill() {
-        pool {
-            val drugList = Bs.instance.getDrugDao().getDrugAll()
-            drugList.forEach {
-                LogUtil.e("11111", it)
-            }
-
-            val addBillBean = AddBillBean(TimeUtil.getCurrentTime(), MainActivity.personCode, MainActivity.personName, MainActivity.personCode, 0, 0, 0, 1, 0)
-            Bs.instance.getAddBillDao().insert(addBillBean)
-
-            val unList = mutableListOf<UnAddBillBean>()
-            drugList.forEach {
-                val unBillBean = UnAddBillBean(addBillBean.addBillCode, MainActivity.personCode, it.drugCode, it.name, it.kind, it.unit, 2, 0)
-                unList.add(unBillBean)
-            }
-            Bs.instance.getUnAddBillDao().insert(unList)
-
-        }
-    }
 
     fun getAddBill() {
         pool {
-            val list = Bs.instance.getAddBillDao().getUnAddedBill(MainActivity.personCode)
-            val map = DrugData().getDrugMap()
-            MainLooper.runOnUiThread {
-                list.observe(v as RebackMainFragment){
-                    (v as RebackMainFragment).showAddBill(it, map)
-                }
-            }
-
-            val addList = Bs.instance.getAddBillDao().getAddBill(MainActivity.personCode)
+            val addList = Bs.instance.getAddBillDao().getRebackBill(MainActivity.personCode)
             val addmap = DrugData().getDrugMap()
             MainLooper.runOnUiThread {
                 addList.observe(v as RebackMainFragment){

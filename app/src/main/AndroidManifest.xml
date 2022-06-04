@@ -118,6 +118,8 @@
         <activity
             android:name=".main.WarnActivity"
             android:theme="@style/dialog_style" />
+        <activity android:name=".reback.activity.VerifyRebackActivity"
+            android:theme="@style/dialog_style"/>
 
         <service
             android:name=".monitor.MonitorService"
