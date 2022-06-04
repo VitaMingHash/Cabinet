@@ -25,4 +25,7 @@ interface WarningDao {
 
     @Insert
     fun insert(bean: List<WarnBillBean>)
+
+    @Insert
+    fun insert(bean: WarnBillBean)
 }

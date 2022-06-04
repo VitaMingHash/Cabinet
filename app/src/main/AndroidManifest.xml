@@ -118,6 +118,10 @@
         <activity
             android:name=".main.WarnActivity"
             android:theme="@style/dialog_style" />
+
+        <service
+            android:name=".monitor.MonitorService"
+            android:process=":monitor" />
     </application>
 
 </manifest>

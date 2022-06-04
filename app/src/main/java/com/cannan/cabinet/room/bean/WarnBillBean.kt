@@ -30,15 +30,9 @@ data class WarnBillBean(
         var type: Int,
 
         /**
-         * 等级
-         */
-        var version: Int,
-
-        /**
          * 备注
          */
         var remark: String,
-
 
         /**
          * 0未处理 1已处理
@@ -55,7 +49,7 @@ data class WarnBillBean(
     @ColumnInfo(name = "id")
     var id: Int = 0
     override fun toString(): String {
-        return "WarnBillBean(personCode='$personCode', detail='$detail', type=$type, version=$version, remark='$remark', createTime=$createTime, id=$id)"
+        return "WarnBillBean(personCode='$personCode', detail='$detail', type=$type, remark='$remark', status=$status, createTime=$createTime, id=$id)"
     }
 
 

@@ -149,6 +149,15 @@ class SplashActivity : BaseActivity() {
 //            }
 //            addDetailDao.insertList(addDetailList)
 
+
+            val ar1 = ArgumentBean(WARNING_TEM_UP,1,"10")
+            val ar2 = ArgumentBean(WARNING_TEM_DOWN,1,"30")
+            val ar3 = ArgumentBean(WARNING_HUM_UP,1,"20")
+            val ar4 = ArgumentBean(WARNING_HUM_DOWN,1,"50")
+            Bs.instance.getArgumentDao().insert(ar1)
+            Bs.instance.getArgumentDao().insert(ar2)
+            Bs.instance.getArgumentDao().insert(ar3)
+            Bs.instance.getArgumentDao().insert(ar4)
         }
     }
 }

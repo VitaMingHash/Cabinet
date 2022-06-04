@@ -12,11 +12,13 @@ import com.cannan.cabinet.Bs
 import com.cannan.cabinet.R
 import com.cannan.cabinet.add.bean.RemoveBean
 import com.cannan.cabinet.login.fragment.MainFragment
+import com.cannan.cabinet.main.presneter.MainPresenter
 import com.cannan.cabinet.pool
 import com.cannan.cabinet.room.bean.WarnBillBean
 import com.cannan.cabinet.utils.aop.AlertCheckUtil
 import com.cannan.lib.framework.BaseActivity
 import com.cannan.lib.framework.BaseFragment
+import com.cannan.lib.framework.BaseMVPActivity
 import com.cannan.lib.utils.LogUtil
 import com.cannan.lib.utils.TimeUtil
 import com.wbliot.smart.SmartControlEntrance
@@ -33,7 +35,7 @@ import org.greenrobot.eventbus.ThreadMode
  * @author Ming
  * 4/28/22
  */
-class MainActivity : BaseActivity() {
+class MainActivity : BaseMVPActivity<MainPresenter>() {
     var timeChangeReceiver = TimeChangeReceiver()
     lateinit var time: TextView
     var cabinetList = mutableListOf<String>()
@@ -58,6 +60,7 @@ class MainActivity : BaseActivity() {
     }
 
     override fun initData() {
+        p?.getTemHum()
         EventBus.getDefault().register(this)
         var intentFilter = IntentFilter()
         intentFilter.addAction(Intent.ACTION_TIME_TICK)
@@ -259,7 +262,7 @@ class MainActivity : BaseActivity() {
         }
 
         override fun onGetTemperatureHumidity(deviceId: String?, temperature: Float, humidity: Float) {
-            LogUtil.e("onGetTemperatureHumidity", deviceId.toString())
+            p?.createTemHumWarning(temperature, humidity)
         }
 
         /**
@@ -273,7 +276,7 @@ class MainActivity : BaseActivity() {
          * 红外感应1，微动2，正常0
          */
         override fun onWarningControl(deviceId: String?, message: Int) {
-//            LogUtil.e("onWarningControl", message.toString())
+            p?.warning(message)
         }
     }
 
