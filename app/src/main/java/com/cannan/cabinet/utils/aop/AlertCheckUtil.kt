@@ -49,8 +49,9 @@ class AlertCheckUtil(var context: Context) {
         /**
          * item点击监听
          */
-        fun setOnItemClickListener(onClick: (String, Int) -> Unit) {
+        fun setOnItemClickListener(onClick: (String, Int) -> Unit) : Builder{
             alertUtil.onClick = onClick
+            return this
         }
 
         /**

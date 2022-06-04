@@ -14,6 +14,7 @@ import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.main.adapter.WarningListAdapter
 import com.cannan.cabinet.main.presneter.WarnPresenter
 import com.cannan.cabinet.room.bean.*
+import com.cannan.cabinet.utils.aop.AlertCheckUtil
 import com.cannan.lib.fc
 import com.cannan.lib.framework.BaseActivity
 import com.cannan.lib.framework.BaseMVPActivity
@@ -22,6 +23,7 @@ import kotlinx.android.synthetic.main.activity_add.*
 import kotlinx.android.synthetic.main.activity_warn.*
 
 class WarnActivity : BaseMVPActivity<WarnPresenter>() {
+    lateinit var alert: AlertCheckUtil
     lateinit var adapter: WarningListAdapter
 
     override fun getLayoutId(): Int {
@@ -29,17 +31,22 @@ class WarnActivity : BaseMVPActivity<WarnPresenter>() {
     }
 
     override fun initView() {
+        alert = AlertCheckUtil.Builder(this)
+                .addItem("全部")
+                .addItem("未处置")
+                .addItem("已处置")
+                .setSize(172)
+                .setOnItemClickListener { s, i ->
+                    add.text = s
+                }
+                .setCheckedPosition(0)
+                .build(add)
+
         close.setOnClickListener {
             finish()
         }
         add.setOnClickListener {
-            pool {
-                var list = mutableListOf<WarnBillBean>()
-                var bean1 = WarnBillBean(MainActivity.personCode, "测试内容测试内容11111", 1, 1, "测试", 0, System.currentTimeMillis())
-                list.add(bean1)
-                Bs.instance.getWarningDao().insert(list)
-            }
-
+            alert.show()
         }
     }
 
