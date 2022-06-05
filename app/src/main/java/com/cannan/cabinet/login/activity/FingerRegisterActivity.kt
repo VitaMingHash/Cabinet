@@ -3,16 +3,14 @@ package com.cannan.cabinet.login.activity
 import android.content.Intent
 import android.util.Base64
 import android.view.Gravity
+import android.view.View
 import android.view.WindowManager
-import com.cannan.cabinet.DATA
-import com.cannan.cabinet.FINGER_CODE
-import com.cannan.cabinet.R
+import com.cannan.cabinet.*
 import com.cannan.lib.framework.BaseActivity
 import com.cannan.lib.utils.LogUtil
 import com.cannan.lib.utils.MainLooper
 import com.wbliot.finger.ZKFingerEntrance
 import com.zkteco.android.biometric.module.fingerprintreader.ZKFingerService
-import kotlinx.android.synthetic.main.activity_drugmsg.*
 import kotlinx.android.synthetic.main.activity_finger_register.*
 
 /**
@@ -54,18 +52,21 @@ class FingerRegisterActivity : BaseActivity() {
         ZKFingerEntrance.getInstance().init(this)
         ZKFingerEntrance.getInstance().setOnFingerPrintInputListener {
             if (time == 1) {
+                finger1Move()
                 byte1 = it
                 time++
                 MainLooper.runOnUiThread {
-                    tv.text = "再录入两次"
+                    tv.text = "请继续放置手指以获取边缘指纹"
                 }
             } else if (time == 2) {
+                finger2Move()
                 byte2 = it
                 time++
                 MainLooper.runOnUiThread {
-                    tv.text = "再录入一次"
+                    tv.text = "请继续放置手指以获取边缘指纹"
                 }
             } else if (time == 3) {
+                finger3Move()
                 byte3 = it
                 var byte = ByteArray(1024 * 3)
                 var mergeNum = ZKFingerService.merge(byte1, byte2, byte3, byte)
@@ -73,9 +74,6 @@ class FingerRegisterActivity : BaseActivity() {
                 if (result == 0) {
                     val strFeature = Base64.encodeToString(byte, 0, mergeNum, Base64.NO_WRAP)
                     saveFingerToken(strFeature)
-                }
-                MainLooper.runOnUiThread {
-                    tv.text = "录入成功"
                 }
             }
         }
@@ -88,4 +86,27 @@ class FingerRegisterActivity : BaseActivity() {
         finish()
     }
 
+    private fun finger1Move() {
+        finger_fl1.animate().translationY(120f).setDuration(2000).start()
+        poolMain(2000){
+            fingerrl1.visibility = View.GONE
+            fingerrl2.visibility = View.VISIBLE
+        }
+    }
+
+    private fun finger2Move() {
+        finger_fl2.animate().translationY(120f).setDuration(2000).start()
+        poolMain(2000){
+            fingerrl2.visibility = View.GONE
+            fingerrl3.visibility = View.VISIBLE
+        }
+    }
+
+    private fun finger3Move() {
+        finger_fl3.animate().translationY(120f).setDuration(2000).start()
+        poolMain(2000){
+            fingerrl2.visibility = View.GONE
+            fingerrl3.visibility = View.VISIBLE
+        }
+    }
 }

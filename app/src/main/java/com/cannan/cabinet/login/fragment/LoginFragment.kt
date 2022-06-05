@@ -145,7 +145,6 @@ class LoginFragment(var list: MutableList<Int>) : BaseFragment() {
      * 登录成功
      */
     fun loginSuccess() {
-        LogUtil.e("00000")
         (activity as MainActivity).showFragment(HomeFragment())
     }
 

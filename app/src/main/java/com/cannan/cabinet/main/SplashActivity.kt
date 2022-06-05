@@ -74,10 +74,10 @@ class SplashActivity : BaseActivity() {
 //            userDao.insert(user)
 
             //添加药品
-            val drugBean1 = DrugBean("0001",0,"", "芬太尼", 1, 1, 25.236f, System.currentTimeMillis(), System.currentTimeMillis(), "张三", "张三", 1)
-            val drugBean2 = DrugBean("0002", 0,"","芬太尼", 2, 1, 3.825f, System.currentTimeMillis(), System.currentTimeMillis(), "张三", "张三", 1)
-            val drugBean3 = DrugBean("0003", 0,"","芬太尼", 1, 2, 13.9f, System.currentTimeMillis(), System.currentTimeMillis(), "张三", "张三", 1)
-            val drugBean4 = DrugBean("0004", 0,"","芬太尼", 2, 2, 13.9f, System.currentTimeMillis(), System.currentTimeMillis(), "张三", "张三", 1)
+            val drugBean1 = DrugBean("0001", 0, "", "芬太尼", 1, 1, 25.236f, System.currentTimeMillis(), System.currentTimeMillis(), "张三", "张三", 1)
+            val drugBean2 = DrugBean("0002", 0, "", "芬太尼", 2, 1, 3.825f, System.currentTimeMillis(), System.currentTimeMillis(), "张三", "张三", 1)
+            val drugBean3 = DrugBean("0003", 0, "", "芬太尼", 1, 2, 13.9f, System.currentTimeMillis(), System.currentTimeMillis(), "张三", "张三", 1)
+            val drugBean4 = DrugBean("0004", 0, "", "芬太尼", 2, 2, 13.9f, System.currentTimeMillis(), System.currentTimeMillis(), "张三", "张三", 1)
             val drugDao = Bs.instance.getDrugDao()
             val drugList = mutableListOf<DrugBean>().apply {
                 this.add(drugBean1)
@@ -150,10 +150,10 @@ class SplashActivity : BaseActivity() {
 //            addDetailDao.insertList(addDetailList)
 
 
-            val ar1 = ArgumentBean(WARNING_TEM_UP,1,"10")
-            val ar2 = ArgumentBean(WARNING_TEM_DOWN,1,"30")
-            val ar3 = ArgumentBean(WARNING_HUM_UP,1,"20")
-            val ar4 = ArgumentBean(WARNING_HUM_DOWN,1,"50")
+            val ar1 = ArgumentBean(WARNING_TEM_UP, 1, "10")
+            val ar2 = ArgumentBean(WARNING_TEM_DOWN, 1, "30")
+            val ar3 = ArgumentBean(WARNING_HUM_UP, 1, "20")
+            val ar4 = ArgumentBean(WARNING_HUM_DOWN, 1, "50")
             Bs.instance.getArgumentDao().insert(ar1)
             Bs.instance.getArgumentDao().insert(ar2)
             Bs.instance.getArgumentDao().insert(ar3)

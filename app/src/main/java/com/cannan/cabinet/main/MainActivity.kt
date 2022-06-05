@@ -11,6 +11,7 @@ import androidx.fragment.app.Fragment
 import com.cannan.cabinet.Bs
 import com.cannan.cabinet.R
 import com.cannan.cabinet.add.bean.RemoveBean
+import com.cannan.cabinet.login.activity.FingerRegisterActivity
 import com.cannan.cabinet.login.fragment.MainFragment
 import com.cannan.cabinet.main.presneter.MainPresenter
 import com.cannan.cabinet.pool
@@ -56,6 +57,7 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
     override fun initView() {
         time = findViewById(R.id.time)
         system.setOnClickListener {
+            startActivity(Intent(this, FingerRegisterActivity::class.java))
         }
     }
 
