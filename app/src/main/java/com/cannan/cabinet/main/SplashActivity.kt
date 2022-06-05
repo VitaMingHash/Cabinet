@@ -149,15 +149,25 @@ class SplashActivity : BaseActivity() {
 //            }
 //            addDetailDao.insertList(addDetailList)
 
+//            val data1 = DataBean("11", "01", "0101", 1, "0001", "1", 1, "", "22", "22", "11", System.currentTimeMillis(), "1")
+//            val data2 = DataBean("11", "01", "0101", 2, "0001", "1", 1, "", "22", "22", "11", System.currentTimeMillis(), "1")
+//            val data3 = DataBean("11", "01", "0101", 3, "0001", "1", 1, "", "22", "22", "11", System.currentTimeMillis(), "1")
+//            Bs.instance.getDataDao().insert(data1)
+//            Bs.instance.getDataDao().insert(data2)
+//            Bs.instance.getDataDao().insert(data3)
 
+            var argumentList = mutableListOf<ArgumentBean>()
             val ar1 = ArgumentBean(WARNING_TEM_UP, 1, "10")
             val ar2 = ArgumentBean(WARNING_TEM_DOWN, 1, "30")
             val ar3 = ArgumentBean(WARNING_HUM_UP, 1, "20")
             val ar4 = ArgumentBean(WARNING_HUM_DOWN, 1, "50")
-            Bs.instance.getArgumentDao().insert(ar1)
-            Bs.instance.getArgumentDao().insert(ar2)
-            Bs.instance.getArgumentDao().insert(ar3)
-            Bs.instance.getArgumentDao().insert(ar4)
+            val ar5 = ArgumentBean(WARNING_FUNCTION_TIMEOVER, 1, "300")
+            argumentList.add(ar1)
+            argumentList.add(ar2)
+            argumentList.add(ar3)
+            argumentList.add(ar4)
+            argumentList.add(ar5)
+            Bs.instance.getArgumentDao().insert(argumentList)
         }
     }
 }

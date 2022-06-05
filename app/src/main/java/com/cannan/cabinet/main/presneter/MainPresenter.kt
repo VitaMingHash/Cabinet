@@ -19,6 +19,14 @@ class MainPresenter : BasePresenter() {
     var humup = 0.0f
     var humdown = 0.0f
 
+    fun getFunctionTimeOut(){
+        Bs.instance.getArgumentDao().getTimeOver().observe(v as MainActivity){
+            (v as MainActivity).timeout = it.value.toInt()
+        }
+    }
+
+
+
     /**
      * 红外感应1，微动2，正常0
      * 判断时间，是否在感应时间

@@ -11,7 +11,6 @@ import com.cannan.cabinet.main.WarnActivity
 import com.cannan.cabinet.pick.fragment.PickMainFragment
 import com.cannan.cabinet.reback.fragment.RebackMainFragment
 import com.cannan.lib.framework.BaseFragment
-import com.cannan.lib.utils.MainLooper
 import kotlinx.android.synthetic.main.home_fragment.*
 
 /**
@@ -27,12 +26,18 @@ class HomeFragment : BaseFragment() {
     override fun initView(view: View, savedInstanceState: Bundle?) {
         add.setOnClickListener {
             (activity as MainActivity).showFragment(AddMainFragment())
+            (activity as MainActivity).startTime()
+
         }
         pick.setOnClickListener {
             (activity as MainActivity).showFragment(PickMainFragment())
+            (activity as MainActivity).startTime()
+
         }
         reback.setOnClickListener {
             (activity as MainActivity).showFragment(RebackMainFragment())
+            (activity as MainActivity).startTime()
+
         }
         warning.setOnClickListener {
             var intent = Intent(activity, WarnActivity::class.java)

@@ -74,8 +74,8 @@ fun BaseActivity.poolMain(delay: Long, runnable: Runnable) {
 /**
  * 重复任务 子线程 任务之间没有关联
  */
-fun BaseActivity.poolAt(initialDelay: Long, delay: Long, runnable: Runnable) {
-    Pool.instance.scheduleAtFixedRate(this, initialDelay, delay, runnable)
+fun BaseActivity.poolAt(initialDelay: Long, delay: Long, runnable: Runnable): ScheduledFuture<*> {
+    return Pool.instance.scheduleAtFixedRate(this, initialDelay, delay, runnable)
 }
 
 /**
@@ -95,8 +95,8 @@ fun BaseActivity.poolWith(initialDelay: Long, delay: Long, runnable: Runnable) {
 /**
  * 重复任务 主线程 任务之间没有关联
  */
-fun BaseActivity.poolMainAt(initialDelay: Long, delay: Long, runnable: Runnable) {
-    Pool.instance.scheduleMainAtFixedRate(this, initialDelay, delay, runnable)
+fun BaseActivity.poolMainAt(initialDelay: Long, delay: Long, runnable: Runnable): ScheduledFuture<*> {
+    return Pool.instance.scheduleMainAtFixedRate(this, initialDelay, delay, runnable)
 }
 
 /**

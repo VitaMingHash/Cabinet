@@ -32,6 +32,11 @@ const val WARNING_TEM_DOWN = "temdown"
 const val WARNING_HUM_UP = "humup"
 const val WARNING_HUM_DOWN = "humdown"
 
+/**
+ * 操作超时
+ */
+const val WARNING_FUNCTION_TIMEOVER = "function_timeover"
+
 
 class Constant {
     companion object {

@@ -8,13 +8,11 @@ import android.view.View
 import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
-import com.cannan.cabinet.Bs
-import com.cannan.cabinet.R
+import com.cannan.cabinet.*
 import com.cannan.cabinet.add.bean.RemoveBean
 import com.cannan.cabinet.login.activity.FingerRegisterActivity
 import com.cannan.cabinet.login.fragment.MainFragment
 import com.cannan.cabinet.main.presneter.MainPresenter
-import com.cannan.cabinet.pool
 import com.cannan.cabinet.room.bean.WarnBillBean
 import com.cannan.cabinet.utils.aop.AlertCheckUtil
 import com.cannan.lib.framework.BaseActivity
@@ -30,6 +28,7 @@ import kotlinx.android.synthetic.main.activity_main.*
 import org.greenrobot.eventbus.EventBus
 import org.greenrobot.eventbus.Subscribe
 import org.greenrobot.eventbus.ThreadMode
+import java.util.concurrent.ScheduledFuture
 
 
 /**
@@ -38,11 +37,13 @@ import org.greenrobot.eventbus.ThreadMode
  */
 class MainActivity : BaseMVPActivity<MainPresenter>() {
     var timeChangeReceiver = TimeChangeReceiver()
-    lateinit var time: TextView
     var cabinetList = mutableListOf<String>()
     lateinit var gridListener: (ArrayList<Boolean>) -> Unit?
     lateinit var drawerListener: (ArrayList<Boolean>) -> Unit?
     lateinit var al: AlertCheckUtil
+    var timeout = 200
+    var taskTimeout = 200
+    lateinit var timeFuture: ScheduledFuture<*>
 
     companion object {
         var personCode = "001"
@@ -55,13 +56,13 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
     }
 
     override fun initView() {
-        time = findViewById(R.id.time)
         system.setOnClickListener {
             startActivity(Intent(this, FingerRegisterActivity::class.java))
         }
     }
 
     override fun initData() {
+        p?.getFunctionTimeOut()
         p?.getTemHum()
         EventBus.getDefault().register(this)
         var intentFilter = IntentFilter()
@@ -393,6 +394,27 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
                             lightState
                     ).build()
             )
+        }
+    }
+
+    fun startTime() {
+        time_tv.visibility = View.VISIBLE
+        taskTimeout = timeout
+        timeFuture = poolMainAt(0, 1000) {
+            if (taskTimeout <= 0) {
+                // TODO: 重新登录
+                stopTime()
+            } else {
+                time_tv.text = "锁屏倒计时: ${taskTimeout}"
+                taskTimeout--
+            }
+        }
+    }
+
+    fun stopTime() {
+        time_tv.visibility = View.INVISIBLE
+        if (::timeFuture.isInitialized) {
+            timeFuture.cancel(false)
         }
     }
 }

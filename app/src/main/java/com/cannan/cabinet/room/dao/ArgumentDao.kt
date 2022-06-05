@@ -25,8 +25,11 @@ interface ArgumentDao {
     @Insert
     fun insert(bean: ArgumentBean)
 
-
     @Transaction
     @Query("select * from argument where `key`= 'temup' or  `key`= 'temdown'  or  `key`= 'humup'  or  `key`= 'humdown'  ")
     fun getTemHum(): LiveData<List<ArgumentBean>>
+
+    @Transaction
+    @Query("select * from argument where `key`= 'function_timeover' ")
+    fun getTimeOver(): LiveData<ArgumentBean>
 }

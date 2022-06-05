@@ -70,4 +70,8 @@ class RebackMainFragment : BaseMVPFragment<RebackMainPresenter>() {
         adapter2.setData(list.toMutableList(), map)
     }
 
+    override fun onDestroy() {
+        super.onDestroy()
+        (activity as MainActivity).stopTime()
+    }
 }

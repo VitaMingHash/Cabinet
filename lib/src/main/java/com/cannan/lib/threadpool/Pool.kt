@@ -113,9 +113,10 @@ class Pool {
     /**
      * 重复任务 子线程 任务之间没有关联
      */
-    fun scheduleAtFixedRate(activity: FragmentActivity, initialDelay: Long, delay: Long, runnable: Runnable) {
+    fun scheduleAtFixedRate(activity: FragmentActivity, initialDelay: Long, delay: Long, runnable: Runnable): ScheduledFuture<*> {
         val future = initScheduledPool().scheduleAtFixedRate(runnable, initialDelay, delay, TimeUnit.MILLISECONDS)
         removeFuture(activity, future)
+        return future
     }
 
     /**
@@ -160,9 +161,10 @@ class Pool {
     /**
      * 重复任务 主线程 任务之间没有关联
      */
-    fun scheduleMainAtFixedRate(activity: FragmentActivity, initialDelay: Long, delay: Long, runnable: Runnable) {
+    fun scheduleMainAtFixedRate(activity: FragmentActivity, initialDelay: Long, delay: Long, runnable: Runnable): ScheduledFuture<*> {
         val future = initScheduledPool().scheduleAtFixedRate(Runnable { MainLooper.runOnUiThread(runnable) }, initialDelay, delay, TimeUnit.MILLISECONDS)
         removeFuture(activity, future)
+        return future
     }
 
     /**

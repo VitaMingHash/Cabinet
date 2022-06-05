@@ -109,4 +109,9 @@ class AddMainFragment : BaseMVPFragment<AddMainPresenter>() {
         adapter2.setData(list.toMutableList(), map)
     }
 
+    override fun onDestroy() {
+        super.onDestroy()
+        (activity as MainActivity).stopTime()
+    }
+
 }
