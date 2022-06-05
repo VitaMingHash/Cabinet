@@ -12,6 +12,7 @@ import com.cannan.cabinet.*
 import com.cannan.cabinet.add.bean.RemoveBean
 import com.cannan.cabinet.login.activity.FingerRegisterActivity
 import com.cannan.cabinet.login.fragment.MainFragment
+import com.cannan.cabinet.main.fragment.HomeFragment
 import com.cannan.cabinet.main.presneter.MainPresenter
 import com.cannan.cabinet.room.bean.WarnBillBean
 import com.cannan.cabinet.utils.aop.AlertCheckUtil
@@ -57,7 +58,9 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
 
     override fun initView() {
         system.setOnClickListener {
-            startActivity(Intent(this, FingerRegisterActivity::class.java))
+            showFragment(MainFragment {
+                LogUtil.e("登录成功")
+            })
         }
     }
 
@@ -74,7 +77,9 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
          */
         splash_ll.visibility = View.GONE
         main_ll.visibility = View.VISIBLE
-        showFragment(MainFragment())
+        showFragment(MainFragment {
+            showFragment(HomeFragment())
+        })
         time.text = TimeUtil.getMainTime()
 
         SmartControlEntrance.getInstance().init(SmartControlEntrance.CONNECTION_TCP_IP, 9000, null)
@@ -91,15 +96,15 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
 
     fun showFragment(fragment: Fragment) {
         supportFragmentManager.beginTransaction().addToBackStack(null).add(R.id.main_fl, fragment).commit()
-        if (fragment is MainFragment) {
-            showMainBg()
-        } else {
+//        if (fragment is MainFragment) {
+//            showMainBg()
+//        } else {
             showContentBg()
-        }
+//        }
     }
 
     fun removeFragment(fragment: Fragment) {
-        supportFragmentManager.beginTransaction().addToBackStack(null).remove(fragment).commit()
+        supportFragmentManager.beginTransaction().remove(fragment).commit()
     }
 
     fun back() {

@@ -1,5 +1,12 @@
 https://www.yuque.com/docs/share/78cebdcd-782c-4560-81d8-bf1787ff8afd?#
 
+登录
+showFragment(MainFragment{
+    showFragment(HomeFragment())
+})
+
+
+
 多选弹窗
 var alert = AlertCheckUtil.Builder(this).setCheckedPosition(1).addItem("全部").addItem("未处置").addItem("已处置").build(system)
 alert.show()

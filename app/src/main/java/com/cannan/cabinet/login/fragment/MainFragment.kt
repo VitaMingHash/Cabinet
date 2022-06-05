@@ -6,6 +6,7 @@ import android.view.View
 import androidx.core.content.ContextCompat
 import com.cannan.cabinet.R
 import com.cannan.cabinet.main.MainActivity
+import com.cannan.cabinet.room.bean.UserBean
 import com.cannan.lib.framework.BaseFragment
 import kotlinx.android.synthetic.main.login_fragment_main.*
 
@@ -14,7 +15,7 @@ import kotlinx.android.synthetic.main.login_fragment_main.*
  * 2022/5/19
  *
  */
-class MainFragment : BaseFragment() {
+class MainFragment(var loginSuccess: (UserBean?) -> Unit) : BaseFragment() {
     private var clickMap = mutableMapOf<Int, Boolean>()
 
     init {
@@ -41,11 +42,11 @@ class MainFragment : BaseFragment() {
         login_rl.setOnClickListener {
             var logSet = mutableSetOf<Int>()
             clickMap.forEach {
-                if(it.value){
+                if (it.value) {
                     logSet.add(it.key)
                 }
             }
-            (activity as MainActivity).showFragment(LoginFragment(logSet.toList().toMutableList()))
+            (activity as MainActivity).showFragment(LoginFragment(this@MainFragment, logSet.toList().toMutableList(), loginSuccess))
         }
 
     }
@@ -109,8 +110,6 @@ class MainFragment : BaseFragment() {
         }
 
     }
-
-
 
 
 }

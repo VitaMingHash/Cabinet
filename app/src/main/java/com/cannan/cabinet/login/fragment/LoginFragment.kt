@@ -22,7 +22,7 @@ import java.util.concurrent.ScheduledFuture
  * 2022/5/19
  *
  */
-class LoginFragment(var list: MutableList<Int>) : BaseFragment() {
+class LoginFragment(var fragment: MainFragment, var list: MutableList<Int>, var loginSuccess: (UserBean?) -> Unit) : BaseFragment() {
     lateinit var future: ScheduledFuture<*>
     lateinit var future2: ScheduledFuture<*>
     var fingerUserBean: UserBean? = null
@@ -109,7 +109,7 @@ class LoginFragment(var list: MutableList<Int>) : BaseFragment() {
 //                    login()
 //                }
 //            }
-            loginSuccess()
+            loginSuccess(null)
         }
     }
 
@@ -119,21 +119,21 @@ class LoginFragment(var list: MutableList<Int>) : BaseFragment() {
     fun login() {
         if (fingerUserBean != null && passwordUserBean != null) {
             if (fingerUserBean.toString() == passwordUserBean.toString()) {
-                loginSuccess()
+                loginSuccess(fingerUserBean)
             } else {
                 loginFailed()
             }
         }
         if (fingerUserBean != null && faceUserBean != null) {
             if (fingerUserBean.toString() == faceUserBean.toString()) {
-                loginSuccess()
+                loginSuccess(fingerUserBean)
             } else {
                 loginFailed()
             }
         }
         if (passwordUserBean != null && faceUserBean != null) {
             if (passwordUserBean.toString() == faceUserBean.toString()) {
-                loginSuccess()
+                loginSuccess(passwordUserBean)
             } else {
                 loginFailed()
             }
@@ -144,8 +144,11 @@ class LoginFragment(var list: MutableList<Int>) : BaseFragment() {
     /**
      * 登录成功
      */
-    fun loginSuccess() {
-        (activity as MainActivity).showFragment(HomeFragment())
+    fun loginSuccess(userBean: UserBean?) {
+        loginSuccess.invoke(userBean)
+        (activity as MainActivity).removeFragment(fragment)
+        (activity as MainActivity).removeFragment(this)
+
     }
 
     /**
