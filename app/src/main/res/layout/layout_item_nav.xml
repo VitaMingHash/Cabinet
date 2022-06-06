@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="108px"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_cabinet_item_nav"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingHorizontal="10px">
+
+    <TextView
+        android:id="@+id/item_nav_tv"
+        android:layout_width="68px"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:text="1号柜子"
+        android:textColor="@color/color_262A30"
+        android:textStyle="bold" />
+
+    <ImageView
+        android:id="@+id/item_nav_img"
+        android:layout_width="20px"
+        android:layout_height="20px"
+        android:scaleType="fitXY"
+        android:src="@mipmap/ic_more_black" />
+
+
+</LinearLayout>

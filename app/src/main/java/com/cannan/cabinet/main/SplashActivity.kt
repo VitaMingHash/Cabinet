@@ -68,10 +68,13 @@ class SplashActivity : BaseActivity() {
     fun initDa() {
         pool {
             //添加用户
-//            var user = UserBean("zhangsan", "张三", 1, 1, "11", true, "123", "123", System.currentTimeMillis(), System.currentTimeMillis(), "123", "123")
-//            user.codeName = "001"
-//            var userDao = Bs.instance.getUserDao()
-//            userDao.insert(user)
+            var user = UserBean("zhangsan", "张三", 1, 1, "11", true, "123", "123", System.currentTimeMillis(), System.currentTimeMillis(), "123", "123")
+            user.codeName = "001"
+            var userDao = Bs.instance.getUserDao()
+            var userList= mutableListOf<UserBean>().apply {
+                add(user)
+            }
+            userDao.insert(userList)
 
             //添加药品
             val drugBean1 = DrugBean("0001", "芬太尼", 1, 1, 25.236f, System.currentTimeMillis(), System.currentTimeMillis(), "张三", "张三", 1)

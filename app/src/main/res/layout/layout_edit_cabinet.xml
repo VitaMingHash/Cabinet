@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="624px"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_window_edit"
+    android:padding="30px">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <include layout="@layout/layout_edit_title" />
+
+        <TextView
+            style="@style/EditTitleStyle"
+            android:drawableLeft="@mipmap/ic_number"
+            android:text="编号" />
+
+        <EditText
+            android:id="@+id/edit_cabinet_number"
+            style="@style/EditInputStyle"
+            android:hint="请输入编号" />
+
+
+        <TextView
+            style="@style/EditTitleStyle"
+            android:drawableLeft="@mipmap/ic_number"
+            android:text="药柜" />
+
+        <EditText
+            android:id="@+id/edit_cabinet_name"
+            style="@style/EditInputStyle"
+            android:hint="请输入柜名" />
+
+    </LinearLayout>
+
+    <include layout="@layout/layout_save_btn" />
+
+</FrameLayout>

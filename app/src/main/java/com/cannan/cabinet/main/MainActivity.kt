@@ -16,6 +16,7 @@ import com.cannan.cabinet.data.CabinetData
 import com.cannan.cabinet.login.fragment.MainFragment
 import com.cannan.cabinet.pool
 import com.cannan.cabinet.poolMain
+import com.cannan.cabinet.system.fragment.SystemManagerFragment
 import com.cannan.cabinet.utils.aop.AlertUtil
 import com.cannan.lib.framework.BaseActivity
 import com.cannan.lib.framework.BaseFragment
@@ -55,19 +56,20 @@ class MainActivity : BaseActivity() {
     override fun initView() {
         time = findViewById(R.id.time)
         system.setOnClickListener {
-            AlertUtil.Builder(this)
-                    .setTitle("标题")
-                    .setContent("内容内容内容")
-                    .setLeft("左侧")
-                    .setRight("右侧")
-                    .setLeftClickListener {
-                        LogUtil.e("左侧")
-                    }
-                    .setRightClickListener {
-                        LogUtil.e("右侧")
-                    }
-                    .build()
-                    .show()
+            showFragment(SystemManagerFragment())
+//            AlertUtil.Builder(this)
+//                    .setTitle("标题")
+//                    .setContent("内容内容内容")
+//                    .setLeft("左侧")
+//                    .setRight("右侧")
+//                    .setLeftClickListener {
+//                        LogUtil.e("左侧")
+//                    }
+//                    .setRightClickListener {
+//                        LogUtil.e("右侧")
+//                    }
+//                    .build()
+//                    .show()
         }
     }
 

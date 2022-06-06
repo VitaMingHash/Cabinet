@@ -209,11 +209,11 @@
 
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/recycler_add"
-                    android:paddingLeft="5px"
-                    android:paddingRight="5px"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:layout_above="@+id/bottom_rl" />
+                    android:layout_above="@+id/bottom_rl"
+                    android:paddingLeft="5px"
+                    android:paddingRight="5px" />
 
                 <LinearLayout
                     android:id="@+id/bottom_rl"

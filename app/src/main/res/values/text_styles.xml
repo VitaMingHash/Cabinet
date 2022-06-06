@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="EditTitleStyle">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginLeft">8px</item>
+        <item name="android:textColor">@color/color_5C626B</item>
+        <item name="android:textSize">18px</item>
+    </style>
+
+    <style name="EditTitleIconStyle">
+        <item name="android:layout_width">24px</item>
+        <item name="android:layout_height">24px</item>
+        <item name="android:scaleType">fitXY</item>
+    </style>
+
+    <style name="EditTitleContainerStyle">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:layout_marginTop">20px</item>
+        <item name="android:scaleType">fitXY</item>
+        <item name="android:orientation">horizontal</item>
+    </style>
+
+    <style name="BaseEditInputStyle">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">48px</item>
+        <item name="android:background">@drawable/bg_edit_input</item>
+        <item name="android:textColorHint">#CBCFD6</item>
+        <item name="android:textSize">20px</item>
+        <item name="android:textColor">#262A30</item>
+    </style>
+
+    <style name="EditInputStyle" parent="BaseEditInputStyle">
+        <item name="android:paddingLeft">14px</item>
+        <item name="android:paddingRight">14px</item>
+        <item name="android:layout_marginTop">10px</item>
+    </style>
+
+    <style name="ParamItemTextSyle">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_gravity">center_vertical</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textSize">16px</item>
+        <item name="android:textColor">#262A30</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+
+</resources>

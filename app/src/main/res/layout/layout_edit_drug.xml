@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="624px"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_window_edit"
+    android:padding="30px">
+
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <include layout="@layout/layout_edit_title" />
+
+
+        <LinearLayout style="@style/EditTitleContainerStyle">
+
+            <ImageView
+                style="@style/EditTitleIconStyle"
+                android:src="@mipmap/ic_number" />
+
+            <TextView
+                style="@style/EditTitleStyle"
+                android:text="编号" />
+
+        </LinearLayout>
+
+
+        <EditText
+            android:id="@+id/edit_drug_number"
+            style="@style/EditInputStyle"
+            android:hint="请输入编号" />
+
+        <LinearLayout style="@style/EditTitleContainerStyle">
+
+            <ImageView
+                style="@style/EditTitleIconStyle"
+                android:src="@mipmap/ic_code" />
+
+            <TextView
+                style="@style/EditTitleStyle"
+                android:text="代码" />
+
+        </LinearLayout>
+
+
+        <EditText
+            android:id="@+id/edit_drug_code"
+            style="@style/EditInputStyle"
+            android:hint="请输入代码" />
+
+
+        <LinearLayout style="@style/EditTitleContainerStyle">
+
+            <ImageView
+                style="@style/EditTitleIconStyle"
+                android:src="@mipmap/ic_class_name" />
+
+            <TextView
+                style="@style/EditTitleStyle"
+                android:text="品名" />
+
+        </LinearLayout>
+
+
+        <EditText
+            android:id="@+id/edit_drug_classnmae"
+            style="@style/EditInputStyle"
+            android:hint="请输入品名" />
+
+
+        <LinearLayout style="@style/EditTitleContainerStyle">
+
+            <ImageView
+                style="@style/EditTitleIconStyle"
+                android:src="@mipmap/ic_specification" />
+
+            <TextView
+                style="@style/EditTitleStyle"
+                android:text="规格" />
+
+        </LinearLayout>
+
+
+        <FrameLayout
+            android:id="@+id/edit_drug_specification_container"
+            android:layout_width="match_parent"
+            android:layout_height="48px"
+            android:layout_marginTop="10px"
+            android:background="@drawable/bg_edit_input"
+            android:clickable="true">
+
+            <com.cannan.cabinet.view.ClickableEditText
+                android:id="@+id/edit_drug_specification"
+                style="@style/BaseEditInputStyle"
+                android:enabled="false"
+                android:gravity="center_vertical"
+                android:hint="请选择规格"
+                android:paddingLeft="14px"
+                android:paddingRight="30px" />
+
+            <ImageView
+                android:layout_width="12px"
+                android:layout_height="12px"
+                android:layout_gravity="center_vertical|right"
+                android:layout_marginRight="12px"
+                android:scaleType="fitXY"
+                android:src="@mipmap/ic_arrow_down" />
+
+
+        </FrameLayout>
+
+        <LinearLayout style="@style/EditTitleContainerStyle">
+
+            <ImageView
+                style="@style/EditTitleIconStyle"
+                android:src="@mipmap/ic_contain" />
+
+            <TextView
+                style="@style/EditTitleStyle"
+                android:text="含有" />
+
+        </LinearLayout>
+
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10px"
+            android:orientation="horizontal">
+
+
+            <EditText
+                android:id="@+id/edit_dug_count"
+                style="@style/EditInputStyle"
+                android:layout_width="0px"
+                android:layout_marginTop="0px"
+                android:layout_weight="0.45"
+                android:inputType="number"
+                android:hint="请输入数量" />
+
+            <TextView
+                android:layout_width="0px"
+                android:layout_height="match_parent"
+                android:layout_weight="0.1"
+                android:gravity="center"
+                android:text="X"
+                android:textColor="@color/color_262A30"
+                android:textSize="18px"
+                android:textStyle="bold" />
+
+            <FrameLayout
+                android:id="@+id/edit_dug_unit_container"
+                android:layout_width="0px"
+                android:layout_height="48px"
+                android:layout_weight="0.45"
+                android:background="@drawable/bg_edit_input"
+                android:clickable="true">
+
+                <com.cannan.cabinet.view.ClickableEditText
+                    android:id="@+id/edit_dug_unit"
+                    style="@style/BaseEditInputStyle"
+                    android:enabled="false"
+                    android:gravity="center_vertical"
+                    android:hint="请选择"
+                    android:paddingLeft="14px"
+                    android:paddingRight="30px" />
+
+                <ImageView
+                    android:layout_width="12px"
+                    android:layout_height="12px"
+                    android:layout_gravity="center_vertical|right"
+                    android:layout_marginRight="12px"
+                    android:scaleType="fitXY"
+                    android:src="@mipmap/ic_arrow_down" />
+
+
+            </FrameLayout>
+
+
+        </LinearLayout>
+
+        <LinearLayout style="@style/EditTitleContainerStyle">
+
+            <ImageView
+                style="@style/EditTitleIconStyle"
+                android:src="@mipmap/ic_safe_stock" />
+
+            <TextView
+                style="@style/EditTitleStyle"
+                android:text="安全库存量" />
+
+        </LinearLayout>
+
+        <EditText
+            android:id="@+id/edit_dug_safecount"
+            style="@style/EditInputStyle"
+            android:inputType="number"
+            android:hint="请输入数量" />
+
+
+    </LinearLayout>
+
+    <include layout="@layout/layout_save_btn" />
+
+
+</FrameLayout>

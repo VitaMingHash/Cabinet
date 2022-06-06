@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="@drawable/shape_r10_white"
+    android:layout_width="332px"
+    android:layout_height="116px">
+
+    <TextView
+        android:id="@+id/cabinet_drawer_num"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="10px"
+        android:layout_marginTop="10px"
+        android:textColor="@color/color_262A30"
+        android:textSize="20px"
+        android:textStyle="bold"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+
+
+
+    <TextView
+        android:id="@+id/cabinet_code_title"
+        android:textSize="12px"
+        android:layout_marginTop="5px"
+        app:layout_constraintTop_toBottomOf="@+id/cabinet_drawer_num"
+        app:layout_constraintLeft_toLeftOf="@+id/cabinet_drawer_num"
+        android:textColor="@color/color_959BA3"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
+
+
+    <TextView
+        android:id="@+id/cabinet_item_code"
+        android:textSize="12px"
+        app:layout_constraintTop_toTopOf="@+id/cabinet_code_title"
+        app:layout_constraintLeft_toRightOf="@+id/cabinet_code_title"
+        android:textColor="@color/color_262A30"
+        android:layout_marginLeft="10px"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
+
+    <TextView
+        android:id="@+id/cabinet_class_title"
+        android:textSize="12px"
+        android:layout_marginTop="10px"
+        app:layout_constraintTop_toBottomOf="@+id/cabinet_code_title"
+        app:layout_constraintLeft_toLeftOf="@+id/cabinet_code_title"
+        android:textColor="@color/color_959BA3"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
+    <TextView
+        android:id="@+id/cabinet_item_class"
+        android:textSize="12px"
+        app:layout_constraintTop_toTopOf="@+id/cabinet_class_title"
+        app:layout_constraintLeft_toLeftOf="@+id/cabinet_item_code"
+        android:textColor="@color/color_262A30"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
+
+    <TextView
+        android:id="@+id/cabinet_specification_title"
+        android:textSize="12px"
+        android:layout_marginTop="10px"
+        app:layout_constraintTop_toBottomOf="@+id/cabinet_item_class"
+        app:layout_constraintLeft_toLeftOf="@+id/cabinet_code_title"
+        android:textColor="@color/color_959BA3"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
+    <TextView
+        android:id="@+id/cabinet_item_specification"
+        android:textSize="12px"
+        app:layout_constraintTop_toTopOf="@+id/cabinet_specification_title"
+        app:layout_constraintLeft_toLeftOf="@+id/cabinet_item_code"
+        android:textColor="@color/color_262A30"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
+
+
+    <CheckBox
+        android:id="@+id/cabinet_item_cb"
+        android:layout_width="50px"
+        android:layout_height="20px"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:background="@drawable/bg_check_box"
+        android:button="@null"
+        android:layout_marginTop="13px"
+        android:layout_marginRight="20px"
+        />
+
+
+    <ImageView
+        android:id="@+id/person_item_edit"
+        android:layout_width="40px"
+        android:layout_height="40px"
+        android:padding="8px"
+        android:scaleType="fitXY"
+        android:background="@drawable/bg_person_edit"
+        android:src="@mipmap/ic_person_edit"
+        app:layout_constraintRight_toRightOf="@+id/cabinet_item_cb"
+        app:layout_constraintTop_toBottomOf="@+id/cabinet_item_cb"
+        android:layout_marginTop="23px"
+         />
+
+
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>
