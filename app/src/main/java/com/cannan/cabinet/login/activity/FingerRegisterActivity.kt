@@ -125,6 +125,11 @@ class FingerRegisterActivity : BaseActivity() {
         }
     }
 
+    override fun onDestroy() {
+        super.onDestroy()
+        unRegister()
+    }
+
     private fun unRegister() {
         var field = ZKFingerEntrance::class.java.getDeclaredField("mUsbReceiver")
         field.isAccessible = true

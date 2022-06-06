@@ -61,11 +61,19 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
     override fun initView() {
         system.setOnClickListener {
             var intent = Intent(this, FaceRegisterActivity::class.java)
-            intent.putExtra(DATA,"pxq")
-            startActivity(intent)
+            intent.putExtra(DATA, "poxa")
+            requestDataLauncher.launch(intent)
         }
     }
 
+    private val requestDataLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        if (result.resultCode == FINGER_CODE) {
+            val data = result.data?.getStringExtra(DATA)
+            val data2 = result.data?.getStringExtra(DATA2)
+            //data为facetoken data2为照片
+
+        }
+    }
 
     override fun initData() {
         p?.getFunctionTimeOut()

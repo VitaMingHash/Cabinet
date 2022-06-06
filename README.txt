@@ -18,6 +18,19 @@ showFragment(MainFragment{
 var alert = AlertCheckUtil.Builder(this).setCheckedPosition(1).addItem("全部").addItem("未处置").addItem("已处置").build(system)
 alert.show()
 
+录入人脸 xxx为user表的id data为facetoken data2为照片
+var intent = Intent(this, FaceRegisterActivity::class.java)
+intent.putExtra(DATA, "xxx")
+requestDataLauncher.launch(intent)
+
+private val requestDataLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+    if (result.resultCode == FINGER_CODE) {
+        val data = result.data?.getStringExtra(DATA)
+        val data2 = result.data?.getStringExtra(DATA2)
+    }
+}
+
+
 
 录入指纹 xxx为user表的id  data为finger_token
 var intent = Intent(activity, FingerRegisterActivity::class.java)
