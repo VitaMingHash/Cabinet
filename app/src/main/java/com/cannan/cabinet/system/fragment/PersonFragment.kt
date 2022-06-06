@@ -40,12 +40,6 @@ class PersonFragment : BasePageFragment() {
     override fun initView(view: View, savedInstanceState: Bundle?) {
         super.initView(view, savedInstanceState)
         EventBus.getDefault().register(this)
-//        person_manager_next.setOnClickListener(switchPageListener)
-//        person_manager_pre.setOnClickListener(switchPageListener)
-//        view.postDelayed(Runnable {
-//            PopManager.showEditPop(EditPersonPopupView(view.context, null))
-//
-//        }, 2000)
     }
 
     override fun onDestroyView() {
@@ -69,8 +63,10 @@ class PersonFragment : BasePageFragment() {
     private fun getPersonData() {
         pool {
             allPersonList = Bs.instance.getUserDao().getAllUser()
+            allPersonList = allPersonList?.filter {
+                it.isDeleted == 0
+            }
             if (allPersonList != null && allPersonList?.size!! > 0) {
-
                 mToalSize = allPersonList?.size!!
                 mMaxPageNum = (mToalSize / pagePersonSize) + 1
                 MainLooper.runOnUiThread {

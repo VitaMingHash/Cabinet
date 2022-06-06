@@ -4,6 +4,8 @@ import androidx.lifecycle.LiveData
 import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.Query
+import androidx.room.Update
+import com.cannan.cabinet.room.bean.AddBillBean
 import com.cannan.cabinet.room.bean.DrugBean
 
 /**
@@ -18,6 +20,11 @@ interface DrugDao {
 
     @Insert
     fun insert(list: List<DrugBean>)
+
+    @Update
+    fun update(bean: DrugBean)
+
+
 
     @Query("select * from drug where status = 1 order by drugCode asc")
     fun getDrugAll(): List<DrugBean>

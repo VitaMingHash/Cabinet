@@ -37,6 +37,12 @@ const val WARNING_HUM_DOWN = "humdown"
  */
 const val WARNING_FUNCTION_TIMEOVER = "function_timeover"
 
+val KIND_TYPES = arrayListOf<Pair<String, Int>>()
+val UNIT_TYPES = arrayListOf<Pair<String, Int>>()
+val WRAP_SPECIFICATIONS_POSITION = arrayListOf<Pair<Int, Int>>()
+val WRAP_SPECIFICATIONS = arrayListOf<String>()
+val CHILD_SPECIFICATIONS = arrayListOf<String>()
+val CHILD_SPECIFICATIONS_POSITION = arrayListOf<String>()
 
 class Constant {
     companion object {
@@ -82,4 +88,6 @@ class Constant {
             return ""
         }
     }
+
+
 }

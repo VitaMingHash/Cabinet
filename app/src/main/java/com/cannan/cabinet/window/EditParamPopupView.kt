@@ -18,6 +18,10 @@ class EditParamPopupView(context: Context) : BaseEditPopupView(context) {
         return R.layout.layout_edit_param
     }
 
+    override fun getTitle(): String {
+        return "编辑参数"
+    }
+
     override fun initView() {
         numberEdit = findViewById(R.id.edit_param_number)
         paramKeyEdit = findViewById(R.id.edit_param_key)

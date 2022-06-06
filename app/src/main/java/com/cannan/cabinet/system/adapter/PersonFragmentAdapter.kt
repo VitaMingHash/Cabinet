@@ -79,6 +79,9 @@ class PersonFragmentAdapter : RecyclerView.Adapter<PersonFragmentAdapter.Holder>
                 PopManager.showEditPop(EditPersonPopupView(mContext, list[position]))
 
             }
+            holder.switch_cb.setOnCheckedChangeListener { buttonView, isChecked ->
+                updateStatus(position)
+            }
             holder.delete_img.setOnClickListener {
 
                 val user = list[position]
@@ -108,11 +111,20 @@ class PersonFragmentAdapter : RecyclerView.Adapter<PersonFragmentAdapter.Holder>
 //        if (list[position].status) holder.switch_cb.text = "启用" else holder.switch_cb.text = "禁用"
     }
 
+    private fun updateStatus(position: Int) {
+        val user = list[position]
+        val userDao = Bs.instance.getUserDao()
+        user.status = !user.status
+        userDao.updateUser(user)
+    }
+
     private fun deleteUserData(user: UserBean) {
         (mContext as BaseActivity).pool(
                 {
                     val userDao = Bs.instance.getUserDao()
-                    userDao.deleteUser(user)
+                    val userFromDao = userDao.getUser(user.name, user.pwd)
+                    userFromDao.isDeleted = 1
+                    userDao.updateUser(userFromDao)
                     EventBus.getDefault().post(UpdateUserListEvent())
                 }
         )

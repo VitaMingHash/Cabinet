@@ -69,7 +69,12 @@ class UserBean(
         /**
          * 更新人
          */
-        var updatePerson: String
+        var updatePerson: String,
+
+        /**
+         * 是否 1删除 0未删除
+         */
+        var isDeleted: Int
 
 
 ) {

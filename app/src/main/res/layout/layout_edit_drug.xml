@@ -14,23 +14,24 @@
         <include layout="@layout/layout_edit_title" />
 
 
-        <LinearLayout style="@style/EditTitleContainerStyle">
+<!--        <LinearLayout style="@style/EditTitleContainerStyle">-->
 
-            <ImageView
-                style="@style/EditTitleIconStyle"
-                android:src="@mipmap/ic_number" />
+<!--            <ImageView-->
+<!--                style="@style/EditTitleIconStyle"-->
+<!--                android:src="@mipmap/ic_number" />-->
 
-            <TextView
-                style="@style/EditTitleStyle"
-                android:text="编号" />
+<!--            <TextView-->
+<!--                style="@style/EditTitleStyle"-->
+<!--                android:text="编号" />-->
 
-        </LinearLayout>
+<!--        </LinearLayout>-->
 
 
-        <EditText
-            android:id="@+id/edit_drug_number"
-            style="@style/EditInputStyle"
-            android:hint="请输入编号" />
+<!--        <TextView-->
+<!--            android:id="@+id/edit_drug_number"-->
+<!--            style="@style/EditInputStyle"-->
+<!--            android:gravity="center_vertical"-->
+<!--            android:hint="请输入编号" />-->
 
         <LinearLayout style="@style/EditTitleContainerStyle">
 

@@ -10,7 +10,6 @@
         android:layout_height="wrap_content"
         android:layout_gravity="center_vertical"
         android:fontFamily="sans-serif-medium"
-        android:text="新增人员"
         android:textColor="@color/color_262A30"
         android:textSize="32px" />
 

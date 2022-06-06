@@ -1,15 +1,10 @@
 package com.cannan.cabinet.system.fragment
 
-import android.os.Bundle
-import android.view.View
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.cannan.cabinet.Bs
-import com.cannan.cabinet.R
+import com.cannan.cabinet.*
 import com.cannan.cabinet.data.ParameterData
-import com.cannan.cabinet.pool
 import com.cannan.cabinet.room.bean.DrugBean
 import com.cannan.cabinet.system.adapter.DrugFragmentAdapter
-import com.cannan.lib.framework.BaseFragment
 import com.cannan.lib.utils.MainLooper
 import kotlinx.android.synthetic.main.fragment_drug.*
 
@@ -43,10 +38,23 @@ class DrugFragment : BasePageFragment() {
 
     private fun getData() {
         pool {
-            drugList = Bs.instance.getDrugDao().getDrugAll()
+            val map = parameterData.getValueToParameterMapIntMap()
+            val kindMap = map[KIND]
+            val unitMap = map[UNIT]
+            var index = 0
+            drugList = Bs.instance.getDrugDao().getDrugAll().filter {
+                val isDelete = it.isDeleted == 0
+                if (!isDelete && kindMap?.size!! > 0 && unitMap?.size!! > 0) {
+                    val kindValue = kindMap[it.kind]!!.key
+                    val unitValue = unitMap[it.unit]!!.key
+                    CHILD_SPECIFICATIONS.add(kindValue + " (" + unitValue + ")")
+                    CHILD_SPECIFICATIONS_POSITION.add(it.drugCode)
 
-
+                }
+                isDelete
+            }
             if (drugList?.size!! > 0) {
+
 
                 mToalSize = drugList!!.size
                 mMaxPageNum = (mToalSize / pagePersonSize)
@@ -56,6 +64,7 @@ class DrugFragment : BasePageFragment() {
                     showPage(mPageNum)
                     initSwitchPage()
                 }
+
             }
         }
     }

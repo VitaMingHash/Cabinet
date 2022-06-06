@@ -46,6 +46,10 @@ class EditPersonPopupView(context: Context, user: UserBean?) : BaseEditPopupView
 
     }
 
+    override fun getTitle(): String {
+        return if (mUserInfo != null) "编辑人员" else "新增人员"
+    }
+
     override fun initView() {
         userNameEdit = findViewById(R.id.person_add_username)
         nameEdit = findViewById(R.id.person_add_name)
@@ -134,7 +138,7 @@ class EditPersonPopupView(context: Context, user: UserBean?) : BaseEditPopupView
                     fingerToken,
                     mUserInfo?.createTime ?: System.currentTimeMillis(),
                     System.currentTimeMillis(),
-                    mUserInfo?.createPerson ?: userAcountName, userAcountName)
+                    mUserInfo?.createPerson ?: userAcountName, userAcountName, 0)
             userDao.updateUser(user)
             EventBus.getDefault().post(UpdateUserListEvent())
         }

@@ -21,13 +21,13 @@ data class DrugBean(
         /**
          * 换算值
          */
-        var conversionNum :Int,
+        var conversionNum: Int,
 
 
         /**
          * 换算药品
          */
-        var conversionCode :String,
+        var conversionCode: String,
 
         /**
          * 品名
@@ -73,7 +73,13 @@ data class DrugBean(
          * 状态
          * 1使用 0不使用
          */
-        var status: Int
+        var status: Int,
+
+        /**
+         * 删除
+         * 1已删除 0未删除
+         */
+        var isDeleted: Int
 
 ) : Serializable {
     @PrimaryKey(autoGenerate = true)

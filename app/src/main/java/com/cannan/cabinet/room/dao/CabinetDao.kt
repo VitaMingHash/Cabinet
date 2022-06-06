@@ -4,6 +4,7 @@ import androidx.lifecycle.LiveData
 import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.Query
+import androidx.room.Update
 import com.cannan.cabinet.room.bean.CabinetBean
 import com.cannan.cabinet.room.bean.CabinetToDrawerBean
 
@@ -19,6 +20,10 @@ interface CabinetDao {
 
     @Insert
     fun insert(list: List<CabinetBean>)
+
+    @Update
+    fun update(bean: CabinetBean)
+
 
     @Query("select * from cabinet order by deviceCode asc")
     fun getAll(): List<CabinetBean>

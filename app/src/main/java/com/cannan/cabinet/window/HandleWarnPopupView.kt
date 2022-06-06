@@ -15,6 +15,10 @@ class HandleWarnPopupView(context: Context) : BaseEditPopupView(context) {
         return R.layout.layout_handle_warn
     }
 
+    override fun getTitle(): String {
+        return "处理报警"
+    }
+
     override fun initView() {
         numberEdit = findViewById(R.id.handle_warn_number)
         timeEdit = findViewById(R.id.handle_warn_time)

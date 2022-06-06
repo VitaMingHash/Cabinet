@@ -9,9 +9,10 @@ import android.widget.TextView
 import com.cannan.cabinet.R
 import com.cannan.cabinet.view.multisteList.ViewHolder
 
-class CabinetNavigationAdapter(items: List<List<String>>) : BaseRecyclerAdapter<List<String>>(items) {
+class CabinetNavigationAdapter(items: List<List<Pair<String, String>>>) : BaseRecyclerAdapter<List<Pair<String, String>>>(items) {
     var selectedPagePostion: Int = -1
     var selectedItemPostion = selectedPagePostion
+    var mOnSelectedListener: OnCabinetSelectedListener? = null
     override fun createItemView(parent: ViewGroup): View {
         val itemView = LinearLayout(mContext)
         itemView.layoutParams = ViewGroup.LayoutParams(
@@ -20,6 +21,10 @@ class CabinetNavigationAdapter(items: List<List<String>>) : BaseRecyclerAdapter<
         )
         itemView.orientation = LinearLayout.HORIZONTAL
         return itemView
+    }
+
+    fun setOnItemSelectedListener(listener: OnCabinetSelectedListener) {
+        mOnSelectedListener = listener
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
@@ -31,11 +36,13 @@ class CabinetNavigationAdapter(items: List<List<String>>) : BaseRecyclerAdapter<
                     val nav_item_view = layoutInflate(R.layout.layout_item_nav, this)
                     val nav_tv: TextView = nav_item_view.findViewById(R.id.item_nav_tv)
                     val nav_img: ImageView = nav_item_view.findViewById(R.id.item_nav_img)
-                    nav_tv.setText(name.value)
+                    nav_tv.setText(name.value.first)
                     nav_img.setImageDrawable(
                             getDrawable(R.mipmap.ic_more_black)
                     )
-                    nav_item_view.tag = name.index
+                    nav_item_view.setTag(R.id.item_index, name.index)
+                    nav_item_view.setTag(R.id.item_device_code, name.value.second)
+                    nav_item_view.tag = name
                     nav_item_view.setOnClickListener {
                         if (it.isSelected) {
                             return@setOnClickListener
@@ -67,6 +74,7 @@ class CabinetNavigationAdapter(items: List<List<String>>) : BaseRecyclerAdapter<
             if (isSelected) {
                 nav_tv.setTextColor(Color.WHITE)
                 nav_img.setImageDrawable(getDrawable(R.mipmap.ic_more_white))
+                mOnSelectedListener?.onSelected(view.getTag(R.id.item_device_code) as String)
             } else {
                 nav_tv.setTextColor(getColor("#262A30"))
                 nav_img.setImageDrawable(getDrawable(R.mipmap.ic_more_black))
@@ -74,6 +82,12 @@ class CabinetNavigationAdapter(items: List<List<String>>) : BaseRecyclerAdapter<
 
         }
 
+
+    }
+
+    interface OnCabinetSelectedListener {
+
+        fun onSelected(deviceCode: String)
 
     }
 }

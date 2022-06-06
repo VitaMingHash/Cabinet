@@ -9,6 +9,10 @@ class EditCabinetPopupView(context: Context) : BaseEditPopupView(context) {
         return R.layout.layout_edit_cabinet
     }
 
+    override fun getTitle(): String {
+        return "新增药柜"
+    }
+
     override fun initView() {
     }
 

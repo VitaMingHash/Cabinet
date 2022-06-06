@@ -9,13 +9,18 @@ import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.fragment.app.Fragment
-import com.cannan.cabinet.R
+import com.cannan.cabinet.*
+import com.cannan.cabinet.data.ParameterData
+import com.cannan.cabinet.event.UpdateParamEvent
+import com.cannan.cabinet.room.bean.DrugBean
 import com.cannan.cabinet.window.EditDrugPopupView
 import com.cannan.cabinet.window.EditPersonPopupView
 import com.cannan.cabinet.window.PopManager
+import com.cannan.lib.framework.BaseActivity
 import com.cannan.lib.framework.BaseFragment
 import kotlinx.android.synthetic.main.fragment_system_manager.*
 import org.greenrobot.eventbus.EventBus
+import org.greenrobot.eventbus.Subscribe
 
 class SystemManagerFragment : BaseFragment(), View.OnClickListener {
 
@@ -47,6 +52,7 @@ class SystemManagerFragment : BaseFragment(), View.OnClickListener {
     var mFragmentList = arrayListOf<Fragment>()
     var mLastSelectedMenu: View? = null
     var mPageIndex = 0
+    var mParameterData = ParameterData()
 
 
     override fun getLayoutId(): Int {
@@ -57,11 +63,17 @@ class SystemManagerFragment : BaseFragment(), View.OnClickListener {
     }
 
     override fun initView(view: View, savedInstanceState: Bundle?) {
+        EventBus.getDefault().register(this)
         initToolBar()
         initFragments();
         initMenu()
 
 
+    }
+
+    override fun onDestroyView() {
+        EventBus.getDefault().unregister(this)
+        super.onDestroyView()
     }
 
     private fun initToolBar() {
@@ -77,7 +89,7 @@ class SystemManagerFragment : BaseFragment(), View.OnClickListener {
 
                     }
                     1 -> {
-                        PopManager.showEditPop(EditDrugPopupView(it))
+                        PopManager.showEditPop(EditDrugPopupView(it, null, null))
 
                     }
                 }
@@ -140,6 +152,7 @@ class SystemManagerFragment : BaseFragment(), View.OnClickListener {
     }
 
     override fun initData() {
+        initParamKey(null)
     }
 
     override fun onClick(v: View?) {
@@ -198,6 +211,29 @@ class SystemManagerFragment : BaseFragment(), View.OnClickListener {
             else -> add_param_tv.visibility = View.GONE
 
         }
+    }
+
+    @Subscribe
+    fun initParamKey(paramEvent: UpdateParamEvent?) {
+        KIND_TYPES.clear()
+        UNIT_TYPES.clear()
+        (context as BaseActivity).pool {
+            val paramsList = mParameterData.initData()
+            paramsList.forEach {
+                when (it.keyValue) {
+                    Constant.getPostType()[KIND] -> KIND_TYPES.add(Pair(it.key, it.v))
+                    Constant.getPostType()[UNIT] -> UNIT_TYPES.add(Pair(it.key, it.v))
+                }
+            }
+            for (kind in KIND_TYPES.withIndex()) {
+                for (unit in UNIT_TYPES.withIndex()) {
+                    WRAP_SPECIFICATIONS_POSITION.add(Pair(kind.value.second, unit.value.second))
+                    WRAP_SPECIFICATIONS.add(kind.value.first + " (" + unit.value.first + ")")
+                }
+            }
+        }
+
+
     }
 
 

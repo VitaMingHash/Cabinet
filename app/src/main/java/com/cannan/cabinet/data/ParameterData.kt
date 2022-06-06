@@ -13,7 +13,7 @@ import com.cannan.lib.utils.LogUtil
  */
 class ParameterData {
 
-    private fun initData(): MutableList<ParameterBean> {
+    fun initData(): MutableList<ParameterBean> {
         return Bs.instance.getParameterDao().getAll().toMutableList()
     }
 
@@ -47,6 +47,19 @@ class ParameterData {
         }
         return valueToParameterMapIntMap
     }
+
+    fun getValueToParameterList(key: String): List<String> {
+        val parameterList = initData()
+        val valueParameterList = arrayListOf<String>()
+        val type = Constant.getPostType()[key]
+        parameterList.forEach {
+            if (it.keyValue == type) {
+                valueParameterList.add(it.key)
+            }
+        }
+        return valueParameterList
+    }
+
 
     fun getKeyToParameterMapStringMap(): MutableMap<String, MutableList<ParameterBean>> {
         var parameterList = initData()
