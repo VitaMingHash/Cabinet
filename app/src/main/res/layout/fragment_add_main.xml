@@ -166,7 +166,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginLeft="88px"
+                    android:layout_marginLeft="100px"
                     android:text="开单日期"
                     android:textColor="@color/color_959BA3"
                     android:textSize="14px" />
@@ -174,7 +174,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginLeft="244px"
+                    android:layout_marginLeft="250px"
                     android:text="单号"
                     android:textColor="@color/color_959BA3"
                     android:textSize="14px" />
@@ -182,7 +182,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginLeft="373px"
+                    android:layout_marginLeft="450px"
                     android:text="品名"
                     android:textColor="@color/color_959BA3"
                     android:textSize="14px" />
@@ -190,18 +190,11 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginLeft="541px"
+                    android:layout_marginLeft="600px"
                     android:text="发单人"
                     android:textColor="@color/color_959BA3"
                     android:textSize="14px" />
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginLeft="683px"
-                    android:text="操作"
-                    android:textColor="@color/color_959BA3"
-                    android:textSize="14px" />
             </RelativeLayout>
 
             <RelativeLayout
@@ -280,7 +273,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginLeft="88px"
+                    android:layout_marginLeft="100px"
                     android:text="开单日期"
                     android:textColor="@color/color_959BA3"
                     android:textSize="14px" />
@@ -288,7 +281,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginLeft="244px"
+                    android:layout_marginLeft="250px"
                     android:text="单号"
                     android:textColor="@color/color_959BA3"
                     android:textSize="14px" />
@@ -296,7 +289,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginLeft="373px"
+                    android:layout_marginLeft="450px"
                     android:text="品名"
                     android:textColor="@color/color_959BA3"
                     android:textSize="14px" />
@@ -304,18 +297,11 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginLeft="541px"
+                    android:layout_marginLeft="600px"
                     android:text="发单人"
                     android:textColor="@color/color_959BA3"
                     android:textSize="14px" />
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginLeft="683px"
-                    android:text="操作"
-                    android:textColor="@color/color_959BA3"
-                    android:textSize="14px" />
             </RelativeLayout>
 
             <RelativeLayout

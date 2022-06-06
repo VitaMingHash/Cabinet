@@ -28,7 +28,7 @@ class CabinetPresenter : BasePresenter() {
     fun initDa() {
         pool {
             //添加用户
-            var user = UserBean("zhangsan", "张三", 1, 1, "11", true, "123", "123", System.currentTimeMillis(), System.currentTimeMillis(), "123", "123")
+            var user = UserBean("zhangsan", "张三", 1, 1, "11", true, "123", "123", System.currentTimeMillis(), System.currentTimeMillis(), "123", "123","")
             var userDao = Bs.instance.getUserDao()
             userDao.insert(user)
 

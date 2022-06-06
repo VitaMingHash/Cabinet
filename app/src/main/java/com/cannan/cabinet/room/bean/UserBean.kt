@@ -69,7 +69,12 @@ class UserBean(
         /**
          * 更新人
          */
-        var updatePerson: String
+        var updatePerson: String,
+
+        /**
+         * 头像
+         */
+        var headImg: String,
 
 
 ) {

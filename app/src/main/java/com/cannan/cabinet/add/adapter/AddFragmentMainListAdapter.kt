@@ -51,7 +51,7 @@ class AddFragmentMainListAdapter(var onClick: (UnAddBillAll) -> Unit) : Recycler
         var name = DtUtil.converToString(set)
         holder.name.text = name
         holder.person.text = list[position].billBean.personName
-        holder.click.setOnClickListener {
+        holder.itemView.setOnClickListener {
             onClick.invoke(list[position])
         }
     }
@@ -66,6 +66,5 @@ class AddFragmentMainListAdapter(var onClick: (UnAddBillAll) -> Unit) : Recycler
         var code = itemView.findViewById<TextView>(R.id.code)
         var name = itemView.findViewById<TextView>(R.id.name)
         var person = itemView.findViewById<TextView>(R.id.person)
-        var click = itemView.findViewById<TextView>(R.id.click)
     }
 }

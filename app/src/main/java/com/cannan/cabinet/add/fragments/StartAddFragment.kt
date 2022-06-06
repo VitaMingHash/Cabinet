@@ -16,7 +16,7 @@ import com.cannan.cabinet.room.bean.ParameterBean
 import com.cannan.cabinet.room.bean.UnAddBillAll
 import com.cannan.cabinet.room.bean.UnAddBillBean
 import com.cannan.lib.framework.BaseMVPFragment
-import kotlinx.android.synthetic.main.fragment_start_add.*
+import kotlinx.android.synthetic.main.fragment_start_reback.*
 
 /**
  * @author Ming
@@ -31,7 +31,7 @@ class StartAddFragment(var bean: UnAddBillAll?) : BaseMVPFragment<StartAddPresen
     var emptyNum = 0
 
     override fun getLayoutId(): Int {
-        return R.layout.fragment_start_add
+        return R.layout.fragment_start_reback
     }
 
     override fun initView(view: View, savedInstanceState: Bundle?) {

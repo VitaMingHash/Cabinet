@@ -1,13 +1,15 @@
 package com.cannan.cabinet.login.activity
 
+import android.content.BroadcastReceiver
 import android.content.Intent
+import android.content.IntentFilter
+import android.hardware.usb.UsbManager
 import android.util.Base64
 import android.view.Gravity
 import android.view.View
 import android.view.WindowManager
 import com.cannan.cabinet.*
 import com.cannan.lib.framework.BaseActivity
-import com.cannan.lib.utils.LogUtil
 import com.cannan.lib.utils.MainLooper
 import com.wbliot.finger.ZKFingerEntrance
 import com.zkteco.android.biometric.module.fingerprintreader.ZKFingerService
@@ -50,33 +52,46 @@ class FingerRegisterActivity : BaseActivity() {
 
     private fun initFinger() {
         ZKFingerEntrance.getInstance().init(this)
-        ZKFingerEntrance.getInstance().setOnFingerPrintInputListener {
-            if (time == 1) {
-                finger1Move()
-                byte1 = it
-                time++
-                MainLooper.runOnUiThread {
-                    tv.text = "请继续放置手指以获取边缘指纹"
-                }
-            } else if (time == 2) {
-                finger2Move()
-                byte2 = it
-                time++
-                MainLooper.runOnUiThread {
-                    tv.text = "请继续放置手指以获取边缘指纹"
-                }
-            } else if (time == 3) {
-                finger3Move()
-                byte3 = it
-                var byte = ByteArray(1024 * 3)
-                var mergeNum = ZKFingerService.merge(byte1, byte2, byte3, byte)
-                var result = ZKFingerService.save(byte, code)
-                if (result == 0) {
-                    val strFeature = Base64.encodeToString(byte, 0, mergeNum, Base64.NO_WRAP)
-                    saveFingerToken(strFeature)
+        pool(500) {
+            ZKFingerEntrance.getInstance().startCapture()
+            ZKFingerEntrance.getInstance().setOnFingerPrintInputListener {
+                if (time == 1) {
+                    byte1 = it
+                    time++
+                    MainLooper.runOnUiThread {
+                        finger1Move()
+                        tv.text = "请继续放置手指以获取边缘指纹"
+                    }
+                } else if (time == 2) {
+                    byte2 = it
+                    time++
+                    MainLooper.runOnUiThread {
+                        finger2Move()
+                        tv.text = "请继续放置手指以获取边缘指纹"
+                    }
+                } else if (time == 3) {
+                    byte3 = it
+                    var byte = ByteArray(1024 * 3)
+                    var mergeNum = ZKFingerService.merge(byte1, byte2, byte3, byte)
+                    var result = ZKFingerService.save(byte, code)
+
+                    ZKFingerEntrance.getInstance().stopCapture()
+                    ZKFingerEntrance.getInstance().close()
+                    ZKFingerService.free()
+                    unRegister()
+                    MainLooper.runOnUiThread {
+                        finger3Move()
+                    }
+                    pool(2000) {
+                        if (result == 0) {
+                            val strFeature = Base64.encodeToString(byte, 0, mergeNum, Base64.NO_WRAP)
+                            saveFingerToken(strFeature)
+                        }
+                    }
                 }
             }
         }
+
     }
 
     private fun saveFingerToken(token: String) {
@@ -88,7 +103,7 @@ class FingerRegisterActivity : BaseActivity() {
 
     private fun finger1Move() {
         finger_fl1.animate().translationY(120f).setDuration(2000).start()
-        poolMain(2000){
+        poolMain(2000) {
             fingerrl1.visibility = View.GONE
             fingerrl2.visibility = View.VISIBLE
         }
@@ -96,7 +111,7 @@ class FingerRegisterActivity : BaseActivity() {
 
     private fun finger2Move() {
         finger_fl2.animate().translationY(120f).setDuration(2000).start()
-        poolMain(2000){
+        poolMain(2000) {
             fingerrl2.visibility = View.GONE
             fingerrl3.visibility = View.VISIBLE
         }
@@ -104,9 +119,16 @@ class FingerRegisterActivity : BaseActivity() {
 
     private fun finger3Move() {
         finger_fl3.animate().translationY(120f).setDuration(2000).start()
-        poolMain(2000){
+        poolMain(2000) {
             fingerrl2.visibility = View.GONE
             fingerrl3.visibility = View.VISIBLE
         }
+    }
+
+    private fun unRegister() {
+        var field = ZKFingerEntrance::class.java.getDeclaredField("mUsbReceiver")
+        field.isAccessible = true
+        var mUsbReceiver = field.get(ZKFingerEntrance.getInstance()) as BroadcastReceiver
+        unregisterReceiver(mUsbReceiver)
     }
 }

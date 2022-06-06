@@ -6,6 +6,7 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.view.View
 import android.widget.TextView
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import com.cannan.cabinet.*
@@ -58,9 +59,16 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
 
     override fun initView() {
         system.setOnClickListener {
-            showFragment(MainFragment {
-                LogUtil.e("登录成功")
-            })
+            var intent = Intent(this, FingerRegisterActivity::class.java)
+            intent.putExtra(DATA, "333")
+            requestDataLauncher.launch(intent)
+        }
+    }
+
+    private val requestDataLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        if (result.resultCode == FINGER_CODE) {
+            val data = result.data?.getStringExtra(DATA)
+            LogUtil.e("指纹数据", data.toString())
         }
     }
 
@@ -99,7 +107,7 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
 //        if (fragment is MainFragment) {
 //            showMainBg()
 //        } else {
-            showContentBg()
+        showContentBg()
 //        }
     }
 

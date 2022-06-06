@@ -120,7 +120,6 @@ class DirectRebackPresenter : BasePresenter() {
     fun complete(bean: UnAddBillAll?) {
         pool {
             if (bean != null) {
-                LogUtil.e("1111", "111123112")
                 bean.billBean.status = 1
                 bean.billBean.addTime = System.currentTimeMillis()
                 Bs.instance.getAddBillDao().update(bean.billBean)

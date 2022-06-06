@@ -51,7 +51,7 @@ class AddFragmentMainRecordListAdapter(var onClick: (UnAddBillAll) -> Unit) : Re
         var name = DtUtil.converToString(set)
         holder.name.text = name
         holder.person.text = list[position].billBean.personName
-        holder.click.setOnClickListener {
+        holder.itemView.setOnClickListener {
             onClick.invoke(list[position])
         }
     }

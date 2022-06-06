@@ -1,5 +1,6 @@
 package com.cannan.cabinet.login.fragment
 
+import android.content.BroadcastReceiver
 import android.os.Bundle
 import android.text.InputType
 import android.util.Base64
@@ -103,13 +104,13 @@ class LoginFragment(var fragment: MainFragment, var list: MutableList<Int>, var 
         }
 
         login_btn.setOnClickListener {
-//            pool {
-//                passwordUserBean = Bs.instance.getUserDao().getUser(username_edit.text.toString(), pwd_edit.text.toString())
-//                MainLooper.runOnUiThread {
-//                    login()
-//                }
-//            }
-            loginSuccess(null)
+            pool {
+                passwordUserBean = Bs.instance.getUserDao().getUser(username_edit.text.toString(), pwd_edit.text.toString())
+                MainLooper.runOnUiThread {
+                    login()
+                }
+            }
+//            loginSuccess(null)
         }
     }
 
@@ -137,6 +138,13 @@ class LoginFragment(var fragment: MainFragment, var list: MutableList<Int>, var 
             } else {
                 loginFailed()
             }
+        }
+
+        poolMain(500){
+            stopFace()
+            ZKFingerEntrance.getInstance().stopCapture()
+            ZKFingerEntrance.getInstance().close()
+            ZKFingerEntrance.getInstance().close()
         }
     }
 
@@ -255,6 +263,8 @@ class LoginFragment(var fragment: MainFragment, var list: MutableList<Int>, var 
         stopFace()
         ZKFingerEntrance.getInstance().stopCapture()
         ZKFingerEntrance.getInstance().close()
+        ZKFingerEntrance.getInstance().close()
+        unRegister()
     }
 
     private fun stopFace() {
@@ -264,6 +274,13 @@ class LoginFragment(var fragment: MainFragment, var list: MutableList<Int>, var 
         if (::future2.isInitialized) {
             future2.cancel(true)
         }
+    }
+
+    private fun unRegister() {
+        var field = ZKFingerEntrance::class.java.getDeclaredField("mUsbReceiver")
+        field.isAccessible = true
+        var mUsbReceiver = field.get(ZKFingerEntrance.getInstance()) as BroadcastReceiver
+        activity?.unregisterReceiver(mUsbReceiver)
     }
 
 }

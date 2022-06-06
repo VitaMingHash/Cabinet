@@ -122,11 +122,11 @@ class PickDrawerFragment(var position: Int, var drawerBean: DrawerBean, var unPi
             }
             (activity as MainActivity).getDrawerStatus {
                 if (!ActivityStackManager.instance.containActivity(VerifyPickActivity::class.java)) {
-                    if (it[position - 1] && !lock) {
+                    if (it[position] && !lock) {
                         p?.verify()
                     }
                 }
-                lock = it[position - 1]
+                lock = it[position]
             }
         }
     }

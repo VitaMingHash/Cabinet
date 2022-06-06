@@ -84,7 +84,7 @@ class MainActivity2 : AppCompatActivity() {
     }
 
     fun add(str: String) {
-        var user = UserBean(username.text.toString(), "管理员", 1, 1, pwd.text.toString(), true, "123", str, System.currentTimeMillis(), System.currentTimeMillis(), "123", "123")
+        var user = UserBean(username.text.toString(), "管理员", 1, 1, pwd.text.toString(), true, "123", str, System.currentTimeMillis(), System.currentTimeMillis(), "123", "123","")
         user.codeName = "001"
         var userDao = Bs.instance.getUserDao()
         userDao.insert(user)

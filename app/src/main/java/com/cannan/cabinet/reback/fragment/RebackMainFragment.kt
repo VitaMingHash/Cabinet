@@ -28,6 +28,7 @@ import com.cannan.cabinet.room.bean.AddBillAll
 import com.cannan.cabinet.room.bean.DrugBean
 import com.cannan.cabinet.room.bean.UnAddBillAll
 import com.cannan.lib.framework.BaseMVPFragment
+import com.cannan.lib.utils.LogUtil
 import kotlinx.android.synthetic.main.fragment_reback_main.*
 
 /**
@@ -54,7 +55,6 @@ class RebackMainFragment : BaseMVPFragment<RebackMainPresenter>() {
     }
 
     override fun initData() {
-        recycler_add.layoutManager = LinearLayoutManager(activity)
 
         recycler_record_add.layoutManager = LinearLayoutManager(activity)
         adapter2 = RebackFragmentMainRecordListAdapter {
@@ -67,6 +67,7 @@ class RebackMainFragment : BaseMVPFragment<RebackMainPresenter>() {
     }
 
     fun showAddedBill(list: List<UnAddBillAll>, map: MutableMap<String, DrugBean>) {
+        LogUtil.e("1111", list.toString())
         adapter2.setData(list.toMutableList(), map)
     }
 
