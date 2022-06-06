@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="440px"
+    android:layout_height="382px"
+    android:background="@drawable/item_radius_40_white"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:paddingLeft="30px"
+    android:paddingRight="30px"
+    tools:context=".add.activity.VerifyActivity">
+
+
+    <TextView
+        android:id="@+id/titletv"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="40px"
+        android:text="人脸录入"
+        android:textColor="@color/color_297FF9"
+        android:textSize="22px" />
+
+    <RelativeLayout
+        android:id="@+id/trl"
+        android:layout_width="200px"
+        android:layout_height="200px"
+        android:layout_marginTop="30px"
+        android:clickable="false">
+
+
+        <com.cannan.cabinet.view.RoundRelativeLayout
+            android:id="@+id/roundRL"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_margin="20px"
+            android:layout_centerInParent="true"
+            app:radius="160">
+
+            <com.wbliot.arcface.widget.FaceCameraView
+                android:id="@+id/faceCameraView"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+
+        </com.cannan.cabinet.view.RoundRelativeLayout>
+
+        <ImageView
+            android:layout_width="200px"
+            android:layout_height="200px"
+            android:src="@mipmap/face_bg" />
+    </RelativeLayout>
+
+    <TextView
+        android:id="@+id/tv"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20px"
+        android:text="请将人脸对准摄像头"
+        android:textColor="@color/color_ADB0B8"
+        android:textSize="18px" />
+
+</LinearLayout>

@@ -9,6 +9,10 @@ plugins {
 android {
     compileSdk 31
 
+    buildFeatures {
+        viewBinding true
+    }
+
     defaultConfig {
         applicationId "com.cannan.cabinet"
         minSdk 24
@@ -17,6 +21,11 @@ android {
         versionName "1.0"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+
+        ndk {
+            moduleName "serial_port"
+            abiFilters 'arm64-v8a'
+        }
     }
 
     buildTypes {
@@ -32,10 +41,10 @@ android {
     kotlinOptions {
         jvmTarget = '1.8'
     }
-
-    buildFeatures {
-        viewBinding true
+    dexOptions {
+        jumboMode = true
     }
+
 
 //    androidExtensions {
 //        experimental = true
@@ -45,9 +54,9 @@ android {
 
 dependencies {
     implementation fileTree(dir: 'libs', include: ['*.aar', '*.jar'], exclude: [])
-    implementation 'androidx.appcompat:appcompat:1.3.0'
-    implementation 'com.google.android.material:material:1.4.0'
-    implementation 'androidx.constraintlayout:constraintlayout:2.0.4'
+    implementation 'androidx.appcompat:appcompat:1.4.0'
+    implementation 'com.google.android.material:material:1.5.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.2'
     implementation 'org.greenrobot:eventbus:3.0.0'
     implementation project(path: ':lib')
     testImplementation 'junit:junit:4.13.2'
@@ -60,7 +69,6 @@ dependencies {
     implementation 'io.netty:netty-all:5.0.0.Alpha2'
     implementation 'pub.devrel:easypermissions:3.0.0'
     implementation 'com.github.JessYanCoding:AndroidAutoSize:v1.2.1'
-    implementation 'io.fotoapparat:fotoapparat:2.7.0'
 
     implementation 'com.wonderkiln:camerakit:0.13.1'
     implementation 'com.jakewharton:butterknife:10.0.0'

@@ -11,6 +11,7 @@ import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import com.cannan.cabinet.*
 import com.cannan.cabinet.add.bean.RemoveBean
+import com.cannan.cabinet.login.activity.FaceRegisterActivity
 import com.cannan.cabinet.login.activity.FingerRegisterActivity
 import com.cannan.cabinet.login.fragment.MainFragment
 import com.cannan.cabinet.main.fragment.HomeFragment
@@ -59,18 +60,12 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
 
     override fun initView() {
         system.setOnClickListener {
-            var intent = Intent(this, FingerRegisterActivity::class.java)
-            intent.putExtra(DATA, "333")
-            requestDataLauncher.launch(intent)
+            var intent = Intent(this, FaceRegisterActivity::class.java)
+            intent.putExtra(DATA,"pxq")
+            startActivity(intent)
         }
     }
 
-    private val requestDataLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
-        if (result.resultCode == FINGER_CODE) {
-            val data = result.data?.getStringExtra(DATA)
-            LogUtil.e("指纹数据", data.toString())
-        }
-    }
 
     override fun initData() {
         p?.getFunctionTimeOut()

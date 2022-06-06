@@ -116,12 +116,14 @@
         <entry key="app/src/main/res/layout/activity_dialog.xml" value="0.75" />
         <entry key="app/src/main/res/layout/activity_drawer.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/activity_drugmsg.xml" value="0.7051282051282052" />
+        <entry key="app/src/main/res/layout/activity_face_register.xml" value="0.625" />
         <entry key="app/src/main/res/layout/activity_finger_register.xml" value="0.419194030761719" />
         <entry key="app/src/main/res/layout/activity_home.xml" value="0.2528852681602172" />
         <entry key="app/src/main/res/layout/activity_inventory.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/activity_main.xml" value="0.31440588853838064" />
         <entry key="app/src/main/res/layout/activity_main2.xml" value="0.483819460974175" />
         <entry key="app/src/main/res/layout/activity_main3.xml" value="0.45316301703163014" />
+        <entry key="app/src/main/res/layout/activity_main4.xml" value="0.4367396593673966" />
         <entry key="app/src/main/res/layout/activity_pick.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/activity_pick_bill_record_detail.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/activity_pick_main.xml" value="0.45316301703163014" />
@@ -186,9 +188,11 @@
         <entry key="app/src/main/res/layout/putgrid_item_layout.xml" value="0.3442760942760943" />
         <entry key="app/src/main/res/layout/startcontent_item_layout.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/warning_item_layout.xml" value="0.375" />
+        <entry key="lib/src/main/res/drawable/bubblewindow_angle_bottom.xml" value="0.1605" />
         <entry key="lib/src/main/res/drawable/cabinet_bg.xml" value="0.231" />
         <entry key="lib/src/main/res/drawable/cabinet_progress.xml" value="0.231" />
         <entry key="lib/src/main/res/drawable/cabinet_toprigth.xml" value="0.231" />
+        <entry key="lib/src/main/res/drawable/dialog_bg.xml" value="0.1605" />
         <entry key="lib/src/main/res/drawable/drawer_load.xml" value="0.231" />
         <entry key="lib/src/main/res/drawable/drawer_point1.xml" value="0.231" />
         <entry key="lib/src/main/res/drawable/drawer_point2.xml" value="0.231" />

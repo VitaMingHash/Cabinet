@@ -204,6 +204,12 @@
                 android:layout_marginTop="30px"
                 android:clickable="false">
 
+                <com.wbliot.arcface.widget.FaceCameraView
+                    android:id="@+id/faceCameraView"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent" />
+
+
                 <RelativeLayout
                     android:id="@+id/face_fl"
                     android:layout_width="match_parent"
@@ -279,6 +285,30 @@
                     android:gravity="center_vertical"
                     android:text="人脸识别失败"
                     android:textColor="@color/color_DC5C1C"
+                    android:textSize="20px" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/face_success"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20px"
+                android:orientation="horizontal"
+                android:visibility="gone">
+
+                <ImageView
+                    android:layout_width="32px"
+                    android:layout_height="32px"
+                    android:src="@mipmap/success_icon" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:layout_marginLeft="10px"
+                    android:gravity="center_vertical"
+                    android:text="人脸识别成功"
+                    android:textColor="@color/color_297FF9"
                     android:textSize="20px" />
             </LinearLayout>
         </LinearLayout>

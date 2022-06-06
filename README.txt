@@ -1,5 +1,12 @@
 https://www.yuque.com/docs/share/78cebdcd-782c-4560-81d8-bf1787ff8afd?#
 
+
+
+val blobFeature: ByteArray = Base64.decode(it.fingerToken, Base64.NO_WRAP)
+Base64.encodeToString(byte, 0, mergeNum, Base64.NO_WRAP)
+
+
+
 登录
 showFragment(MainFragment{
     showFragment(HomeFragment())
