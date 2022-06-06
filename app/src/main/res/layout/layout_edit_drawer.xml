@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="624px"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_window_edit"
+    android:padding="30px">
+
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <include layout="@layout/layout_edit_title" />
+
+        <TextView
+            style="@style/EditTitleStyle"
+            android:drawableLeft="@mipmap/ic_code"
+            android:text="代码" />
+
+        <EditText
+            android:id="@+id/edit_drawer_code"
+            style="@style/EditInputStyle"
+            android:hint="请输入代码" />
+
+        <TextView
+            style="@style/EditTitleStyle"
+            android:drawableLeft="@mipmap/ic_class_name"
+            android:text="品名" />
+
+        <EditText
+            android:id="@+id/edit_drawer_classname"
+            style="@style/EditInputStyle"
+            android:hint="请输入品名" />
+
+        <TextView
+            style="@style/EditTitleStyle"
+            android:drawableLeft="@mipmap/ic_specification"
+            android:text="规格" />
+
+        <EditText
+            android:id="@+id/edit_drawer_specification"
+            style="@style/EditInputStyle"
+            android:hint="请输入规格" />
+        <TextView
+            style="@style/EditTitleStyle"
+            android:drawableLeft="@mipmap/ic_drawer"
+            android:text="抽屉布局" />
+
+        <EditText
+            android:id="@+id/edit_drawer_layout"
+            style="@style/EditInputStyle"
+            android:hint="请输入规格" />
+    </LinearLayout>
+
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal"
+        android:orientation="horizontal">
+
+
+        <TextView
+            android:id="@+id/edit_drawer_clear"
+            android:layout_width="120px"
+            android:layout_height="40px"
+            android:background="@drawable/bg_drawer_clear"
+            android:gravity="center"
+            android:text="清空"
+            android:textColor="@color/white"
+            android:textSize="20px" />
+
+        <TextView
+            android:id="@+id/edit_drawer_save"
+            android:layout_width="120px"
+            android:layout_height="40px"
+            android:layout_marginLeft="10px"
+            android:background="@drawable/bg_drawer_save"
+            android:gravity="center"
+            android:text="清空"
+            android:textColor="@color/white"
+            android:textSize="20px" />
+
+
+    </LinearLayout>
+
+</FrameLayout>

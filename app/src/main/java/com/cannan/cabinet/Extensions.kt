@@ -1,13 +1,17 @@
 package com.cannan.cabinet
 
 import android.app.Activity
+import android.content.Context
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentActivity
+import com.cannan.cabinet.window.BaseEditPopupView
 import com.cannan.lib.framework.BaseActivity
 import com.cannan.lib.framework.BaseFragment
 import com.cannan.lib.framework.BasePresenter
 import com.cannan.lib.threadpool.Pool
 import com.cannan.lib.view.alert.ToastUtil
+import com.lxj.xpopup.XPopup
+import com.lxj.xpopup.enums.PopupPosition
 import java.util.concurrent.ScheduledFuture
 
 /**
@@ -61,7 +65,7 @@ fun BaseFragment.pool(delay: Long, runnable: Runnable) {
  * 单次执行
  */
 fun BaseFragment.poolMain(delay: Long, runnable: Runnable): ScheduledFuture<*> {
-   return Pool.instance.scheduleMain(this, delay, runnable)
+    return Pool.instance.scheduleMain(this, delay, runnable)
 }
 
 /**
@@ -108,7 +112,7 @@ fun BaseActivity.poolMainWith(initialDelay: Long, delay: Long, runnable: Runnabl
 
 
 fun BaseFragment.poolMainWith(initialDelay: Long, delay: Long, runnable: Runnable): ScheduledFuture<*> {
-   return Pool.instance.scheduleMainWithFixedDelay(this, initialDelay, delay, runnable)
+    return Pool.instance.scheduleMainWithFixedDelay(this, initialDelay, delay, runnable)
 }
 
 
@@ -119,3 +123,6 @@ fun BaseActivity.toastShort(any: Any) {
 fun BaseActivity.toastLong(any: Any) {
     ToastUtil().longToast(MyApplication.instance, any)
 }
+
+
+

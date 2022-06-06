@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/option_list_rlv"
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools"
+        android:layout_width="340px"
+        android:layout_height="wrap_content"
+        android:background="@drawable/shape_r10_white"
+        android:orientation="vertical"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        tools:ignore="MissingDefaultResource" />
+

@@ -3,13 +3,13 @@ package com.cannan.cabinet.system.adapter
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
-import com.cannan.cabinet.KIND
 import com.cannan.cabinet.R
-import com.cannan.cabinet.UNIT
 import com.cannan.cabinet.data.ParameterData
 import com.cannan.cabinet.room.bean.DrugBean
+import com.cannan.cabinet.system.fragment.DrugFragment
 
 /**
  * @author Ming
@@ -19,6 +19,7 @@ import com.cannan.cabinet.room.bean.DrugBean
 class DrugFragmentAdapter : RecyclerView.Adapter<DrugFragmentAdapter.Holder>() {
     var list: MutableList<DrugBean> = mutableListOf()
     var parameterData = ParameterData()
+    var pageNum: Int = 1
 
     fun setData(list: MutableList<DrugBean>) {
         this.list.clear()
@@ -26,18 +27,47 @@ class DrugFragmentAdapter : RecyclerView.Adapter<DrugFragmentAdapter.Holder>() {
         notifyDataSetChanged()
     }
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): DrugFragmentAdapter.Holder {
+    fun setCurrentPageNum(pageNum: Int) {
+        this.pageNum = pageNum
+    }
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): Holder {
         return Holder(LayoutInflater.from(parent.context).inflate(R.layout.drug_fragment_item, parent, false))
     }
 
-    override fun onBindViewHolder(holder: DrugFragmentAdapter.Holder, position: Int) {
-        holder.id.text = list[position].id.toString()
-        holder.code.text = list[position].drugCode
-        holder.name.text = list[position].name
+    fun getNumber(position: Int): String {
+        val currentPosition = (pageNum - 1) * DrugFragment.pagePersonSize + position
+        var preFix = ""
+        if (currentPosition < 10) {
+            preFix = "00"
+        } else if (currentPosition >= 10 && currentPosition < 100) {
+            preFix = "0"
+        }
+        return preFix + currentPosition
+    }
+
+
+    override fun onBindViewHolder(holder: Holder, position: Int) {
+        list[position].let {
+            holder.number_tv.setText(getNumber(position))
+            holder.code_tv.setText(it.drugCode)
+            holder.class_tv.setText(it.name)
+//            holder.specification_tv.setText(it.kind)
+            holder.edit_img.setOnClickListener {
+
+            }
+            holder.delete_img.setOnClickListener {
+
+            }
+
+        }
+//        holder.id.text = list[position].id.toString()
+//        holder.code.text = list[position].drugCode
+//        holder.name.text = list[position].name
 //        holder.type.text = parameterData.valueToParameterMapIntMap[KIND]?.get(list[position].kind)?.key
-        holder.weight.text = list[position].weight.toString()
+//        holder.weight.text = list[position].weight.toString()
 //        holder.unit.text = parameterData.valueToParameterMapIntMap[UNIT]?.get(list[position].unit)?.key
-        holder.status.text = list[position].status.toString()
+//        holder.status.text = list[position].status.toString()
     }
 
     override fun getItemCount(): Int {
@@ -45,12 +75,11 @@ class DrugFragmentAdapter : RecyclerView.Adapter<DrugFragmentAdapter.Holder>() {
     }
 
     class Holder(itemView: View) : RecyclerView.ViewHolder(itemView) {
-        var id = itemView.findViewById<TextView>(R.id.id)
-        var code = itemView.findViewById<TextView>(R.id.code)
-        var name = itemView.findViewById<TextView>(R.id.name)
-        var type = itemView.findViewById<TextView>(R.id.type)
-        var weight = itemView.findViewById<TextView>(R.id.weight)
-        var unit = itemView.findViewById<TextView>(R.id.unit)
-        var status = itemView.findViewById<TextView>(R.id.status)
+        val number_tv = itemView.findViewById<TextView>(R.id.drug_number_tv)
+        val code_tv = itemView.findViewById<TextView>(R.id.drug_code_tv)
+        val class_tv = itemView.findViewById<TextView>(R.id.drug_class_tv)
+        val specification_tv = itemView.findViewById<TextView>(R.id.drug_specification_tv)
+        val edit_img = itemView.findViewById<ImageView>(R.id.drug_item_edit)
+        val delete_img = itemView.findViewById<ImageView>(R.id.drug_item_delete)
     }
 }

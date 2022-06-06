@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/color_E9EEF9">
+
+
+    <FrameLayout
+        android:id="@+id/system_manager_toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="60px"
+        android:layout_marginLeft="40px"
+        android:layout_marginTop="20px"
+        android:layout_marginRight="40px"
+        android:background="@drawable/item_radius_10_white"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="10px">
+
+
+        <ImageView
+            android:layout_width="48px"
+            android:layout_height="48px"
+            android:layout_gravity="center_vertical"
+            android:background="@drawable/item_radius_5_e8"
+            android:padding="8px"
+            android:src="@mipmap/back_icon" />
+
+
+        <TextView
+            android:id="@+id/add_param_tv"
+            android:layout_width="140px"
+            android:layout_height="40px"
+            android:layout_gravity="right|center_vertical"
+            android:layout_marginRight="10px"
+            android:background="@drawable/item_radius_5_29"
+            android:gravity="center"
+            android:text="新增人员"
+            android:textColor="@color/white"
+            android:textSize="20px" />
+
+
+    </FrameLayout>
+
+
+    <LinearLayout
+        android:id="@+id/system_manager_menu_container"
+        android:layout_width="160px"
+        android:layout_height="528px"
+        android:layout_below="@+id/system_manager_toolbar"
+        android:layout_marginLeft="40px"
+        android:layout_marginTop="20px"
+        android:background="@drawable/item_radius_10_white"
+        android:orientation="vertical"
+        android:padding="5px" />
+
+
+    <FrameLayout
+        android:id="@+id/system_manager_content_container"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_alignTop="@+id/system_manager_menu_container"
+        android:layout_alignRight="@+id/system_manager_toolbar"
+        android:layout_alignBottom="@+id/system_manager_menu_container"
+        android:layout_marginLeft="20px"
+        android:layout_toRightOf="@+id/system_manager_menu_container" />
+
+
+
+
+</RelativeLayout>
