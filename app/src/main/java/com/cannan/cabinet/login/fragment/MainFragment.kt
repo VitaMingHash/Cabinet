@@ -48,7 +48,6 @@ class MainFragment(var loginSuccess: (UserBean?) -> Unit) : BaseFragment() {
             }
             (activity as MainActivity).showFragment(LoginFragment(this@MainFragment, logSet.toList().toMutableList(), loginSuccess))
         }
-
     }
 
     override fun initData() {

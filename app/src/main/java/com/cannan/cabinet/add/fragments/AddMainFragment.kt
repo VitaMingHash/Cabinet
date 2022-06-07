@@ -19,7 +19,6 @@ import com.cannan.cabinet.add.adapter.AddFragmentMainListAdapter
 import com.cannan.cabinet.add.adapter.AddFragmentMainRecordListAdapter
 import com.cannan.cabinet.add.presenter.AddMainPresenter
 import com.cannan.cabinet.add.presenter.AddPresenter
-import com.cannan.cabinet.login.fragment.LoginFragment
 import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.room.bean.AddBillAll
 import com.cannan.cabinet.room.bean.DrugBean

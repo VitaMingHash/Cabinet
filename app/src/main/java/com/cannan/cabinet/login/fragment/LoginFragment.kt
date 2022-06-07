@@ -2,29 +2,26 @@ package com.cannan.cabinet.login.fragment
 
 import android.content.BroadcastReceiver
 import android.content.Intent
-import android.graphics.Color
 import android.os.Bundle
 import android.text.InputType
 import android.util.Base64
 import android.view.View
+import android.view.ViewTreeObserver.OnGlobalLayoutListener
+import android.widget.LinearLayout
 import androidx.core.content.ContextCompat
-import com.arcsoft.face.enums.DetectFaceOrientPriority
 import com.cannan.cabinet.*
 import com.cannan.cabinet.main.MainActivity
-import com.cannan.cabinet.main.fragment.HomeFragment
 import com.cannan.cabinet.room.bean.UserBean
+import com.cannan.lib.aop.monitor.Monitor
 import com.cannan.lib.framework.BaseFragment
 import com.cannan.lib.utils.LogUtil
 import com.cannan.lib.utils.MainLooper
 import com.wbliot.arcface.activity.FaceActiveActivity
-import com.wbliot.arcface.callback.OnErrorCallback
 import com.wbliot.arcface.callback.OnRecognizeCallback
 import com.wbliot.arcface.configuration.*
-import com.wbliot.arcface.constant.FaceErrorType
 import com.wbliot.arcface.face.FaceActive
 import com.wbliot.arcface.face.FaceServerManager
 import com.wbliot.arcface.model.RecognizeInfo
-import com.wbliot.arcface.widget.ViewfinderView
 import com.wbliot.finger.ZKFingerEntrance
 import com.zkteco.android.biometric.module.fingerprintreader.ZKFingerService
 import kotlinx.android.synthetic.main.activity_face_register.*
@@ -46,12 +43,15 @@ class LoginFragment(var fragment: MainFragment, var list: MutableList<Int>, var 
     var passwordUserBean: UserBean? = null
     var fingerClick = true
     var pwdLogin = false
+    lateinit var back: LinearLayout
 
     override fun getLayoutId(): Int {
         return R.layout.login_fragment
     }
 
+
     override fun initView(view: View, savedInstanceState: Bundle?) {
+        back = view.findViewById(R.id.back)
         back.setOnClickListener {
             parentFragmentManager.popBackStack()
         }
@@ -73,9 +73,6 @@ class LoginFragment(var fragment: MainFragment, var list: MutableList<Int>, var 
             pwd_edit.setSelection(pwd_edit.text.toString().length)
         }
 
-
-        initFinger()
-        initFace()
         if (!list.contains(1)) {
             finger_pl.visibility = View.GONE
             finger_view.visibility = View.GONE
@@ -104,6 +101,7 @@ class LoginFragment(var fragment: MainFragment, var list: MutableList<Int>, var 
     /**
      * 初始化指纹解锁
      */
+    @Monitor
     private fun initFinger() {
         ZKFingerEntrance.getInstance().init(context)
         pool(500) {
@@ -139,7 +137,7 @@ class LoginFragment(var fragment: MainFragment, var list: MutableList<Int>, var 
         }
     }
 
-
+    @Monitor
     private fun initFace() {
         FaceServerManager.getInstance().initFaceServer(activity)
         faceCameraView.setLifecycleOwner(activity)
@@ -151,7 +149,7 @@ class LoginFragment(var fragment: MainFragment, var list: MutableList<Int>, var 
             }
             faceCameraView.stop()
             val faceConfiguration = FaceServerManager.getInstance().createFaceConfiguration(activity, true, this)
-            faceCameraView.setConfiguration(faceConfiguration, FaceActive.isActivated(activity as MainActivity), true)
+            faceCameraView.setConfiguration(faceConfiguration, true, true)
             faceCameraView.start()
         }
     }
@@ -249,9 +247,15 @@ class LoginFragment(var fragment: MainFragment, var list: MutableList<Int>, var 
         }
     }
 
-
     override fun initData() {
-
+        var vto = back.viewTreeObserver
+        vto.addOnGlobalLayoutListener(object : OnGlobalLayoutListener {
+            override fun onGlobalLayout() {
+                initFinger()
+                initFace()
+                vto.removeOnGlobalLayoutListener(this)
+            }
+        })
     }
 
 

@@ -56,7 +56,7 @@ class WarnActivity : BaseMVPActivity<WarnPresenter>() {
         win.setDimAmount(0f)
         win.decorView.setPadding(0, 0, 0, 0)
         var lp: WindowManager.LayoutParams = win.attributes
-        lp.width = 400
+        lp.width = 360
         lp.height = 768
         lp.gravity = Gravity.RIGHT
         win.setAttributes(lp)

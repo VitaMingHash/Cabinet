@@ -13,6 +13,7 @@ import com.cannan.cabinet.*
 import com.cannan.cabinet.add.bean.RemoveBean
 import com.cannan.cabinet.login.activity.FaceRegisterActivity
 import com.cannan.cabinet.login.activity.FingerRegisterActivity
+import com.cannan.cabinet.login.fragment.LoginFragment
 import com.cannan.cabinet.login.fragment.MainFragment
 import com.cannan.cabinet.main.fragment.HomeFragment
 import com.cannan.cabinet.main.presneter.MainPresenter
@@ -44,6 +45,7 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
     lateinit var gridListener: (ArrayList<Boolean>) -> Unit?
     lateinit var drawerListener: (ArrayList<Boolean>) -> Unit?
     lateinit var al: AlertCheckUtil
+    lateinit var currentFragment: Fragment
     var timeout = 200
     var taskTimeout = 200
     lateinit var timeFuture: ScheduledFuture<*>
@@ -106,6 +108,7 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
 
 
     fun showFragment(fragment: Fragment) {
+        currentFragment = fragment
         supportFragmentManager.beginTransaction().addToBackStack(null).add(R.id.main_fl, fragment).commit()
 //        if (fragment is MainFragment) {
 //            showMainBg()
