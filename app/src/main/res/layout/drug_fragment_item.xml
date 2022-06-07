@@ -1,25 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:background="@mipmap/bg_drug_item"
     android:layout_width="140px"
+    android:layout_height="222px"
+    android:layout_marginBottom="20px"
+    android:background="@mipmap/bg_drug_item"
     android:paddingHorizontal="10px"
-    android:paddingBottom="20px"
-    android:layout_height="222px">
-
-
-
+    android:layout_marginLeft="8px"
+    android:layout_marginRight="8px"
+    android:paddingBottom="20px">
 
 
     <CheckBox
         android:id="@+id/durg_item_cb"
-        app:layout_constraintRight_toRightOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
+        android:layout_width="50px"
+        android:layout_height="20px"
+        android:layout_marginTop="20px"
         android:background="@drawable/bg_check_box"
         android:button="@null"
-        android:layout_marginTop="20px"
-        android:layout_width="50px"
-        android:layout_height="20px"/>
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
 
     <ImageView
@@ -28,123 +28,119 @@
         android:layout_height="56px"
         android:src="@mipmap/drugicon"
         app:layout_constraintLeft_toLeftOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        />
+        app:layout_constraintTop_toTopOf="parent" />
 
     <TextView
         android:id="@+id/durg_number_title"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:textSize="12px"
-        android:textColor="@color/color_262A30"
-        app:layout_constraintTop_toBottomOf="@+id/dug_item_img"
-        app:layout_constraintLeft_toLeftOf="parent"
         android:text="编号"
-        />
+        android:textColor="@color/color_262A30"
+        android:textSize="12px"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/dug_item_img" />
+
     <TextView
         android:id="@+id/drug_number_tv"
-        android:textStyle="bold"
-        android:textSize="12px"
-        android:textColor="@color/color_262A30"
-        app:layout_constraintLeft_toRightOf="@+id/durg_number_title"
-        app:layout_constraintTop_toTopOf="@+id/durg_number_title"
-        android:layout_marginLeft="9px"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"/>
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="9px"
+        android:textColor="@color/color_262A30"
+        android:textSize="12px"
+        android:textStyle="bold"
+        app:layout_constraintLeft_toRightOf="@+id/durg_number_title"
+        app:layout_constraintTop_toTopOf="@+id/durg_number_title" />
+
     <TextView
         android:id="@+id/durg_code_title"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:textSize="12px"
-        android:textColor="@color/color_262A30"
-        app:layout_constraintTop_toBottomOf="@+id/durg_number_title"
-        app:layout_constraintLeft_toLeftOf="parent"
         android:layout_marginTop="9px"
         android:text="代码"
-        />
+        android:textColor="@color/color_262A30"
+        android:textSize="12px"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/durg_number_title" />
 
 
     <TextView
         android:id="@+id/drug_code_tv"
-        android:textStyle="bold"
-        android:textSize="12px"
-        android:textColor="@color/color_262A30"
-        app:layout_constraintLeft_toLeftOf="@+id/drug_number_tv"
-        app:layout_constraintTop_toTopOf="@+id/durg_code_title"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"/>
+        android:layout_height="wrap_content"
+        android:textColor="@color/color_262A30"
+        android:textSize="12px"
+        android:textStyle="bold"
+        app:layout_constraintLeft_toLeftOf="@+id/drug_number_tv"
+        app:layout_constraintTop_toTopOf="@+id/durg_code_title" />
 
 
     <TextView
         android:id="@+id/durg_class_title"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:textSize="12px"
-        android:textColor="@color/color_262A30"
-        app:layout_constraintTop_toBottomOf="@+id/durg_code_title"
-        app:layout_constraintLeft_toLeftOf="parent"
         android:layout_marginTop="9px"
         android:text="品类"
-        />
+        android:textColor="@color/color_262A30"
+        android:textSize="12px"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/durg_code_title" />
+
     <TextView
         android:id="@+id/drug_class_tv"
-        android:textStyle="bold"
-        android:textSize="12px"
-        android:textColor="@color/color_262A30"
-        app:layout_constraintLeft_toLeftOf="@+id/drug_number_tv"
-        app:layout_constraintTop_toTopOf="@+id/durg_class_title"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"/>
+        android:layout_height="wrap_content"
+        android:textColor="@color/color_262A30"
+        android:textSize="12px"
+        android:textStyle="bold"
+        app:layout_constraintLeft_toLeftOf="@+id/drug_number_tv"
+        app:layout_constraintTop_toTopOf="@+id/durg_class_title" />
 
     <TextView
         android:id="@+id/durg_specification_title"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:textSize="12px"
-        android:textColor="@color/color_262A30"
-        app:layout_constraintTop_toBottomOf="@+id/durg_class_title"
-        app:layout_constraintLeft_toLeftOf="parent"
         android:layout_marginTop="10px"
         android:text="规格"
-        />
+        android:textColor="@color/color_262A30"
+        android:textSize="12px"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/durg_class_title" />
+
     <TextView
         android:id="@+id/drug_specification_tv"
-        android:textStyle="bold"
-        android:textSize="12px"
-        android:textColor="@color/color_262A30"
-        app:layout_constraintLeft_toLeftOf="@+id/drug_number_tv"
-        app:layout_constraintTop_toTopOf="@+id/durg_specification_title"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"/>
+        android:layout_height="wrap_content"
+        android:textColor="@color/color_262A30"
+        android:textSize="12px"
+        android:textStyle="bold"
+        app:layout_constraintLeft_toLeftOf="@+id/drug_number_tv"
+        app:layout_constraintTop_toTopOf="@+id/durg_specification_title" />
 
     <ImageView
         android:id="@+id/drug_item_edit"
         android:layout_width="40px"
         android:layout_height="40px"
+        android:layout_marginRight="10px"
+        android:background="@drawable/bg_person_edit"
         android:padding="8px"
         android:scaleType="fitXY"
-        android:background="@drawable/bg_person_edit"
         android:src="@mipmap/ic_person_edit"
-        android:layout_marginRight="10px"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintLeft_toLeftOf="parent"
-        app:layout_constraintRight_toLeftOf="@+id/drug_item_delete"
-         />
-
+        app:layout_constraintRight_toLeftOf="@+id/drug_item_delete" />
 
 
     <ImageView
         android:id="@+id/drug_item_delete"
         android:layout_width="40px"
         android:layout_height="40px"
-        android:padding="8px"
-        android:scaleType="fitXY"
         android:layout_marginLeft="10px"
         android:background="@drawable/bg_person_delete"
+        android:padding="8px"
+        android:scaleType="fitXY"
         android:src="@mipmap/ic_person_delete"
-        app:layout_constraintLeft_toRightOf="@+id/drug_item_edit"
-        app:layout_constraintRight_toRightOf="parent"
         app:layout_constraintBottom_toBottomOf="parent"
-         />
+        app:layout_constraintLeft_toRightOf="@+id/drug_item_edit"
+        app:layout_constraintRight_toRightOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

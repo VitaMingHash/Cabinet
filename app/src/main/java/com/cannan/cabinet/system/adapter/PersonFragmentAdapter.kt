@@ -20,8 +20,7 @@ import com.cannan.cabinet.utils.aop.AlertUtil
 import com.cannan.cabinet.window.EditPersonPopupView
 import com.cannan.cabinet.window.PopManager
 import com.cannan.lib.framework.BaseActivity
-import com.cannan.lib.threadpool.Pool
-import kotlinx.android.synthetic.main.alert_util_layout.view.*
+import com.cannan.lib.view.alert.ToastUtil
 import org.greenrobot.eventbus.EventBus
 
 /**
@@ -80,11 +79,20 @@ class PersonFragmentAdapter : RecyclerView.Adapter<PersonFragmentAdapter.Holder>
 
             }
             holder.switch_cb.setOnCheckedChangeListener { buttonView, isChecked ->
-                updateStatus(position)
+                (mContext as BaseActivity).pool({
+                    updateStatus(position)
+                })
+
             }
             holder.delete_img.setOnClickListener {
-
                 val user = list[position]
+                if (user.role == 1) {
+                    ToastUtil().shortToast(
+                            mContext,
+                            "无法删除管理员"
+                    )
+                    return@setOnClickListener
+                }
                 AlertUtil.Builder(mContext)
                         .setTitle("删除确认")
                         .setContent("用户「" + user.name + "」的信息将被删除，删除后该用户将无法使用使用系统，是否确定删除？")
@@ -116,6 +124,7 @@ class PersonFragmentAdapter : RecyclerView.Adapter<PersonFragmentAdapter.Holder>
         val userDao = Bs.instance.getUserDao()
         user.status = !user.status
         userDao.updateUser(user)
+        EventBus.getDefault().post(UpdateUserListEvent())
     }
 
     private fun deleteUserData(user: UserBean) {
@@ -123,7 +132,7 @@ class PersonFragmentAdapter : RecyclerView.Adapter<PersonFragmentAdapter.Holder>
                 {
                     val userDao = Bs.instance.getUserDao()
                     val userFromDao = userDao.getUser(user.name, user.pwd)
-                    userFromDao.isDeleted = 1
+                    userFromDao.delete = 1
                     userDao.updateUser(userFromDao)
                     EventBus.getDefault().post(UpdateUserListEvent())
                 }

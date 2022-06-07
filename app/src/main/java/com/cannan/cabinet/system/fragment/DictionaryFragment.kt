@@ -14,24 +14,28 @@ import com.cannan.lib.framework.BaseFragment
  */
 class DictionaryFragment : BaseFragment() {
     lateinit var dictionaryRLV: RecyclerView
-    lateinit var queryEdit: EditText
+    lateinit var queryEdit: TextView
     lateinit var queryBtn: TextView
     lateinit var addBtn: TextView
 
+
     override fun getLayoutId(): Int {
-        return R.layout.fragment_dictionary
+        return R.layout.fragment_parameter
     }
 
     override fun initView(view: View, savedInstanceState: Bundle?) {
-        dictionaryRLV = view.findViewById(R.id.dictionary_rlv)
-        queryEdit = view.findViewById(R.id.dictionary_query_edit)
-        queryBtn = view.findViewById(R.id.dictionary_query_tv)
+        val nav_container: View = view.findViewById(R.id.dictionary_nav_container)
+        nav_container.visibility = View.VISIBLE
+        dictionaryRLV = view.findViewById(R.id.params_rlv)
+        queryEdit = view.findViewById(R.id.params_query_edit)
+        queryBtn = view.findViewById(R.id.params_query_btn)
         addBtn = view.findViewById(R.id.add_param_tv)
+        addBtn.visibility = View.VISIBLE
+        addBtn.setText("新增字典")
 //        dictionaryRLV.adapter=DictionaryFragmentAdapter
     }
 
     override fun initData() {
-
 
 
     }

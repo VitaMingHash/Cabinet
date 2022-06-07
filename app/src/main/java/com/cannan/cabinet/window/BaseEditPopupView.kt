@@ -17,7 +17,7 @@ import kotlin.math.log
 
 abstract class BaseEditPopupView(context: Context) : DrawerPopupView(context), TextWatcher {
 
-    lateinit var save_tv: TextView
+    var save_tv: TextView? = null
     lateinit var title_tv: TextView
 
     override fun onCreate() {
@@ -29,7 +29,7 @@ abstract class BaseEditPopupView(context: Context) : DrawerPopupView(context), T
         close_img.setOnClickListener {
             dialog.dismiss()
         }
-        save_tv.setOnClickListener {
+        save_tv?.setOnClickListener {
             saveEditInfo()
         }
         initView()
@@ -43,9 +43,14 @@ abstract class BaseEditPopupView(context: Context) : DrawerPopupView(context), T
 
     abstract fun initView()
 
-    abstract fun saveEditInfo()
+    open fun saveEditInfo() {
 
-    abstract fun isSaveEnable(): Boolean
+    }
+
+    open fun isSaveEnable(): Boolean {
+        return false
+    }
+
     override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {
     }
 
@@ -58,7 +63,8 @@ abstract class BaseEditPopupView(context: Context) : DrawerPopupView(context), T
     override fun afterTextChanged(s: Editable?) {
 
         printDebug("afterTextChange__");
-        save_tv.isEnabled = isSaveEnable()
+        save_tv?.isEnabled = isSaveEnable()
+
 
     }
 

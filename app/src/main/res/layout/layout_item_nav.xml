@@ -5,7 +5,8 @@
     android:background="@drawable/bg_cabinet_item_nav"
     android:gravity="center_vertical"
     android:orientation="horizontal"
-    android:paddingHorizontal="10px">
+    android:paddingLeft="10px"
+    android:paddingRight="10px">
 
     <TextView
         android:id="@+id/item_nav_tv"
@@ -14,8 +15,9 @@
         android:ellipsize="end"
         android:maxLines="1"
         android:text="1号柜子"
+        android:textSize="18px"
         android:textColor="@color/color_262A30"
-        android:textStyle="bold" />
+       />
 
     <ImageView
         android:id="@+id/item_nav_img"

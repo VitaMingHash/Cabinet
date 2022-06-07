@@ -1,18 +1,22 @@
 package com.cannan.cabinet.system.adapter
 
 import android.graphics.Color
+import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import com.cannan.cabinet.R
+import com.cannan.cabinet.event.AppLOG
+import com.cannan.cabinet.room.bean.CabinetBean
 import com.cannan.cabinet.view.multisteList.ViewHolder
 
-class CabinetNavigationAdapter(items: List<List<Pair<String, String>>>) : BaseRecyclerAdapter<List<Pair<String, String>>>(items) {
+class CabinetNavigationAdapter(items: List<List<CabinetBean>>) : BaseRecyclerAdapter<List<CabinetBean>>(items) {
     var selectedPagePostion: Int = -1
     var selectedItemPostion = selectedPagePostion
     var mOnSelectedListener: OnCabinetSelectedListener? = null
+    var isInit = true
     override fun createItemView(parent: ViewGroup): View {
         val itemView = LinearLayout(mContext)
         itemView.layoutParams = ViewGroup.LayoutParams(
@@ -31,35 +35,42 @@ class CabinetNavigationAdapter(items: List<List<Pair<String, String>>>) : BaseRe
 
         mItems!![position].let {
 
-            for (name in it.withIndex()) {
+            for (item in it.withIndex()) {
                 with(holder.itemView as LinearLayout) {
-                    val nav_item_view = layoutInflate(R.layout.layout_item_nav, this)
+                    val nav_item_view = LayoutInflater.from(mContext).inflate(R.layout.layout_item_nav, this, false)
                     val nav_tv: TextView = nav_item_view.findViewById(R.id.item_nav_tv)
                     val nav_img: ImageView = nav_item_view.findViewById(R.id.item_nav_img)
-                    nav_tv.setText(name.value.first)
+                    nav_tv.setText(item.value.deviceName)
                     nav_img.setImageDrawable(
                             getDrawable(R.mipmap.ic_more_black)
                     )
-                    nav_item_view.setTag(R.id.item_index, name.index)
-                    nav_item_view.setTag(R.id.item_device_code, name.value.second)
-                    nav_item_view.tag = name
-                    nav_item_view.setOnClickListener {
-                        if (it.isSelected) {
+                    nav_item_view.setTag(R.id.item_index, item.index)
+                    nav_item_view.setTag(R.id.item_device_code, item.value.deviceCode)
+                    nav_item_view.setOnClickListener { itemView ->
+                        if (itemView.isSelected) {
                             return@setOnClickListener
                         }
-                        val itemIndex = it.tag as Int
-                        if (selectedItemPostion == position && selectedItemPostion != itemIndex) {
-                            val lastItemView = (it.parent as ViewGroup).getChildAt(selectedItemPostion)
+                        val itemIndex = itemView.getTag(R.id.item_index) as Int
+                        AppLOG.printMessage("itemIndex___" + itemIndex + "___selectedItemPostion__" + selectedItemPostion)
+                        if (selectedPagePostion == position && selectedItemPostion != itemIndex) {
+                            val lastItemView = (itemView.parent as ViewGroup).getChildAt(selectedItemPostion)
                             setItemSelected(false, lastItemView)
                         }
                         selectedPagePostion = position
                         selectedItemPostion = itemIndex
-                        setItemSelected(true, it)
+                        setItemSelected(true, itemView)
                     }
                     addView(nav_item_view)
-                    if (selectedPagePostion == position && selectedItemPostion == name.index) {
+                    if (selectedPagePostion == position && selectedItemPostion == item.index) {
                         setItemSelected(true, nav_item_view)
+                    } else {
+                        if (isInit && item.index == 0) {
+                            isInit = false
+                            nav_item_view.callOnClick()
+                        }
                     }
+
+
                 }
             }
         }
@@ -72,11 +83,13 @@ class CabinetNavigationAdapter(items: List<List<Pair<String, String>>>) : BaseRe
             val nav_tv = it.getChildAt(0) as TextView
             val nav_img = it.getChildAt(1) as ImageView
             if (isSelected) {
+                nav_tv.paint.isFakeBoldText = true
                 nav_tv.setTextColor(Color.WHITE)
                 nav_img.setImageDrawable(getDrawable(R.mipmap.ic_more_white))
                 mOnSelectedListener?.onSelected(view.getTag(R.id.item_device_code) as String)
             } else {
                 nav_tv.setTextColor(getColor("#262A30"))
+                nav_tv.paint.isFakeBoldText = false
                 nav_img.setImageDrawable(getDrawable(R.mipmap.ic_more_black))
             }
 

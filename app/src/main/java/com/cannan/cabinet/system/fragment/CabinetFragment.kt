@@ -5,7 +5,10 @@ import android.view.View
 import com.cannan.cabinet.R
 import com.cannan.cabinet.data.CabinetData
 import com.cannan.cabinet.data.DrugData
+import com.cannan.cabinet.event.AppLOG
+import com.cannan.cabinet.event.UpdateDrawerEvent
 import com.cannan.cabinet.pool
+import com.cannan.cabinet.room.bean.CabinetBean
 import com.cannan.cabinet.system.adapter.CabinetFragmentAdapter
 import com.cannan.cabinet.system.adapter.CabinetNavigationAdapter
 import com.cannan.cabinet.window.EditCabinetPopupView
@@ -14,6 +17,8 @@ import com.cannan.lib.framework.BaseActivity
 import com.cannan.lib.framework.BaseFragment
 import com.cannan.lib.utils.MainLooper
 import kotlinx.android.synthetic.main.fragment_cabinet.*
+import org.greenrobot.eventbus.EventBus
+import org.greenrobot.eventbus.Subscribe
 
 /**
  * @author Ming
@@ -21,14 +26,16 @@ import kotlinx.android.synthetic.main.fragment_cabinet.*
  *
  */
 class CabinetFragment : BaseFragment(), CabinetNavigationAdapter.OnCabinetSelectedListener {
-    var navPageList = arrayListOf<MutableList<Pair<String, String>>>()
+    var navPageList = arrayListOf<MutableList<CabinetBean>>()
     var pagePosition = 0
     var mCabinetData: CabinetData? = null
+    lateinit var mDrawerAdapter: CabinetFragmentAdapter
     override fun getLayoutId(): Int {
         return R.layout.fragment_cabinet
     }
 
     override fun initView(view: View, savedInstanceState: Bundle?) {
+        EventBus.getDefault().register(this)
         cabinet_arrow_pre.isEnabled = false
         cabinet_arrow_next.isEnabled = navPageList.size > 5
         cabinet_arrow_next.setOnClickListener {
@@ -61,22 +68,27 @@ class CabinetFragment : BaseFragment(), CabinetNavigationAdapter.OnCabinetSelect
 
 
             mCabinetData = CabinetData().getData()
-            var navItemList: MutableList<Pair<String, String>>? = null
-            for (cabinet in mCabinetData?.cabinetSet!!.withIndex()) {
-                val index = cabinet.index
-                if (index % 5 == 0) {
-                    navItemList = arrayListOf()
-                }
-                navItemList?.let {
-                    it.add(Pair(index.and(1).toString() + "号柜子", cabinet.value))
-                    navPageList.add(it)
-                }
-            }
-            MainLooper.runOnUiThread {
-                val navAdpater = CabinetNavigationAdapter(navPageList)
-                navAdpater.setOnItemSelectedListener(this)
-                cabinet_nav_vp.adapter = navAdpater
+            mCabinetData?.let {
+                var navItemList: MutableList<CabinetBean>? = null
+                var index = 0
 
+
+                for ((_, v) in mCabinetData!!.cabinetCodeToBean) {
+                    if (index % 5 == 0) {
+                        navItemList = arrayListOf()
+                    }
+                    navItemList?.let {
+                        it.add(v)
+                        navPageList.add(it)
+                    }
+                    index++
+                }
+                MainLooper.runOnUiThread {
+                    val navAdpater = CabinetNavigationAdapter(navPageList)
+                    navAdpater.setOnItemSelectedListener(this)
+                    cabinet_nav_vp.adapter = navAdpater
+
+                }
             }
 
 
@@ -85,14 +97,39 @@ class CabinetFragment : BaseFragment(), CabinetNavigationAdapter.OnCabinetSelect
     }
 
     override fun onSelected(deviceCode: String) {
-        val cabinetDrawerList = mCabinetData?.cabinetToDrawerListMap?.get(deviceCode)
-        if (cabinetDrawerList?.size!! > 0) {
-            pool({
-                val drugMap = DrugData().getDrugMap()
-                recyclerview.adapter = CabinetFragmentAdapter(drugMap, cabinetDrawerList)
-            })
 
+        AppLOG.printMessage("drawer size___"+mCabinetData?.cabinetToDrawerListMap?.size)
+        if (mCabinetData?.cabinetToDrawerListMap?.size!! > 0) {
+            val cabinetDrawerList = mCabinetData?.cabinetToDrawerListMap?.get(deviceCode)
+            if (cabinetDrawerList != null && cabinetDrawerList.size > 0) {
+                pool {
+                    val drugMap = DrugData().getDrugMap()
+                    MainLooper.runOnUiThread({
+                        recyclerview.visibility = View.VISIBLE
+                        mDrawerAdapter = CabinetFragmentAdapter(drugMap, cabinetDrawerList)
+                        recyclerview.adapter = mDrawerAdapter
+                    })
+
+                }
+
+
+            } else {
+                recyclerview.visibility = View.GONE
+            }
+        } else {
+            recyclerview.visibility = View.GONE
         }
 
+    }
+
+    @Subscribe
+    fun updateItem(event: UpdateDrawerEvent) {
+        mDrawerAdapter.updateItem(event.item)
+    }
+
+
+    override fun onDestroyView() {
+        EventBus.getDefault().unregister(this)
+        super.onDestroyView()
     }
 }

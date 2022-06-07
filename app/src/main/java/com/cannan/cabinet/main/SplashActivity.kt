@@ -68,16 +68,16 @@ class SplashActivity : BaseActivity() {
     fun initDa() {
         pool {
             //添加用户
-            var user = UserBean("admin", "管理员", 1, 1, "123456", true, "123", "123", System.currentTimeMillis(), System.currentTimeMillis(), "123", "123", 0)
+            var user = UserBean("admin", "管理员", 1, 1, "123456", true, "123", "123", System.currentTimeMillis(), System.currentTimeMillis(), "123", "123")
             user.codeName = "001"
             var userDao = Bs.instance.getUserDao()
             userDao.insert(user)
 
             //添加药品
-            val drugBean1 = DrugBean("0001", 0, "", "芬太尼", 1, 1, 25.236f, System.currentTimeMillis(), System.currentTimeMillis(), "张三", "张三", 1, 0)
-            val drugBean2 = DrugBean("0002", 0, "", "芬太尼", 2, 1, 3.825f, System.currentTimeMillis(), System.currentTimeMillis(), "张三", "张三", 1, 0)
-            val drugBean3 = DrugBean("0003", 0, "", "芬太尼", 1, 2, 13.9f, System.currentTimeMillis(), System.currentTimeMillis(), "张三", "张三", 1, 0)
-            val drugBean4 = DrugBean("0004", 0, "", "芬太尼", 2, 2, 13.9f, System.currentTimeMillis(), System.currentTimeMillis(), "张三", "张三", 1, 0)
+            val drugBean1 = DrugBean("0001", 0, "", "芬太尼", 1, 1, 25.236f, System.currentTimeMillis(), System.currentTimeMillis(), "张三", "张三", 1)
+            val drugBean2 = DrugBean("0002", 0, "", "芬太尼", 2, 1, 3.825f, System.currentTimeMillis(), System.currentTimeMillis(), "张三", "张三", 1)
+            val drugBean3 = DrugBean("0003", 0, "", "芬太尼", 1, 2, 13.9f, System.currentTimeMillis(), System.currentTimeMillis(), "张三", "张三", 1)
+            val drugBean4 = DrugBean("0004", 0, "", "芬太尼", 2, 2, 13.9f, System.currentTimeMillis(), System.currentTimeMillis(), "张三", "张三", 1)
             val drugDao = Bs.instance.getDrugDao()
             val drugList = mutableListOf<DrugBean>().apply {
                 this.add(drugBean1)
@@ -89,6 +89,12 @@ class SplashActivity : BaseActivity() {
 
 
             val cabinetBean1 = CabinetBean("01", "1号柜子", 0, "", "", 1, 1, 0, 0, System.currentTimeMillis(), System.currentTimeMillis(), "张三", "张三")
+            val cabinetBean9 = CabinetBean("02", "2号柜子", 0, "", "", 1, 1, 0, 0, System.currentTimeMillis(), System.currentTimeMillis(), "张三", "张三")
+            val cabinetBean10 = CabinetBean("03", "3号柜子", 0, "", "", 1, 1, 0, 0, System.currentTimeMillis(), System.currentTimeMillis(), "张三", "张三")
+            val cabinetBean11 = CabinetBean("04", "4号柜子", 0, "", "", 1, 1, 0, 0, System.currentTimeMillis(), System.currentTimeMillis(), "张三", "张三")
+            val cabinetBean12 = CabinetBean("05", "5号柜子", 0, "", "", 1, 1, 0, 0, System.currentTimeMillis(), System.currentTimeMillis(), "张三", "张三")
+
+
 //            var cabinetBean2 = CabinetBean("02", "2号柜子", 1, "", "", 1, 1, 0, 0, System.currentTimeMillis(), System.currentTimeMillis(), "张三", "张三")
 
             val cabinetBean3 = CabinetBean("0101", "1号抽屉", 2, "0001", "01", 1, 1, 9, 7, System.currentTimeMillis(), System.currentTimeMillis(), "张三", "张三")
@@ -114,7 +120,10 @@ class SplashActivity : BaseActivity() {
                 this.add(cabinetBean6)
                 this.add(cabinetBean7)
                 this.add(cabinetBean8)
-
+                this.add(cabinetBean9)
+                this.add(cabinetBean10)
+                this.add(cabinetBean11)
+                this.add(cabinetBean12)
 //                this.add(cabinetBean2)
 //                this.add(cabinetBean9)
 //                this.add(cabinetBean10)

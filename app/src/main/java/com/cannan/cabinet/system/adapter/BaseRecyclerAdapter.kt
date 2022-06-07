@@ -20,6 +20,22 @@ abstract class BaseRecyclerAdapter<T>(items: List<T>) : RecyclerView.Adapter<Vie
 
     }
 
+    fun updateItem(item: T) {
+        item?.let {
+            val position = mItems?.indexOf(it)
+
+            position?.let { it1 ->
+                if (position < 0) {
+                    return
+                }
+                notifyItemChanged(it1)
+            }
+
+        }
+
+
+    }
+
 
     fun updateItems(items: List<T>) {
         mItems = items

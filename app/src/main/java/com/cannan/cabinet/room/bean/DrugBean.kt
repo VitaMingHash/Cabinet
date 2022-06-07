@@ -75,16 +75,19 @@ data class DrugBean(
          */
         var status: Int,
 
-        /**
-         * 删除
-         * 1已删除 0未删除
-         */
-        var isDeleted: Int
 
-) : Serializable {
+        ) : Serializable {
+
+
     @PrimaryKey(autoGenerate = true)
     @ColumnInfo(name = "id")
     var id: Int = 0
+    /**
+     * 删除
+     * 1已删除 0未删除
+     */
+    @ColumnInfo(name = "isDeleted")
+    var deleted: Int=0
     override fun toString(): String {
         return "DrugBean(drugCode='$drugCode', name='$name', kind='$kind', unit='$unit', weight=$weight, createTime=$createTime, updateTime=$updateTime, createPerson='$createPerson', updatePerson='$updatePerson', status=$status, id=$id)"
     }

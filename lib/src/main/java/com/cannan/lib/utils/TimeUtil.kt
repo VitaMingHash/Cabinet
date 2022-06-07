@@ -47,5 +47,11 @@ class TimeUtil {
             return sdf.format(date)
         }
 
+        fun getYMDHm(time: Long): String {
+            val sdf = SimpleDateFormat("yyyy-MM-dd HH:mm")
+            val date = Date(time)
+            return sdf.format(date)
+        }
+
     }
 }

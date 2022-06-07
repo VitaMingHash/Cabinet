@@ -71,17 +71,17 @@ class UserBean(
          */
         var updatePerson: String,
 
-        /**
-         * 是否 1删除 0未删除
-         */
-        var isDeleted: Int
 
-
-) {
+        ) {
     @PrimaryKey(autoGenerate = true)
     @ColumnInfo(name = "code")
     var code: Int = 0
 
+    /**
+     * 是否 1删除 0未删除
+     */
+    @ColumnInfo(name = "isDeleted")
+    var delete: Int = 0
 
     var codeName: String = ""
     override fun toString(): String {

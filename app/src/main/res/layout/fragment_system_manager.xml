@@ -18,12 +18,24 @@
 
 
         <ImageView
+            android:id="@+id/back_img"
             android:layout_width="48px"
             android:layout_height="48px"
             android:layout_gravity="center_vertical"
             android:background="@drawable/item_radius_5_e8"
             android:padding="8px"
             android:src="@mipmap/back_icon" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="20px"
+            android:textColor="@color/color_262A30"
+            android:layout_marginLeft="60px"
+            android:textStyle="bold"
+            android:layout_gravity="center_vertical"
+            android:text="系统管理"
+            />
 
 
         <TextView
@@ -61,6 +73,7 @@
         android:layout_alignTop="@+id/system_manager_menu_container"
         android:layout_alignRight="@+id/system_manager_toolbar"
         android:layout_alignBottom="@+id/system_manager_menu_container"
+        android:clickable="true"
         android:layout_marginLeft="20px"
         android:layout_toRightOf="@+id/system_manager_menu_container" />
 

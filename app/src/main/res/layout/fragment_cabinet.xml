@@ -5,14 +5,15 @@
     android:layout_height="match_parent"
     android:background="@color/white"
     android:orientation="vertical"
-    android:padding="20px">
+    >
 
 
     <LinearLayout
         android:id="@+id/cabinet_nav_container"
-        android:layout_width="wrap_content"
+        android:layout_width="592px"
         android:layout_height="40px"
-        android:layout_marginRight="20px"
+        android:layout_marginLeft="20px"
+        android:layout_marginTop="20px"
         android:orientation="horizontal">
 
         <ImageView
@@ -46,9 +47,10 @@
 
     <TextView
         android:id="@+id/cabinet_add_tv"
-        android:layout_width="140px"
+        android:layout_width="120px"
         android:layout_height="40px"
         android:layout_alignParentRight="true"
+        android:layout_marginTop="20px"
         android:layout_marginRight="10px"
         android:background="@drawable/item_radius_5_29"
         android:gravity="center"
@@ -62,7 +64,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_below="@+id/cabinet_nav_container"
-        android:layout_marginTop="20px"
+        android:layout_margin="20px"
         android:background="@drawable/shape_r20_gray"
         android:padding="20px"
         app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"

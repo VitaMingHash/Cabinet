@@ -12,6 +12,7 @@
         android:background="@drawable/item_radius_5_white_sl_1_e9"
         android:gravity="center"
         android:text="上一页"
+        android:visibility="gone"
         android:textColor="@color/color_297FF9"
         android:textSize="20px" />
 
@@ -22,6 +23,7 @@
         android:layout_height="40px"
         android:background="@drawable/item_radius_5_white_sl_1_e9"
         android:gravity="center"
+        android:visibility="gone"
         android:text="下一页"
         android:textColor="@color/color_297FF9"
         android:textSize="20px" />

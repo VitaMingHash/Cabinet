@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout
+
     xmlns:andorid="http://schemas.android.com/apk/res/android"
     andorid:layout_width="match_parent"
     andorid:layout_height="50px">
@@ -29,8 +30,8 @@
         andorid:layout_height="20px"
         andorid:layout_gravity="center_vertical"
         andorid:layout_marginLeft="595px"
-        android:background="@drawable/bg_check_box"
-        android:button="@null" />
+        andorid:background="@drawable/bg_check_box"
+        andorid:button="@null" />
 
     <TextView
         andorid:id="@+id/param_item_edit"

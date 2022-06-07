@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="624px"
+    android:layout_width="400px"
     android:layout_height="match_parent"
     android:background="@drawable/bg_window_edit"
     android:padding="30px">
@@ -12,10 +12,21 @@
 
         <include layout="@layout/layout_edit_title" />
 
-        <TextView
-            style="@style/EditTitleStyle"
-            android:drawableLeft="@mipmap/ic_number"
-            android:text="编号" />
+
+        <LinearLayout
+            style="@style/EditTitleContainerStyle"
+            android:layout_marginTop="20px">
+
+            <ImageView
+                style="@style/EditTitleIconStyle"
+                android:src="@mipmap/ic_number" />
+
+            <TextView
+                style="@style/EditTitleStyle"
+                android:text="编号" />
+
+        </LinearLayout>
+
 
         <EditText
             android:id="@+id/edit_cabinet_number"
@@ -23,10 +34,20 @@
             android:hint="请输入编号" />
 
 
-        <TextView
-            style="@style/EditTitleStyle"
-            android:drawableLeft="@mipmap/ic_number"
-            android:text="药柜" />
+        <LinearLayout
+            style="@style/EditTitleContainerStyle"
+            android:layout_marginTop="20px">
+
+            <ImageView
+                style="@style/EditTitleIconStyle"
+                android:src="@mipmap/ic_cabinet" />
+
+            <TextView
+                style="@style/EditTitleStyle"
+                android:text="药柜" />
+
+        </LinearLayout>
+
 
         <EditText
             android:id="@+id/edit_cabinet_name"

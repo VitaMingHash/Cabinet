@@ -11,7 +11,7 @@ import com.cannan.lib.framework.BaseFragment
 class LogFragment : BasePageFragment() {
     lateinit var mRecyclerView: RecyclerView
     override fun getLayoutId(): Int {
-        return R.layout.fragment_log
+        return R.layout.fragment_parameter
     }
 
     override fun initView(view: View, savedInstanceState: Bundle?) {

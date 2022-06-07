@@ -15,6 +15,7 @@ import com.cannan.cabinet.window.EditDrawerPoupView
 import com.cannan.cabinet.window.EditDrugPopupView
 import com.cannan.cabinet.window.PopManager
 import com.cannan.lib.framework.BaseActivity
+import com.cannan.lib.utils.MainLooper
 import java.sql.ParameterMetaData
 
 class CabinetFragmentAdapter(drugMap: Map<String, DrugBean>, items: List<CabinetBean>) : BaseRecyclerAdapter<CabinetBean>(items) {
@@ -39,17 +40,23 @@ class CabinetFragmentAdapter(drugMap: Map<String, DrugBean>, items: List<Cabinet
             holder.setText(R.id.cabinet_drawer_num, item.deviceName)
             holder.setText(R.id.cabinet_item_code, item.drugCode)
             if (mDrugMap.size > 0) {
-
-                val drugBean = mDrugMap[item.deviceCode]
+                val drugBean = mDrugMap[item.drugCode]
                 drugBean?.let {
                     holder.setText(R.id.cabinet_item_class, it.name)
-                    if (mParamMap == null) {
-                        mParamMap = ParameterData().getValueToParameterMapIntMap()
+                    (mContext as BaseActivity).pool {
+                        if (mParamMap == null) {
+                            mParamMap = ParameterData().getValueToParameterMapIntMap()
+                        }
+                        val s1 = mParamMap!![KIND]?.get(it.kind)?.key
+                        val s2 = mParamMap!![UNIT]?.get(it.unit)?.key
+                        val value = "$s1($s2)"
+                        MainLooper.runOnUiThread {
+                            holder.setText(R.id.cabinet_item_specification, value)
+                        }
+
+
                     }
-                    val s1 = mParamMap!![KIND]?.get(it.kind)?.key
-                    val s2 = mParamMap!![UNIT]?.get(it.unit)?.key
-                    val value = "$s1($s2)"
-                    holder.setText(R.id.cabinet_item_specification, value)
+
                 }
 
                 (holder.getView(R.id.cabinet_item_cb) as CheckBox).apply {
@@ -65,7 +72,7 @@ class CabinetFragmentAdapter(drugMap: Map<String, DrugBean>, items: List<Cabinet
                     }
                 }
                 holder.getView(R.id.person_item_edit)?.setOnClickListener {
-                    PopManager.showEditPop(EditDrawerPoupView(mContext))
+                    PopManager.showEditPop(EditDrawerPoupView(mContext, mItems!![position], mDrugMap[item.deviceCode]))
                 }
             }
         }

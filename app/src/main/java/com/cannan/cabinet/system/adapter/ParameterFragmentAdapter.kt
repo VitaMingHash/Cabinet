@@ -8,9 +8,11 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.cannan.cabinet.Constant
 import com.cannan.cabinet.R
+import com.cannan.cabinet.event.ParamEvent
 import com.cannan.cabinet.room.bean.ParameterBean
 import com.cannan.cabinet.window.EditParamPopupView
 import com.cannan.cabinet.window.PopManager
+import org.greenrobot.eventbus.EventBus
 
 /**
  * @author Ming
@@ -38,16 +40,18 @@ class ParameterFragmentAdapter : RecyclerView.Adapter<ParameterFragmentAdapter.H
 //        holder.remark.text = list[position].descrip
 //        holder.type.text = Constant.getPostKey()[list[position].keyValue].toString()
 //        holder.order.text = list[position].orderNum.toString()
-
-
-        holder.numTv.setText((position.and(1)).toString())
+        holder.numTv.setText((position + 1).toString())
         list[position].let {
             holder.nameTV.setText(it.key)
             holder.desTv.setText(it.descrip)
             holder.checkBox.isEnabled = it.status
         }
         holder.editTv.setOnClickListener {
-            PopManager.showEditPop(EditParamPopupView(it.context))
+            PopManager.showEditPop(EditParamPopupView(it.context, list[position]))
+        }
+        holder.checkBox.setOnCheckedChangeListener { buttonView, isChecked ->
+            list[position].status = isChecked
+            notifyDataSetChanged()
         }
 
     }

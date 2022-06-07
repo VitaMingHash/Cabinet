@@ -1,26 +1,27 @@
 package com.cannan.cabinet.system.adapter
 
 import com.cannan.cabinet.R
+import com.cannan.cabinet.room.bean.WarnBillBean
 import com.cannan.cabinet.view.multisteList.ViewHolder
 import com.cannan.cabinet.window.HandleWarnPopupView
 import com.cannan.cabinet.window.PopManager
+import com.cannan.lib.utils.TimeUtil
 
-class WarnFragmentAdapter : BaseRecyclerAdapter<String>(arrayListOf("")) {
+class WarnFragmentAdapter(items: List<WarnBillBean>) : BaseRecyclerAdapter<WarnBillBean>(items) {
     override fun getItemLayoutRes(): Int {
 
         return R.layout.layout_item_warn
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-//        holder.setText(R.id.warn_number_tv,"")
-//        holder.setText(R.id.warn_time_tv,)
+        val item = mItems!![position]
+        holder.setText(R.id.warn_number_tv, (position + 1).toString())
+        holder.setText(R.id.warn_time_tv, TimeUtil.getYMDHm(item.createTime))
 //        holder.setText(R.id.warn_type_tv,)
-//        holder.setText(R.id.warn_content_tv,)
-//        holder.setText(R.id.warn_handle_person_tv,)
-//        holder.setText(R.id.warn_handle_time_tv,)
-
-        val isHandled = false
-        if (isHandled) {
+        holder.setText(R.id.warn_content_tv, item.detail)
+//        holder.setText(R.id.warn_handle_person_tv, item.)
+//        holder.setText(R.id.warn_handle_time_tv)
+        if (item.status == 1) {
             holder.setBackground(R.id.warn_status_v, getDrawable(R.drawable.shape_circle_green))
             holder.setTextColor(R.id.warn_status_tv, getColor("#27C777"))
             holder.setText(R.id.warn_status_tv, "已处理")
@@ -32,7 +33,7 @@ class WarnFragmentAdapter : BaseRecyclerAdapter<String>(arrayListOf("")) {
 
     }
 
-    fun handleWarn(){
+    fun handleWarn() {
         PopManager.showEditPop(HandleWarnPopupView(mContext))
     }
 

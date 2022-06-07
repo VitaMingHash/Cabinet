@@ -11,8 +11,7 @@ import android.widget.TextView
 import androidx.fragment.app.Fragment
 import com.cannan.cabinet.*
 import com.cannan.cabinet.data.ParameterData
-import com.cannan.cabinet.event.UpdateParamEvent
-import com.cannan.cabinet.room.bean.DrugBean
+import com.cannan.cabinet.event.UpdateConfigEvent
 import com.cannan.cabinet.window.EditDrugPopupView
 import com.cannan.cabinet.window.EditPersonPopupView
 import com.cannan.cabinet.window.PopManager
@@ -77,7 +76,9 @@ class SystemManagerFragment : BaseFragment(), View.OnClickListener {
     }
 
     private fun initToolBar() {
-
+        back_img.setOnClickListener {
+            parentFragmentManager.popBackStack()
+        }
         add_param_tv.setOnClickListener {
 
             context?.let {
@@ -198,7 +199,7 @@ class SystemManagerFragment : BaseFragment(), View.OnClickListener {
         view.background = resources.getDrawable(R.drawable.menu_btn_bg, null)
         mLastSelectedMenu = view
         when (mPageIndex) {
-            0, 1, 2 -> {
+            0, 1 -> {
                 add_param_tv.visibility = View.VISIBLE
                 if (mPageIndex == 0) {
                     add_param_tv.setText("新增人员")
@@ -214,22 +215,31 @@ class SystemManagerFragment : BaseFragment(), View.OnClickListener {
     }
 
     @Subscribe
-    fun initParamKey(paramEvent: UpdateParamEvent?) {
-        KIND_TYPES.clear()
-        UNIT_TYPES.clear()
+    fun initParamKey(paramEvent: UpdateConfigEvent?) {
+        Constant.KIND_TYPES.clear()
+        Constant.UNIT_TYPES.clear()
         (context as BaseActivity).pool {
             val paramsList = mParameterData.initData()
             paramsList.forEach {
                 when (it.keyValue) {
-                    Constant.getPostType()[KIND] -> KIND_TYPES.add(Pair(it.key, it.v))
-                    Constant.getPostType()[UNIT] -> UNIT_TYPES.add(Pair(it.key, it.v))
+                    Constant.getPostType()[KIND] -> Constant.KIND_TYPES.add(Pair(it.key, it.v))
+                    Constant.getPostType()[UNIT] -> Constant.UNIT_TYPES.add(Pair(it.key, it.v))
+                    Constant.getPostType()[LAYOUT_W] -> Constant.LAYOUT_W_TYPES.add(it.key)
+                    Constant.getPostType()[LAYOUT_H] -> Constant.LAYOUT_H_TYPES.add(it.key)
                 }
             }
-            for (kind in KIND_TYPES.withIndex()) {
-                for (unit in UNIT_TYPES.withIndex()) {
-                    WRAP_SPECIFICATIONS_POSITION.add(Pair(kind.value.second, unit.value.second))
-                    WRAP_SPECIFICATIONS.add(kind.value.first + " (" + unit.value.first + ")")
+            for (kind in Constant.KIND_TYPES.withIndex()) {
+                for (unit in Constant.UNIT_TYPES.withIndex()) {
+                    Constant.WRAP_SPECIFICATIONS_POSITION.add(Pair(kind.value.second, unit.value.second))
+                    Constant.WRAP_SPECIFICATIONS.add(kind.value.first + " (" + unit.value.first + ")")
                 }
+            }
+            for (w in Constant.LAYOUT_W_TYPES) {
+                for (h in Constant.LAYOUT_H_TYPES) {
+                    Constant.LAYOUT_TYPES.add(w + "*" + h)
+                }
+
+
             }
         }
 

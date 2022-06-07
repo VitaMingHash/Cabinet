@@ -6,21 +6,18 @@ import android.view.View
 import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.TextView
-import androidx.recyclerview.widget.LinearLayoutManager
-import com.cannan.cabinet.*
+import com.cannan.cabinet.Bs
+import com.cannan.cabinet.R
 import com.cannan.cabinet.data.ParameterData
 import com.cannan.cabinet.event.UpdateUserListEvent
+import com.cannan.cabinet.pool
 import com.cannan.cabinet.room.bean.UserBean
 import com.cannan.cabinet.system.adapter.PersonFragmentAdapter
-import com.cannan.cabinet.window.EditPersonPopupView
-import com.cannan.cabinet.window.PopManager
-import com.cannan.lib.framework.BaseFragment
 import com.cannan.lib.utils.MainLooper
 import kotlinx.android.synthetic.main.fragment_person.*
 import org.greenrobot.eventbus.EventBus
 import org.greenrobot.eventbus.Subscribe
 import org.greenrobot.eventbus.ThreadMode
-import java.util.*
 
 /**
  * @author Ming
@@ -64,7 +61,7 @@ class PersonFragment : BasePageFragment() {
         pool {
             allPersonList = Bs.instance.getUserDao().getAllUser()
             allPersonList = allPersonList?.filter {
-                it.isDeleted == 0
+                it.delete == 0
             }
             if (allPersonList != null && allPersonList?.size!! > 0) {
                 mToalSize = allPersonList?.size!!

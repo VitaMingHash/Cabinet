@@ -4,18 +4,26 @@ import android.content.Context
 import android.text.TextUtils
 import android.view.View
 import android.widget.EditText
-import com.cannan.cabinet.*
+import com.cannan.cabinet.Bs
+import com.cannan.cabinet.Constant.Companion.CHILD_SPECIFICATIONS
+import com.cannan.cabinet.Constant.Companion.CHILD_SPECIFICATIONS_POSITION
+import com.cannan.cabinet.Constant.Companion.WRAP_SPECIFICATIONS
+import com.cannan.cabinet.Constant.Companion.WRAP_SPECIFICATIONS_POSITION
+import com.cannan.cabinet.R
 import com.cannan.cabinet.data.DrugData
 import com.cannan.cabinet.data.ParameterData
+import com.cannan.cabinet.event.UpdateDrugEvent
+import com.cannan.cabinet.pool
 import com.cannan.cabinet.room.bean.DrugBean
 import com.cannan.cabinet.utils.aop.AlertCheckUtil
 import com.cannan.lib.framework.BaseActivity
-import kotlinx.android.synthetic.main.drug_fragment_item.view.*
+import org.greenrobot.eventbus.EventBus
 
 class EditDrugPopupView(context: Context, drugBean: DrugBean?, spec: String?) : BaseEditPopupView(context), View.OnClickListener {
     lateinit var codeEdit: EditText
     lateinit var classNameEdit: EditText
     lateinit var specificationEdit: EditText
+    lateinit var specificationContainer: View
     lateinit var unitContainer: View
     lateinit var unitEdit: EditText//选择数量单位
     lateinit var countEdit: EditText
@@ -49,11 +57,19 @@ class EditDrugPopupView(context: Context, drugBean: DrugBean?, spec: String?) : 
         codeEdit = findViewById(R.id.edit_drug_code)
         classNameEdit = findViewById(R.id.edit_drug_classnmae)
         specificationEdit = findViewById(R.id.edit_drug_specification)
+        specificationContainer = findViewById(R.id.edit_drug_specification_container)
         countEdit = findViewById(R.id.edit_dug_count)
         safeCountEdit = findViewById(R.id.edit_dug_safecount)
         unitEdit = findViewById(R.id.edit_dug_unit)
         unitContainer = findViewById(R.id.edit_dug_unit_container)
-        specificationEdit.setOnClickListener(this)
+        specificationContainer.setOnClickListener(this)
+        unitContainer.setOnClickListener(this)
+        codeEdit.addTextChangedListener(this)
+        classNameEdit.addTextChangedListener(this)
+        specificationEdit.addTextChangedListener(this)
+        countEdit.addTextChangedListener(this)
+        unitEdit.addTextChangedListener(this)
+        safeCountEdit.addTextChangedListener(this)
         mDrugBean?.let {
             codeEdit.setText(it.drugCode)
             classNameEdit.setText(it.name)
@@ -66,7 +82,7 @@ class EditDrugPopupView(context: Context, drugBean: DrugBean?, spec: String?) : 
 
 
     override fun saveEditInfo() {
-
+        dialog.dismiss()
         (context as BaseActivity).pool {
             val wrapPair = WRAP_SPECIFICATIONS_POSITION[mWrapSpecPosition]
             val wrapKind = wrapPair.first
@@ -78,15 +94,18 @@ class EditDrugPopupView(context: Context, drugBean: DrugBean?, spec: String?) : 
             if (drugBean == null) {
                 drugBean = DrugBean(drugCode, 0, conversionCode,
                         className, wrapKind, wrapUnit,
-                        5.236f, System.currentTimeMillis(), System.currentTimeMillis(), "张名", "张名", 1, 0)
+                        5.236f, System.currentTimeMillis(), System.currentTimeMillis(), "张名", "张名", 1)
+                Bs.instance.getDrugDao().insert(drugBean)
             } else {
                 drugBean.conversionCode = conversionCode
                 drugBean.drugCode = drugCode
                 drugBean.name = className
                 drugBean.kind = wrapKind
                 drugBean.unit = wrapUnit
+                Bs.instance.getDrugDao().update(drugBean)
             }
-            Bs.instance.getDrugDao().update(drugBean)
+            EventBus.getDefault().post(UpdateDrugEvent())
+
         }
 
 
@@ -104,7 +123,7 @@ class EditDrugPopupView(context: Context, drugBean: DrugBean?, spec: String?) : 
 
     override fun onClick(v: View?) {
         when (v) {
-            specificationEdit -> {
+            specificationContainer -> {
                 if (WRAP_SPECIFICATIONS.size > 0) {
                     if (wrapSpecificationDialog == null) {
                         wrapSpecificationDialog = AlertCheckUtil.Builder(context)

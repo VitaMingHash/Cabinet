@@ -66,6 +66,9 @@
         android:background="@drawable/shape_r10_white"
         android:padding="5px">
 
+        <include
+            layout="@layout/layout_system_dictionary_nav"
+            />
         <include layout="@layout/layout_system_param_nav" />
 
         <include layout="@layout/layout_system_log_nav" />

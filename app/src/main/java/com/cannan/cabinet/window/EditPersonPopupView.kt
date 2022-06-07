@@ -83,7 +83,7 @@ class EditPersonPopupView(context: Context, user: UserBean?) : BaseEditPopupView
             faceToken = it.faceToken
             fingerToken = it.fingerToken
         }
-        save_tv.isEnabled = isSaveEnable()
+        save_tv?.isEnabled = isSaveEnable()
     }
 
     fun setRecordUserInfo(isRecord: Boolean, textView: TextView, button: TextView) {
@@ -138,7 +138,7 @@ class EditPersonPopupView(context: Context, user: UserBean?) : BaseEditPopupView
                     fingerToken,
                     mUserInfo?.createTime ?: System.currentTimeMillis(),
                     System.currentTimeMillis(),
-                    mUserInfo?.createPerson ?: userAcountName, userAcountName, 0)
+                    mUserInfo?.createPerson ?: userAcountName, userAcountName)
             userDao.updateUser(user)
             EventBus.getDefault().post(UpdateUserListEvent())
         }

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="624px"
+    android:layout_width="400px"
     android:layout_height="match_parent"
     android:background="@drawable/bg_window_edit"
     android:padding="30px">
@@ -12,7 +12,9 @@
 
         <include layout="@layout/layout_edit_title" />
 
-        <LinearLayout style="@style/EditTitleContainerStyle">
+        <LinearLayout
+            android:visibility="gone"
+            style="@style/EditTitleContainerStyle">
 
             <ImageView
                 style="@style/EditTitleIconStyle"
@@ -25,6 +27,7 @@
         </LinearLayout>
 
         <EditText
+            android:visibility="gone"
             android:id="@+id/edit_param_number"
             style="@style/EditInputStyle"
             android:hint="请输入" />

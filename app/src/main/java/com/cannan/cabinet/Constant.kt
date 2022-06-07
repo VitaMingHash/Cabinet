@@ -11,6 +11,8 @@ const val KIND = "规格"
 const val UNIT = "单位"
 const val POSITION = "岗位"
 const val ROLE = "角色"
+const val LAYOUT_W = "布局宽"
+const val LAYOUT_H = "布局高"
 const val WARNING_MOVE = 0
 const val WARNING_LIGHT = 1
 const val WARNING_TEM_OVER = 2
@@ -37,12 +39,7 @@ const val WARNING_HUM_DOWN = "humdown"
  */
 const val WARNING_FUNCTION_TIMEOVER = "function_timeover"
 
-val KIND_TYPES = arrayListOf<Pair<String, Int>>()
-val UNIT_TYPES = arrayListOf<Pair<String, Int>>()
-val WRAP_SPECIFICATIONS_POSITION = arrayListOf<Pair<Int, Int>>()
-val WRAP_SPECIFICATIONS = arrayListOf<String>()
-val CHILD_SPECIFICATIONS = arrayListOf<String>()
-val CHILD_SPECIFICATIONS_POSITION = arrayListOf<String>()
+
 
 class Constant {
     companion object {
@@ -52,6 +49,8 @@ class Constant {
                 this[KIND] = 2
                 this[UNIT] = 3
                 this[ROLE] = 4
+                this[LAYOUT_W] = 5
+                this[LAYOUT_H] = 6
             }
         }
 
@@ -61,6 +60,8 @@ class Constant {
                 this[2] = KIND
                 this[3] = UNIT
                 this[4] = ROLE
+                this[5] = LAYOUT_W
+                this[6] = LAYOUT_H
             }
         }
 
@@ -87,6 +88,15 @@ class Constant {
             }
             return ""
         }
+        val KIND_TYPES = arrayListOf<Pair<String, Int>>()
+        val UNIT_TYPES = arrayListOf<Pair<String, Int>>()
+        val LAYOUT_W_TYPES = arrayListOf<String>()
+        val LAYOUT_H_TYPES = arrayListOf<String>()
+        val WRAP_SPECIFICATIONS_POSITION = arrayListOf<Pair<Int, Int>>()
+        val WRAP_SPECIFICATIONS = arrayListOf<String>()
+        val CHILD_SPECIFICATIONS = arrayListOf<String>()
+        val CHILD_SPECIFICATIONS_POSITION = arrayListOf<String>()
+        val LAYOUT_TYPES = arrayListOf<String>()
     }
 
 

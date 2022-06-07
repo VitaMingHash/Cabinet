@@ -1,22 +1,25 @@
 package com.cannan.cabinet.system.adapter
 
 import android.content.Context
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.CheckBox
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.cannan.cabinet.*
 import com.cannan.cabinet.data.DrugData
 import com.cannan.cabinet.data.ParameterData
+import com.cannan.cabinet.event.UpdateDrugEvent
 import com.cannan.cabinet.room.bean.DrugBean
-import com.cannan.cabinet.room.bean.ParameterBean
 import com.cannan.cabinet.system.fragment.DrugFragment
 import com.cannan.cabinet.window.EditDrugPopupView
 import com.cannan.cabinet.window.PopManager
 import com.cannan.lib.framework.BaseActivity
 import com.cannan.lib.utils.MainLooper
+import org.greenrobot.eventbus.EventBus
 
 /**
  * @author Ming
@@ -59,19 +62,33 @@ class DrugFragmentAdapter : RecyclerView.Adapter<DrugFragmentAdapter.Holder>() {
 
 
     override fun onBindViewHolder(holder: Holder, position: Int) {
+        Log.d("drug", "onBindViewHodler")
         list[position].let {
             holder.number_tv.setText(getNumber(position))
             holder.code_tv.setText(it.drugCode)
             holder.class_tv.setText(it.name)
-            val intMap = parameterData.getValueToParameterMapIntMap()
-            val s1 = intMap[KIND]?.get(it.kind)?.key
-            val s2 = intMap[UNIT]?.get(it.unit)?.key
-            val value = "$s1($s2)"
-            holder.specification_tv.setText(value)
-            holder.edit_img.tag = value
+
+            (context as BaseActivity).pool {
+                val intMap = parameterData.getValueToParameterMapIntMap()
+                val s1 = intMap[KIND]?.get(it.kind)?.key
+                val s2 = intMap[UNIT]?.get(it.unit)?.key
+                val value = "$s1($s2)"
+                MainLooper.runOnUiThread {
+                    holder.specification_tv.setText(value)
+                    holder.edit_img.tag = value
+                }
+            }
+
             holder.edit_img.setOnClickListener {
                 PopManager.showEditPop(EditDrugPopupView(context, list[position], it.tag as String))
             }
+            holder.status_cb.setOnCheckedChangeListener { buttonView, isChecked ->
+                (context as BaseActivity).pool {
+                    list[position].status = if (isChecked) 1 else 0
+                    EventBus.getDefault().post(UpdateDrugEvent())
+                }
+            }
+
             holder.delete_img.setOnClickListener {
 
                 (context as BaseActivity).pool {
@@ -79,8 +96,9 @@ class DrugFragmentAdapter : RecyclerView.Adapter<DrugFragmentAdapter.Holder>() {
                     val drugBean = mDurgData.getDrugMap()[list[position].drugCode]
                     drugBean?.let {
                         val dao = Bs.instance.getDrugDao()
-                        it.isDeleted = 1
+                        it.deleted = 1
                         dao.update(it)
+                        EventBus.getDefault().post(UpdateDrugEvent())
                     }
 
 
@@ -89,13 +107,6 @@ class DrugFragmentAdapter : RecyclerView.Adapter<DrugFragmentAdapter.Holder>() {
             }
 
         }
-//        holder.id.text = list[position].id.toString()
-//        holder.code.text = list[position].drugCode
-//        holder.name.text = list[position].name
-//        holder.type.text = parameterData.valueToParameterMapIntMap[KIND]?.get(list[position].kind)?.key
-//        holder.weight.text = list[position].weight.toString()
-//        holder.unit.text = parameterData.valueToParameterMapIntMap[UNIT]?.get(list[position].unit)?.key
-//        holder.status.text = list[position].status.toString()
     }
 
     override fun getItemCount(): Int {
@@ -109,5 +120,6 @@ class DrugFragmentAdapter : RecyclerView.Adapter<DrugFragmentAdapter.Holder>() {
         val specification_tv = itemView.findViewById<TextView>(R.id.drug_specification_tv)
         val edit_img = itemView.findViewById<ImageView>(R.id.drug_item_edit)
         val delete_img = itemView.findViewById<ImageView>(R.id.drug_item_delete)
+        val status_cb = itemView.findViewById<CheckBox>(R.id.durg_item_cb)
     }
 }

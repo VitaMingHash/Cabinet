@@ -15,6 +15,7 @@ import com.cannan.cabinet.login.fragment.MainFragment
 import com.cannan.cabinet.main.fragment.HomeFragment
 import com.cannan.cabinet.main.presneter.MainPresenter
 import com.cannan.cabinet.room.bean.WarnBillBean
+import com.cannan.cabinet.system.fragment.SystemManagerFragment
 import com.cannan.cabinet.utils.aop.AlertCheckUtil
 import com.cannan.lib.framework.BaseActivity
 import com.cannan.lib.framework.BaseFragment
@@ -58,9 +59,7 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
 
     override fun initView() {
         system.setOnClickListener {
-            showFragment(MainFragment {
-                LogUtil.e("登录成功")
-            })
+            showFragment(SystemManagerFragment())
         }
     }
 
@@ -99,7 +98,7 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
 //        if (fragment is MainFragment) {
 //            showMainBg()
 //        } else {
-            showContentBg()
+        showContentBg()
 //        }
     }
 
