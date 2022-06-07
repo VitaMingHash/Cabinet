@@ -126,6 +126,9 @@
         <activity
             android:name=".login.activity.FaceRegisterActivity"
             android:theme="@style/dialog_style" />
+        <activity
+            android:name=".check.activity.CheckVerifyActivity"
+            android:theme="@style/dialog_style" />
 
         <service
             android:name=".monitor.MonitorService"

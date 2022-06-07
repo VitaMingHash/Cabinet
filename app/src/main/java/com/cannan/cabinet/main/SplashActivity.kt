@@ -149,12 +149,12 @@ class SplashActivity : BaseActivity() {
 //            }
 //            addDetailDao.insertList(addDetailList)
 
-//            val data1 = DataBean("11", "01", "0101", 1, "0001", "1", 1, "", "22", "22", "11", System.currentTimeMillis(), "1")
-//            val data2 = DataBean("11", "01", "0101", 2, "0001", "1", 1, "", "22", "22", "11", System.currentTimeMillis(), "1")
-//            val data3 = DataBean("11", "01", "0101", 3, "0001", "1", 1, "", "22", "22", "11", System.currentTimeMillis(), "1")
-//            Bs.instance.getDataDao().insert(data1)
-//            Bs.instance.getDataDao().insert(data2)
-//            Bs.instance.getDataDao().insert(data3)
+            val data1 = DataBean("11", "01", "0101", 1, "0001", "1", 1, "", "22", "22", "11", System.currentTimeMillis(), "1")
+            val data2 = DataBean("11", "01", "0101", 2, "0001", "1", 1, "", "22", "22", "11", System.currentTimeMillis(), "1")
+            val data3 = DataBean("11", "01", "0101", 3, "0001", "1", 1, "", "22", "22", "11", System.currentTimeMillis(), "1")
+            Bs.instance.getDataDao().insert(data1)
+            Bs.instance.getDataDao().insert(data2)
+            Bs.instance.getDataDao().insert(data3)
 
             var argumentList = mutableListOf<ArgumentBean>()
             val ar1 = ArgumentBean(WARNING_TEM_UP, 1, "10")

@@ -5,6 +5,7 @@ const val DATA = "data"
 const val DATA2 = "data2"
 const val DATA3 = "data3"
 const val DATA4 = "data4"
+const val DATA5 = "data5"
 const val FINGER_CODE = 102
 const val FACE_CODE = 103
 const val KIND = "规格"

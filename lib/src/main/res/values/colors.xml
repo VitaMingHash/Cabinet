@@ -16,6 +16,7 @@
     <color name="color_297FF9">#297FF9</color>
     <color name="color_10_297FF9">#1A297FF9</color>
     <color name="color_10_27C777">#1A27C777</color>
+    <color name="color_10_CD6633">#1ACD6633</color>
     <color name="color_80_white">#CCffffff</color>
     <color name="color_E8F1FE">#E8F1FE</color>
     <color name="color_E9ECF0">#E9ECF0</color>
@@ -27,4 +28,5 @@
     <color name="color_27C777">#27C777</color>
     <color name="color_EBF2FD">#EBF2FD</color>
     <color name="color_DFE1E6">#DFE1E6</color>
+    <color name="color_CD6633">#CD6633</color>
 </resources>

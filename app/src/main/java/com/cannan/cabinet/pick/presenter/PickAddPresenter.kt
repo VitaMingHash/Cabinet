@@ -1,7 +1,7 @@
 package com.cannan.cabinet.pick.presenter
 
 import com.cannan.cabinet.*
-import com.cannan.cabinet.add.bean.CabinetBean
+import com.cannan.cabinet.add.bean.AddCabinetBean
 import com.cannan.cabinet.add.bean.DrawerBean
 import com.cannan.cabinet.add.fragments.StartAddFragment
 import com.cannan.cabinet.data.CabinetData
@@ -46,9 +46,9 @@ class PickAddPresenter : BasePresenter() {
             }
 
             val cabinetData = CabinetData().getData()
-            var cabinetList = mutableListOf<CabinetBean>()
+            var cabinetList = mutableListOf<AddCabinetBean>()
             cabinetData.cabinetSet.forEach {
-                val cabinetBean = CabinetBean()
+                val cabinetBean = AddCabinetBean()
                 cabinetBean.cabinetCode = cabinetData.cabinetCodeToBean[it]!!.deviceCode
                 cabinetBean.cabinetName = cabinetData.cabinetCodeToBean[it]!!.deviceName
                 val drawerList = mutableListOf<DrawerBean>()
@@ -97,7 +97,7 @@ class PickAddPresenter : BasePresenter() {
         }
     }
 
-    fun refreshList(bean: UnAddBillBean, list: MutableList<CabinetBean>): MutableList<CabinetBean> {
+    fun refreshList(bean: UnAddBillBean, list: MutableList<AddCabinetBean>): MutableList<AddCabinetBean> {
         list.forEach {
             it.drawerList.forEach {
                 if (it.emptyNum <= 0) {

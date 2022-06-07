@@ -8,11 +8,6 @@ import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.cannan.cabinet.R
 import com.cannan.cabinet.add.bean.*
-import com.cannan.cabinet.main.MainActivity
-import com.cannan.lib.toKind
-import com.cannan.lib.toUnit
-import com.wbliot.smart.SmartControlEntrance
-import com.wbliot.smart.bean.SmartSendInfo
 
 /**
  * @author Ming
@@ -20,10 +15,10 @@ import com.wbliot.smart.bean.SmartSendInfo
  *
  */
 class StartDrugContentListAdapter(var click: (Int) -> Unit) : RecyclerView.Adapter<StartDrugContentListAdapter.Holder>() {
-    var list: MutableList<CabinetBean> = mutableListOf()
+    var list: MutableList<AddCabinetBean> = mutableListOf()
 
 
-    fun setData(list: MutableList<CabinetBean>) {
+    fun setData(list: MutableList<AddCabinetBean>) {
         this.list = list
         notifyDataSetChanged()
     }

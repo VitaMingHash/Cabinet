@@ -6,6 +6,7 @@ import android.view.View
 import com.cannan.cabinet.Bs
 import com.cannan.cabinet.R
 import com.cannan.cabinet.add.fragments.AddMainFragment
+import com.cannan.cabinet.check.fragment.CheckMainFragment
 import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.main.WarnActivity
 import com.cannan.cabinet.pick.fragment.PickMainFragment
@@ -38,6 +39,10 @@ class HomeFragment : BaseFragment() {
             (activity as MainActivity).showFragment(RebackMainFragment())
             (activity as MainActivity).startTime()
 
+        }
+        check.setOnClickListener {
+            (activity as MainActivity).showFragment(CheckMainFragment())
+            (activity as MainActivity).startTime()
         }
         warning.setOnClickListener {
             var intent = Intent(activity, WarnActivity::class.java)

@@ -110,6 +110,7 @@
         <entry key="app/src/main/res/layout/activity_add_bill_detail.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/activity_add_bill_record_detail.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/activity_camera2.xml" value="0.45316301703163014" />
+        <entry key="app/src/main/res/layout/activity_check_verify.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/activity_choice.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/activity_create_add_bill.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/activity_create_pick.xml" value="0.45316301703163014" />
@@ -143,6 +144,10 @@
         <entry key="app/src/main/res/layout/alert_check_util_layout.xml" value="0.435546875" />
         <entry key="app/src/main/res/layout/alert_util_layout.xml" value="0.75" />
         <entry key="app/src/main/res/layout/cabinet_fragment_item_layout.xml" value="2.0" />
+        <entry key="app/src/main/res/layout/check_fragment_main_item_layout.xml" value="0.45316301703163014" />
+        <entry key="app/src/main/res/layout/check_fragment_main_item_layout2.xml" value="0.45316301703163014" />
+        <entry key="app/src/main/res/layout/check_putgrid_item_layout.xml" value="0.45316301703163014" />
+        <entry key="app/src/main/res/layout/checkfragment_main_item_layout.xml" value="0.4423828125" />
         <entry key="app/src/main/res/layout/create_pick_item_layout.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/createbillrecord_layout.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/dialog_drug_add.xml" value="0.45316301703163014" />
@@ -152,7 +157,10 @@
         <entry key="app/src/main/res/layout/fragment_add_main.xml" value="0.60625" />
         <entry key="app/src/main/res/layout/fragment_add_menu.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/fragment_cabinet.xml" value="0.45316301703163014" />
+        <entry key="app/src/main/res/layout/fragment_check_direct.xml" value="0.375" />
+        <entry key="app/src/main/res/layout/fragment_check_main.xml" value="0.4423828125" />
         <entry key="app/src/main/res/layout/fragment_drawer_add.xml" value="0.625" />
+        <entry key="app/src/main/res/layout/fragment_drawer_check.xml" value="0.4423828125" />
         <entry key="app/src/main/res/layout/fragment_drawer_pick.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/fragment_drawer_reback.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/fragment_drug.xml" value="0.45316301703163014" />
@@ -171,6 +179,7 @@
         <entry key="app/src/main/res/layout/item_addbill_detail_grid.xml" value="1.5" />
         <entry key="app/src/main/res/layout/item_addbill_detail_record_grid.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/item_addbill_grid.xml" value="1.5" />
+        <entry key="app/src/main/res/layout/item_check_drawer_grid.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/item_pickbill_detail_record_grid.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/item_pickbill_grid.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/item_start_add_direct_drug_grid.xml" value="0.45316301703163014" />
@@ -192,6 +201,7 @@
         <entry key="lib/src/main/res/drawable/cabinet_bg.xml" value="0.231" />
         <entry key="lib/src/main/res/drawable/cabinet_progress.xml" value="0.231" />
         <entry key="lib/src/main/res/drawable/cabinet_toprigth.xml" value="0.231" />
+        <entry key="lib/src/main/res/drawable/cabinet_toprigth_err.xml" value="0.156" />
         <entry key="lib/src/main/res/drawable/dialog_bg.xml" value="0.1605" />
         <entry key="lib/src/main/res/drawable/drawer_load.xml" value="0.231" />
         <entry key="lib/src/main/res/drawable/drawer_point1.xml" value="0.231" />
@@ -207,6 +217,7 @@
         <entry key="lib/src/main/res/drawable/item_radius_10_E9ECF0.xml" value="0.231" />
         <entry key="lib/src/main/res/drawable/item_radius_10_black.xml" value="0.231" />
         <entry key="lib/src/main/res/drawable/item_radius_10_blue.xml" value="0.231" />
+        <entry key="lib/src/main/res/drawable/item_radius_10_cd6633.xml" value="0.156" />
         <entry key="lib/src/main/res/drawable/item_radius_10_e9ecf0.xml" value="0.231" />
         <entry key="lib/src/main/res/drawable/item_radius_10_ebf2fd.xml" value="0.2265" />
         <entry key="lib/src/main/res/drawable/item_radius_10_white.xml" value="0.24" />

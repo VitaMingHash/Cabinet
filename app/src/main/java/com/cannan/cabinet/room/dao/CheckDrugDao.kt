@@ -1,0 +1,24 @@
+package com.cannan.cabinet.room.dao
+
+import androidx.lifecycle.LiveData
+import androidx.room.*
+import com.cannan.cabinet.room.bean.*
+
+/**
+ * @author Ming
+ * 2022/5/9
+ *
+ */
+@Dao
+interface CheckDrugDao {
+    @Insert
+    fun insert(bean: CheckDrugBean)
+
+    @Update
+    fun update(bean: CheckDrugBean)
+
+    @Transaction
+    @Query("SELECT * FROM checkDrug where personCode = :personCode and type = 1 order by id desc")
+    fun getCheckedBill(personCode: String): LiveData<List<CheckDrugBean>>
+
+}

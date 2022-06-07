@@ -8,7 +8,7 @@ import com.cannan.cabinet.R
 import com.cannan.cabinet.add.adapter.StartDrawerGridAdapter
 import com.cannan.cabinet.add.adapter.StartDrugContentListAdapter
 import com.cannan.cabinet.add.adapter.StartDrugGridAdapter
-import com.cannan.cabinet.add.bean.CabinetBean
+import com.cannan.cabinet.add.bean.AddCabinetBean
 import com.cannan.cabinet.add.presenter.StartAddPresenter
 import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.room.bean.DrugBean
@@ -27,7 +27,7 @@ class StartAddFragment(var bean: UnAddBillAll?) : BaseMVPFragment<StartAddPresen
     lateinit var adapterDrug: StartDrugGridAdapter
     lateinit var adapterCabinet: StartDrugContentListAdapter
     lateinit var adapterDrawer: StartDrawerGridAdapter
-    var list = mutableListOf<CabinetBean>()
+    var list = mutableListOf<AddCabinetBean>()
     var emptyNum = 0
 
     override fun getLayoutId(): Int {
@@ -95,7 +95,7 @@ class StartAddFragment(var bean: UnAddBillAll?) : BaseMVPFragment<StartAddPresen
         adapterDrug.setData(bean.detailList.toMutableList(), map, parMap)
     }
 
-    fun showCabinet(emptyNum: Int, list: MutableList<CabinetBean>) {
+    fun showCabinet(emptyNum: Int, list: MutableList<AddCabinetBean>) {
         this.emptyNum = emptyNum
         if (list.isEmpty()) {
             return

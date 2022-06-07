@@ -16,7 +16,6 @@ import com.cannan.cabinet.room.bean.UnAddBillBean
 import com.cannan.cabinet.utils.aop.CabinetConversion
 import com.cannan.lib.framework.BaseMVPFragment
 import com.cannan.lib.utils.ActivityStackManager
-import com.cannan.lib.utils.LogUtil
 import com.cannan.lib.utils.MainLooper
 import kotlinx.android.synthetic.main.fragment_drawer_add.*
 import java.lang.StringBuilder
@@ -26,7 +25,7 @@ import java.lang.StringBuilder
  * 2022/5/20
  *
  */
-class DrawerFragment(var position: Int, var drawerBean: DrawerBean, var unAddBillBean: UnAddBillBean?, var cabinetList: MutableList<CabinetBean>) : BaseMVPFragment<DrawerPresenter>() {
+class DrawerFragment(var position: Int, var drawerBean: DrawerBean, var unAddBillBean: UnAddBillBean?, var cabinetList: MutableList<AddCabinetBean>) : BaseMVPFragment<DrawerPresenter>() {
     lateinit var adapter: DrawerFragmentCabinetListAdapter
     lateinit var adapter2: DrawerGridAdapter
     var needAddNum = 0

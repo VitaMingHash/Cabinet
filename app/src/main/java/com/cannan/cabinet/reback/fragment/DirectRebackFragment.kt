@@ -7,8 +7,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.cannan.cabinet.Bs
 import com.cannan.cabinet.R
 import com.cannan.cabinet.add.adapter.*
-import com.cannan.cabinet.add.bean.CabinetBean
-import com.cannan.cabinet.add.presenter.DirectAddPresenter
+import com.cannan.cabinet.add.bean.AddCabinetBean
 import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.pool
 import com.cannan.cabinet.reback.presenter.DirectRebackPresenter
@@ -34,7 +33,7 @@ class DirectRebackFragment() : BaseMVPFragment<DirectRebackPresenter>() {
     lateinit var adapterDrug: StartDirectDrugGridAdapter
     lateinit var adapterCabinet: StartDrugContentListAdapter
     lateinit var adapterDrawer: StartDirectDrawerGridAdapter
-    var list = mutableListOf<CabinetBean>()
+    var list = mutableListOf<AddCabinetBean>()
     var emptyNum = 0
 
     override fun getLayoutId(): Int {
@@ -92,7 +91,7 @@ class DirectRebackFragment() : BaseMVPFragment<DirectRebackPresenter>() {
         adapterDrug.setData(list.toMutableList(), map, parMap)
     }
 
-    fun showCabinet(emptyNum: Int, list: MutableList<CabinetBean>) {
+    fun showCabinet(emptyNum: Int, list: MutableList<AddCabinetBean>) {
         this.emptyNum = emptyNum
         if (list.isEmpty()) {
             return
