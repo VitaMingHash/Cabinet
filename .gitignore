@@ -13,5 +13,5 @@
 .externalNativeBuild
 .cxx
 local.properties
-/app/libs/lib_arcface_v4-1.1.6.aar
+/app/libs/lib_arcface_rk356x-release.aar
 /.idea/

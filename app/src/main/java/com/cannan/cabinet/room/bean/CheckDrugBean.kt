@@ -19,6 +19,11 @@ data class CheckDrugBean(
         var personCode: String,
 
         /**
+         * 执行人
+         */
+        var personName: String,
+
+        /**
          * 单号
          */
         var checkDrugCode: String,
@@ -29,9 +34,9 @@ data class CheckDrugBean(
         var cabinetCode: String = "",
 
         /**
-         * 所属抽屉
+         * 所属柜子
          */
-        var drawerCode: String = "",
+        var cabinetName: String = "",
 
         /**
          * 详情

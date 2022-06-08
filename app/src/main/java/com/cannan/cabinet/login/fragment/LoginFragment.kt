@@ -1,20 +1,33 @@
 package com.cannan.cabinet.login.fragment
 
+import android.content.BroadcastReceiver
+import android.content.Intent
 import android.os.Bundle
 import android.text.InputType
 import android.util.Base64
 import android.view.View
+import android.view.ViewTreeObserver.OnGlobalLayoutListener
+import android.widget.LinearLayout
 import androidx.core.content.ContextCompat
 import com.cannan.cabinet.*
 import com.cannan.cabinet.main.MainActivity
-import com.cannan.cabinet.main.fragment.HomeFragment
 import com.cannan.cabinet.room.bean.UserBean
+import com.cannan.lib.aop.monitor.Monitor
 import com.cannan.lib.framework.BaseFragment
 import com.cannan.lib.utils.LogUtil
 import com.cannan.lib.utils.MainLooper
+import com.wbliot.arcface.activity.FaceActiveActivity
+import com.wbliot.arcface.callback.OnRecognizeCallback
+import com.wbliot.arcface.configuration.*
+import com.wbliot.arcface.face.FaceActive
+import com.wbliot.arcface.face.FaceServerManager
+import com.wbliot.arcface.model.RecognizeInfo
 import com.wbliot.finger.ZKFingerEntrance
 import com.zkteco.android.biometric.module.fingerprintreader.ZKFingerService
+import kotlinx.android.synthetic.main.activity_face_register.*
 import kotlinx.android.synthetic.main.login_fragment.*
+import kotlinx.android.synthetic.main.login_fragment.faceCameraView
+import kotlinx.android.synthetic.main.login_fragment.trl
 import java.util.concurrent.ScheduledFuture
 
 /**
@@ -22,7 +35,7 @@ import java.util.concurrent.ScheduledFuture
  * 2022/5/19
  *
  */
-class LoginFragment(var fragment: MainFragment, var list: MutableList<Int>, var loginSuccess: (UserBean?) -> Unit) : BaseFragment() {
+class LoginFragment(var fragment: MainFragment, var list: MutableList<Int>, var loginSuccess: (UserBean?) -> Unit) : BaseFragment(), OnRecognizeCallback {
     lateinit var future: ScheduledFuture<*>
     lateinit var future2: ScheduledFuture<*>
     var fingerUserBean: UserBean? = null
@@ -30,12 +43,15 @@ class LoginFragment(var fragment: MainFragment, var list: MutableList<Int>, var 
     var passwordUserBean: UserBean? = null
     var fingerClick = true
     var pwdLogin = false
+    lateinit var back: LinearLayout
 
     override fun getLayoutId(): Int {
         return R.layout.login_fragment
     }
 
+
     override fun initView(view: View, savedInstanceState: Bundle?) {
+        back = view.findViewById(R.id.back)
         back.setOnClickListener {
             parentFragmentManager.popBackStack()
         }
@@ -60,12 +76,39 @@ class LoginFragment(var fragment: MainFragment, var list: MutableList<Int>, var 
         if (!list.contains(1)) {
             finger_pl.visibility = View.GONE
             finger_view.visibility = View.GONE
-        } else {
-            ZKFingerEntrance.getInstance().init(context)
-            pool(500) {
-                ZKFingerEntrance.getInstance().startCapture()
-                //指纹解锁
-                saveFingerMsg()
+        }
+
+        if (!list.contains(2)) {
+            face_pl.visibility = View.GONE
+            face_view.visibility = View.GONE
+        }
+
+        if (!list.contains(0)) {
+            pwd_pl.visibility = View.GONE
+        }
+
+        login_btn.setOnClickListener {
+//            pool {
+//                passwordUserBean = Bs.instance.getUserDao().getUser(username_edit.text.toString(), pwd_edit.text.toString())
+//                MainLooper.runOnUiThread {
+//                    login()
+//                }
+//            }
+            loginSuccess(null)
+        }
+    }
+
+    /**
+     * 初始化指纹解锁
+     */
+    @Monitor
+    private fun initFinger() {
+        ZKFingerEntrance.getInstance().init(context)
+        pool(500) {
+            ZKFingerEntrance.getInstance().startCapture()
+            //指纹解锁
+            saveFingerMsg()
+            if (!list.contains(2)) {
                 ZKFingerEntrance.getInstance().setOnFingerPrintInputListener {
                     if (fingerClick) {
                         fingerClick = false
@@ -91,27 +134,45 @@ class LoginFragment(var fragment: MainFragment, var list: MutableList<Int>, var 
                     }
                 }
             }
-
-
-        }
-        if (!list.contains(2)) {
-            face_pl.visibility = View.GONE
-            face_view.visibility = View.GONE
-        }
-        if (!list.contains(0)) {
-            pwd_pl.visibility = View.GONE
-        }
-
-        login_btn.setOnClickListener {
-//            pool {
-//                passwordUserBean = Bs.instance.getUserDao().getUser(username_edit.text.toString(), pwd_edit.text.toString())
-//                MainLooper.runOnUiThread {
-//                    login()
-//                }
-//            }
-            loginSuccess(null)
         }
     }
+
+    @Monitor
+    private fun initFace() {
+        FaceServerManager.getInstance().initFaceServer(activity)
+        faceCameraView.setLifecycleOwner(activity)
+        saveFaceMsg()
+        if (list.contains(2)) {
+            startFace()
+            if (!FaceActive.isActivated(activity as MainActivity)) {
+                activity?.startActivity(Intent(activity, FaceActiveActivity::class.java))
+            }
+            faceCameraView.stop()
+            val faceConfiguration = FaceServerManager.getInstance().createFaceConfiguration(activity, true, this)
+            faceCameraView.setConfiguration(faceConfiguration, true, true)
+            faceCameraView.start()
+        }
+    }
+
+    /**
+     * 识别到匹配的人脸信息会有此回调
+     */
+    override fun onRecognized(bean: FaceFeatureDataBean, similar: Float, recognizeInfo: RecognizeInfo, nv21: ByteArray, width: Int, height: Int): String {
+        poolMain(1900) {
+            successFace()
+            pool {
+                faceUserBean = Bs.instance.getUserDao().getUser(bean.getData())
+                MainLooper.runOnUiThread {
+                    stopFace()
+                    if (!pwdLogin && username_edit.text.toString() == "") {
+                        username_edit.setText(faceUserBean?.userName)
+                    }
+                }
+            }
+        }
+        return bean.getData()
+    }
+
 
     /**
      * 登录
@@ -137,6 +198,13 @@ class LoginFragment(var fragment: MainFragment, var list: MutableList<Int>, var 
             } else {
                 loginFailed()
             }
+        }
+
+        poolMain(500) {
+            stopFace()
+            ZKFingerEntrance.getInstance().stopCapture()
+            ZKFingerEntrance.getInstance().close()
+            ZKFingerEntrance.getInstance().close()
         }
     }
 
@@ -164,16 +232,30 @@ class LoginFragment(var fragment: MainFragment, var list: MutableList<Int>, var 
             var list = Bs.instance.getUserDao().getAllUser()
             list.forEach {
                 val blobFeature: ByteArray = Base64.decode(it.fingerToken, Base64.NO_WRAP)
-                ZKFingerService.save(blobFeature, it.codeName);
+                ZKFingerService.save(blobFeature, it.codeName)
             }
         }
-
-
     }
 
+    fun saveFaceMsg() {
+        pool {
+            var list = Bs.instance.getUserDao().getAllUser()
+            list.forEach {
+                val blobFeature: ByteArray = Base64.decode(it.faceToken, Base64.NO_WRAP)
+                FaceServerManager.getInstance().addFaceFeatureDataBean(it.codeName, FaceFeatureDataBean(it.codeName, blobFeature))
+            }
+        }
+    }
 
     override fun initData() {
-
+        var vto = back.viewTreeObserver
+        vto.addOnGlobalLayoutListener(object : OnGlobalLayoutListener {
+            override fun onGlobalLayout() {
+                initFinger()
+                initFace()
+                vto.removeOnGlobalLayoutListener(this)
+            }
+        })
     }
 
 
@@ -223,6 +305,7 @@ class LoginFragment(var fragment: MainFragment, var list: MutableList<Int>, var 
         face_tv.visibility = View.GONE
         face_err.visibility = View.GONE
         face_loading.visibility = View.VISIBLE
+        face_success.visibility = View.GONE
         future = poolMainWith(0, 4000) {
             face_fl.animate().translationY(170f).setDuration(2000).start()
             future2 = poolMain(2000) {
@@ -238,6 +321,7 @@ class LoginFragment(var fragment: MainFragment, var list: MutableList<Int>, var 
         face_tv.visibility = View.GONE
         face_err.visibility = View.VISIBLE
         face_loading.visibility = View.GONE
+        face_success.visibility = View.GONE
     }
 
     private fun reloadFace() {
@@ -247,23 +331,48 @@ class LoginFragment(var fragment: MainFragment, var list: MutableList<Int>, var 
         face_tv.visibility = View.VISIBLE
         face_err.visibility = View.GONE
         face_loading.visibility = View.GONE
+        face_success.visibility = View.GONE
+    }
+
+    private fun successFace() {
+        tr2.isClickable = true
+        face_reload.visibility = View.VISIBLE
+        face_tv.visibility = View.GONE
+        face_err.visibility = View.GONE
+        face_loading.visibility = View.GONE
+        face_success.visibility = View.VISIBLE
+        fingerClick = true
     }
 
 
     override fun onDestroy() {
         super.onDestroy()
         stopFace()
-        ZKFingerEntrance.getInstance().stopCapture()
-        ZKFingerEntrance.getInstance().close()
+        ZKFingerEntrance.getInstance()?.stopCapture()
+        ZKFingerEntrance.getInstance()?.close()
+        ZKFingerEntrance.getInstance()?.close()
+        unRegister()
+        faceCameraView?.destroy()
     }
 
     private fun stopFace() {
         if (::future.isInitialized) {
-            future.cancel(true)
+            future.cancel(false)
         }
         if (::future2.isInitialized) {
-            future2.cancel(true)
+            future2.cancel(false)
         }
+    }
+
+    private fun unRegister() {
+        var field = ZKFingerEntrance::class.java.getDeclaredField("mUsbReceiver")
+        field.isAccessible = true
+        var mUsbReceiver = field.get(ZKFingerEntrance.getInstance()) as BroadcastReceiver
+        activity?.unregisterReceiver(mUsbReceiver)
+    }
+
+    override fun faceFeatureList(): List<FaceFeatureDataBean> {
+        return FaceServerManager.getInstance().faceFeatureDataBeanList
     }
 
 }

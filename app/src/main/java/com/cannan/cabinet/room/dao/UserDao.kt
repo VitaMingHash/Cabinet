@@ -14,6 +14,9 @@ interface UserDao {
     @Insert
     fun insert(bean: UserBean)
 
+    @Update
+    fun update(bean: UserBean)
+
     @Insert
     fun insert(bean: List<UserBean>)
 
@@ -21,8 +24,12 @@ interface UserDao {
     @Query("select * from user")
     fun getAllUser(): List<UserBean>
 
-    @Query("select * from user where userName = 'zhangsan'")
+    @Query("select * from user where userName = 'test'")
     fun getUser(): UserBean
+
+
+    @Query("select * from user where userName = 'test'")
+    fun getUserBy(): UserBean
 
     @Query("select * from user where userName = :userName and pwd = :pwd")
     fun getUser(userName: String, pwd: String): UserBean

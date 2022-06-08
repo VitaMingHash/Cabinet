@@ -71,8 +71,13 @@ class UserBean(
          */
         var updatePerson: String,
 
+        /**
+         * 头像
+         */
+        var headImg: String,
 
-        ) {
+
+) {
     @PrimaryKey(autoGenerate = true)
     @ColumnInfo(name = "code")
     var code: Int = 0

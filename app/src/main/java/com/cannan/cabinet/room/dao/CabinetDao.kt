@@ -28,6 +28,10 @@ interface CabinetDao {
     @Query("select * from cabinet order by deviceCode asc")
     fun getAll(): List<CabinetBean>
 
+    @Query("select * from cabinet where type in (0,1) order by deviceCode asc")
+    fun getAllCabinet(): LiveData<List<CabinetBean>>
+
+
     @Query("select * from cabinet where deviceCode in (:deviceCode) order by deviceCode asc")
     fun getAll(deviceCode: List<String>): List<CabinetBean>
 

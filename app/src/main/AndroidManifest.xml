@@ -4,6 +4,7 @@
 
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+    <uses-permission android:name="android.permission.CAMERA" />
 
     <application
         android:name=".MyApplication"
@@ -13,7 +14,9 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
-
+        <activity
+            android:name=".MainActivity4"
+            android:exported="false" />
         <activity
             android:name=".main.SplashActivity"
             android:exported="true"
@@ -23,16 +26,13 @@
 
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-
         </activity>
         <activity
             android:name=".add.activity.ChoiceActivity"
             android:exported="false" />
         <activity
             android:name=".main.HomeActivity"
-            android:exported="true">
-
-        </activity>
+            android:exported="true"></activity>
         <activity
             android:name=".pick.activity.CreatePickActivity"
             android:exported="false" />
@@ -65,11 +65,13 @@
         <activity
             android:name=".MainActivity2"
             android:exported="true">
-            <!--                        <intent-filter>-->
-            <!--                            <action android:name="android.intent.action.MAIN" />-->
 
-            <!--                            <category android:name="android.intent.category.LAUNCHER" />-->
-            <!--                        </intent-filter>-->
+            <!-- <intent-filter> -->
+            <!-- <action android:name="android.intent.action.MAIN" /> -->
+
+
+            <!-- <category android:name="android.intent.category.LAUNCHER" /> -->
+            <!-- </intent-filter> -->
         </activity>
         <activity
             android:name=".main.MainActivity"
@@ -98,15 +100,16 @@
         <activity
             android:name=".pick.activity.VerifyPickActivity"
             android:theme="@style/dialog_style" />
-
         <activity
             android:name=".main.Camera2Activity"
             android:exported="true">
-            <!--            <intent-filter>-->
-            <!--                <action android:name="android.intent.action.MAIN" />-->
 
-            <!--                <category android:name="android.intent.category.LAUNCHER" />-->
-            <!--            </intent-filter>-->
+            <!-- <intent-filter> -->
+            <!-- <action android:name="android.intent.action.MAIN" /> -->
+
+
+            <!-- <category android:name="android.intent.category.LAUNCHER" /> -->
+            <!-- </intent-filter> -->
         </activity>
         <activity
             android:name=".pick.activity.PickBillRecordDetailActivity"
@@ -114,12 +117,18 @@
         <activity
             android:name=".login.activity.FingerRegisterActivity"
             android:theme="@style/dialog_style" />
-
         <activity
             android:name=".main.WarnActivity"
             android:theme="@style/dialog_style" />
-        <activity android:name=".reback.activity.VerifyRebackActivity"
-            android:theme="@style/dialog_style"/>
+        <activity
+            android:name=".reback.activity.VerifyRebackActivity"
+            android:theme="@style/dialog_style" />
+        <activity
+            android:name=".login.activity.FaceRegisterActivity"
+            android:theme="@style/dialog_style" />
+        <activity
+            android:name=".check.activity.CheckVerifyActivity"
+            android:theme="@style/dialog_style" />
 
         <service
             android:name=".monitor.MonitorService"

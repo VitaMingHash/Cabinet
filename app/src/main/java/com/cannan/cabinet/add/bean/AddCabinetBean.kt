@@ -5,7 +5,7 @@ package com.cannan.cabinet.add.bean
  * 2022/5/24
  *
  */
-class CabinetBean {
+class AddCabinetBean {
     var cabinetCode = ""
     var cabinetName = ""
     var drawerList = mutableListOf<DrawerBean>()

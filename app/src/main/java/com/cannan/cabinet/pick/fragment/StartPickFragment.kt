@@ -5,21 +5,14 @@ import android.view.View
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.cannan.cabinet.R
-import com.cannan.cabinet.add.adapter.StartDrawerGridAdapter
-import com.cannan.cabinet.add.adapter.StartDrugContentListAdapter
-import com.cannan.cabinet.add.adapter.StartDrugGridAdapter
-import com.cannan.cabinet.add.bean.CabinetBean
-import com.cannan.cabinet.add.fragments.DrawerFragment
-import com.cannan.cabinet.add.presenter.StartAddPresenter
+import com.cannan.cabinet.add.bean.AddCabinetBean
 import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.pick.adapter.StartPickDrawerGridAdapter
 import com.cannan.cabinet.pick.adapter.StartPickDrugContentListAdapter
 import com.cannan.cabinet.pick.adapter.StartPickDrugGridAdapter
-import com.cannan.cabinet.pick.presenter.PickAddPresenter
 import com.cannan.cabinet.pick.presenter.StartPickPresenter
 import com.cannan.cabinet.room.bean.*
 import com.cannan.lib.framework.BaseMVPFragment
-import com.cannan.lib.utils.LogUtil
 import kotlinx.android.synthetic.main.fragment_start_pick.*
 
 /**
@@ -31,7 +24,7 @@ class StartPickFragment(var bean: UnPickBillAll?) : BaseMVPFragment<StartPickPre
     lateinit var adapterDrug: StartPickDrugGridAdapter
     lateinit var adapterCabinet: StartPickDrugContentListAdapter
     lateinit var adapterDrawer: StartPickDrawerGridAdapter
-    var list = mutableListOf<CabinetBean>()
+    var list = mutableListOf<AddCabinetBean>()
     var emptyNum = 0
 
     override fun getLayoutId(): Int {
@@ -95,7 +88,7 @@ class StartPickFragment(var bean: UnPickBillAll?) : BaseMVPFragment<StartPickPre
         adapterDrug.setData(bean.detailList.toMutableList(), map, parMap)
     }
 
-    fun showCabinet(emptyNum: Int, list: MutableList<CabinetBean>) {
+    fun showCabinet(emptyNum: Int, list: MutableList<AddCabinetBean>) {
         this.emptyNum = emptyNum
         if (list.isEmpty()) {
             return

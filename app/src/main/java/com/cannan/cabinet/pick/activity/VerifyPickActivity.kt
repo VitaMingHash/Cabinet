@@ -43,7 +43,7 @@ class VerifyPickActivity : BaseActivity() {
         changeWindow()
         gridBeanList = intent.getSerializableExtra(DATA) as GridBeanList
         drawerBean = intent.getSerializableExtra(DATA2) as DrawerBean
-        unPickBillBean = intent.getSerializableExtra(DATA3) as UnPickBillBean
+        unPickBillBean = intent.getSerializableExtra(DATA3) as UnPickBillBean?
         position = intent.getIntExtra(DATA4, -1)
         code.text = drawerBean.drugCode
         kind.text = drawerBean.kindName

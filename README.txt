@@ -1,5 +1,12 @@
 https://www.yuque.com/docs/share/78cebdcd-782c-4560-81d8-bf1787ff8afd?#
 
+
+
+val blobFeature: ByteArray = Base64.decode(it.fingerToken, Base64.NO_WRAP)
+Base64.encodeToString(byte, 0, mergeNum, Base64.NO_WRAP)
+
+
+
 登录
 showFragment(MainFragment{
     showFragment(HomeFragment())
@@ -10,6 +17,19 @@ showFragment(MainFragment{
 多选弹窗
 var alert = AlertCheckUtil.Builder(this).setCheckedPosition(1).addItem("全部").addItem("未处置").addItem("已处置").build(system)
 alert.show()
+
+录入人脸 xxx为user表的id data为facetoken data2为照片
+var intent = Intent(this, FaceRegisterActivity::class.java)
+intent.putExtra(DATA, "xxx")
+requestDataLauncher.launch(intent)
+
+private val requestDataLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+    if (result.resultCode == FINGER_CODE) {
+        val data = result.data?.getStringExtra(DATA)
+        val data2 = result.data?.getStringExtra(DATA2)
+    }
+}
+
 
 
 录入指纹 xxx为user表的id  data为finger_token

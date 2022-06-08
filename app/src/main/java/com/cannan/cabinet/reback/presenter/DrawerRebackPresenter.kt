@@ -16,7 +16,7 @@ import com.cannan.lib.utils.MainLooper
 class DrawerRebackPresenter : BasePresenter() {
 
 
-    fun getCabinetList(drawerBean: DrawerBean, cabinetList: MutableList<CabinetBean>) {
+    fun getCabinetList(drawerBean: DrawerBean, cabinetList: MutableList<AddCabinetBean>) {
         var list = mutableListOf<DrawerFragmentCabinetBean>()
         cabinetList.forEach {
             var bean = DrawerFragmentCabinetBean()

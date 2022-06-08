@@ -35,7 +35,7 @@ abstract class BaseFragment : RxDialogFragment() {
     /**
      * 初始化 加载布局前调用
      */
-    fun initStart() {
+    open fun initStart() {
 
     }
 

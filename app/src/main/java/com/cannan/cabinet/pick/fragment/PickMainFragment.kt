@@ -11,16 +11,6 @@ import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.cannan.cabinet.DATA
 import com.cannan.cabinet.R
-import com.cannan.cabinet.add.activity.AddBillActivity
-import com.cannan.cabinet.add.activity.AddBillDetailActivity
-import com.cannan.cabinet.add.activity.AddBillRecordDetailActivity
-import com.cannan.cabinet.add.adapter.AddBillGridAdapter
-import com.cannan.cabinet.add.adapter.AddFragmentMainListAdapter
-import com.cannan.cabinet.add.adapter.AddFragmentMainRecordListAdapter
-import com.cannan.cabinet.add.fragments.StartAddFragment
-import com.cannan.cabinet.add.presenter.AddMainPresenter
-import com.cannan.cabinet.add.presenter.AddPresenter
-import com.cannan.cabinet.login.fragment.LoginFragment
 import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.pick.activity.PickBillActivity
 import com.cannan.cabinet.pick.activity.PickBillDetailActivity

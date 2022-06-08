@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/gridbg"
+    android:layout_width="match_parent"
+    android:layout_height="130px"
+    android:background="@color/color_EBF2FD"
+    android:orientation="vertical"
+    android:padding="0.5px">
+
+    <RelativeLayout
+        android:id="@+id/title_bg"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/white"
+        android:padding="10px">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/code"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:text="01"
+                android:textColor="@color/color_262A30"
+                android:textSize="16px"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:id="@+id/detailll"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="5px"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="14px"
+                        android:layout_height="14px"
+                        android:src="@mipmap/batch2" />
+
+                    <TextView
+                        android:id="@+id/batch"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="10px"
+                        android:gravity="center_vertical"
+                        android:textColor="@color/color_262A30"
+                        android:textSize="10px" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8px"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="14px"
+                        android:layout_height="14px"
+                        android:src="@mipmap/validity2" />
+
+                    <TextView
+                        android:id="@+id/validity"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="10px"
+                        android:gravity="center_vertical"
+                        android:textColor="@color/color_262A30"
+                        android:textSize="10px" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8px"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="14px"
+                        android:layout_height="14px"
+                        android:src="@mipmap/factory2" />
+
+                    <TextView
+                        android:id="@+id/factory"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="10px"
+                        android:gravity="center_vertical"
+                        android:textColor="@color/color_262A30"
+                        android:textSize="10px" />
+                </LinearLayout>
+            </LinearLayout>
+
+        </LinearLayout>
+    </RelativeLayout>
+
+    <TextView
+        android:id="@+id/putTV"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_alignParentRight="true"
+        android:background="@color/color_10_27C777"
+        android:gravity="center"
+        android:text="已放置药品\n待输入信息"
+        android:textColor="@color/color_27C777"
+        android:textSize="12px"
+        android:visibility="gone" />
+
+    <ImageView
+        android:id="@+id/check_img"
+        android:layout_width="24px"
+        android:layout_height="24px"
+        android:layout_alignParentRight="true"
+        android:layout_marginTop="6px"
+        android:layout_marginRight="6px"
+        android:src="@mipmap/checkedicon"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/emptytv"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:text="空格子"
+        android:textColor="@color/color_959BA3"
+        android:textSize="12px"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/err"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/color_10_DC5C1C"
+        android:gravity="center"
+        android:textSize="12px"
+        android:visibility="gone" />
+</RelativeLayout>

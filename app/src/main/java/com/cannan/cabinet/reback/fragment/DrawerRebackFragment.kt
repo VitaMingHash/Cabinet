@@ -10,7 +10,6 @@ import com.cannan.cabinet.add.activity.DrugMsgActivity
 import com.cannan.cabinet.add.activity.VerifyActivity
 import com.cannan.cabinet.add.adapter.*
 import com.cannan.cabinet.add.bean.*
-import com.cannan.cabinet.add.presenter.DrawerPresenter
 import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.reback.activity.VerifyRebackActivity
 import com.cannan.cabinet.reback.presenter.DrawerRebackPresenter
@@ -27,7 +26,7 @@ import java.lang.StringBuilder
  * 2022/5/20
  *
  */
-class DrawerRebackFragment(var position: Int, var drawerBean: DrawerBean, var unAddBillBean: UnAddBillBean?, var cabinetList: MutableList<CabinetBean>) : BaseMVPFragment<DrawerRebackPresenter>() {
+class DrawerRebackFragment(var position: Int, var drawerBean: DrawerBean, var unAddBillBean: UnAddBillBean?, var cabinetList: MutableList<AddCabinetBean>) : BaseMVPFragment<DrawerRebackPresenter>() {
     lateinit var adapter: DrawerFragmentCabinetListAdapter
     lateinit var adapter2: DrawerGridAdapter
     var needAddNum = 0

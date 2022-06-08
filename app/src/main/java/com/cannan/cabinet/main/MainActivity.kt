@@ -6,11 +6,14 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.view.View
 import android.widget.TextView
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import com.cannan.cabinet.*
 import com.cannan.cabinet.add.bean.RemoveBean
+import com.cannan.cabinet.login.activity.FaceRegisterActivity
 import com.cannan.cabinet.login.activity.FingerRegisterActivity
+import com.cannan.cabinet.login.fragment.LoginFragment
 import com.cannan.cabinet.login.fragment.MainFragment
 import com.cannan.cabinet.main.fragment.HomeFragment
 import com.cannan.cabinet.main.presneter.MainPresenter
@@ -43,6 +46,7 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
     lateinit var gridListener: (ArrayList<Boolean>) -> Unit?
     lateinit var drawerListener: (ArrayList<Boolean>) -> Unit?
     lateinit var al: AlertCheckUtil
+    lateinit var currentFragment: Fragment
     var timeout = 200
     var taskTimeout = 200
     lateinit var timeFuture: ScheduledFuture<*>
@@ -60,6 +64,18 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
     override fun initView() {
         system.setOnClickListener {
             showFragment(SystemManagerFragment())
+            var intent = Intent(this, FaceRegisterActivity::class.java)
+            intent.putExtra(DATA, "poxa")
+            requestDataLauncher.launch(intent)
+        }
+    }
+
+    private val requestDataLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        if (result.resultCode == FINGER_CODE) {
+            val data = result.data?.getStringExtra(DATA)
+            val data2 = result.data?.getStringExtra(DATA2)
+            //data为facetoken data2为照片
+
         }
     }
 
@@ -94,6 +110,7 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
 
 
     fun showFragment(fragment: Fragment) {
+        currentFragment = fragment
         supportFragmentManager.beginTransaction().addToBackStack(null).add(R.id.main_fl, fragment).commit()
 //        if (fragment is MainFragment) {
 //            showMainBg()

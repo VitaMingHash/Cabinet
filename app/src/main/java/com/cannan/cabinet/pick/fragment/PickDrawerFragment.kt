@@ -6,7 +6,6 @@ import android.view.View
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.cannan.cabinet.*
-import com.cannan.cabinet.add.activity.VerifyActivity
 import com.cannan.cabinet.add.adapter.*
 import com.cannan.cabinet.add.bean.*
 import com.cannan.cabinet.main.MainActivity
@@ -27,7 +26,7 @@ import java.util.concurrent.ScheduledFuture
  * 2022/5/20
  *
  */
-class PickDrawerFragment(var position: Int, var drawerBean: DrawerBean, var unPickBillBean: UnPickBillBean?, var cabinetList: MutableList<CabinetBean>) : BaseMVPFragment<PickDrawerPresenter>() {
+class PickDrawerFragment(var position: Int, var drawerBean: DrawerBean, var unPickBillBean: UnPickBillBean?, var cabinetList: MutableList<AddCabinetBean>) : BaseMVPFragment<PickDrawerPresenter>() {
     lateinit var adapter: DrawerFragmentCabinetListAdapter
     lateinit var adapter2: DrawerPickGridAdapter
     lateinit var future: ScheduledFuture<*>
@@ -122,11 +121,11 @@ class PickDrawerFragment(var position: Int, var drawerBean: DrawerBean, var unPi
             }
             (activity as MainActivity).getDrawerStatus {
                 if (!ActivityStackManager.instance.containActivity(VerifyPickActivity::class.java)) {
-                    if (it[position - 1] && !lock) {
+                    if (it[position] && !lock) {
                         p?.verify()
                     }
                 }
-                lock = it[position - 1]
+                lock = it[position]
             }
         }
     }

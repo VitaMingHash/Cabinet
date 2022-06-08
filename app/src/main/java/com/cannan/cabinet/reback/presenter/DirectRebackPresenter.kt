@@ -1,10 +1,8 @@
 package com.cannan.cabinet.reback.presenter
 
 import com.cannan.cabinet.*
-import com.cannan.cabinet.add.bean.CabinetBean
+import com.cannan.cabinet.add.bean.AddCabinetBean
 import com.cannan.cabinet.add.bean.DrawerBean
-import com.cannan.cabinet.add.fragments.DirectAddFragment
-import com.cannan.cabinet.add.fragments.StartAddFragment
 import com.cannan.cabinet.data.CabinetData
 import com.cannan.cabinet.data.DataData
 import com.cannan.cabinet.data.DrugData
@@ -13,9 +11,7 @@ import com.cannan.cabinet.reback.fragment.DirectRebackFragment
 import com.cannan.cabinet.room.bean.AddDetailBean
 import com.cannan.cabinet.room.bean.UnAddBillAll
 import com.cannan.cabinet.room.bean.UnAddBillBean
-import com.cannan.cabinet.room.bean.UnPickBillAll
 import com.cannan.lib.framework.BasePresenter
-import com.cannan.lib.utils.LogUtil
 import com.cannan.lib.utils.MainLooper
 
 /**
@@ -49,9 +45,9 @@ class DirectRebackPresenter : BasePresenter() {
             }
 
             val cabinetData = CabinetData().getData()
-            var cabinetList = mutableListOf<CabinetBean>()
+            var cabinetList = mutableListOf<AddCabinetBean>()
             cabinetData.cabinetSet.forEach {
-                val cabinetBean = CabinetBean()
+                val cabinetBean = AddCabinetBean()
                 cabinetBean.cabinetCode = cabinetData.cabinetCodeToBean[it]!!.deviceCode
                 cabinetBean.cabinetName = cabinetData.cabinetCodeToBean[it]!!.deviceName
                 val drawerList = mutableListOf<DrawerBean>()
@@ -100,7 +96,7 @@ class DirectRebackPresenter : BasePresenter() {
         }
     }
 
-    fun refreshList(bean: UnAddBillBean, list: MutableList<CabinetBean>): MutableList<CabinetBean> {
+    fun refreshList(bean: UnAddBillBean, list: MutableList<AddCabinetBean>): MutableList<AddCabinetBean> {
         list.forEach {
             it.drawerList.forEach {
                 if (it.emptyNum <= 0) {
@@ -120,7 +116,6 @@ class DirectRebackPresenter : BasePresenter() {
     fun complete(bean: UnAddBillAll?) {
         pool {
             if (bean != null) {
-                LogUtil.e("1111", "111123112")
                 bean.billBean.status = 1
                 bean.billBean.addTime = System.currentTimeMillis()
                 Bs.instance.getAddBillDao().update(bean.billBean)
