@@ -10,5 +10,5 @@ import androidx.fragment.app.FragmentActivity
 interface LifecycleCallBack {
     fun onStart()
     fun onPause()
-    fun onDestory(activity: FragmentActivity)
+    fun onDestory(code: Int)
 }

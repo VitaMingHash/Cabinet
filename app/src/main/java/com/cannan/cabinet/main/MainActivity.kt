@@ -11,6 +11,7 @@ import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import com.cannan.cabinet.*
 import com.cannan.cabinet.add.bean.RemoveBean
+import com.cannan.cabinet.data.LogData
 import com.cannan.cabinet.login.activity.FaceRegisterActivity
 import com.cannan.cabinet.login.activity.FingerRegisterActivity
 import com.cannan.cabinet.login.fragment.LoginFragment
@@ -103,7 +104,7 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
         pool(3000) {
             light()
         }
-
+//        LogData.fetchDocs()
     }
 
 

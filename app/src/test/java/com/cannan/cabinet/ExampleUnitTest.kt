@@ -1,5 +1,6 @@
 package com.cannan.cabinet
 
+import com.cannan.cabinet.data.LogData
 import com.cannan.cabinet.utils.aop.CabinetConversion
 import org.junit.Test
 
@@ -14,39 +15,6 @@ import java.math.BigDecimal
 class ExampleUnitTest {
     @Test
     fun addition_isCorrect() {
-        var list = arrayListOf<Boolean>()
-        list.add(false)
-        list.add(true)
-        list.add(true)
 
-        list.add(true)
-
-        list.add(false)
-        list.add(true)
-        list.add(true)
-
-
-        list.add(false)
-        list.add(true)
-        list.add(true)
-
-        list.add(true)
-
-        list.add(false)
-        list.add(true)
-        list.add(true)
-
-
-        list.add(false)
-        list.add(true)
-        list.add(true)
-
-        list.add(true)
-
-        list.add(false)
-        list.add(true)
-        list.add(true)
-        val result = CabinetConversion(CabinetConversion.Type.B).calculate(list)
-        println(result)
     }
 }
