@@ -6,7 +6,9 @@ import android.widget.EditText
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.cannan.cabinet.R
+import com.cannan.cabinet.system.adapter.DictionaryAdapter
 import com.cannan.cabinet.system.adapter.DictionaryFragmentAdapter
+import com.cannan.cabinet.view.multisteList.BaseSecondListAdapter
 import com.cannan.lib.framework.BaseFragment
 
 /**
@@ -32,7 +34,7 @@ class DictionaryFragment : BaseFragment() {
         addBtn = view.findViewById(R.id.add_param_tv)
         addBtn.visibility = View.VISIBLE
         addBtn.setText("新增字典")
-//        dictionaryRLV.adapter=DictionaryFragmentAdapter
+
     }
 
     override fun initData() {

@@ -8,7 +8,7 @@ import com.cannan.cabinet.R
 import com.cannan.cabinet.room.bean.ParameterBean
 import com.lxj.xpopup.interfaces.OnSelectListener
 
-class EditParamPopupView(context: Context, param: ParameterBean) : BaseEditPopupView(context) {
+class EditParamPopupView(context: Context, param: ParameterBean?) : BaseEditPopupView(context) {
 
     lateinit var numberEdit: EditText
     lateinit var paramKeyEdit: EditText

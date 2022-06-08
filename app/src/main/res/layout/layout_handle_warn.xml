@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="624px"
+    android:layout_width="400px"
     android:layout_height="match_parent"
     android:background="@drawable/bg_window_edit"
     android:padding="30px">
@@ -26,9 +26,10 @@
         </LinearLayout>
 
 
-        <EditText
+        <TextView
             android:id="@+id/handle_warn_number"
             style="@style/EditInputStyle"
+            android:gravity="center_vertical"
             android:hint="请输入" />
 
         <LinearLayout style="@style/EditTitleContainerStyle">
@@ -43,9 +44,10 @@
 
         </LinearLayout>
 
-        <EditText
+        <TextView
             android:id="@+id/handle_warn_time"
             style="@style/EditInputStyle"
+            android:gravity="center_vertical"
             android:hint="请输入" />
 
         <LinearLayout style="@style/EditTitleContainerStyle">
@@ -61,7 +63,7 @@
         </LinearLayout>
 
 
-        <EditText
+        <TextView
             android:id="@+id/handle_warn_content"
             style="@style/EditInputStyle"
             android:hint="请输入" />

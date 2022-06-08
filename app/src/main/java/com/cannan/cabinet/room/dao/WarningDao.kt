@@ -1,10 +1,7 @@
 package com.cannan.cabinet.room.dao
 
 import androidx.lifecycle.LiveData
-import androidx.room.Dao
-import androidx.room.Insert
-import androidx.room.Query
-import androidx.room.Transaction
+import androidx.room.*
 import com.cannan.cabinet.room.bean.*
 
 /**
@@ -25,6 +22,10 @@ interface WarningDao {
 
     @Insert
     fun insert(bean: List<WarnBillBean>)
+
+    @Update
+    fun update(bean:WarnBillBean)
+
 
     @Insert
     fun insert(bean: WarnBillBean)

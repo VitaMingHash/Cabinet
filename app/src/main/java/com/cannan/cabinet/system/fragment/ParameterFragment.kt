@@ -48,7 +48,7 @@ class ParameterFragment : BaseFragment() {
         EventBus.getDefault().register(this)
         add_param_tv.visibility = View.VISIBLE
         add_param_tv.setOnClickListener {
-            PopManager.showEditPop(EditParamPopupView(it.context))
+            PopManager.showEditPop(EditParamPopupView(it.context, null))
         }
         parameter_nav_container.visibility = View.VISIBLE
         params_query_edit.setOnClickListener {
@@ -78,8 +78,6 @@ class ParameterFragment : BaseFragment() {
         params_rlv.adapter = adapter
         getData()
     }
-
-
 
 
     private fun getData() {

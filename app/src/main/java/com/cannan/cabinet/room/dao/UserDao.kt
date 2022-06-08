@@ -30,6 +30,8 @@ interface UserDao {
     @Query("select * from user where codeName = :code")
     fun getUser(code: String): UserBean
 
+    @Query("select * from user where codeName = :codeName")
+    fun getUserByCodeName(codeName: String): UserBean
     @Update
     fun updateUser(bean: UserBean)
 
