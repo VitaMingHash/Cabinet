@@ -25,7 +25,6 @@ interface DrugDao {
     fun update(bean: DrugBean)
 
 
-
     @Query("select * from drug where status = 1 order by drugCode asc")
     fun getDrugAll(): List<DrugBean>
 
@@ -35,4 +34,12 @@ interface DrugDao {
 
     @Query("select * from drug")
     fun getAllDrug(): LiveData<List<DrugBean>>
+
+    @Query("select * from drug where isDeleted = 0 limit 10 offset :pageNum*10-10")
+    fun getAllDrugByPage(pageNum: Int):List<DrugBean>
+
+    @Query("select count(*) from drug")
+    fun getDrugCount(): Int
+
+
 }

@@ -1,14 +1,23 @@
 package com.cannan.cabinet.system.fragment
 
+import android.graphics.Canvas
+import android.graphics.Color
+import android.graphics.Paint
 import android.os.Bundle
 import android.view.View
-import android.widget.EditText
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.cannan.cabinet.R
+import com.cannan.cabinet.data.ParameterData
+import com.cannan.cabinet.event.AppLOG
+import com.cannan.cabinet.pool
+import com.cannan.cabinet.room.bean.DictionTypeBean
+import com.cannan.cabinet.room.bean.ParameterBean
 import com.cannan.cabinet.system.adapter.DictionaryAdapter
-import com.cannan.cabinet.system.adapter.DictionaryFragmentAdapter
+import com.cannan.cabinet.view.LineItemDecoration
 import com.cannan.cabinet.view.multisteList.BaseSecondListAdapter
+import com.cannan.cabinet.window.EditParamPopupView
+import com.cannan.cabinet.window.PopManager
 import com.cannan.lib.framework.BaseFragment
 
 /**
@@ -34,11 +43,40 @@ class DictionaryFragment : BaseFragment() {
         addBtn = view.findViewById(R.id.add_param_tv)
         addBtn.visibility = View.VISIBLE
         addBtn.setText("新增字典")
+        addBtn.setOnClickListener {
+            context?.let {
+                PopManager.showEditPop(EditParamPopupView(it).apply {
+                    setDictionary(null)
+                })
+
+            }
+
+        }
 
     }
 
     override fun initData() {
 
+        pool {
+            val paramMap = ParameterData().getKeyToParameterMapStringMap()
+            val dictionList = mutableListOf<DictionTypeBean<ParameterBean>>()
+            for ((k, v) in paramMap) {
+                val item = DictionTypeBean<ParameterBean>()
+                item.list = v
+                item.list?.sortBy { p ->
+                    p.orderNum
+                }
+                item.type = k
+                dictionList.add(item)
+            }
+            val adapter = DictionaryAdapter()
+            dictionaryRLV.addItemDecoration(LineItemDecoration())
+            dictionaryRLV.adapter = adapter
+            adapter.setData(dictionList.toMutableList())
+        }
+
 
     }
+
+
 }

@@ -12,15 +12,24 @@
         andorid:text="1" />
 
     <TextView
-        andorid:id="@+id/param_item_name"
+        andorid:id="@+id/param_item_key"
         style="@style/ParamItemTextSyle"
         andorid:layout_marginLeft="98px"
         andorid:text="内容" />
 
+
+    <TextView
+        andorid:id="@+id/param_item_value"
+        style="@style/ParamItemTextSyle"
+        andorid:layout_marginLeft="260px"
+        andorid:maxWidth="590px"
+        andorid:text="参数值" />
+
+
     <TextView
         andorid:id="@+id/param_item_des"
         style="@style/ParamItemTextSyle"
-        andorid:layout_marginLeft="220px"
+        andorid:layout_marginLeft="260px"
         andorid:maxWidth="590px"
         andorid:text="参数描述" />
 

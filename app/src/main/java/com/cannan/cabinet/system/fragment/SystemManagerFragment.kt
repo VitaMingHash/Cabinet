@@ -1,6 +1,7 @@
 package com.cannan.cabinet.system.fragment
 
 import android.annotation.SuppressLint
+import android.content.Intent
 import android.os.Bundle
 import android.util.TypedValue
 import android.view.Gravity
@@ -8,10 +9,14 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.TextView
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.fragment.app.Fragment
 import com.cannan.cabinet.*
 import com.cannan.cabinet.data.ParameterData
+import com.cannan.cabinet.event.InfoRecordEvent
 import com.cannan.cabinet.event.UpdateConfigEvent
+import com.cannan.cabinet.login.activity.FaceRegisterActivity
+import com.cannan.cabinet.login.activity.FingerRegisterActivity
 import com.cannan.cabinet.window.EditDrugPopupView
 import com.cannan.cabinet.window.EditPersonPopupView
 import com.cannan.cabinet.window.PopManager
@@ -52,6 +57,7 @@ class SystemManagerFragment : BaseFragment(), View.OnClickListener {
     var mLastSelectedMenu: View? = null
     var mPageIndex = 0
     var mParameterData = ParameterData()
+    var mPersonEditPopView: EditPersonPopupView? = null
 
 
     override fun getLayoutId(): Int {
@@ -85,8 +91,11 @@ class SystemManagerFragment : BaseFragment(), View.OnClickListener {
                 when (mPageIndex) {
                     0 -> {
                         //新增人员
+                        if (mPersonEditPopView == null) {
+                            mPersonEditPopView = EditPersonPopupView(it, null)
+                        }
+                        PopManager.showEditPop(mPersonEditPopView!!)
 
-                        PopManager.showEditPop(EditPersonPopupView(it, null))
 
                     }
                     1 -> {
@@ -244,6 +253,49 @@ class SystemManagerFragment : BaseFragment(), View.OnClickListener {
         }
 
 
+    }
+
+    @Subscribe
+    fun startRecord(event: InfoRecordEvent) {
+        mPersonEditPopView = event.window
+        if (event.isFinger) {
+
+            recordFinger()
+
+        } else {
+            recordFace()
+        }
+
+
+    }
+
+    fun recordFinger() {
+        val intent = Intent(context, FingerRegisterActivity::class.java)
+        intent.putExtra(DATA, "xxx")
+        fingerLauncher.launch(intent)
+    }
+
+    fun recordFace() {
+        val intent = Intent(context, FaceRegisterActivity::class.java)
+        intent.putExtra(DATA, "xxx")
+        faceLauncher.launch(intent)
+
+
+    }
+
+    private val faceLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        if (result.resultCode == FINGER_CODE) {
+            val faceTokenStr = result.data?.getStringExtra(DATA) ?: ""
+            val headerUrl = result.data?.getStringExtra(DATA2) ?: ""
+            mPersonEditPopView?.setFaceInfo(faceTokenStr, headerUrl)
+        }
+    }
+
+    private val fingerLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        if (result.resultCode == FINGER_CODE) {
+            val fingerTokenStr = result.data?.getStringExtra(DATA) ?: ""
+            mPersonEditPopView?.setFingerInfo(fingerTokenStr)
+        }
     }
 
 

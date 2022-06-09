@@ -29,10 +29,16 @@ data class ArgumentBean(
         var value: String
 
 
-        ) : Serializable {
+) : Serializable {
 
     @PrimaryKey(autoGenerate = true)
     @ColumnInfo(name = "id")
     var id: Int = 0
+
+    /**
+     * 描述
+     */
+    @ColumnInfo(name = "description")
+    var description: String = ""
 
 }

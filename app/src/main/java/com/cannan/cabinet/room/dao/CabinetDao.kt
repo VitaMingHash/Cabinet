@@ -1,12 +1,10 @@
 package com.cannan.cabinet.room.dao
 
 import androidx.lifecycle.LiveData
-import androidx.room.Dao
-import androidx.room.Insert
-import androidx.room.Query
-import androidx.room.Update
+import androidx.room.*
 import com.cannan.cabinet.room.bean.CabinetBean
 import com.cannan.cabinet.room.bean.CabinetToDrawerBean
+import com.cannan.cabinet.room.bean.UserBean
 
 /**
  * @author Ming
@@ -23,6 +21,9 @@ interface CabinetDao {
 
     @Update
     fun update(bean: CabinetBean)
+
+    @Delete
+    fun delete(bean: CabinetBean)
 
 
     @Query("select * from cabinet order by deviceCode asc")
@@ -43,6 +44,13 @@ interface CabinetDao {
 
 //    @Query("select * from cabinet where type in (0,1,2) order by deviceCode asc")
 //    fun getCabinetToDrawer(): List<CabinetToDrawerBean>
+
+
+    @Query("select * from cabinet  limit 6 offset :pageNum*6-6")
+    fun getAllCabinetByPage(pageNum: Int): List<CabinetBean>
+
+    @Query("select count(*) from cabinet")
+    fun getCabinetCount(): Long
 
 
 }

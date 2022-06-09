@@ -1,27 +1,27 @@
 package com.cannan.cabinet.window
 
 import android.content.Context
+import android.content.Intent
 import android.graphics.Color
 import android.text.TextUtils
 import android.util.Log
-import android.view.MotionEvent
 import android.view.View
-import android.widget.Button
 import android.widget.EditText
 import android.widget.TextView
-import com.cannan.cabinet.Bs
-import com.cannan.cabinet.R
+import androidx.activity.result.contract.ActivityResultContracts
+import com.cannan.cabinet.*
+import com.cannan.cabinet.data.ParameterData
+import com.cannan.cabinet.event.InfoRecordEvent
 import com.cannan.cabinet.event.UpdateUserListEvent
-import com.cannan.cabinet.pool
+import com.cannan.cabinet.login.activity.FaceRegisterActivity
+import com.cannan.cabinet.login.activity.FingerRegisterActivity
+import com.cannan.cabinet.room.bean.ParameterBean
 import com.cannan.cabinet.room.bean.UserBean
-import com.cannan.cabinet.room.dao.UserDao
+import com.cannan.cabinet.room.dao.ParameterDao
+import com.cannan.cabinet.utils.aop.AlertCheckUtil
 import com.cannan.cabinet.utils.aop.AlertUtil
 import com.cannan.lib.framework.BaseActivity
-import com.cannan.lib.utils.ToastUtil
-import com.lxj.xpopup.XPopup
-import com.lxj.xpopup.enums.PopupPosition
-import com.lxj.xpopup.interfaces.OnSelectListener
-import kotlinx.android.synthetic.main.dialog_drug_add.view.*
+import com.cannan.lib.utils.MainLooper
 import org.greenrobot.eventbus.EventBus
 
 class EditPersonPopupView(context: Context, user: UserBean?) : BaseEditPopupView(context), View.OnClickListener {
@@ -38,12 +38,27 @@ class EditPersonPopupView(context: Context, user: UserBean?) : BaseEditPopupView
     lateinit var officeContainer: View
     lateinit var roleContainer: View
     private var mUserInfo: UserBean? = null
-    var faceToken = ""
-    var fingerToken = faceToken
+    var faceTokenStr = ""
+    var fingerTokenStr = faceTokenStr
+    var headerUrl = ""
+    var paramsList: List<ParameterBean>? = null
+    var paramItems = arrayListOf<String>()
+    var postPosition = 0
+
 
     init {
         mUserInfo = user
 
+    }
+
+
+    fun setFaceInfo(faceTokenStr: String, headerUrl: String) {
+        this.faceTokenStr = faceTokenStr
+        this.headerUrl = headerUrl
+    }
+
+    fun setFingerInfo(fingerToken: String) {
+        fingerTokenStr = fingerToken
     }
 
     override fun getTitle(): String {
@@ -71,19 +86,50 @@ class EditPersonPopupView(context: Context, user: UserBean?) : BaseEditPopupView
         pswEdit.addTextChangedListener(this)
         officeEdit.addTextChangedListener(this)
         roleEdit.addTextChangedListener(this)
+        val pd = ParameterData()
         mUserInfo?.let {
             title_tv.setText("修改信息")
             userNameEdit.setText(it.userName)
             nameEdit.setText(it.name)
             pswEdit.setText(it.pwd)
-//            officeEdit.setText(it.post)
             roleEdit.setText(if (it.role == 1) "管理员" else "用户")
             setRecordUserInfo(!TextUtils.isEmpty(it.fingerToken), fingerTv, fingerAddBtn)
             setRecordUserInfo(!TextUtils.isEmpty(it.faceToken), faceTv, faceAddBtn)
-            faceToken = it.faceToken
-            fingerToken = it.fingerToken
+            faceTokenStr = it.faceToken
+            fingerTokenStr = it.fingerToken
+            submit {
+                val map = pd.getValueToParameterMapIntMap()
+                val postStr = map[POSITION]?.get(it.post)!!.key
+
+                MainLooper.runOnUiThread {
+                    officeEdit.setText(postStr)
+                }
+
+
+            }
+
+
         }
         save_tv?.isEnabled = isSaveEnable()
+
+        submit {
+            paramItems.clear()
+            val keyParam = pd.getKeyToParameterMapStringMap()
+            paramsList = keyParam[POSITION]
+            paramsList?.let {
+                for (param in it.withIndex()) {
+                    if (param.value.v == mUserInfo?.post) {
+                        postPosition = param.index
+                    }
+                    if (!paramItems.contains(param.value.key)) {
+                        paramItems.add(param.value.key)
+                    }
+
+                }
+
+            }
+
+        }
     }
 
     fun setRecordUserInfo(isRecord: Boolean, textView: TextView, button: TextView) {
@@ -124,22 +170,48 @@ class EditPersonPopupView(context: Context, user: UserBean?) : BaseEditPopupView
     private fun saveUserData() {
         (context as BaseActivity).pool {
             var userDao = Bs.instance.getUserDao()
-            val role = if ("管理员".equals(roleEdit.text.toString())) 1 else 0
+            val roleInt = if ("管理员".equals(roleEdit.text.toString())) 1 else 0
             val userAcountName = "123";
             //            officeEdit.text.toString()
-            val user = UserBean(
-                    userNameEdit.text.toString(),
-                    nameEdit.text.toString(),
-                    1,
-                    role,
-                    pswEdit.text.toString(),
-                    mUserInfo?.status ?: true,
-                    faceToken,
-                    fingerToken,
-                    mUserInfo?.createTime ?: System.currentTimeMillis(),
-                    System.currentTimeMillis(),
-                    mUserInfo?.createPerson ?: userAcountName, userAcountName)
-            userDao.updateUser(user)
+            val userNameStr = userNameEdit.text.toString()
+            val nameStr = nameEdit.text.toString()
+            val pswStr = pswEdit.text.toString()
+            var postInt = 1
+            paramsList?.let {
+                if (paramsList?.size!! > postPosition) {
+                    postInt = paramsList!![postPosition].v
+                }
+
+
+            }
+
+            if (mUserInfo == null) {
+                val user = UserBean(
+                        userNameStr,
+                        nameStr,
+                        postInt,
+                        roleInt,
+                        pswStr,
+                        true,
+                        faceTokenStr,
+                        fingerTokenStr,
+                        System.currentTimeMillis(),
+                        System.currentTimeMillis(),
+                        userAcountName, userAcountName, headerUrl)
+                userDao.insert(user)
+            } else {
+                mUserInfo?.apply {
+                    userName = userNameEdit.text.toString()
+                    name = nameEdit.text.toString()
+                    role = roleInt
+                    post = postInt
+                    pwd = pswStr
+                    faceToken = faceTokenStr
+                    fingerToken = fingerTokenStr
+                    headImg = headerUrl
+                }
+                userDao.update(mUserInfo!!)
+            }
             EventBus.getDefault().post(UpdateUserListEvent())
         }
     }
@@ -164,17 +236,42 @@ class EditPersonPopupView(context: Context, user: UserBean?) : BaseEditPopupView
     }
 
     override fun onClick(v: View?) {
-        Log.d("popView", "editPop__")
         when (v) {
             fingerAddBtn -> {
+
+                EventBus.getDefault().post(InfoRecordEvent(this, true))
+
+            }
+            faceAddBtn -> {
+                EventBus.getDefault().post(InfoRecordEvent(this, false))
 
             }
 
             roleContainer ->
-                PopManager.showOptionsPop(v, arrayOf("管理员", "用户")) { _, text -> roleEdit.setText(text) }
+                AlertCheckUtil.Builder(context)
+                        .addItem("管理员")
+                        .addItem("用户")
+                        .setSize(v.measuredWidth)
+                        .hideDimAmount(true)
+                        .setOnItemClickListener { s, _, dialog ->
+                            roleEdit.setText(s)
+                            dialog.dismiss()
+                        }
+                        .setCheckedPosition(0)
+                        .build(v).show()
 
             officeContainer ->
-                PopManager.showOptionsPop(v, arrayOf("内科", "外科")) { _, text -> officeEdit.setText(text) }
+                AlertCheckUtil.Builder(context)
+                        .addItems(paramItems)
+                        .setSize(v.measuredWidth)
+                        .hideDimAmount(true)
+                        .setOnItemClickListener { s, i, dialog ->
+                            postPosition = i
+                            officeEdit.setText(s)
+                            dialog.dismiss()
+                        }
+                        .setCheckedPosition(postPosition)
+                        .build(v).show()
 
 
         }

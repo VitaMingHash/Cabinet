@@ -72,7 +72,7 @@ class CabinetFragmentAdapter(drugMap: Map<String, DrugBean>, items: List<Cabinet
                     }
                 }
                 holder.getView(R.id.person_item_edit)?.setOnClickListener {
-                    PopManager.showEditPop(EditDrawerPoupView(mContext, mItems!![position], mDrugMap[item.deviceCode]))
+                    PopManager.showEditPop(EditDrawerPoupView(mContext, mItems!![position], mDrugMap[item.drugCode]))
                 }
             }
         }

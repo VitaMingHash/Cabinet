@@ -2,8 +2,6 @@ package com.cannan.cabinet.system.fragment
 
 import android.os.Bundle
 import android.view.View
-import android.widget.TextView
-import androidx.recyclerview.widget.LinearLayoutManager
 import com.cannan.cabinet.*
 import com.cannan.cabinet.Constant.Companion.CHILD_SPECIFICATIONS
 import com.cannan.cabinet.Constant.Companion.CHILD_SPECIFICATIONS_POSITION
@@ -27,10 +25,6 @@ class DrugFragment : BasePageFragment() {
     lateinit var adapter: DrugFragmentAdapter
     var parameterData = ParameterData()
 
-    companion object {
-        val pagePersonSize = 10
-    }
-
 
     var drugList: List<DrugBean>? = null
 
@@ -52,60 +46,55 @@ class DrugFragment : BasePageFragment() {
     override fun initData() {
         adapter = DrugFragmentAdapter()
         drug_rlv.adapter = adapter
-        getData()
+        pool {
+            initDrugs()
+            initParamConfig()
+        }
     }
 
+    private fun initDrugs() {
+        mToalSize = Bs.instance.getDrugDao().getDrugCount()
+        if (mToalSize > 0) {
+            mMaxPageNum = getMaxPage(DRUG_PER_PAGE_COUNT)
+            mPageNum = 1
+            showPage(mPageNum)
+            initSwitchPage()
+        }
+    }
 
-    private fun getData() {
-        pool {
-
-            drugList = Bs.instance.getDrugDao().getDrugAll().filter {
-                it.deleted == 0
-            }
-            if (drugList?.size!! > 0) {
-
-
-                mToalSize = drugList!!.size
-                mMaxPageNum = (mToalSize / pagePersonSize) + 1
-                AppLOG.printMessage("toalSize__" + mToalSize)
-                MainLooper.runOnUiThread {
-                    mPageNum = 1
-                    showPage(mPageNum)
-                    initSwitchPage()
-                }
-                if (CHILD_SPECIFICATIONS.size == 0) {
-                    val map = parameterData.getValueToParameterMapIntMap()
-                    val kindMap = map[KIND]
-                    val unitMap = map[UNIT]
-                    AppLOG.printMessage("knidMap__size__" + kindMap?.size)
-                    drugList?.forEach {
-                        if (kindMap?.size!! > 0 && unitMap?.size!! > 0) {
-                            if (!CHILD_SPECIFICATIONS_POSITION.contains(it.drugCode)) {
-                                AppLOG.printMessage("spec___add__")
-                                val kindValue = kindMap[it.kind]!!.key
-                                val unitValue = unitMap[it.unit]!!.key
-                                CHILD_SPECIFICATIONS.add(kindValue + " (" + unitValue + ")")
-                                CHILD_SPECIFICATIONS_POSITION.add(it.drugCode)
-                            }
-                        }
+    private fun initParamConfig() {
+        if (CHILD_SPECIFICATIONS.size == 0) {
+            val map = parameterData.getValueToParameterMapIntMap()
+            val kindMap = map[KIND]
+            val unitMap = map[UNIT]
+            drugList?.forEach {
+                if (kindMap?.size!! > 0 && unitMap?.size!! > 0) {
+                    if (!CHILD_SPECIFICATIONS_POSITION.contains(it.drugCode)) {
+                        AppLOG.printMessage("spec___add__")
+                        val kindValue = kindMap[it.kind]!!.key
+                        val unitValue = unitMap[it.unit]!!.key
+                        CHILD_SPECIFICATIONS.add(kindValue + " (" + unitValue + ")")
+                        CHILD_SPECIFICATIONS_POSITION.add(it.drugCode)
                     }
                 }
             }
         }
+
+
     }
 
-    override fun showPage(pageNum: Int) {
-        drugList?.let {
-            if (mMaxPageNum >= pageNum) {
-                val startIndex = (pageNum - 1) * pagePersonSize
-                if (mToalSize > startIndex) {
-                    val endIndex = Math.min(pageNum * pagePersonSize, mToalSize);
-                    val currentPageItems = it.subList(startIndex, endIndex).toMutableList()
-                    adapter.setCurrentPageNum(pageNum)
-                    adapter.setData(currentPageItems)
-                }
 
+    override fun showPage(pageNum: Int) {
+        if (mMaxPageNum >= pageNum) {
+            pool {
+                val drugList = Bs.instance.getDrugDao().getAllDrugByPage(pageNum)
+                MainLooper.runOnUiThread {
+                    adapter.setData(drugList.toMutableList())
+
+                }
             }
+
+
         }
 
 
@@ -113,7 +102,11 @@ class DrugFragment : BasePageFragment() {
 
     @Subscribe(threadMode = ThreadMode.MAIN)
     fun updateItem(event: UpdateDrugEvent) {
-        getData()
+        if (event.drug != null) {
+            adapter.notifyNewItem(event.drug)
+        } else {
+            adapter.notifyDataSetChanged()
+        }
     }
 
 

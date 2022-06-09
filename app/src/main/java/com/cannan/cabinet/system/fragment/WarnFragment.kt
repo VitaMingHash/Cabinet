@@ -10,6 +10,7 @@ import com.cannan.cabinet.pool
 import com.cannan.cabinet.room.bean.UserBean
 import com.cannan.cabinet.room.dao.WarningDao
 import com.cannan.cabinet.system.adapter.WarnFragmentAdapter
+import com.cannan.cabinet.view.LineItemDecoration
 import com.cannan.lib.framework.BaseActivity
 import com.cannan.lib.framework.BaseFragment
 import kotlinx.android.synthetic.main.fragment_parameter.*
@@ -42,6 +43,7 @@ class WarnFragment : BasePageFragment() {
         (context as BaseActivity).pool {
             val items = Bs.instance.getWarningDao().getAlls()
             mWarnAdapter = WarnFragmentAdapter(items)
+            params_rlv.addItemDecoration(LineItemDecoration())
             params_rlv.adapter = mWarnAdapter
         }
 

@@ -8,6 +8,7 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import com.cannan.cabinet.Bs
 import com.cannan.cabinet.R
+import com.cannan.cabinet.USER_PER_PAGE_COUNT
 import com.cannan.cabinet.data.ParameterData
 import com.cannan.cabinet.event.UpdateUserListEvent
 import com.cannan.cabinet.pool
@@ -27,7 +28,6 @@ import org.greenrobot.eventbus.ThreadMode
 class PersonFragment : BasePageFragment() {
     lateinit var adapter: PersonFragmentAdapter
     var parameterData = ParameterData()
-    private var allPersonList: List<UserBean>? = null
     private val pagePersonSize = 6//一页6条数据
 
     override fun getLayoutId(): Int {
@@ -46,127 +46,69 @@ class PersonFragment : BasePageFragment() {
 
     @Subscribe(threadMode = ThreadMode.MAIN)
     fun updateData(event: UpdateUserListEvent) {
-        getPersonData()
+
     }
 
 
     override fun initData() {
         adapter = PersonFragmentAdapter()
         person_manager_rlv.adapter = adapter
-        getPersonData()
+        initUsers()
+
     }
 
-
-    private fun getPersonData() {
+    private fun initUsers() {
         pool {
-            allPersonList = Bs.instance.getUserDao().getAllUser()
-            allPersonList = allPersonList?.filter {
-                it.delete == 0
-            }
-            if (allPersonList != null && allPersonList?.size!! > 0) {
-                mToalSize = allPersonList?.size!!
-                mMaxPageNum = (mToalSize / pagePersonSize) + 1
+
+            val dao = Bs.instance.getUserDao()
+            mToalSize = dao.getUserCount()
+            if (mToalSize > 0) {
+                mMaxPageNum = getMaxPage(USER_PER_PAGE_COUNT)
                 MainLooper.runOnUiThread {
                     mPageNum = 1
                     showPage(mPageNum)
                     initSwitchPage()
                 }
+
             }
 
 
         }
     }
+
+
+//    private fun getPersonData() {
+//        pool {
+//            allPersonList = Bs.instance.getUserDao().getAllUser()
+//            allPersonList = allPersonList?.filter {
+//                it.delete == 0
+//            }
+//            if (allPersonList != null && allPersonList?.size!! > 0) {
+//                mToalSize = allPersonList?.size!!
+//                mMaxPageNum = (mToalSize / pagePersonSize) + 1
+//                MainLooper.runOnUiThread {
+//                    mPageNum = 1
+//                    showPage(mPageNum)
+//                    initSwitchPage()
+//                }
+//            }
+//
+//
+//        }
+//    }
 
     override fun showPage(pageNum: Int) {
-        allPersonList?.let {
-            if (mMaxPageNum >= pageNum) {
-                val startIndex = (pageNum - 1) * pagePersonSize
-                if (mToalSize > startIndex) {
-                    val endIndex = Math.min(pageNum * pagePersonSize, mToalSize);
-                    val currentPageItems = it.subList(startIndex, endIndex).toMutableList()
-                    adapter.setData(currentPageItems)
+        if (mMaxPageNum >= pageNum) {
+            pool {
+                val currentPageUsers = Bs.instance.getUserDao().getAllUserByPage(pageNum)
+                MainLooper.runOnUiThread {
+                    adapter.setData(currentPageUsers.toMutableList())
                 }
-
             }
+
         }
 
 
-    }
-
-
-    private fun createDialog() {
-        var builder = AlertDialog.Builder(activity, R.style.dialog_style)
-        var dialog: AlertDialog = builder.create()
-        var view = View.inflate(activity, R.layout.dialog_system_person_add, null)
-        var ll = view?.findViewById<LinearLayout>(R.id.dialog_ll)
-
-        var codeName = view?.findViewById<EditText>(R.id.codeName)
-        var pwd = view?.findViewById<EditText>(R.id.pwd)
-        var role = view?.findViewById<TextView>(R.id.role)
-        var name = view?.findViewById<EditText>(R.id.name)
-        var position = view?.findViewById<TextView>(R.id.position)
-
-        var dialog_first_btn = view?.findViewById<TextView>(R.id.dialog_first_btn)
-        var dialog_second_btn = view?.findViewById<TextView>(R.id.dialog_second_btn)
-        role?.setOnClickListener {
-            createRoleBubble(role)
-        }
-        position?.setOnClickListener {
-            createPositionBubble(position)
-        }
-
-        dialog_first_btn?.setOnClickListener {
-            dialog.dismiss()
-        }
-
-//
-//
-//        dialog_second_btn?.setOnClickListener {
-//            var user = UserBean(name?.text.toString(), codeName?.text.toString(), parameterData.valueToParameterMapStringMap[POSITION]?.get(position?.text.toString())?.v!!.toInt(),parameterData.valueToParameterMapStringMap[ROLE]?.get(role?.text.toString())?.v!!.toInt(),"",true,"","",0,0,"","")
-//            dialog.dismiss()
-//            pool {
-//                Bs.instance.getUserDao().insert(user)
-//                getData()
-//            }
-//        }
-//        dialog?.setView(view)
-//        dialog.show()
-//        var lp = ll?.layoutParams as FrameLayout.LayoutParams
-//        lp.width = 500.px
-//        lp.height = 260.px
-//        ll.layoutParams = lp
-    }
-
-    private fun createRoleBubble(v: TextView) {
-//        BubbleWindow.Builder(activity)
-//                .apply {
-//                    parameterData.valueToParameterMapList[ROLE]?.forEach {
-//                        this.setItemView(TextItemView(activity, it.key, it.key))
-//                    }
-//                }
-//                .setOnItemClick { tag, i, bubbleWindow ->
-//                    v.text = tag
-//                    bubbleWindow.dismiss()
-//                }
-//                .setDirection(Direction.TOP)
-//                .build()
-//                .show(v)
-    }
-
-    private fun createPositionBubble(v: TextView) {
-//        BubbleWindow.Builder(activity)
-//                .apply {
-//                    parameterData.valueToParameterMapList[POSITION]?.forEach {
-//                        this.setItemView(TextItemView(activity, it.key, it.key))
-//                    }
-//                }
-//                .setOnItemClick { tag, i, bubbleWindow ->
-//                    v.text = tag
-//                    bubbleWindow.dismiss()
-//                }
-//                .setDirection(Direction.TOP)
-//                .build()
-//                .show(v)
     }
 
 

@@ -57,7 +57,9 @@ class CabinetFragment : BaseFragment(), CabinetNavigationAdapter.OnCabinetSelect
         }
         cabinet_add_tv.setOnClickListener {
             PopManager.showEditPop(
-                    EditCabinetPopupView(it.context)
+                    EditCabinetPopupView(it.context).apply {
+                        cabinetSize = mCabinetData?.cabinetCodeToBean?.size ?: 0
+                    }
             )
         }
     }
@@ -98,17 +100,17 @@ class CabinetFragment : BaseFragment(), CabinetNavigationAdapter.OnCabinetSelect
 
     override fun onSelected(deviceCode: String) {
 
-        AppLOG.printMessage("drawer size___"+mCabinetData?.cabinetToDrawerListMap?.size)
+        AppLOG.printMessage("drawer size___" + mCabinetData?.cabinetToDrawerListMap?.size)
         if (mCabinetData?.cabinetToDrawerListMap?.size!! > 0) {
             val cabinetDrawerList = mCabinetData?.cabinetToDrawerListMap?.get(deviceCode)
             if (cabinetDrawerList != null && cabinetDrawerList.size > 0) {
                 pool {
                     val drugMap = DrugData().getDrugMap()
-                    MainLooper.runOnUiThread({
+                    MainLooper.runOnUiThread {
                         recyclerview.visibility = View.VISIBLE
                         mDrawerAdapter = CabinetFragmentAdapter(drugMap, cabinetDrawerList)
                         recyclerview.adapter = mDrawerAdapter
-                    })
+                    }
 
                 }
 

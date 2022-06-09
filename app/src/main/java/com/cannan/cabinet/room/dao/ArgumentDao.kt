@@ -1,10 +1,7 @@
 package com.cannan.cabinet.room.dao
 
 import androidx.lifecycle.LiveData
-import androidx.room.Dao
-import androidx.room.Insert
-import androidx.room.Query
-import androidx.room.Transaction
+import androidx.room.*
 import com.cannan.cabinet.room.bean.*
 
 /**
@@ -22,8 +19,12 @@ interface ArgumentDao {
     @Insert
     fun insert(bean: List<ArgumentBean>)
 
+
     @Insert
     fun insert(bean: ArgumentBean)
+
+    @Update
+    fun update(bean: ArgumentBean)
 
     @Transaction
     @Query("select * from argument where `key`= 'temup' or  `key`= 'temdown'  or  `key`= 'humup'  or  `key`= 'humdown'  ")

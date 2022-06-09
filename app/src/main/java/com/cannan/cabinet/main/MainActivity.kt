@@ -64,9 +64,9 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
     override fun initView() {
         system.setOnClickListener {
             showFragment(SystemManagerFragment())
-            var intent = Intent(this, FaceRegisterActivity::class.java)
-            intent.putExtra(DATA, "poxa")
-            requestDataLauncher.launch(intent)
+//            var intent = Intent(this, FaceRegisterActivity::class.java)
+//            intent.putExtra(DATA, "poxa")
+//            requestDataLauncher.launch(intent)
         }
     }
 

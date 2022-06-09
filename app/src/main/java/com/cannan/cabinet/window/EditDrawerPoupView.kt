@@ -82,14 +82,16 @@ class EditDrawerPoupView(context: Context, cabinetBean: CabinetBean, drugBean: D
 
         mSaveTv.setOnClickListener {
 
-            submit({
+            submit {
                 val dao = Bs.instance.getCabinetDao()
-                mCabinetBean.drugCode = mDrugCode
-                mCabinetBean.width = mWidth
-                mCabinetBean.height = mHeight
+                mCabinetBean.apply {
+                    drugCode = mDrugCode
+                    width = mWidth
+                    height = mHeight
+                }
                 dao.update(mCabinetBean)
                 EventBus.getDefault().post(UpdateDrawerEvent(mCabinetBean))
-            })
+            }
 
 
         }

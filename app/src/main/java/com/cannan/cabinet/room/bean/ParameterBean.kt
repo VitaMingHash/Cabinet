@@ -49,6 +49,11 @@ data class ParameterBean(
     @ColumnInfo(name = "id")
     var id: Int = 0
 
+    /**
+     * 是否 1删除 0未删除
+     */
+    @ColumnInfo(name = "isDeleted")
+    var delete: Int = 0
 
     override fun toString(): String {
         return "ParameterBean(key='$key', v='$v', descrip='$descrip', keyValue='$keyValue', orderNum='$orderNum', status=$status)"

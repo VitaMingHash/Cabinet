@@ -11,6 +11,9 @@ import com.cannan.cabinet.R
 import com.cannan.cabinet.event.AppLOG
 import com.cannan.cabinet.room.bean.CabinetBean
 import com.cannan.cabinet.view.multisteList.ViewHolder
+import com.cannan.cabinet.window.EditCabineMangerPop
+import com.lxj.xpopup.XPopup
+import com.lxj.xpopup.enums.PopupPosition
 
 class CabinetNavigationAdapter(items: List<List<CabinetBean>>) : BaseRecyclerAdapter<List<CabinetBean>>(items) {
     var selectedPagePostion: Int = -1
@@ -46,6 +49,10 @@ class CabinetNavigationAdapter(items: List<List<CabinetBean>>) : BaseRecyclerAda
                     )
                     nav_item_view.setTag(R.id.item_index, item.index)
                     nav_item_view.setTag(R.id.item_device_code, item.value.deviceCode)
+                    nav_item_view.setOnLongClickListener {
+                        showCabinetManagerPop(item.value)
+                        true
+                    }
                     nav_item_view.setOnClickListener { itemView ->
                         if (itemView.isSelected) {
                             return@setOnClickListener
@@ -76,6 +83,13 @@ class CabinetNavigationAdapter(items: List<List<CabinetBean>>) : BaseRecyclerAda
         }
 
     }
+
+    private fun showCabinetManagerPop(item: CabinetBean) = XPopup.Builder(mContext)
+            .popupPosition(
+                    PopupPosition.Bottom
+            ).asCustom(
+                    EditCabineMangerPop(mContext, item)
+            ).show()
 
     private fun setItemSelected(isSelected: Boolean, view: View) {
         (view as ViewGroup).let {

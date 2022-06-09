@@ -1,6 +1,5 @@
 package com.cannan.cabinet.event
 
-class UpdateDrugEvent {
+import com.cannan.cabinet.room.bean.DrugBean
 
-
-}
+class UpdateDrugEvent(val drug: DrugBean?)

@@ -49,22 +49,21 @@ class DrugFragmentAdapter : RecyclerView.Adapter<DrugFragmentAdapter.Holder>() {
         return Holder(LayoutInflater.from(context).inflate(R.layout.drug_fragment_item, parent, false))
     }
 
-    fun getNumber(position: Int): String {
-        val currentPosition = (pageNum - 1) * DrugFragment.pagePersonSize + position
+    private fun getNumber(position: Int): String {
         var preFix = ""
-        if (currentPosition < 10) {
+        if (position < 10) {
             preFix = "00"
-        } else if (currentPosition >= 10 && currentPosition < 100) {
+        } else if (position in 10..99) {
             preFix = "0"
         }
-        return preFix + currentPosition
+        return preFix + position
     }
 
 
     override fun onBindViewHolder(holder: Holder, position: Int) {
         Log.d("drug", "onBindViewHodler")
         list[position].let {
-            holder.number_tv.setText(getNumber(position))
+            holder.number_tv.setText(getNumber(it.id))
             holder.code_tv.setText(it.drugCode)
             holder.class_tv.setText(it.name)
 
@@ -79,13 +78,13 @@ class DrugFragmentAdapter : RecyclerView.Adapter<DrugFragmentAdapter.Holder>() {
                 }
             }
 
-            holder.edit_img.setOnClickListener {
-                PopManager.showEditPop(EditDrugPopupView(context, list[position], it.tag as String))
+            holder.edit_img.setOnClickListener { v ->
+                PopManager.showEditPop(EditDrugPopupView(context, it, v.tag as String))
             }
             holder.status_cb.setOnCheckedChangeListener { buttonView, isChecked ->
                 (context as BaseActivity).pool {
-                    list[position].status = if (isChecked) 1 else 0
-                    EventBus.getDefault().post(UpdateDrugEvent())
+                    it.status = if (isChecked) 1 else 0
+                    refreshData()
                 }
             }
 
@@ -98,7 +97,8 @@ class DrugFragmentAdapter : RecyclerView.Adapter<DrugFragmentAdapter.Holder>() {
                         val dao = Bs.instance.getDrugDao()
                         it.deleted = 1
                         dao.update(it)
-                        EventBus.getDefault().post(UpdateDrugEvent())
+                        list.remove(it)
+                        refreshData()
                     }
 
 
@@ -108,6 +108,21 @@ class DrugFragmentAdapter : RecyclerView.Adapter<DrugFragmentAdapter.Holder>() {
 
         }
     }
+
+    fun notifyNewItem(item: DrugBean) {
+        if (list.size < DRUG_PER_PAGE_COUNT) {
+            list.add(item)
+            notifyDataSetChanged()
+        }
+
+    }
+
+    fun refreshData() {
+        MainLooper.runOnUiThread {
+            notifyDataSetChanged()
+        }
+    }
+
 
     override fun getItemCount(): Int {
         return list.size

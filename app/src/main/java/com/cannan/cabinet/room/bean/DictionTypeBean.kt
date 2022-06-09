@@ -2,7 +2,7 @@ package com.cannan.cabinet.room.bean
 
 import com.cannan.cabinet.view.multisteList.BaseMultisteBean
 
-class DictionTypeBean<ArgumentBean> : BaseMultisteBean<ArgumentBean>() {
+class DictionTypeBean<ParameterBean> : BaseMultisteBean<ParameterBean>() {
 
     var type: String = ""
 

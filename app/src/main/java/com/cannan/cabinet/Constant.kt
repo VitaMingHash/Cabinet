@@ -41,7 +41,6 @@ const val WARNING_HUM_DOWN = "humdown"
 const val WARNING_FUNCTION_TIMEOVER = "function_timeover"
 
 
-
 class Constant {
     companion object {
         fun getPostType(): MutableMap<String, Int> {
@@ -89,6 +88,7 @@ class Constant {
             }
             return ""
         }
+
         val KIND_TYPES = arrayListOf<Pair<String, Int>>()
         val UNIT_TYPES = arrayListOf<Pair<String, Int>>()
         val LAYOUT_W_TYPES = arrayListOf<String>()
@@ -102,3 +102,7 @@ class Constant {
 
 
 }
+
+const val USER_PER_PAGE_COUNT = 6
+
+const val DRUG_PER_PAGE_COUNT = 10

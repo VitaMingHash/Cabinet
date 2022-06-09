@@ -1,11 +1,9 @@
 package com.cannan.cabinet.system.adapter
 
-import android.widget.TextView
 import com.cannan.cabinet.Bs
 import com.cannan.cabinet.Constant
 import com.cannan.cabinet.R
 import com.cannan.cabinet.pool
-import com.cannan.cabinet.room.bean.UserBean
 import com.cannan.cabinet.room.bean.WarnBillBean
 import com.cannan.cabinet.view.multisteList.ViewHolder
 import com.cannan.cabinet.window.HandleWarnPopupView
@@ -13,6 +11,7 @@ import com.cannan.cabinet.window.PopManager
 import com.cannan.lib.framework.BaseActivity
 import com.cannan.lib.utils.MainLooper
 import com.cannan.lib.utils.TimeUtil
+import java.lang.Exception
 
 class WarnFragmentAdapter(items: List<WarnBillBean>) : BaseRecyclerAdapter<WarnBillBean>(items) {
     override fun getItemLayoutRes(): Int {
@@ -29,6 +28,7 @@ class WarnFragmentAdapter(items: List<WarnBillBean>) : BaseRecyclerAdapter<WarnB
         holder.setText(R.id.warn_content_tv, item.detail)
         holder.setText(R.id.warn_handle_time_tv, TimeUtil.getYMDHm(item.updateTime))
         holder.setText(R.id.log_suggest_tv, item.remark)
+        holder.setText(R.id.warn_handle_person_tv, item.name)
         if (item.status == 1) {
             holder.setBackground(R.id.warn_status_v, getDrawable(R.drawable.shape_circle_green))
             holder.setTextColor(R.id.warn_status_tv, getColor("#27C777"))
@@ -44,15 +44,6 @@ class WarnFragmentAdapter(items: List<WarnBillBean>) : BaseRecyclerAdapter<WarnB
         }
 
 
-        (mContext as BaseActivity).pool {
-
-            val user = Bs.instance.getUserDao().getUserByCodeName(item.personCode)
-            MainLooper.runOnUiThread {
-                holder.setText(R.id.warn_handle_person_tv, user.name)
-
-            }
-
-        }
     }
 
 

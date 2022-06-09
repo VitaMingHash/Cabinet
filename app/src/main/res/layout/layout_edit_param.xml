@@ -13,8 +13,8 @@
         <include layout="@layout/layout_edit_title" />
 
         <LinearLayout
-            android:visibility="gone"
-            style="@style/EditTitleContainerStyle">
+            style="@style/EditTitleContainerStyle"
+            android:visibility="gone">
 
             <ImageView
                 style="@style/EditTitleIconStyle"
@@ -26,11 +26,12 @@
 
         </LinearLayout>
 
-        <EditText
-            android:visibility="gone"
+        <TextView
             android:id="@+id/edit_param_number"
             style="@style/EditInputStyle"
-            android:hint="请输入" />
+            android:gravity="center_vertical"
+            android:hint="请输入"
+            android:visibility="gone" />
 
 
         <LinearLayout style="@style/EditTitleContainerStyle">
@@ -46,9 +47,11 @@
         </LinearLayout>
 
 
-        <EditText
+        <com.cannan.cabinet.view.ClickableEditText
             android:id="@+id/edit_param_key"
             style="@style/EditInputStyle"
+            android:layout_gravity="center_vertical"
+            android:enabled="true"
             android:hint="请输入" />
 
 
@@ -68,6 +71,7 @@
         <EditText
             android:id="@+id/edit_param_value"
             style="@style/EditInputStyle"
+            android:enabled="true"
             android:hint="请输入" />
 
 
@@ -111,9 +115,6 @@
 
 
         </FrameLayout>
-
-
-
 
 
         <LinearLayout style="@style/EditTitleContainerStyle">

@@ -46,4 +46,7 @@ abstract class BasePageFragment : BaseFragment() {
 
     abstract fun showPage(pageNum: Int)
 
+    fun getMaxPage(count: Int) =
+            if (mToalSize % count > 0) mToalSize / count + 1 else mToalSize / count
+
 }

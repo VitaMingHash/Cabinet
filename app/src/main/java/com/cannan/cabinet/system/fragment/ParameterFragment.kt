@@ -14,6 +14,7 @@ import com.cannan.cabinet.R
 import com.cannan.cabinet.pool
 import com.cannan.cabinet.room.bean.ParameterBean
 import com.cannan.cabinet.system.adapter.ParameterFragmentAdapter
+import com.cannan.cabinet.view.LineItemDecoration
 import com.cannan.cabinet.window.EditParamPopupView
 import com.cannan.cabinet.window.ParamQueryPopupView
 import com.cannan.cabinet.window.PopManager
@@ -29,6 +30,7 @@ import kotlinx.android.synthetic.main.fragment_parameter.*
 import kotlinx.android.synthetic.main.layout_system_param_nav.*
 import org.greenrobot.eventbus.EventBus
 import org.greenrobot.eventbus.Subscribe
+import org.greenrobot.eventbus.ThreadMode
 
 /**
  * @author Ming
@@ -45,10 +47,11 @@ class ParameterFragment : BaseFragment() {
     }
 
     override fun initView(view: View, savedInstanceState: Bundle?) {
-        EventBus.getDefault().register(this)
         add_param_tv.visibility = View.VISIBLE
         add_param_tv.setOnClickListener {
-            PopManager.showEditPop(EditParamPopupView(it.context, null))
+            PopManager.showEditPop(EditParamPopupView(it.context).apply {
+                setArgumentBean(null)
+            })
         }
         parameter_nav_container.visibility = View.VISIBLE
         params_query_edit.setOnClickListener {
@@ -63,18 +66,11 @@ class ParameterFragment : BaseFragment() {
             }
 
         }
-//        params_query_edit.setText(Html.fromHtml("已经选择<font color='#297FF9'>"+12 + "</font>项条件", Html.FROM_HTML_MODE_LEGACY))
     }
-
-
-    override fun onDestroyView() {
-        EventBus.getDefault().unregister(this)
-        super.onDestroyView()
-    }
-
 
     override fun initData() {
         adapter = ParameterFragmentAdapter()
+        params_rlv.addItemDecoration(LineItemDecoration())
         params_rlv.adapter = adapter
         getData()
     }
@@ -82,10 +78,9 @@ class ParameterFragment : BaseFragment() {
 
     private fun getData() {
         pool {
-            val personList = Bs.instance.getParameterDao().getAll()
-
+            val paramList = Bs.instance.getArgumentDao().getAll().toMutableList()
             MainLooper.runOnUiThread {
-                adapter.setData(personList.toMutableList())
+                adapter.setData(paramList)
             }
         }
     }

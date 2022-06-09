@@ -44,6 +44,7 @@ class AlertCheckUtil(var context: Context) {
             return this
         }
 
+
         /**
          * 初始化选中位置
          */

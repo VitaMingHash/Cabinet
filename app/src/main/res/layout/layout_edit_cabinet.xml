@@ -28,9 +28,10 @@
         </LinearLayout>
 
 
-        <EditText
+        <TextView
             android:id="@+id/edit_cabinet_number"
             style="@style/EditInputStyle"
+            android:gravity="center_vertical"
             android:hint="请输入编号" />
 
 

@@ -6,13 +6,10 @@ import android.view.ViewGroup
 import android.widget.CheckBox
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
-import com.cannan.cabinet.Constant
 import com.cannan.cabinet.R
-import com.cannan.cabinet.event.ParamEvent
-import com.cannan.cabinet.room.bean.ParameterBean
+import com.cannan.cabinet.room.bean.ArgumentBean
 import com.cannan.cabinet.window.EditParamPopupView
 import com.cannan.cabinet.window.PopManager
-import org.greenrobot.eventbus.EventBus
 
 /**
  * @author Ming
@@ -20,10 +17,10 @@ import org.greenrobot.eventbus.EventBus
  *
  */
 class ParameterFragmentAdapter : RecyclerView.Adapter<ParameterFragmentAdapter.Holder>() {
-    var list: MutableList<ParameterBean> = mutableListOf()
+    var list: MutableList<ArgumentBean> = mutableListOf()
 
 
-    fun setData(list: MutableList<ParameterBean>) {
+    fun setData(list: MutableList<ArgumentBean>) {
         this.list.clear()
         this.list.addAll(list)
         notifyDataSetChanged()
@@ -34,23 +31,20 @@ class ParameterFragmentAdapter : RecyclerView.Adapter<ParameterFragmentAdapter.H
     }
 
     override fun onBindViewHolder(holder: Holder, position: Int) {
-
-//        holder.key.text = list[position].key
-//        holder.value.text = list[position].v.toString()
-//        holder.remark.text = list[position].descrip
-//        holder.type.text = Constant.getPostKey()[list[position].keyValue].toString()
-//        holder.order.text = list[position].orderNum.toString()
         holder.numTv.setText((position + 1).toString())
         list[position].let {
-            holder.nameTV.setText(it.key)
-            holder.desTv.setText(it.descrip)
-            holder.checkBox.isEnabled = it.status
+            holder.keyTV.text = it.key
+            holder.valueTv.text = it.value
+            holder.desTv.text = it.description
+            holder.checkBox.isEnabled = it.status == 1
         }
         holder.editTv.setOnClickListener {
-            PopManager.showEditPop(EditParamPopupView(it.context, list[position]))
+            PopManager.showEditPop(EditParamPopupView(it.context).apply {
+                setArgumentBean(list[position])
+            })
         }
         holder.checkBox.setOnCheckedChangeListener { buttonView, isChecked ->
-            list[position].status = isChecked
+            list[position].status = if (isChecked) 1 else 0
             notifyDataSetChanged()
         }
 
@@ -63,7 +57,8 @@ class ParameterFragmentAdapter : RecyclerView.Adapter<ParameterFragmentAdapter.H
     class Holder(itemView: View) : RecyclerView.ViewHolder(itemView) {
 
         val numTv: TextView = itemView.findViewById(R.id.param_item_num)
-        val nameTV: TextView = itemView.findViewById(R.id.param_item_name)
+        val keyTV: TextView = itemView.findViewById(R.id.param_item_key)
+        val valueTv: TextView = itemView.findViewById(R.id.param_item_value)
         val desTv: TextView = itemView.findViewById(R.id.param_item_des)
         val checkBox: CheckBox = itemView.findViewById(R.id.param_item_cb)
         val editTv: TextView = itemView.findViewById(R.id.param_item_edit)

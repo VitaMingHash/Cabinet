@@ -8,53 +8,35 @@ import androidx.room.PrimaryKey
 /**
  * @author Ming
  * 2022/5/10
- * 退药单表
+ * 日志
  */
 
-@Entity(tableName = "log", indices = [Index(value = ["logCode"], unique = true)])
+@Entity(tableName = "log", indices = [Index(value = ["code"], unique = true)])
 data class LogBean(
 
         /**
-         * 单号
+         * 序号
          */
-        var logCode: String,
+        var code: Int,
 
         /**
-         * 执行人
+         * 操作用户
          */
-        var personCode: String,
-
-
+        var name: String,
         /**
-         * 详情
+         * 操作内容
          */
-        var detail: String,
-
+        var content: String,
         /**
-         * 备注
+         * 执行结果
+         * 1/成功 0失败
          */
-        var remark: String,
-
-        /**
-         * 类型
-         */
-        var type: Int,
+        var status: Int,
 
         /**
          * 创建时间
          */
         var createTime: Long = System.currentTimeMillis(),
-
-
-        /**
-         * 拍照时间
-         */
-        var cameraTime: Long,
-
-        /**
-         * 录像时间
-         */
-        var videoTime: Long,
 
         ) {
     @PrimaryKey(autoGenerate = true)

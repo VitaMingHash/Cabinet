@@ -96,6 +96,7 @@ class EditDrugPopupView(context: Context, drugBean: DrugBean?, spec: String?) : 
                         className, wrapKind, wrapUnit,
                         5.236f, System.currentTimeMillis(), System.currentTimeMillis(), "张名", "张名", 1)
                 Bs.instance.getDrugDao().insert(drugBean)
+                EventBus.getDefault().post(UpdateDrugEvent(drugBean))
             } else {
                 drugBean.conversionCode = conversionCode
                 drugBean.drugCode = drugCode
@@ -103,8 +104,10 @@ class EditDrugPopupView(context: Context, drugBean: DrugBean?, spec: String?) : 
                 drugBean.kind = wrapKind
                 drugBean.unit = wrapUnit
                 Bs.instance.getDrugDao().update(drugBean)
+                EventBus.getDefault().post(UpdateDrugEvent(null))
+
             }
-            EventBus.getDefault().post(UpdateDrugEvent())
+
 
         }
 

@@ -3,6 +3,7 @@ package com.cannan.cabinet.main
 import android.content.Intent
 import android.util.Base64
 import com.cannan.cabinet.*
+import com.cannan.cabinet.event.AppLOG
 import com.cannan.cabinet.room.bean.*
 import com.cannan.lib.framework.BaseActivity
 import com.zkteco.android.biometric.module.fingerprintreader.ZKFingerService
@@ -68,7 +69,7 @@ class SplashActivity : BaseActivity() {
     fun initDa() {
         pool {
             //添加用户
-            var user = UserBean("admin", "管理员", 1, 1, "123456", true, "123", "123", System.currentTimeMillis(), System.currentTimeMillis(), "123", "123")
+            var user = UserBean("admin", "管理员", 1, 1, "123456", true, "123", "123", System.currentTimeMillis(), System.currentTimeMillis(), "123", "123", "")
             user.codeName = "001"
             var userDao = Bs.instance.getUserDao()
             userDao.insert(user)
@@ -133,7 +134,9 @@ class SplashActivity : BaseActivity() {
 //                this.add(cabinetBean14)
             }
             cabinetDao.insert(cabinetList)
-
+            val count = cabinetDao.getCabinetCount()
+            val list = cabinetDao.getAllCabinetByPage(2)
+            AppLOG.printMessage("list size__" + list.size + "___count__" + count)
 
 //            val addBillBean = AddBillBean("202205100001", "001", "张三", "李四", System.currentTimeMillis(), System.currentTimeMillis(), System.currentTimeMillis(), 1, 1)
 //            val addBillDao = Bs.instance.getAddBillDao()

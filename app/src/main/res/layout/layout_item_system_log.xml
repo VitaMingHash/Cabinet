@@ -24,39 +24,10 @@
         android:text="姓名" />
 
     <TextView
-        android:id="@+id/log_ip_tv"
+        android:id="@+id/log_content_tv"
         style="@style/ParamItemTextSyle"
         android:layout_marginLeft="268px"
-        android:maxWidth="72px"
-        android:text="192.0.01" />
-
-    <TextView
-        android:id="@+id/log_object_type_tv"
-        style="@style/ParamItemTextSyle"
-        android:layout_marginLeft="342px"
-        android:maxWidth="62px"
-        android:text="内容" />
-
-    <TextView
-        android:id="@+id/log_object_name_tv"
-        style="@style/ParamItemTextSyle"
-        android:layout_marginLeft="408px"
-        android:maxWidth="62px"
-        android:text="内容" />
-
-    <TextView
-        android:id="@+id/log_audit_classification_tv"
-        style="@style/ParamItemTextSyle"
-        android:layout_marginLeft="408px"
-        android:maxWidth="62px"
-        android:text="内容" />
-
-    <TextView
-        android:id="@+id/log_operation_type_tv"
-        style="@style/ParamItemTextSyle"
-        android:maxWidth="73px"
-        android:layout_marginLeft="540px"
-        android:text="内容" />
+        android:maxWidth="346px" />
 
     <LinearLayout
         android:layout_width="wrap_content"
