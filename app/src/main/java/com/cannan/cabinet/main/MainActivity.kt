@@ -18,8 +18,12 @@ import com.cannan.cabinet.login.fragment.LoginFragment
 import com.cannan.cabinet.login.fragment.MainFragment
 import com.cannan.cabinet.main.fragment.HomeFragment
 import com.cannan.cabinet.main.presneter.MainPresenter
+import com.cannan.cabinet.main.view.MainAlert
+import com.cannan.cabinet.room.bean.UserBean
 import com.cannan.cabinet.room.bean.WarnBillBean
 import com.cannan.cabinet.utils.aop.AlertCheckUtil
+import com.cannan.cabinet.utils.aop.toast.ToastType
+import com.cannan.cabinet.utils.aop.toast.ToastUtil
 import com.cannan.lib.clickSingle
 import com.cannan.lib.framework.BaseActivity
 import com.cannan.lib.framework.BaseFragment
@@ -55,6 +59,7 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
     companion object {
         var personCode = "001"
         var personName = "zhangsan"
+        var userBean: UserBean? = null
     }
 
 
@@ -64,18 +69,11 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
 
     override fun initView() {
         system.clickSingle {
-            var intent = Intent(this, FaceRegisterActivity::class.java)
-            intent.putExtra(DATA, "poxa")
-            requestDataLauncher.launch(intent)
+
         }
-    }
 
-    private val requestDataLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
-        if (result.resultCode == FINGER_CODE) {
-            val data = result.data?.getStringExtra(DATA)
-            val data2 = result.data?.getStringExtra(DATA2)
-            //data为facetoken data2为照片
-
+        head_RL.clickSingle {
+            MainAlert.showInner(this).show()
         }
     }
 
@@ -222,7 +220,6 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
 
     private val mSmartDeviceControlListener = object : SmartDeviceControlListener {
 
-
         /**
          * 锁控制
          */
@@ -248,7 +245,6 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
                 gridListener.invoke(storeStateList)
             }
         }
-
 
         /**
          * 灯控制
@@ -276,7 +272,7 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
         /**
          * 回收数量回复
          */
-        override fun onGetRecycleCount(deviceId: String?, count: Int) {
+        override fun onGetRecycleCount(deviceId: String?, count: Int, i: Int) {
             LogUtil.e("0000", deviceId.toString())
             LogUtil.e("1111", count.toString())
         }
@@ -285,14 +281,14 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
             LogUtil.e("onSetTemperatureHumidity", success.toString())
         }
 
-        override fun onGetTemperatureHumidity(deviceId: String?, temperature: Float, humidity: Float) {
+        override fun onGetTemperatureHumidity(deviceId: String?, i: Int, temperature: Float, humidity: Float) {
             p?.createTemHumWarning(temperature, humidity)
         }
 
         /**
          * 灯亮
          */
-        override fun onWarningLight(deviceId: String?, success: Boolean) {
+        override fun onWarningOutput(deviceId: String?, success: Boolean) {
             LogUtil.e("onWarningLight", success.toString())
         }
 
@@ -302,6 +298,15 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
         override fun onWarningControl(deviceId: String?, message: Int) {
             p?.warning(message)
         }
+
+        /**
+         * 新增红外阈值配置:红外触发阈值为 0~4096 数值越大，越灵敏
+         */
+        override fun onIrThreshold(deviceId: String?, success: Boolean) {
+
+        }
+
+
     }
 
     /**
@@ -324,8 +329,7 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
 
     fun getTem() {
         if (cabinetList.size > 0) {
-            SmartControlEntrance.getInstance().sendMessage(SmartSendInfo.Builder().getTemperatureHumidity(cabinetList[0]).build()
-            )
+            SmartControlEntrance.getInstance().sendMessage(SmartSendInfo.Builder().getTemperatureHumidity(cabinetList[0],1).build())
         }
     }
 
@@ -368,7 +372,7 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
      */
     fun warning(position: Int) {
         if (cabinetList.size > 0) {
-            SmartControlEntrance.getInstance().sendMessage(SmartSendInfo.Builder().warningLight(cabinetList[0], position, 1).build())
+            SmartControlEntrance.getInstance().sendMessage(SmartSendInfo.Builder().warningOutput(cabinetList[0], true, true, true, true, true).build())
         }
     }
 
@@ -377,8 +381,8 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
             SmartControlEntrance.getInstance().sendMessage(
                     SmartSendInfo.Builder().setTemperatureHumidity(
                             cabinetList[0],
-                            tem.toFloat(),
-                            hum.toFloat()
+                            tem,
+                            hum
                     ).build()
             )
         }

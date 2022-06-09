@@ -16,7 +16,7 @@ import com.cannan.lib.utils.MainLooper
  * 2022/5/7
  *
  */
-class ToastUtil {
+class AlertToastUtil {
     private var toast: Toast? = null
 
     fun shortToast(context: Context, any: Any) {

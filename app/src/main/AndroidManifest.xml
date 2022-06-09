@@ -128,6 +128,9 @@
         <activity
             android:name=".check.activity.CheckVerifyActivity"
             android:theme="@style/dialog_style" />
+        <activity
+            android:name=".main.activity.ChangePwdActivity"
+            android:theme="@style/dialog_style" />
 
         <service
             android:name=".monitor.MonitorService"
