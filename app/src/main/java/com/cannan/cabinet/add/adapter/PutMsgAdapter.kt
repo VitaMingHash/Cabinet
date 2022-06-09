@@ -6,6 +6,7 @@ import android.view.ViewGroup
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.cannan.cabinet.R
+import com.cannan.lib.clickSingle
 import com.cannan.cabinet.room.bean.PutMsgBean
 
 /**
@@ -31,7 +32,7 @@ class PutMsgAdapter(var onClickItem: (putmsg: PutMsgBean) -> Unit) : RecyclerVie
         holder.validity.text = list[position].validity
         holder.factory.text = list[position].factory
 
-        holder.itemView.setOnClickListener {
+        holder.itemView.clickSingle {
             onClickItem.invoke(list[position])
         }
     }

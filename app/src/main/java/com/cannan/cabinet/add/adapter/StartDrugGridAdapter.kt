@@ -11,6 +11,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.cannan.cabinet.KIND
 import com.cannan.cabinet.R
 import com.cannan.cabinet.UNIT
+import com.cannan.lib.clickSingle
 import com.cannan.cabinet.room.bean.DrugBean
 import com.cannan.cabinet.room.bean.ParameterBean
 import com.cannan.cabinet.room.bean.UnAddBillBean
@@ -102,9 +103,9 @@ class StartDrugGridAdapter(var click: (UnAddBillBean) -> Unit) : RecyclerView.Ad
             }
         }
 
-        holder.itemView.setOnClickListener {
+        holder.itemView.clickSingle {
             if (list[position].clicked) {
-                return@setOnClickListener
+                return@clickSingle
             }
             click.invoke(list[position])
             list.forEach {

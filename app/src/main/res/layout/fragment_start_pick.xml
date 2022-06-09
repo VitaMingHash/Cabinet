@@ -36,7 +36,7 @@
             android:layout_width="40px"
             android:layout_height="40px"
             android:layout_marginLeft="10px"
-            android:src="@mipmap/addicon" />
+            android:src="@mipmap/pickicon" />
 
         <TextView
             android:id="@+id/code"

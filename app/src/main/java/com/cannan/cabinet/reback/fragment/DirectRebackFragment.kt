@@ -12,6 +12,7 @@ import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.pool
 import com.cannan.cabinet.reback.presenter.DirectRebackPresenter
 import com.cannan.cabinet.room.bean.*
+import com.cannan.lib.clickSingle
 import com.cannan.lib.framework.BaseMVPFragment
 import kotlinx.android.synthetic.main.fragment_start_direct.*
 import org.greenrobot.eventbus.EventBus
@@ -41,11 +42,11 @@ class DirectRebackFragment() : BaseMVPFragment<DirectRebackPresenter>() {
     }
 
     override fun initView(view: View, savedInstanceState: Bundle?) {
-        back.setOnClickListener {
+        back.clickSingle {
             activity?.onBackPressed()
         }
 
-        add_bill.setOnClickListener {
+        add_bill.clickSingle {
             if (addBillCode != "") {
                 p?.complete(bean)
             }

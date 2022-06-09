@@ -10,6 +10,7 @@ import com.cannan.cabinet.Bs
 import com.cannan.cabinet.room.bean.AddBillBean
 import com.cannan.cabinet.room.bean.DrugBean
 import com.cannan.cabinet.room.bean.UnAddBillBean
+import com.cannan.lib.clickSingle
 import com.cannan.lib.framework.BaseActivity
 import com.cannan.lib.toKind
 import com.cannan.lib.toUnit
@@ -33,21 +34,21 @@ class CreateAddBillActivity : BaseActivity() {
 
     override fun initView() {
 
-        add_bill_record_back.setOnClickListener {
+        add_bill_record_back.clickSingle {
             finish()
         }
 
         /**
          * 新增
          */
-        create_bill_add.setOnClickListener {
-            checkDrug(it)
+        create_bill_add.clickSingle {
+            checkDrug(create_bill_add)
         }
 
         /**
          * 删除
          */
-        create_bill_del.setOnClickListener {
+        create_bill_del.clickSingle {
             var removeList: MutableList<CreateAddBillBean> = mutableListOf()
             adapter.list.forEach {
                 if (it.clicked) {
@@ -63,7 +64,7 @@ class CreateAddBillActivity : BaseActivity() {
         /**
          * 完成
          */
-        create_bill_ok.setOnClickListener {
+        create_bill_ok.clickSingle {
             var iscommit = false
             adapter.list.forEach {
                 if (it.drugCode == "" || it.kind == "" || it.name == "" || it.unit == "") {

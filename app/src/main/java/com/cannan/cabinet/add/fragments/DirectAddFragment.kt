@@ -9,6 +9,7 @@ import com.cannan.cabinet.R
 import com.cannan.cabinet.add.adapter.*
 import com.cannan.cabinet.add.bean.AddCabinetBean
 import com.cannan.cabinet.add.presenter.DirectAddPresenter
+import com.cannan.lib.clickSingle
 import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.pool
 import com.cannan.cabinet.room.bean.*
@@ -41,11 +42,11 @@ class DirectAddFragment() : BaseMVPFragment<DirectAddPresenter>() {
     }
 
     override fun initView(view: View, savedInstanceState: Bundle?) {
-        back.setOnClickListener {
+        back.clickSingle {
             activity?.onBackPressed()
         }
 
-        add_bill.setOnClickListener {
+        add_bill.clickSingle {
             if (addBillCode != "") {
                 p?.complete(bean)
             }

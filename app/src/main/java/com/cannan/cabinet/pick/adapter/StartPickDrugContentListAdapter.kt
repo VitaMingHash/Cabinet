@@ -8,6 +8,7 @@ import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.cannan.cabinet.R
 import com.cannan.cabinet.add.bean.*
+import com.cannan.lib.clickSingle
 
 /**
  * @author Ming
@@ -37,9 +38,9 @@ class StartPickDrugContentListAdapter(var click: (Int) -> Unit) : RecyclerView.A
             holder.tv.background = null
             holder.tv.setTextColor(ContextCompat.getColor(holder.itemView.context, R.color.color_262A30))
         }
-        holder.tv.setOnClickListener {
+        holder.tv.clickSingle {
             if (list[position].clicked) {
-                return@setOnClickListener
+                return@clickSingle
             }
             list.forEach {
                 it.clicked = false

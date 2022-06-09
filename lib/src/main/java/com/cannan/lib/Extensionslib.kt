@@ -4,7 +4,9 @@ import android.app.Activity
 import android.content.Context
 import android.content.res.Resources
 import android.util.TypedValue
+import android.view.View
 import androidx.fragment.app.Fragment
+import com.cannan.lib.utils.AntiShakeUtil
 import com.cannan.lib.utils.DtUtil
 import com.cannan.lib.utils.LogUtil
 import java.text.SimpleDateFormat
@@ -195,4 +197,10 @@ fun <T> MutableList<T>.fc(condition: (t: T) -> Boolean) {
         }
     }
 }
+
+fun View.clickSingle(onClickListener: AntiShakeUtil.OnClickListener) {
+    AntiShakeUtil.setAntiShake(this, onClickListener)
+}
+
+
 

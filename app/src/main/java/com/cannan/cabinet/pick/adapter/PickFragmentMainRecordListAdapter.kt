@@ -13,6 +13,7 @@ import com.cannan.cabinet.room.bean.AddBillAll
 import com.cannan.cabinet.room.bean.DrugBean
 import com.cannan.cabinet.room.bean.UnAddBillAll
 import com.cannan.cabinet.room.bean.UnPickBillAll
+import com.cannan.lib.clickSingle
 import com.cannan.lib.threadpool.Pool
 import com.cannan.lib.toKind
 import com.cannan.lib.toUnit
@@ -52,7 +53,7 @@ class PickFragmentMainRecordListAdapter(var onClick: (UnPickBillAll) -> Unit) : 
         var name = DtUtil.converToString(set)
         holder.name.text = name
         holder.person.text = list[position].billBean.personName
-        holder.click.setOnClickListener {
+        holder.click.clickSingle {
             onClick.invoke(list[position])
         }
     }

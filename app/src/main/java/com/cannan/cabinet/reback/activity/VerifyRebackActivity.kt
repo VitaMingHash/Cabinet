@@ -14,6 +14,7 @@ import com.cannan.cabinet.room.bean.AddBillBean
 import com.cannan.cabinet.room.bean.AddDetailBean
 import com.cannan.cabinet.room.bean.DataBean
 import com.cannan.cabinet.room.bean.UnAddBillBean
+import com.cannan.lib.clickSingle
 import com.cannan.lib.fc
 import com.cannan.lib.framework.BaseActivity
 import com.cannan.lib.utils.LogUtil
@@ -34,13 +35,13 @@ class VerifyRebackActivity : BaseActivity() {
     }
 
     override fun initView() {
-        err.setOnClickListener {
+        err.clickSingle {
             finish()
         }
-        close.setOnClickListener {
+        close.clickSingle {
             finish()
         }
-        success.setOnClickListener {
+        success.clickSingle {
             success()
             finish()
         }

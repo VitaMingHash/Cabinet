@@ -127,18 +127,20 @@
         <entry key="app/src/main/res/layout/activity_main3_test.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/activity_main4.xml" value="0.4367396593673966" />
         <entry key="app/src/main/res/layout/activity_pick.xml" value="0.45316301703163014" />
+        <entry key="app/src/main/res/layout/activity_pick_bill_detail.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/activity_pick_bill_record_detail.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/activity_pick_main.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/activity_put_detail.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/activity_splash.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/activity_system_main.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/activity_verify.xml" value="0.45316301703163014" />
-        <entry key="app/src/main/res/layout/activity_verify_pick.xml" value="0.45316301703163014" />
+        <entry key="app/src/main/res/layout/activity_verify_pick.xml" value="1.0" />
         <entry key="app/src/main/res/layout/activity_verify_reback.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/activity_warn.xml" value="0.4588235294117647" />
         <entry key="app/src/main/res/layout/addactivity_item_layout.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/addbill_main_item2.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/addbill_title_layout.xml" value="0.4189453125" />
+        <entry key="app/src/main/res/layout/addbillrecord_layout.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/addbillrecorddetail_layout.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/addfragment_main_item_layout.xml" value="0.375" />
         <entry key="app/src/main/res/layout/alert_check_item_util_layout.xml" value="0.435546875" />
@@ -181,6 +183,7 @@
         <entry key="app/src/main/res/layout/item_addbill_detail_record_grid.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/item_addbill_grid.xml" value="1.5" />
         <entry key="app/src/main/res/layout/item_check_drawer_grid.xml" value="0.45316301703163014" />
+        <entry key="app/src/main/res/layout/item_pickbill_detail_grid.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/item_pickbill_detail_record_grid.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/item_pickbill_grid.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/item_start_add_direct_drug_grid.xml" value="0.45316301703163014" />
@@ -196,6 +199,7 @@
         <entry key="app/src/main/res/layout/pickfragment_main_item_layout.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/putdetail_item_layout.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/putgrid_item_layout.xml" value="0.3442760942760943" />
+        <entry key="app/src/main/res/layout/putmsg_item_layout.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/startcontent_item_layout.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/warning_item_layout.xml" value="0.375" />
         <entry key="lib/src/main/res/drawable/bubblewindow_angle_bottom.xml" value="0.1605" />

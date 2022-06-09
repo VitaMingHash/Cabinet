@@ -11,6 +11,7 @@ import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.cannan.cabinet.R
 import com.cannan.cabinet.check.bean.CheckGridBean
+import com.cannan.lib.clickSingle
 import kotlinx.android.synthetic.main.check_fragment_main_item_layout2.view.*
 
 /**
@@ -83,7 +84,7 @@ class CheckDrawerGridAdapter(var onItemClick: (Int, Int) -> Unit) : RecyclerView
         }
 
 
-            holder.itemView.setOnClickListener {
+            holder.itemView.clickSingle {
                 if (!list[position].finish && list[position].result != 0) {
                     onItemClick.invoke(position, list[position].result)
                 }

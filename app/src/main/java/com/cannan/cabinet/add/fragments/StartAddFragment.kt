@@ -10,6 +10,7 @@ import com.cannan.cabinet.add.adapter.StartDrugContentListAdapter
 import com.cannan.cabinet.add.adapter.StartDrugGridAdapter
 import com.cannan.cabinet.add.bean.AddCabinetBean
 import com.cannan.cabinet.add.presenter.StartAddPresenter
+import com.cannan.lib.clickSingle
 import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.room.bean.DrugBean
 import com.cannan.cabinet.room.bean.ParameterBean
@@ -37,11 +38,11 @@ class StartAddFragment(var bean: UnAddBillAll?) : BaseMVPFragment<StartAddPresen
     override fun initView(view: View, savedInstanceState: Bundle?) {
         code.text = bean?.billBean?.addBillCode
 
-        add_bill.setOnClickListener {
+        add_bill.clickSingle {
             p?.complete(bean)
         }
 
-        back.setOnClickListener {
+        back.clickSingle {
             activity?.onBackPressed()
         }
     }

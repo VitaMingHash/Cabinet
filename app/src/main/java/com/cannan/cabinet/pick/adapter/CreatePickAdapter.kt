@@ -19,6 +19,7 @@ import com.cannan.cabinet.add.bean.CreateAddBillBean
 import com.cannan.cabinet.add.bean.PutAddBean
 import com.cannan.cabinet.pick.activity.CreatePickActivity
 import com.cannan.cabinet.pick.bean.CreatePickBean
+import com.cannan.lib.clickSingle
 import com.cannan.lib.toKind
 import com.cannan.lib.toUnit
 import com.cannan.lib.view.bubblewindow.BubbleWindow
@@ -52,7 +53,7 @@ class CreatePickAdapter(var activity: CreatePickActivity) : RecyclerView.Adapter
 
     override fun onBindViewHolder(holder: Holder, @SuppressLint("RecyclerView") position: Int) {
         val context = holder.itemView.context as Activity
-        holder.check.setOnClickListener {
+        holder.check.clickSingle {
             list[position].checked = !list[position].checked
             notifyDataSetChanged()
         }

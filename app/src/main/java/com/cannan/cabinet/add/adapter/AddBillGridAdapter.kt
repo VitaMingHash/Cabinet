@@ -11,6 +11,7 @@ import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.cannan.cabinet.R
 import com.cannan.cabinet.add.bean.AddBillListBean
+import com.cannan.lib.clickSingle
 
 /**
  * @author Ming
@@ -47,7 +48,7 @@ class AddBillGridAdapter(var refresh: () -> Unit) : RecyclerView.Adapter<AddBill
             holder.over_img.background = null
         }
 
-        holder.check_img.setOnClickListener {
+        holder.check_img.clickSingle {
             list[position].clicked = !list[position].clicked
             notifyDataSetChanged()
             refresh.invoke()

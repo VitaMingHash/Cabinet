@@ -8,6 +8,7 @@ import com.cannan.cabinet.add.adapter.VerifyAdapter
 import com.cannan.cabinet.add.bean.*
 import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.room.bean.*
+import com.cannan.lib.clickSingle
 import com.cannan.lib.fc
 import com.cannan.lib.framework.BaseActivity
 import com.cannan.lib.utils.MainLooper
@@ -27,13 +28,13 @@ class VerifyPickActivity : BaseActivity() {
     }
 
     override fun initView() {
-        err.setOnClickListener {
+        err.clickSingle {
             finish()
         }
-        close.setOnClickListener {
+        close.clickSingle {
             finish()
         }
-        success.setOnClickListener {
+        success.clickSingle {
             success()
             finish()
         }

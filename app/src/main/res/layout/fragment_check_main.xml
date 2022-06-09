@@ -163,13 +163,15 @@
             android:visibility="gone">
 
             <RelativeLayout
+                android:id="@+id/title"
                 android:layout_width="match_parent"
                 android:layout_height="30px"
                 android:layout_marginLeft="5px"
                 android:layout_marginTop="5px"
                 android:layout_marginRight="5px"
                 android:background="@drawable/item_radius_5_e8"
-                android:gravity="center_vertical">
+                android:gravity="center_vertical"
+                android:visibility="gone">
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -214,8 +216,10 @@
             </RelativeLayout>
 
             <RelativeLayout
+                android:id="@+id/check_record_unempty"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent">
+                android:layout_height="match_parent"
+                android:visibility="gone">
 
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/recycler_record_add"
@@ -258,6 +262,33 @@
                 </LinearLayout>
             </RelativeLayout>
 
+            <RelativeLayout
+                android:id="@+id/check_record_empty"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerInParent="true"
+                    android:orientation="vertical">
+
+                    <ImageView
+                        android:layout_width="200px"
+                        android:layout_height="200px"
+                        android:src="@mipmap/complete_empty" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="40px"
+                        android:gravity="center_horizontal"
+                        android:text="暂无盘点记录"
+                        android:textColor="@color/color_262A30"
+                        android:textSize="18px"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </RelativeLayout>
         </LinearLayout>
 
     </LinearLayout>

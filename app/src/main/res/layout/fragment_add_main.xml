@@ -147,13 +147,15 @@
 
 
             <RelativeLayout
+                android:id="@+id/title1"
                 android:layout_width="match_parent"
                 android:layout_height="30px"
                 android:layout_marginLeft="5px"
                 android:layout_marginTop="5px"
                 android:layout_marginRight="5px"
                 android:background="@drawable/item_radius_5_e8"
-                android:gravity="center_vertical">
+                android:gravity="center_vertical"
+                android:visibility="gone">
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -198,8 +200,10 @@
             </RelativeLayout>
 
             <RelativeLayout
+                android:id="@+id/add_unempty"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent">
+                android:layout_height="match_parent"
+                android:visibility="gone">
 
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/recycler_add"
@@ -241,6 +245,35 @@
                         android:textSize="20px" />
                 </LinearLayout>
             </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/add_empty"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerInParent="true"
+                    android:orientation="vertical">
+
+                    <ImageView
+                        android:layout_width="200px"
+                        android:layout_height="200px"
+                        android:src="@mipmap/add_bill_empty" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="40px"
+                        android:gravity="center_horizontal"
+                        android:text="暂无待加药单"
+                        android:textColor="@color/color_262A30"
+                        android:textSize="18px"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </RelativeLayout>
         </LinearLayout>
 
         <LinearLayout
@@ -250,17 +283,19 @@
             android:layout_marginLeft="20px"
             android:background="@drawable/item_radius_10_white"
             android:orientation="vertical"
-            android:visibility="gone"
-            android:padding="5px">
+            android:padding="5px"
+            android:visibility="gone">
 
             <RelativeLayout
+                android:id="@+id/title2"
                 android:layout_width="match_parent"
                 android:layout_height="30px"
                 android:layout_marginLeft="5px"
                 android:layout_marginTop="5px"
                 android:layout_marginRight="5px"
                 android:background="@drawable/item_radius_5_e8"
-                android:gravity="center_vertical">
+                android:gravity="center_vertical"
+                android:visibility="gone">
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -305,8 +340,10 @@
             </RelativeLayout>
 
             <RelativeLayout
+                android:id="@+id/add_record_unempty"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent">
+                android:layout_height="match_parent"
+                android:visibility="gone">
 
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/recycler_record_add"
@@ -349,6 +386,33 @@
                 </LinearLayout>
             </RelativeLayout>
 
+            <RelativeLayout
+                android:id="@+id/add_record_empty"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerInParent="true"
+                    android:orientation="vertical">
+
+                    <ImageView
+                        android:layout_width="200px"
+                        android:layout_height="200px"
+                        android:src="@mipmap/add_empty" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="40px"
+                        android:gravity="center_horizontal"
+                        android:text="暂无加药记录"
+                        android:textColor="@color/color_262A30"
+                        android:textSize="18px"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </RelativeLayout>
         </LinearLayout>
 
     </LinearLayout>

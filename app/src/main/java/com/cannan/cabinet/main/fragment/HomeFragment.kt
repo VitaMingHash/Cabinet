@@ -7,6 +7,7 @@ import com.cannan.cabinet.Bs
 import com.cannan.cabinet.R
 import com.cannan.cabinet.add.fragments.AddMainFragment
 import com.cannan.cabinet.check.fragment.CheckMainFragment
+import com.cannan.lib.clickSingle
 import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.main.WarnActivity
 import com.cannan.cabinet.pick.fragment.PickMainFragment
@@ -25,26 +26,29 @@ class HomeFragment : BaseFragment() {
     }
 
     override fun initView(view: View, savedInstanceState: Bundle?) {
-        add.setOnClickListener {
+        add.clickSingle{
             (activity as MainActivity).showFragment(AddMainFragment())
             (activity as MainActivity).startTime()
-
         }
-        pick.setOnClickListener {
+
+        pick.clickSingle {
             (activity as MainActivity).showFragment(PickMainFragment())
             (activity as MainActivity).startTime()
 
         }
-        reback.setOnClickListener {
+
+        reback.clickSingle {
             (activity as MainActivity).showFragment(RebackMainFragment())
             (activity as MainActivity).startTime()
 
         }
-        check.setOnClickListener {
+
+        check.clickSingle {
             (activity as MainActivity).showFragment(CheckMainFragment())
             (activity as MainActivity).startTime()
         }
-        warning.setOnClickListener {
+
+        warning.clickSingle {
             var intent = Intent(activity, WarnActivity::class.java)
             startActivity(intent)
         }

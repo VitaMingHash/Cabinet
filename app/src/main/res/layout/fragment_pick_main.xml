@@ -37,7 +37,7 @@
             android:layout_width="40px"
             android:layout_height="40px"
             android:layout_marginLeft="10px"
-            android:src="@mipmap/addicon" />
+            android:src="@mipmap/pickicon" />
 
         <TextView
             android:layout_width="wrap_content"
@@ -147,13 +147,15 @@
 
 
             <RelativeLayout
+                android:id="@+id/title1"
                 android:layout_width="match_parent"
                 android:layout_height="30px"
                 android:layout_marginLeft="5px"
                 android:layout_marginTop="5px"
                 android:layout_marginRight="5px"
                 android:background="@drawable/item_radius_5_e8"
-                android:gravity="center_vertical">
+                android:gravity="center_vertical"
+                android:visibility="gone">
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -166,7 +168,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginLeft="88px"
+                    android:layout_marginLeft="100px"
                     android:text="开单日期"
                     android:textColor="@color/color_959BA3"
                     android:textSize="14px" />
@@ -174,7 +176,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginLeft="244px"
+                    android:layout_marginLeft="250px"
                     android:text="单号"
                     android:textColor="@color/color_959BA3"
                     android:textSize="14px" />
@@ -182,7 +184,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginLeft="373px"
+                    android:layout_marginLeft="450px"
                     android:text="品名"
                     android:textColor="@color/color_959BA3"
                     android:textSize="14px" />
@@ -190,23 +192,19 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginLeft="541px"
+                    android:layout_marginLeft="600px"
                     android:text="发单人"
                     android:textColor="@color/color_959BA3"
                     android:textSize="14px" />
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginLeft="683px"
-                    android:text="操作"
-                    android:textColor="@color/color_959BA3"
-                    android:textSize="14px" />
             </RelativeLayout>
 
+
             <RelativeLayout
+                android:id="@+id/pick_unempty"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent">
+                android:layout_height="match_parent"
+                android:visibility="gone">
 
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/recycler_add"
@@ -248,7 +246,37 @@
                         android:textSize="20px" />
                 </LinearLayout>
             </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/pick_empty"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerInParent="true"
+                    android:orientation="vertical">
+
+                    <ImageView
+                        android:layout_width="200px"
+                        android:layout_height="200px"
+                        android:src="@mipmap/pick_bill_empty" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="40px"
+                        android:gravity="center_horizontal"
+                        android:text="暂无待取药单"
+                        android:textColor="@color/color_262A30"
+                        android:textSize="18px"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </RelativeLayout>
         </LinearLayout>
+
         <LinearLayout
             android:id="@+id/content2"
             android:layout_width="match_parent"
@@ -260,13 +288,15 @@
 
 
             <RelativeLayout
+                android:id="@+id/title2"
                 android:layout_width="match_parent"
                 android:layout_height="30px"
                 android:layout_marginLeft="5px"
                 android:layout_marginTop="5px"
                 android:layout_marginRight="5px"
                 android:background="@drawable/item_radius_5_e8"
-                android:gravity="center_vertical">
+                android:gravity="center_vertical"
+                android:visibility="gone">
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -279,7 +309,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginLeft="88px"
+                    android:layout_marginLeft="100px"
                     android:text="开单日期"
                     android:textColor="@color/color_959BA3"
                     android:textSize="14px" />
@@ -287,7 +317,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginLeft="244px"
+                    android:layout_marginLeft="250px"
                     android:text="单号"
                     android:textColor="@color/color_959BA3"
                     android:textSize="14px" />
@@ -295,7 +325,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginLeft="373px"
+                    android:layout_marginLeft="450px"
                     android:text="品名"
                     android:textColor="@color/color_959BA3"
                     android:textSize="14px" />
@@ -303,23 +333,18 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginLeft="541px"
+                    android:layout_marginLeft="600px"
                     android:text="发单人"
                     android:textColor="@color/color_959BA3"
                     android:textSize="14px" />
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginLeft="683px"
-                    android:text="操作"
-                    android:textColor="@color/color_959BA3"
-                    android:textSize="14px" />
             </RelativeLayout>
 
             <RelativeLayout
+                android:id="@+id/pick_record_unempty"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent">
+                android:layout_height="match_parent"
+                android:visibility="gone">
 
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/recycler_record_add"
@@ -359,6 +384,35 @@
                         android:text="下一页"
                         android:textColor="@color/color_297FF9"
                         android:textSize="20px" />
+                </LinearLayout>
+            </RelativeLayout>
+
+
+            <RelativeLayout
+                android:id="@+id/pick_record_empty"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerInParent="true"
+                    android:orientation="vertical">
+
+                    <ImageView
+                        android:layout_width="200px"
+                        android:layout_height="200px"
+                        android:src="@mipmap/pick_empty" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="40px"
+                        android:gravity="center_horizontal"
+                        android:text="暂无取药记录"
+                        android:textColor="@color/color_262A30"
+                        android:textSize="18px"
+                        android:textStyle="bold" />
                 </LinearLayout>
             </RelativeLayout>
         </LinearLayout>

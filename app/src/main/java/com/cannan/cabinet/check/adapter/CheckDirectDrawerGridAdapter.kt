@@ -15,6 +15,7 @@ import com.cannan.cabinet.add.bean.DrawerBean
 import com.cannan.cabinet.check.bean.CheckDrawerBean
 import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.room.bean.UnAddBillAll
+import com.cannan.lib.clickSingle
 import com.cannan.lib.threadpool.Pool
 import com.cannan.lib.utils.LogUtil
 import kotlinx.android.synthetic.main.login_fragment.*
@@ -51,7 +52,7 @@ class CheckDirectDrawerGridAdapter(var activity: MainActivity, var clickItem: (C
         holder.drawerName.text = list[position].drawerName
 
 
-        holder.clear_empty.setOnClickListener {
+        holder.clear_empty.clickSingle {
             if (list[position].type == 4) {
                 //清空抽屉
             }
@@ -104,7 +105,7 @@ class CheckDirectDrawerGridAdapter(var activity: MainActivity, var clickItem: (C
                 holder.full.visibility = View.GONE
             }
 
-            holder.itemView.setOnClickListener {
+            holder.itemView.clickSingle {
                 activity.openDrawer(position)
                 clickItem.invoke(list[position], position)
             }

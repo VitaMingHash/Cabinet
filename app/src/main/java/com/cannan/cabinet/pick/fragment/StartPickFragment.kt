@@ -12,6 +12,7 @@ import com.cannan.cabinet.pick.adapter.StartPickDrugContentListAdapter
 import com.cannan.cabinet.pick.adapter.StartPickDrugGridAdapter
 import com.cannan.cabinet.pick.presenter.StartPickPresenter
 import com.cannan.cabinet.room.bean.*
+import com.cannan.lib.clickSingle
 import com.cannan.lib.framework.BaseMVPFragment
 import kotlinx.android.synthetic.main.fragment_start_pick.*
 
@@ -34,7 +35,7 @@ class StartPickFragment(var bean: UnPickBillAll?) : BaseMVPFragment<StartPickPre
     override fun initView(view: View, savedInstanceState: Bundle?) {
         code.text = bean?.billBean?.pickBillCode
 
-        add_bill.setOnClickListener {
+        add_bill.clickSingle {
             p?.complete(bean)
         }
     }

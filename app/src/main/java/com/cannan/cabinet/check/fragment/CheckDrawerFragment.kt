@@ -22,6 +22,7 @@ import com.cannan.cabinet.check.presenter.CheckDrawerPresenter
 import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.room.bean.UnAddBillBean
 import com.cannan.cabinet.utils.aop.CabinetConversion
+import com.cannan.lib.clickSingle
 import com.cannan.lib.framework.BaseMVPFragment
 import com.cannan.lib.utils.ActivityStackManager
 import com.cannan.lib.utils.MainLooper
@@ -48,7 +49,7 @@ class CheckDrawerFragment(var cabinetName: String, var position: Int, var drawer
         all.text = drawerBean.allNum.toString()
         err.text = drawerBean.errdatamap?.size.toString()
 
-        inputTV.setOnClickListener {
+        inputTV.clickSingle() {
             startActivityForResult(Intent(activity, DrugMsgActivity::class.java), 1)
         }
     }

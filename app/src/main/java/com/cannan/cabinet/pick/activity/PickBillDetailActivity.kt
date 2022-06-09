@@ -14,6 +14,7 @@ import com.cannan.cabinet.pick.fragment.StartPickFragment
 import com.cannan.cabinet.pool
 import com.cannan.cabinet.room.bean.UnAddBillAll
 import com.cannan.cabinet.room.bean.UnPickBillAll
+import com.cannan.lib.clickSingle
 import com.cannan.lib.framework.BaseActivity
 import com.cannan.lib.utils.MainLooper
 import kotlinx.android.synthetic.main.activity_add_bill.*
@@ -25,15 +26,15 @@ class PickBillDetailActivity : BaseActivity() {
     lateinit var adapter: PickBillDetailGridAdapter
 
     override fun getLayoutId(): Int {
-        return R.layout.activity_add_bill_detail
+        return R.layout.activity_pick_bill_detail
     }
 
     override fun initView() {
         changeSize()
-        close.setOnClickListener {
+        close.clickSingle {
             finish()
         }
-        add_bill.setOnClickListener {
+        add_bill.clickSingle {
             EventBus.getDefault().post(StartPickFragment(bean))
             finish()
         }

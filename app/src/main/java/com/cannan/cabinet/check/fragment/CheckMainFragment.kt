@@ -13,8 +13,16 @@ import com.cannan.cabinet.check.presenter.CheckMainPresenter
 import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.room.bean.CabinetBean
 import com.cannan.cabinet.room.bean.CheckDrugBean
+import com.cannan.lib.clickSingle
 import com.cannan.lib.framework.BaseMVPFragment
+import kotlinx.android.synthetic.main.fragment_add_main.*
 import kotlinx.android.synthetic.main.fragment_check_main.*
+import kotlinx.android.synthetic.main.fragment_check_main.back
+import kotlinx.android.synthetic.main.fragment_check_main.content1
+import kotlinx.android.synthetic.main.fragment_check_main.content2
+import kotlinx.android.synthetic.main.fragment_check_main.ll1
+import kotlinx.android.synthetic.main.fragment_check_main.ll2
+import kotlinx.android.synthetic.main.fragment_check_main.recycler_record_add
 
 /**
  * @author Ming
@@ -31,9 +39,9 @@ class CheckMainFragment : BaseMVPFragment<CheckMainPresenter>() {
     }
 
     override fun initView(view: View, savedInstanceState: Bundle?) {
-        ll1.setOnClickListener {
+        ll1.clickSingle {
             if (clicked == 1) {
-                return@setOnClickListener
+                return@clickSingle
             }
             clicked = 1
             content1.visibility = View.VISIBLE
@@ -42,9 +50,9 @@ class CheckMainFragment : BaseMVPFragment<CheckMainPresenter>() {
             ll2.background = null
         }
 
-        ll2.setOnClickListener {
+        ll2.clickSingle {
             if (clicked == 2) {
-                return@setOnClickListener
+                return@clickSingle
             }
             clicked = 2
             content1.visibility = View.GONE
@@ -53,7 +61,7 @@ class CheckMainFragment : BaseMVPFragment<CheckMainPresenter>() {
             ll2.background = ContextCompat.getDrawable(activity as Context, R.drawable.menu_btn_bg)
         }
 
-        back.setOnClickListener {
+        back.clickSingle {
             activity?.onBackPressed()
         }
     }
@@ -83,6 +91,15 @@ class CheckMainFragment : BaseMVPFragment<CheckMainPresenter>() {
     }
 
     fun showCheckedList(list: List<CheckDrugBean>) {
+        if (list.isEmpty()) {
+            check_record_empty.visibility = View.VISIBLE
+            title.visibility = View.GONE
+            check_record_unempty.visibility = View.GONE
+        } else {
+            check_record_empty.visibility = View.GONE
+            title.visibility = View.VISIBLE
+            check_record_unempty.visibility = View.VISIBLE
+        }
         adapter2.setData(list.toMutableList())
     }
 

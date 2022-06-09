@@ -9,6 +9,7 @@ import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.cannan.cabinet.R
 import com.cannan.cabinet.room.bean.CheckDrugBean
+import com.cannan.lib.clickSingle
 import com.cannan.lib.utils.TimeUtil
 
 /**
@@ -43,7 +44,7 @@ class CheckFragmentMainRecordListAdapter(var onClick: (CheckDrugBean) -> Unit) :
             holder.result.text = "异常"
             holder.result.setTextColor(ContextCompat.getColor(holder.itemView.context, R.color.color_DC5C1C))
         }
-        holder.itemView.setOnClickListener {
+        holder.itemView.clickSingle {
             onClick.invoke(list[position])
         }
     }

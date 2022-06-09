@@ -20,6 +20,7 @@ import com.cannan.cabinet.main.fragment.HomeFragment
 import com.cannan.cabinet.main.presneter.MainPresenter
 import com.cannan.cabinet.room.bean.WarnBillBean
 import com.cannan.cabinet.utils.aop.AlertCheckUtil
+import com.cannan.lib.clickSingle
 import com.cannan.lib.framework.BaseActivity
 import com.cannan.lib.framework.BaseFragment
 import com.cannan.lib.framework.BaseMVPActivity
@@ -62,7 +63,7 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
     }
 
     override fun initView() {
-        system.setOnClickListener {
+        system.clickSingle {
             var intent = Intent(this, FaceRegisterActivity::class.java)
             intent.putExtra(DATA, "poxa")
             requestDataLauncher.launch(intent)

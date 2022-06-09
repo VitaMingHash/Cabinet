@@ -7,6 +7,7 @@ import androidx.core.content.ContextCompat
 import com.cannan.cabinet.R
 import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.room.bean.UserBean
+import com.cannan.lib.clickSingle
 import com.cannan.lib.framework.BaseFragment
 import kotlinx.android.synthetic.main.login_fragment_main.*
 
@@ -30,16 +31,16 @@ class MainFragment(var loginSuccess: (UserBean?) -> Unit) : BaseFragment() {
     }
 
     override fun initView(view: View, savedInstanceState: Bundle?) {
-        pwd_rl.setOnClickListener {
+        pwd_rl.clickSingle {
             getClickNum(0)
         }
-        finger_rl.setOnClickListener {
+        finger_rl.clickSingle {
             getClickNum(1)
         }
-        face_rl.setOnClickListener {
+        face_rl.clickSingle {
             getClickNum(2)
         }
-        login_rl.setOnClickListener {
+        login_rl.clickSingle {
             var logSet = mutableSetOf<Int>()
             clickMap.forEach {
                 if (it.value) {

@@ -21,7 +21,7 @@
             android:layout_width="40px"
             android:layout_height="40px"
             android:layout_marginLeft="13px"
-            android:src="@mipmap/addicon" />
+            android:src="@mipmap/reback" />
 
         <TextView
             android:id="@+id/code"
