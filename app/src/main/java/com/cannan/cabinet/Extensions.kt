@@ -115,26 +115,26 @@ fun BaseFragment.poolMainWith(initialDelay: Long, delay: Long, runnable: Runnabl
 
 
 fun BaseActivity.toast(content: String) {
-    ToastUtil().create(ToastType.COMMON, content, this)
+    ToastUtil.create(ToastType.COMMON, content, this)
 }
 
 fun BaseActivity.toastTrue(content: String) {
-    ToastUtil().create(ToastType.TRUE, content, this)
+    ToastUtil.create(ToastType.TRUE, content, this)
 }
 
 fun BaseActivity.toastFalse(content: String) {
-    ToastUtil().create(ToastType.FALSE, content, this)
+    ToastUtil.create(ToastType.FALSE, content, this)
 }
 
 fun BaseFragment.toast(content: String) {
-    ToastUtil().create(ToastType.COMMON, content, this.activity as Context)
+    ToastUtil.create(ToastType.COMMON, content, this.activity as Context)
 }
 
 fun BaseFragment.toastTrue(content: String) {
-    ToastUtil().create(ToastType.TRUE, content, this.activity as Context)
+    ToastUtil.create(ToastType.TRUE, content, this.activity as Context)
 }
 
 fun BaseFragment.toastFalse(content: String) {
-    ToastUtil().create(ToastType.FALSE, content, this.activity as Context)
+    ToastUtil.create(ToastType.FALSE, content, this.activity as Context)
 }
 

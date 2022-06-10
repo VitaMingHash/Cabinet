@@ -58,6 +58,7 @@ class LoginFragment(var fragment: MainFragment, var list: MutableList<Int>, var 
         }
         trl.clickSingle {
             reloadFinger()
+            fingerClick = true
         }
         tr2.clickSingle {
             reloadFace()
@@ -92,6 +93,13 @@ class LoginFragment(var fragment: MainFragment, var list: MutableList<Int>, var 
 //            pool {
 //                passwordUserBean = Bs.instance.getUserDao().getUser(username_edit.text.toString(), pwd_edit.text.toString())
 //                MainLooper.runOnUiThread {
+//                    if (passwordUserBean == null) {
+//                        pwd_success.visibility = View.GONE
+//                        pwd_err.visibility = View.VISIBLE
+//                    } else {
+//                        pwd_success.visibility = View.VISIBLE
+//                        pwd_err.visibility = View.GONE
+//                    }
 //                    login()
 //                }
 //            }
@@ -111,6 +119,7 @@ class LoginFragment(var fragment: MainFragment, var list: MutableList<Int>, var 
             saveFingerMsg()
             if (!list.contains(2)) {
                 ZKFingerEntrance.getInstance().setOnFingerPrintInputListener {
+                    LogUtil.e("1111", fingerClick)
                     if (fingerClick) {
                         fingerClick = false
                         MainLooper.runOnUiThread {
@@ -126,6 +135,7 @@ class LoginFragment(var fragment: MainFragment, var list: MutableList<Int>, var 
                                 if (!pwdLogin && username_edit.text.toString() == "") {
                                     username_edit.setText(fingerUserBean?.userName)
                                 }
+                                login()
                             }
                         } else {
                             poolMain(1900) {
@@ -168,6 +178,7 @@ class LoginFragment(var fragment: MainFragment, var list: MutableList<Int>, var 
                     if (!pwdLogin && username_edit.text.toString() == "") {
                         username_edit.setText(faceUserBean?.userName)
                     }
+                    login()
                 }
             }
         }
@@ -180,6 +191,12 @@ class LoginFragment(var fragment: MainFragment, var list: MutableList<Int>, var 
      */
     fun login() {
         if (fingerUserBean != null && passwordUserBean != null) {
+            poolMain(500) {
+                stopFace()
+                ZKFingerEntrance.getInstance().stopCapture()
+                ZKFingerEntrance.getInstance().close()
+                ZKFingerEntrance.getInstance().close()
+            }
             if (fingerUserBean.toString() == passwordUserBean.toString()) {
                 loginSuccess(fingerUserBean)
             } else {
@@ -187,6 +204,12 @@ class LoginFragment(var fragment: MainFragment, var list: MutableList<Int>, var 
             }
         }
         if (fingerUserBean != null && faceUserBean != null) {
+            poolMain(500) {
+                stopFace()
+                ZKFingerEntrance.getInstance().stopCapture()
+                ZKFingerEntrance.getInstance().close()
+                ZKFingerEntrance.getInstance().close()
+            }
             if (fingerUserBean.toString() == faceUserBean.toString()) {
                 loginSuccess(fingerUserBean)
             } else {
@@ -194,6 +217,12 @@ class LoginFragment(var fragment: MainFragment, var list: MutableList<Int>, var 
             }
         }
         if (passwordUserBean != null && faceUserBean != null) {
+            poolMain(500) {
+                stopFace()
+                ZKFingerEntrance.getInstance().stopCapture()
+                ZKFingerEntrance.getInstance().close()
+                ZKFingerEntrance.getInstance().close()
+            }
             if (passwordUserBean.toString() == faceUserBean.toString()) {
                 loginSuccess(passwordUserBean)
             } else {
@@ -201,12 +230,7 @@ class LoginFragment(var fragment: MainFragment, var list: MutableList<Int>, var 
             }
         }
 
-        poolMain(500) {
-            stopFace()
-            ZKFingerEntrance.getInstance().stopCapture()
-            ZKFingerEntrance.getInstance().close()
-            ZKFingerEntrance.getInstance().close()
-        }
+
     }
 
 
@@ -277,7 +301,7 @@ class LoginFragment(var fragment: MainFragment, var list: MutableList<Int>, var 
         finger_err.visibility = View.VISIBLE
         finger_loading.visibility = View.GONE
         finger_success.visibility = View.GONE
-        fingerClick = true
+//        fingerClick = true
     }
 
     private fun successFinger() {
@@ -287,7 +311,7 @@ class LoginFragment(var fragment: MainFragment, var list: MutableList<Int>, var 
         finger_err.visibility = View.GONE
         finger_loading.visibility = View.GONE
         finger_success.visibility = View.VISIBLE
-        fingerClick = true
+//        fingerClick = true
     }
 
     private fun reloadFinger() {

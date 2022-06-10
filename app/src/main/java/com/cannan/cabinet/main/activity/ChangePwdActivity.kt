@@ -39,9 +39,14 @@ class ChangePwdActivity : BaseActivity() {
             finish()
         }
         save.clickSingle {
-            if (edit1.text.toString() == "" || edit2.text.toString() == "" || edit3.text.toString() == "") {
-            } else if (edit2.text.toString() == MainActivity.userBean?.pwd && edit2.text.toString() == edit3.text.toString() && edit2.text.toString() != "") {
-                save()
+            if (edit1.text.toString() != MainActivity.userBean?.pwd) {
+                toastTrue("密码错误")
+            } else if (edit1.text.toString() == "" || edit2.text.toString() == "" || edit3.text.toString() == "") {
+                toastTrue("输入内容不能为空")
+            } else if (edit2.text.toString() != edit3.text.toString()) {
+                toastTrue("密码不相同")
+            } else {
+                save(edit2.text.toString())
             }
         }
     }
@@ -60,7 +65,16 @@ class ChangePwdActivity : BaseActivity() {
         win.setAttributes(lp)
     }
 
-    private fun save() {
-
+    private fun save(newpwd: String) {
+        var userBean = MainActivity.userBean
+        if (userBean != null) {
+            userBean?.pwd = newpwd
+            pool {
+                Bs.instance.getUserDao().update(userBean)
+                finish()
+            }
+        } else {
+            finish()
+        }
     }
 }

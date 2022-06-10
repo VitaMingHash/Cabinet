@@ -16,15 +16,14 @@ import com.google.android.material.snackbar.Snackbar
  * 2022/6/9
  *
  */
-class ToastUtil {
+object ToastUtil {
     lateinit var toast: Toast
 
     fun create(type: ToastType, content: String, context: Context) {
         if (::toast.isInitialized) {
             toast.cancel()
-        }else{
-            toast = Toast(context)
         }
+        toast = Toast(context)
         var view = View.inflate(context, R.layout.toast_layout, null)
         var dialog_ll = view.findViewById<LinearLayout>(R.id.dialog_ll)
         var toast_img = view.findViewById<ImageView>(R.id.toast_img)

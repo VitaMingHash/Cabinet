@@ -5,6 +5,7 @@ import android.util.Base64
 import com.cannan.cabinet.*
 import com.cannan.cabinet.room.bean.*
 import com.cannan.lib.framework.BaseActivity
+import com.cannan.lib.utils.ActivityStackManager
 import com.zkteco.android.biometric.module.fingerprintreader.ZKFingerService
 
 class SplashActivity : BaseActivity() {
@@ -13,7 +14,7 @@ class SplashActivity : BaseActivity() {
     }
 
     override fun initView() {
-
+        ActivityStackManager.instance.removeAllActivity(this)
     }
 
     override fun initData() {
@@ -68,7 +69,7 @@ class SplashActivity : BaseActivity() {
     fun initDa() {
         pool {
             //添加用户
-//            var user = UserBean("admin", "管理员", 1, 1, "123456", true, "123", "123", System.currentTimeMillis(), System.currentTimeMillis(), "123", "123")
+//            var user = UserBean("admin", "管理员", 1, 1, "123456", true, "123", "123", System.currentTimeMillis(), System.currentTimeMillis(), "123", "123", "")
 //            user.codeName = "001"
 //            var userDao = Bs.instance.getUserDao()
 //            userDao.insert(user)

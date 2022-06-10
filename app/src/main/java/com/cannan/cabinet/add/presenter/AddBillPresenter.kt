@@ -11,7 +11,6 @@ import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.room.bean.AddBillBean
 import com.cannan.cabinet.room.bean.UnAddBillBean
 import com.cannan.lib.framework.BasePresenter
-import com.cannan.lib.utils.LogUtil
 import com.cannan.lib.utils.MainLooper
 import com.cannan.lib.utils.TimeUtil
 
@@ -53,13 +52,13 @@ class AddBillPresenter : BasePresenter() {
             return
         }
         pool {
-            var addBillBean = AddBillBean(TimeUtil.getCurrentTime(), MainActivity.personCode, MainActivity.personName, MainActivity.personCode, System.currentTimeMillis(), 0, System.currentTimeMillis(), 1, 0)
+            var addBillBean = AddBillBean(TimeUtil.getCurrentTime(), MainActivity.userCode, MainActivity.userName, MainActivity.userCode, System.currentTimeMillis(), 0, System.currentTimeMillis(), 1, 0)
             Bs.instance.getAddBillDao().insert(addBillBean)
 
             var unaddList = mutableListOf<UnAddBillBean>()
             list.forEach {
                 if (it.clicked) {
-                    var bean = UnAddBillBean(addBillBean.addBillCode, MainActivity.personCode, it.drugCode, it.name, it.kind, it.unit, it.num, 0)
+                    var bean = UnAddBillBean(addBillBean.addBillCode, MainActivity.userCode, it.drugCode, it.name, it.kind, it.unit, it.num, 0)
                     unaddList.add(bean)
                 }
             }

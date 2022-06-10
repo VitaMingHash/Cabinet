@@ -1,19 +1,15 @@
 package com.cannan.cabinet.pick.presenter
 
-import com.cannan.cabinet.add.activity.AddBillActivity
 import com.cannan.cabinet.pool
 import com.cannan.cabinet.Bs
 import com.cannan.cabinet.KIND
 import com.cannan.cabinet.UNIT
-import com.cannan.cabinet.add.bean.AddBillListBean
-import com.cannan.cabinet.data.DataData
 import com.cannan.cabinet.data.ParameterData
 import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.pick.activity.PickBillActivity
 import com.cannan.cabinet.pick.bean.PickBillListBean
 import com.cannan.cabinet.room.bean.*
 import com.cannan.lib.framework.BasePresenter
-import com.cannan.lib.utils.LogUtil
 import com.cannan.lib.utils.MainLooper
 import com.cannan.lib.utils.TimeUtil
 
@@ -84,13 +80,13 @@ class PickBillPresenter : BasePresenter() {
             return
         }
         pool {
-            var pickBillBean = PickBillBean(TimeUtil.getCurrentTime(), MainActivity.personCode, MainActivity.personName, MainActivity.personCode, System.currentTimeMillis(), 0, System.currentTimeMillis(), 0, 1)
+            var pickBillBean = PickBillBean(TimeUtil.getCurrentTime(), MainActivity.userCode, MainActivity.userName, MainActivity.userCode, System.currentTimeMillis(), 0, System.currentTimeMillis(), 0, 1)
             Bs.instance.getPickBillDao().insert(pickBillBean)
 
             var unpickList = mutableListOf<UnPickBillBean>()
             list.forEach {
                 if (it.clicked) {
-                    var bean = UnPickBillBean(pickBillBean.pickBillCode, MainActivity.personCode, it.drugCode, it.name, it.kind, it.unit, it.num, 0)
+                    var bean = UnPickBillBean(pickBillBean.pickBillCode, MainActivity.userCode, it.drugCode, it.name, it.kind, it.unit, it.num, 0)
                     unpickList.add(bean)
                 }
             }
