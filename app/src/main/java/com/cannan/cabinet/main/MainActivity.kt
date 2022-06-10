@@ -73,12 +73,12 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
 //            var intent = Intent(this, FaceRegisterActivity::class.java)
 //            intent.putExtra(DATA, "poxa")
 //            requestDataLauncher.launch(intent)
-        system.clickSingle {
-
-        }
-
-        head_RL.clickSingle {
-            MainAlert.showInner(this).show()
+//        system.clickSingle {
+//
+//        }
+//
+//        head_RL.clickSingle {
+//            MainAlert.showInner(this).show()
         }
     }
 
