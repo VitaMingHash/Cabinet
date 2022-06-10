@@ -11,6 +11,7 @@ import com.cannan.cabinet.pick.adapter.PickBillGridAdapter
 import com.cannan.cabinet.pick.bean.PickBillListBean
 import com.cannan.cabinet.pick.presenter.PickBillPresenter
 import com.cannan.cabinet.utils.aop.AlertUtil
+import com.cannan.lib.clickSingle
 import com.cannan.lib.framework.BaseMVPActivity
 import kotlinx.android.synthetic.main.activity_add_bill.*
 
@@ -23,10 +24,10 @@ class PickBillActivity : BaseMVPActivity<PickBillPresenter>() {
 
     override fun initView() {
         changeSize()
-        close.setOnClickListener {
+        close.clickSingle {
             finish()
         }
-        add_bill.setOnClickListener {
+        add_bill.clickSingle {
             var checkNum = 0
             adapter.list.forEach {
                 if (it.clicked) {
@@ -48,7 +49,7 @@ class PickBillActivity : BaseMVPActivity<PickBillPresenter>() {
                         }
                         .build()
                         .show()
-                return@setOnClickListener
+                return@clickSingle
             }
 //            adapter.list.forEach {
 //                if (it.num == 0) {

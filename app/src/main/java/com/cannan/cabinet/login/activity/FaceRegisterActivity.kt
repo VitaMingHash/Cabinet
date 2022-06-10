@@ -17,7 +17,6 @@ import com.wbliot.arcface.face.FaceServerManager
 import com.wbliot.arcface.model.RecognizeInfo
 import kotlinx.android.synthetic.main.activity_face_register.*
 import kotlinx.android.synthetic.main.activity_face_register.faceCameraView
-import kotlinx.android.synthetic.main.activity_main4.*
 import java.io.File
 
 /**

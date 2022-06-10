@@ -12,6 +12,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.cannan.cabinet.R
 import com.cannan.cabinet.add.bean.GridBean
 import com.cannan.cabinet.add.bean.PutBean
+import com.cannan.lib.clickSingle
 import com.cannan.lib.view.dialog.ClickBean
 import com.cannan.lib.view.dialog.ContentType
 import com.cannan.lib.view.dialog.DialogTool
@@ -82,9 +83,9 @@ class DrawerGridAdapter() : RecyclerView.Adapter<DrawerGridAdapter.Holder>() {
         }
 
 
-        holder.itemView.setOnClickListener {
+        holder.itemView.clickSingle {
             if (!list[position].finish) {
-                return@setOnClickListener
+                return@clickSingle
             }
             list[position].clicked = !list[position].clicked
             notifyDataSetChanged()

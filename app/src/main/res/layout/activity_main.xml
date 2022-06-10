@@ -82,6 +82,7 @@
                     android:background="@mipmap/system_icon" />
 
                 <RelativeLayout
+                    android:id="@+id/head_RL"
                     android:layout_width="50px"
                     android:layout_height="50px"
                     android:layout_marginLeft="12px"

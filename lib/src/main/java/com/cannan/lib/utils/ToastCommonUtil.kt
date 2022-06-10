@@ -10,7 +10,7 @@ import androidx.annotation.StringRes
  * 2022/5/7
  *
  */
-class ToastUtil {
+class ToastCommonUtil {
     private var toast: Toast? = null
 
     fun shortToast(context: Context, any: Any) {

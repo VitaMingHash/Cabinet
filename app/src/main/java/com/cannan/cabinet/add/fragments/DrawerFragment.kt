@@ -14,6 +14,7 @@ import com.cannan.cabinet.add.presenter.DrawerPresenter
 import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.room.bean.UnAddBillBean
 import com.cannan.cabinet.utils.aop.CabinetConversion
+import com.cannan.lib.clickSingle
 import com.cannan.lib.framework.BaseMVPFragment
 import com.cannan.lib.utils.ActivityStackManager
 import com.cannan.lib.utils.MainLooper
@@ -44,7 +45,7 @@ class DrawerFragment(var position: Int, var drawerBean: DrawerBean, var unAddBil
         all.text = drawerBean.allNum.toString()
         empty.text = drawerBean.emptyNum.toString()
 
-        inputTV.setOnClickListener {
+        inputTV.clickSingle {
             startActivityForResult(Intent(activity, DrugMsgActivity::class.java), 1)
         }
 

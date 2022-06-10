@@ -22,6 +22,7 @@ import com.cannan.cabinet.room.bean.AddBillAll
 import com.cannan.cabinet.room.bean.DrugBean
 import com.cannan.cabinet.room.bean.UnAddBillAll
 import com.cannan.cabinet.room.bean.UnPickBillAll
+import com.cannan.lib.clickSingle
 import com.cannan.lib.framework.BaseMVPFragment
 import kotlinx.android.synthetic.main.fragment_pick_main.*
 
@@ -40,9 +41,9 @@ class PickMainFragment : BaseMVPFragment<PickMainPresenter>() {
     }
 
     override fun initView(view: View, savedInstanceState: Bundle?) {
-        ll1.setOnClickListener {
+        ll1.clickSingle {
             if (clicked == 1) {
-                return@setOnClickListener
+                return@clickSingle
             }
             clicked = 1
             content1.visibility = View.VISIBLE
@@ -51,9 +52,9 @@ class PickMainFragment : BaseMVPFragment<PickMainPresenter>() {
             ll2.background = null
         }
 
-        ll2.setOnClickListener {
+        ll2.clickSingle {
             if (clicked == 2) {
-                return@setOnClickListener
+                return@clickSingle
             }
             clicked = 2
             content1.visibility = View.GONE
@@ -62,15 +63,15 @@ class PickMainFragment : BaseMVPFragment<PickMainPresenter>() {
             ll2.background = ContextCompat.getDrawable(activity as Context, R.drawable.menu_btn_bg)
         }
 
-        pick_bill.setOnClickListener {
+        pick_bill.clickSingle {
             activity?.startActivity(Intent(activity, PickBillActivity::class.java))
         }
 
-        directAdd.setOnClickListener {
+        directAdd.clickSingle {
             (activity as MainActivity).showFragment(StartPickFragment(null))
         }
 
-        back.setOnClickListener {
+        back.clickSingle {
             activity?.onBackPressed()
         }
     }
@@ -95,10 +96,28 @@ class PickMainFragment : BaseMVPFragment<PickMainPresenter>() {
     }
 
     fun showPickBillList(list: List<UnPickBillAll>, map: MutableMap<String, DrugBean>) {
+        if (list.isEmpty()) {
+            pick_empty.visibility = View.VISIBLE
+            pick_unempty.visibility = View.GONE
+            title1.visibility = View.GONE
+        } else {
+            pick_empty.visibility = View.GONE
+            pick_unempty.visibility = View.VISIBLE
+            title1.visibility = View.VISIBLE
+        }
         adapter.setData(list.toMutableList(), map)
     }
 
     fun showPickedBill(list: List<UnPickBillAll>, map: MutableMap<String, DrugBean>) {
+        if (list.isEmpty()) {
+            pick_record_empty.visibility = View.VISIBLE
+            pick_record_unempty.visibility = View.GONE
+            title2.visibility = View.GONE
+        } else {
+            pick_record_empty.visibility = View.GONE
+            pick_record_unempty.visibility = View.VISIBLE
+            title2.visibility = View.VISIBLE
+        }
         adapter2.setData(list.toMutableList(), map)
     }
 

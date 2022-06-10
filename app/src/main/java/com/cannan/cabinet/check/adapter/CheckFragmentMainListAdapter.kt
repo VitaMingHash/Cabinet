@@ -8,6 +8,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.cannan.cabinet.R
 import com.cannan.cabinet.add.bean.AddCabinetBean
 import com.cannan.cabinet.room.bean.CabinetBean
+import com.cannan.lib.clickSingle
 
 /**
  * @author Ming
@@ -29,7 +30,7 @@ class CheckFragmentMainListAdapter(var onClick: (String, CabinetBean) -> Unit) :
 
     override fun onBindViewHolder(holder: CheckFragmentMainListAdapter.Holder, position: Int) {
         holder.cabinet_name.text = list[position].deviceName
-        holder.itemView.setOnClickListener {
+        holder.itemView.clickSingle {
             onClick.invoke(list[position].deviceName, list[position])
         }
     }

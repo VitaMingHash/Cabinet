@@ -6,6 +6,7 @@ import android.view.ViewGroup
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.cannan.cabinet.R
+import com.cannan.lib.clickSingle
 import com.cannan.cabinet.room.bean.AddBillAll
 import com.cannan.cabinet.room.bean.AddDetailBean
 import com.cannan.cabinet.room.bean.PickBillAll
@@ -41,7 +42,7 @@ class PickBillRecordListAdapter() : RecyclerView.Adapter<PickBillRecordListAdapt
         holder.sendTime.text = list.get(position).billBean.createTime.dt()
         holder.add_person.text = list.get(position).billBean.personName
         holder.drug_name.text = getDrug(list.get(position).detailList.toMutableList())
-        holder.itemView.setOnClickListener {
+        holder.itemView.clickSingle {
             onClick.invoke(list.get(position))
         }
     }

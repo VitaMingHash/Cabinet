@@ -14,9 +14,7 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
-        <activity
-            android:name=".MainActivity4"
-            android:exported="false" />
+
         <activity
             android:name=".main.SplashActivity"
             android:exported="true"
@@ -27,6 +25,7 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
         <activity
             android:name=".add.activity.ChoiceActivity"
             android:exported="false" />
@@ -128,6 +127,9 @@
             android:theme="@style/dialog_style" />
         <activity
             android:name=".check.activity.CheckVerifyActivity"
+            android:theme="@style/dialog_style" />
+        <activity
+            android:name=".main.activity.ChangePwdActivity"
             android:theme="@style/dialog_style" />
 
         <service

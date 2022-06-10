@@ -8,6 +8,7 @@ import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.TextView
 import com.cannan.cabinet.R
+import com.cannan.lib.clickSingle
 import com.cannan.lib.px
 import com.cannan.lib.view.bubblewindow.BubbleWindow
 import com.cannan.lib.view.bubblewindow.Direction
@@ -91,12 +92,12 @@ class AlertUtil(var context: Context) {
         content.text = contentStr
         left_tv.text = left_tvStr
         right_tv.text = right_tvStr
-        left_tv.setOnClickListener {
+        left_tv.clickSingle() {
             if (::leftLick.isInitialized) {
                 leftLick.invoke(dialog)
             }
         }
-        right_tv.setOnClickListener {
+        right_tv.clickSingle {
             if (::rightLick.isInitialized) {
                 rightLick.invoke(dialog)
             }

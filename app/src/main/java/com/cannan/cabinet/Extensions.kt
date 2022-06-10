@@ -4,14 +4,12 @@ import android.app.Activity
 import android.content.Context
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentActivity
-import com.cannan.cabinet.window.BaseEditPopupView
+import com.cannan.cabinet.utils.aop.toast.ToastType
+import com.cannan.cabinet.utils.aop.toast.ToastUtil
 import com.cannan.lib.framework.BaseActivity
 import com.cannan.lib.framework.BaseFragment
 import com.cannan.lib.framework.BasePresenter
 import com.cannan.lib.threadpool.Pool
-import com.cannan.lib.view.alert.ToastUtil
-import com.lxj.xpopup.XPopup
-import com.lxj.xpopup.enums.PopupPosition
 import java.util.concurrent.ScheduledFuture
 
 /**
@@ -116,13 +114,27 @@ fun BaseFragment.poolMainWith(initialDelay: Long, delay: Long, runnable: Runnabl
 }
 
 
-fun BaseActivity.toastShort(any: Any) {
-    ToastUtil().shortToast(MyApplication.instance, any)
+fun BaseActivity.toast(content: String) {
+    ToastUtil().create(ToastType.COMMON, content, this)
 }
 
-fun BaseActivity.toastLong(any: Any) {
-    ToastUtil().longToast(MyApplication.instance, any)
+fun BaseActivity.toastTrue(content: String) {
+    ToastUtil().create(ToastType.TRUE, content, this)
 }
 
+fun BaseActivity.toastFalse(content: String) {
+    ToastUtil().create(ToastType.FALSE, content, this)
+}
 
+fun BaseFragment.toast(content: String) {
+    ToastUtil().create(ToastType.COMMON, content, this.activity as Context)
+}
+
+fun BaseFragment.toastTrue(content: String) {
+    ToastUtil().create(ToastType.TRUE, content, this.activity as Context)
+}
+
+fun BaseFragment.toastFalse(content: String) {
+    ToastUtil().create(ToastType.FALSE, content, this.activity as Context)
+}
 

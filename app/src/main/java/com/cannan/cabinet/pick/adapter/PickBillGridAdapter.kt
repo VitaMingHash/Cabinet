@@ -12,6 +12,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.cannan.cabinet.R
 import com.cannan.cabinet.add.bean.AddBillListBean
 import com.cannan.cabinet.pick.bean.PickBillListBean
+import com.cannan.lib.clickSingle
 import com.cannan.lib.utils.LogUtil
 
 /**
@@ -49,7 +50,7 @@ class PickBillGridAdapter(var refresh: () -> Unit) : RecyclerView.Adapter<PickBi
             holder.over_img.background = null
         }
 
-        holder.check_img.setOnClickListener {
+        holder.check_img.clickSingle {
             list[position].clicked = !list[position].clicked
             notifyDataSetChanged()
             refresh.invoke()

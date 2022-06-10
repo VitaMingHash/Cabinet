@@ -11,6 +11,7 @@ import com.cannan.cabinet.data.DrugData
 import com.cannan.cabinet.data.ParameterData
 import com.cannan.cabinet.pool
 import com.cannan.cabinet.room.bean.UnAddBillAll
+import com.cannan.lib.clickSingle
 import com.cannan.lib.framework.BaseActivity
 import com.cannan.lib.utils.MainLooper
 import kotlinx.android.synthetic.main.activity_add_bill.*
@@ -27,10 +28,10 @@ class AddBillDetailActivity : BaseActivity() {
 
     override fun initView() {
         changeSize()
-        close.setOnClickListener {
+        close.clickSingle {
             finish()
         }
-        add_bill.setOnClickListener {
+        add_bill.clickSingle {
             EventBus.getDefault().post(StartAddFragment(bean))
             finish()
         }

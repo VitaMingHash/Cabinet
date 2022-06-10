@@ -6,6 +6,7 @@ import android.view.View
 import android.view.WindowManager
 import androidx.core.content.ContextCompat
 import com.cannan.cabinet.*
+import com.cannan.lib.clickSingle
 import com.cannan.lib.framework.BaseActivity
 import kotlinx.android.synthetic.main.activity_check_verify.*
 
@@ -31,9 +32,9 @@ class CheckVerifyActivity : BaseActivity() {
     }
 
     override fun initView() {
-        ll1_iv1.setOnClickListener {
+        ll1_iv1.clickSingle {
             if (clickPosition == 0) {
-                return@setOnClickListener
+                return@clickSingle
             }
             clickPosition = 0
             if (result == 2) {
@@ -49,9 +50,9 @@ class CheckVerifyActivity : BaseActivity() {
             }
         }
 
-        ll1_iv2.setOnClickListener {
+        ll1_iv2.clickSingle {
             if (clickPosition == 1) {
-                return@setOnClickListener
+                return@clickSingle
             }
             clickPosition = 1
             if (result == 2) {
@@ -67,7 +68,7 @@ class CheckVerifyActivity : BaseActivity() {
             }
         }
 
-        success.setOnClickListener {
+        success.clickSingle {
             var intent = Intent()
             if (clickPosition == 0 && result == 2) {
                 intent.putExtra(DATA, WITHOUT)
@@ -83,7 +84,7 @@ class CheckVerifyActivity : BaseActivity() {
             finish()
         }
 
-        close.setOnClickListener {
+        close.clickSingle {
             finish()
         }
     }

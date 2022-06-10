@@ -14,6 +14,7 @@ import com.cannan.cabinet.UNIT
 import com.cannan.cabinet.room.bean.DrugBean
 import com.cannan.cabinet.room.bean.ParameterBean
 import com.cannan.cabinet.room.bean.UnPickBillBean
+import com.cannan.lib.clickSingle
 
 /**
  * @author Ming
@@ -102,9 +103,9 @@ class StartPickDrugGridAdapter(var click: (UnPickBillBean) -> Unit) : RecyclerVi
             }
         }
 
-        holder.itemView.setOnClickListener {
+        holder.itemView.clickSingle {
             if (list[position].clicked) {
-                return@setOnClickListener
+                return@clickSingle
             }
             click.invoke(list[position])
             list.forEach {

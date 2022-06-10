@@ -15,6 +15,7 @@ import com.cannan.cabinet.add.bean.DrawerBean
 import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.room.bean.UnAddBillAll
 import com.cannan.cabinet.room.bean.UnPickBillAll
+import com.cannan.lib.clickSingle
 import com.cannan.lib.threadpool.Pool
 import com.cannan.lib.utils.LogUtil
 import kotlinx.android.synthetic.main.login_fragment.*
@@ -95,7 +96,7 @@ class StartPickDrawerGridAdapter(var bean: UnPickBillAll?, var activity: MainAct
             } else {
                 holder.bg.setBackgroundColor(ContextCompat.getColor(holder.itemView.context, R.color.color_E9ECF0))
             }
-            holder.itemView.setOnClickListener {
+            holder.itemView.clickSingle {
                 if (list[position].checked || bean == null) {
                     activity.openDrawer(position)
                     activity.openDrawer(7)

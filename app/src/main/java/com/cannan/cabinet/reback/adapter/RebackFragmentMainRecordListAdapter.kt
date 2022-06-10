@@ -12,6 +12,7 @@ import com.cannan.cabinet.data.DrugData
 import com.cannan.cabinet.room.bean.AddBillAll
 import com.cannan.cabinet.room.bean.DrugBean
 import com.cannan.cabinet.room.bean.UnAddBillAll
+import com.cannan.lib.clickSingle
 import com.cannan.lib.threadpool.Pool
 import com.cannan.lib.toKind
 import com.cannan.lib.toUnit
@@ -51,7 +52,7 @@ class RebackFragmentMainRecordListAdapter(var onClick: (UnAddBillAll) -> Unit) :
         var name = DtUtil.converToString(set)
         holder.name.text = name
         holder.person.text = list[position].billBean.personName
-        holder.click.setOnClickListener {
+        holder.click.clickSingle {
             onClick.invoke(list[position])
         }
     }

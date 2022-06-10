@@ -8,6 +8,7 @@ import com.cannan.cabinet.main.adapter.WarningListAdapter
 import com.cannan.cabinet.main.presneter.WarnPresenter
 import com.cannan.cabinet.room.bean.*
 import com.cannan.cabinet.utils.aop.AlertCheckUtil
+import com.cannan.lib.clickSingle
 import com.cannan.lib.framework.BaseMVPActivity
 import kotlinx.android.synthetic.main.activity_warn.*
 
@@ -35,10 +36,10 @@ class WarnActivity : BaseMVPActivity<WarnPresenter>() {
                 .setCheckedPosition(0)
                 .build(add)
 
-        close.setOnClickListener {
+        close.clickSingle {
             finish()
         }
-        add.setOnClickListener {
+        add.clickSingle {
             alert.show()
         }
     }

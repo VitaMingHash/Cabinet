@@ -12,6 +12,7 @@ import com.cannan.cabinet.check.presenter.DirectCheckPresenter
 import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.pool
 import com.cannan.cabinet.room.bean.*
+import com.cannan.lib.clickSingle
 import com.cannan.lib.framework.BaseMVPFragment
 import com.cannan.lib.utils.LogUtil
 import kotlinx.android.synthetic.main.fragment_check_direct.*
@@ -32,11 +33,11 @@ class DirectCheckFragment(var cabinetName: String, var cabinetBean: CabinetBean)
     }
 
     override fun initView(view: View, savedInstanceState: Bundle?) {
-        back.setOnClickListener {
+        back.clickSingle {
             activity?.onBackPressed()
         }
 
-        complete.setOnClickListener {
+        complete.clickSingle {
 
         }
         cabinet_name.text = cabinetBean.deviceName

@@ -16,7 +16,7 @@ import java.lang.annotation.RetentionPolicy;
  * 按键防抖工具类
  */
 public class AntiShakeUtil {
-    private static LruCache<Integer, Long> clickCache = new LruCache<>(5);
+    private static LruCache<Integer, Long> clickCache = new LruCache<>(10);
 
     /**
      * 按键防抖(通过监听设置)
@@ -25,7 +25,7 @@ public class AntiShakeUtil {
      * @param onClickListener 点击监听
      */
     public static void setAntiShake(@NonNull View view, @Nullable OnClickListener onClickListener) {
-        antiShakeInternal(view, onClickListener, Type.DEFAULT, 0);
+        antiShakeInternal(view, onClickListener, Type.DEFAULT, 250);
     }
 
     /**
@@ -46,7 +46,7 @@ public class AntiShakeUtil {
      * @return true为可点击 false为不可点击
      */
     public static boolean getAntiShakeStateByView(View view) {
-        return getAntiShakeStateInternal(view.getId(), Type.DEFAULT, 0);
+        return getAntiShakeStateInternal(view.getId(), Type.DEFAULT, 250);
     }
 
     /**
@@ -67,7 +67,7 @@ public class AntiShakeUtil {
      * @return true为可点击 false为不可点击
      */
     public static boolean getAntiShakeStateById(int viewId) {
-        return getAntiShakeStateInternal(viewId, Type.DEFAULT, 0);
+        return getAntiShakeStateInternal(viewId, Type.DEFAULT, 250);
     }
 
     /**

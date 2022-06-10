@@ -37,7 +37,7 @@ class AddBillRecordDetailActivity : BaseActivity() {
 
     override fun initView() {
         changeSize()
-        close.setOnClickListener {
+        close.clickSingle {
             finish()
         }
 

@@ -35,7 +35,7 @@ class Pool {
      */
     fun schedule(fragment: Fragment, runnable: Runnable) {
         val future = initFixedPool().submit(runnable)
-        removeFuture(fragment.activity as FragmentActivity, future)
+        removeFuture(fragment, future)
     }
 
     /**
@@ -58,7 +58,7 @@ class Pool {
      */
     fun schedule(fragment: Fragment, delay: Long, runnable: Runnable) {
         val future = initScheduledPool().schedule(runnable, delay, TimeUnit.MILLISECONDS)
-        removeFuture(fragment.activity as FragmentActivity, future)
+        removeFuture(fragment, future)
     }
 
     /**
@@ -82,7 +82,7 @@ class Pool {
      */
     fun scheduleMain(fragment: Fragment, delay: Long, runnable: Runnable): ScheduledFuture<*> {
         val future = initScheduledPool().schedule(Runnable { MainLooper.runOnUiThread(runnable) }, delay, TimeUnit.MILLISECONDS)
-        removeFuture(fragment.activity as FragmentActivity, future)
+        removeFuture(fragment, future)
         return future
     }
 
@@ -106,7 +106,7 @@ class Pool {
      */
     fun scheduleAtFixedRate(fragment: Fragment, initialDelay: Long, delay: Long, runnable: Runnable): ScheduledFuture<*> {
         val future = initScheduledPool().scheduleAtFixedRate(runnable, initialDelay, delay, TimeUnit.MILLISECONDS)
-        removeFuture(fragment.activity as FragmentActivity, future)
+        removeFuture(fragment, future)
         return future
     }
 
@@ -132,7 +132,7 @@ class Pool {
      */
     fun scheduleWithFixedDelay(fragment: Fragment, initialDelay: Long, delay: Long, runnable: Runnable) {
         val future = initScheduledPool().scheduleWithFixedDelay(runnable, initialDelay, delay, TimeUnit.MILLISECONDS)
-        removeFuture(fragment.activity as FragmentActivity, future)
+        removeFuture(fragment, future)
     }
 
     /**
@@ -155,7 +155,7 @@ class Pool {
      */
     fun scheduleMainAtFixedRate(fragment: Fragment, initialDelay: Long, delay: Long, runnable: Runnable) {
         val future = initScheduledPool().scheduleAtFixedRate(Runnable { MainLooper.runOnUiThread(runnable) }, initialDelay, delay, TimeUnit.MILLISECONDS)
-        removeFuture(fragment.activity as FragmentActivity, future)
+        removeFuture(fragment, future)
     }
 
     /**
@@ -180,7 +180,7 @@ class Pool {
      */
     fun scheduleMainWithFixedDelay(fragment: Fragment, initialDelay: Long, delay: Long, runnable: Runnable): ScheduledFuture<*> {
         val future = initScheduledPool().scheduleWithFixedDelay(Runnable { MainLooper.runOnUiThread(runnable) }, initialDelay, delay, TimeUnit.MILLISECONDS)
-        removeFuture(fragment.activity as FragmentActivity, future)
+        removeFuture(fragment, future)
         return future
     }
 
@@ -225,7 +225,26 @@ class Pool {
 
             }
 
-            override fun onDestory(activity: FragmentActivity) {
+            override fun onDestory(code: Int) {
+                futureTask.cancel(false)
+            }
+        })
+    }
+
+    /**
+     * 销毁任务
+     */
+    private fun removeFuture(fragment: Fragment, futureTask: Future<*>) {
+        LifeCycleManager().createEmptyFragment(fragment, object : LifecycleCallBack {
+            override fun onStart() {
+
+            }
+
+            override fun onPause() {
+
+            }
+
+            override fun onDestory(code: Int) {
                 futureTask.cancel(false)
             }
         })

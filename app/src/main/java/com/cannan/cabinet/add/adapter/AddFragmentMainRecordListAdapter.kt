@@ -8,6 +8,7 @@ import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.cannan.cabinet.R
 import com.cannan.cabinet.add.bean.PutAddBean
+import com.cannan.lib.clickSingle
 import com.cannan.cabinet.data.DrugData
 import com.cannan.cabinet.room.bean.AddBillAll
 import com.cannan.cabinet.room.bean.DrugBean
@@ -51,7 +52,7 @@ class AddFragmentMainRecordListAdapter(var onClick: (UnAddBillAll) -> Unit) : Re
         var name = DtUtil.converToString(set)
         holder.name.text = name
         holder.person.text = list[position].billBean.personName
-        holder.itemView.setOnClickListener {
+        holder.itemView.clickSingle {
             onClick.invoke(list[position])
         }
     }

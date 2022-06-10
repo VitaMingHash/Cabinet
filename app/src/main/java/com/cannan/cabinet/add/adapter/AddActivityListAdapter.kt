@@ -8,6 +8,7 @@ import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.cannan.cabinet.R
 import com.cannan.cabinet.add.bean.PutAddBean
+import com.cannan.lib.clickSingle
 import com.cannan.lib.toKind
 import com.cannan.lib.toUnit
 
@@ -47,7 +48,7 @@ class AddActivityListAdapter : RecyclerView.Adapter<AddActivityListAdapter.Holde
             } else {
                 holder.itemView.setBackgroundColor(ContextCompat.getColor(holder.itemView.context, com.cannan.lib.R.color.color_white))
             }
-            holder.itemView.setOnClickListener {
+            holder.itemView.clickSingle {
                 if (list[position].checked) {
                     list[position].checked = false
                 } else {

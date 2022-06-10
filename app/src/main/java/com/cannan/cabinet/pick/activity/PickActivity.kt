@@ -13,6 +13,7 @@ import com.cannan.cabinet.pick.bean.PickBillMainBean
 import com.cannan.cabinet.pick.presenter.PickPresenter
 import com.cannan.cabinet.room.bean.UnAddBillBean
 import com.cannan.cabinet.room.bean.UnPickBillBean
+import com.cannan.lib.clickSingle
 import com.cannan.lib.framework.BaseMVPActivity
 import com.cannan.lib.utils.LogUtil
 import com.cannan.lib.utils.MainLooper
@@ -31,7 +32,7 @@ class PickActivity : BaseMVPActivity<PickPresenter>() {
 
     override fun initView() {
         var bean: PutAddBean? = null
-        add_check.setOnClickListener {
+        add_check.clickSingle {
             adapter.list.forEach {
                 if (it.checked) {
                     bean = it
@@ -57,7 +58,7 @@ class PickActivity : BaseMVPActivity<PickPresenter>() {
             }
         }
 
-        add_finish.setOnClickListener {
+        add_finish.clickSingle {
             finish()
         }
     }

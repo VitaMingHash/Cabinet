@@ -18,8 +18,8 @@ abstract class BaseFragment : RxDialogFragment() {
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         initStart()
-        if (mRootView == null) {
-            mRootView = inflater.inflate(getLayoutId(), container, false)
+        if (mRootView == null && getLayoutId() != null) {
+            mRootView = inflater.inflate(getLayoutId()!!, container, false)
         }
         val parent = mRootView?.parent as? ViewGroup
         parent?.removeView(mRootView)
@@ -39,7 +39,7 @@ abstract class BaseFragment : RxDialogFragment() {
 
     }
 
-    protected abstract fun getLayoutId(): Int
+    protected abstract fun getLayoutId(): Int?
 
     protected abstract fun initView(view: View, savedInstanceState: Bundle?)
 

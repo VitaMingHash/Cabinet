@@ -7,6 +7,7 @@ import com.cannan.cabinet.pick.adapter.CreatePickAdapter
 import com.cannan.cabinet.pick.bean.CreatePickBean
 import com.cannan.cabinet.pick.presenter.CreatePickPresenter
 import com.cannan.cabinet.room.bean.DrugBean
+import com.cannan.lib.clickSingle
 import com.cannan.lib.fd
 import com.cannan.lib.framework.BaseMVPActivity
 import com.cannan.lib.toKind
@@ -29,10 +30,10 @@ class CreatePickActivity : BaseMVPActivity<CreatePickPresenter>() {
     }
 
     override fun initView() {
-        add.setOnClickListener {
-            add(it)
+        add.clickSingle {
+            add(add)
         }
-        del.setOnClickListener {
+        del.clickSingle {
             adapter.list.fd({
                 it.checked
             },{
@@ -40,7 +41,7 @@ class CreatePickActivity : BaseMVPActivity<CreatePickPresenter>() {
             })
             adapter.notifyDataSetChanged()
         }
-        ok.setOnClickListener {
+        ok.clickSingle {
             p?.createUnPickBill()
         }
     }

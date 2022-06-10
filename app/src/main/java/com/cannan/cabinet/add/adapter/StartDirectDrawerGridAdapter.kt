@@ -14,6 +14,7 @@ import com.cannan.cabinet.*
 import com.cannan.cabinet.add.bean.DrawerBean
 import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.room.bean.UnAddBillAll
+import com.cannan.lib.clickSingle
 import com.cannan.lib.threadpool.Pool
 import com.cannan.lib.utils.LogUtil
 import kotlinx.android.synthetic.main.login_fragment.*
@@ -46,7 +47,7 @@ class StartDirectDrawerGridAdapter(var bean: UnAddBillAll?, var activity: MainAc
         holder.drawerName.text = list[position].drawerName
 
 
-        holder.clear_empty.setOnClickListener {
+        holder.clear_empty.clickSingle {
             if (list[position].type == 4) {
                 //清空抽屉
             }
@@ -94,7 +95,7 @@ class StartDirectDrawerGridAdapter(var bean: UnAddBillAll?, var activity: MainAc
             } else {
                 holder.bg.setBackgroundColor(ContextCompat.getColor(holder.itemView.context, R.color.color_E9ECF0))
             }
-            holder.itemView.setOnClickListener {
+            holder.itemView.clickSingle {
                 if (list[position].checked || bean == null) {
                     activity.openDrawer(position)
                     clickItem.invoke(list[position], position)

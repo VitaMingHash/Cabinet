@@ -19,6 +19,7 @@ import com.cannan.cabinet.add.adapter.AddFragmentMainListAdapter
 import com.cannan.cabinet.add.adapter.AddFragmentMainRecordListAdapter
 import com.cannan.cabinet.add.presenter.AddMainPresenter
 import com.cannan.cabinet.add.presenter.AddPresenter
+import com.cannan.lib.clickSingle
 import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.room.bean.AddBillAll
 import com.cannan.cabinet.room.bean.DrugBean
@@ -45,9 +46,9 @@ class AddMainFragment : BaseMVPFragment<AddMainPresenter>() {
     }
 
     override fun initView(view: View, savedInstanceState: Bundle?) {
-        ll1.setOnClickListener {
+        ll1.clickSingle {
             if (clicked == 1) {
-                return@setOnClickListener
+                return@clickSingle
             }
             clicked = 1
             content1.visibility = View.VISIBLE
@@ -56,9 +57,9 @@ class AddMainFragment : BaseMVPFragment<AddMainPresenter>() {
             ll2.background = null
         }
 
-        ll2.setOnClickListener {
+        ll2.clickSingle {
             if (clicked == 2) {
-                return@setOnClickListener
+                return@clickSingle
             }
             clicked = 2
             content1.visibility = View.GONE
@@ -67,15 +68,15 @@ class AddMainFragment : BaseMVPFragment<AddMainPresenter>() {
             ll2.background = ContextCompat.getDrawable(activity as Context, R.drawable.menu_btn_bg)
         }
 
-        add_bill.setOnClickListener {
+        add_bill.clickSingle {
             activity?.startActivity(Intent(activity, AddBillActivity::class.java))
         }
 
-        directAdd.setOnClickListener {
+        directAdd.clickSingle {
             (activity as MainActivity).showFragment(DirectAddFragment())
         }
 
-        back.setOnClickListener {
+        back.clickSingle {
             activity?.onBackPressed()
         }
     }
@@ -101,10 +102,28 @@ class AddMainFragment : BaseMVPFragment<AddMainPresenter>() {
     }
 
     fun showAddBill(list: List<UnAddBillAll>, map: MutableMap<String, DrugBean>) {
+        if (list.isEmpty()) {
+            add_empty.visibility = View.VISIBLE
+            add_unempty.visibility = View.GONE
+            title1.visibility = View.GONE
+        } else {
+            add_empty.visibility = View.GONE
+            add_unempty.visibility = View.VISIBLE
+            title1.visibility = View.VISIBLE
+        }
         adapter.setData(list.toMutableList(), map)
     }
 
     fun showAddedBill(list: List<UnAddBillAll>, map: MutableMap<String, DrugBean>) {
+        if (list.isEmpty()) {
+            add_record_empty.visibility = View.VISIBLE
+            add_record_unempty.visibility = View.GONE
+            title2.visibility = View.GONE
+        } else {
+            add_record_empty.visibility = View.GONE
+            add_record_unempty.visibility = View.VISIBLE
+            title2.visibility = View.VISIBLE
+        }
         adapter2.setData(list.toMutableList(), map)
     }
 

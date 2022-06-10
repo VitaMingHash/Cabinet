@@ -13,6 +13,7 @@ import com.cannan.cabinet.*
 import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.room.bean.UserBean
 import com.cannan.lib.aop.monitor.Monitor
+import com.cannan.lib.clickSingle
 import com.cannan.lib.framework.BaseFragment
 import com.cannan.lib.utils.LogUtil
 import com.cannan.lib.utils.MainLooper
@@ -52,17 +53,17 @@ class LoginFragment(var fragment: MainFragment, var list: MutableList<Int>, var 
 
     override fun initView(view: View, savedInstanceState: Bundle?) {
         back = view.findViewById(R.id.back)
-        back.setOnClickListener {
+        back.clickSingle {
             parentFragmentManager.popBackStack()
         }
-        trl.setOnClickListener {
+        trl.clickSingle {
             reloadFinger()
         }
-        tr2.setOnClickListener {
+        tr2.clickSingle {
             reloadFace()
         }
 
-        see_pwd.setOnClickListener {
+        see_pwd.clickSingle {
             if (pwd_edit.inputType == InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD) {
                 pwd_edit.inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
                 see_pwd.setImageDrawable(ContextCompat.getDrawable(activity as MainActivity, R.mipmap.unsee))
@@ -87,7 +88,7 @@ class LoginFragment(var fragment: MainFragment, var list: MutableList<Int>, var 
             pwd_pl.visibility = View.GONE
         }
 
-        login_btn.setOnClickListener {
+        login_btn.clickSingle {
 //            pool {
 //                passwordUserBean = Bs.instance.getUserDao().getUser(username_edit.text.toString(), pwd_edit.text.toString())
 //                MainLooper.runOnUiThread {

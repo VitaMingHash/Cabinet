@@ -11,6 +11,7 @@ import com.cannan.cabinet.Bs
 import com.cannan.cabinet.room.bean.AddDetailBean
 import com.cannan.cabinet.room.bean.DataBean
 import com.cannan.cabinet.room.bean.PutMsgBean
+import com.cannan.lib.clickSingle
 import com.cannan.lib.framework.BaseActivity
 import com.cannan.lib.utils.ActivityStackManager
 import com.cannan.lib.utils.LogUtil
@@ -27,14 +28,14 @@ class PutDetailActivity : BaseActivity() {
     }
 
     override fun initView() {
-        back.setOnClickListener {
+        back.clickSingle {
         }
 
-        err.setOnClickListener {
+        err.clickSingle {
             finish()
         }
 
-        complete.setOnClickListener {
+        complete.clickSingle {
             pool {
                 addData()
             }

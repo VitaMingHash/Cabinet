@@ -20,8 +20,9 @@ import com.cannan.cabinet.reback.presenter.RebackMainPresenter
 import com.cannan.cabinet.room.bean.AddBillAll
 import com.cannan.cabinet.room.bean.DrugBean
 import com.cannan.cabinet.room.bean.UnAddBillAll
+import com.cannan.lib.aop.click.ClickSingle
+import com.cannan.lib.clickSingle
 import com.cannan.lib.framework.BaseMVPFragment
-import com.cannan.lib.utils.LogUtil
 import kotlinx.android.synthetic.main.fragment_reback_main.*
 
 /**
@@ -38,11 +39,12 @@ class RebackMainFragment : BaseMVPFragment<RebackMainPresenter>() {
     }
 
     override fun initView(view: View, savedInstanceState: Bundle?) {
-        add_bill.setOnClickListener {
+
+        add_bill.clickSingle {
             (activity as MainActivity).showFragment(DirectRebackFragment())
         }
 
-        back.setOnClickListener {
+        back.clickSingle {
             activity?.onBackPressed()
         }
     }
@@ -60,7 +62,15 @@ class RebackMainFragment : BaseMVPFragment<RebackMainPresenter>() {
     }
 
     fun showAddedBill(list: List<UnAddBillAll>, map: MutableMap<String, DrugBean>) {
-        LogUtil.e("1111", list.toString())
+        if (list.isEmpty()) {
+            reback_record_empty.visibility = View.VISIBLE
+            reback_record_unempty.visibility = View.GONE
+            title.visibility = View.GONE
+        } else {
+            reback_record_empty.visibility = View.GONE
+            reback_record_unempty.visibility = View.VISIBLE
+            title.visibility = View.VISIBLE
+        }
         adapter2.setData(list.toMutableList(), map)
     }
 
