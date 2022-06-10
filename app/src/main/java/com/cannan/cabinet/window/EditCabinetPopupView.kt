@@ -5,7 +5,9 @@ import android.widget.EditText
 import android.widget.TextView
 import com.cannan.cabinet.Bs
 import com.cannan.cabinet.R
+import com.cannan.cabinet.event.UpdateCabinetEvent
 import com.cannan.cabinet.room.bean.CabinetBean
+import org.greenrobot.eventbus.EventBus
 
 class EditCabinetPopupView(context: Context) : BaseEditPopupView(context) {
 
@@ -48,7 +50,7 @@ class EditCabinetPopupView(context: Context) : BaseEditPopupView(context) {
                     deviceName = nameEdit.text.toString()
                 }?.let { cabinetDao.update(it) }
             }
-
+            EventBus.getDefault().post(UpdateCabinetEvent())
         }
 
     }

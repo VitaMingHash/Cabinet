@@ -6,6 +6,7 @@ import com.cannan.cabinet.R
 import com.cannan.cabinet.data.CabinetData
 import com.cannan.cabinet.data.DrugData
 import com.cannan.cabinet.event.AppLOG
+import com.cannan.cabinet.event.UpdateCabinetEvent
 import com.cannan.cabinet.event.UpdateDrawerEvent
 import com.cannan.cabinet.pool
 import com.cannan.cabinet.room.bean.CabinetBean
@@ -29,6 +30,7 @@ class CabinetFragment : BaseFragment(), CabinetNavigationAdapter.OnCabinetSelect
     var navPageList = arrayListOf<MutableList<CabinetBean>>()
     var pagePosition = 0
     var mCabinetData: CabinetData? = null
+    var mNavAdpater: CabinetNavigationAdapter? = null
     lateinit var mDrawerAdapter: CabinetFragmentAdapter
     override fun getLayoutId(): Int {
         return R.layout.fragment_cabinet
@@ -37,7 +39,6 @@ class CabinetFragment : BaseFragment(), CabinetNavigationAdapter.OnCabinetSelect
     override fun initView(view: View, savedInstanceState: Bundle?) {
         EventBus.getDefault().register(this)
         cabinet_arrow_pre.isEnabled = false
-        cabinet_arrow_next.isEnabled = navPageList.size > 5
         cabinet_arrow_next.setOnClickListener {
             pagePosition++
             cabinet_nav_vp.currentItem = pagePosition
@@ -86,9 +87,14 @@ class CabinetFragment : BaseFragment(), CabinetNavigationAdapter.OnCabinetSelect
                     index++
                 }
                 MainLooper.runOnUiThread {
-                    val navAdpater = CabinetNavigationAdapter(navPageList)
-                    navAdpater.setOnItemSelectedListener(this)
-                    cabinet_nav_vp.adapter = navAdpater
+                    if (mNavAdpater == null) {
+                        cabinet_arrow_next.isEnabled = navPageList.size > 5
+                        mNavAdpater = CabinetNavigationAdapter(navPageList)
+                        mNavAdpater!!.setOnItemSelectedListener(this)
+                        cabinet_nav_vp.adapter = mNavAdpater
+                    } else {
+                        mNavAdpater!!.updateItems(navPageList)
+                    }
 
                 }
             }
@@ -127,6 +133,12 @@ class CabinetFragment : BaseFragment(), CabinetNavigationAdapter.OnCabinetSelect
     @Subscribe
     fun updateItem(event: UpdateDrawerEvent) {
         mDrawerAdapter.updateItem(event.item)
+    }
+
+    @Subscribe
+    fun updateCabinet(event: UpdateCabinetEvent) {
+        initData()
+
     }
 
 

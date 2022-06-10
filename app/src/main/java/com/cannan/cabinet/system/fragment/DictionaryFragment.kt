@@ -1,21 +1,16 @@
 package com.cannan.cabinet.system.fragment
 
-import android.graphics.Canvas
-import android.graphics.Color
-import android.graphics.Paint
 import android.os.Bundle
 import android.view.View
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.cannan.cabinet.R
 import com.cannan.cabinet.data.ParameterData
-import com.cannan.cabinet.event.AppLOG
 import com.cannan.cabinet.pool
 import com.cannan.cabinet.room.bean.DictionTypeBean
 import com.cannan.cabinet.room.bean.ParameterBean
 import com.cannan.cabinet.system.adapter.DictionaryAdapter
 import com.cannan.cabinet.view.LineItemDecoration
-import com.cannan.cabinet.view.multisteList.BaseSecondListAdapter
 import com.cannan.cabinet.window.EditParamPopupView
 import com.cannan.cabinet.window.PopManager
 import com.cannan.lib.framework.BaseFragment

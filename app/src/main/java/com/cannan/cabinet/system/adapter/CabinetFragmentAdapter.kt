@@ -6,6 +6,8 @@ import com.cannan.cabinet.*
 import com.cannan.cabinet.data.CabinetData
 import com.cannan.cabinet.data.DrugData
 import com.cannan.cabinet.data.ParameterData
+import com.cannan.cabinet.event.UpdateDrawerEvent
+import com.cannan.cabinet.event.UpdateDrugEvent
 import com.cannan.cabinet.room.bean.CabinetBean
 import com.cannan.cabinet.room.bean.DrugBean
 import com.cannan.cabinet.room.bean.ParameterBean
@@ -16,6 +18,7 @@ import com.cannan.cabinet.window.EditDrugPopupView
 import com.cannan.cabinet.window.PopManager
 import com.cannan.lib.framework.BaseActivity
 import com.cannan.lib.utils.MainLooper
+import org.greenrobot.eventbus.EventBus
 import java.sql.ParameterMetaData
 
 class CabinetFragmentAdapter(drugMap: Map<String, DrugBean>, items: List<CabinetBean>) : BaseRecyclerAdapter<CabinetBean>(items) {
@@ -65,9 +68,9 @@ class CabinetFragmentAdapter(drugMap: Map<String, DrugBean>, items: List<Cabinet
                     setOnCheckedChangeListener { _, isChecked ->
                         (mContext as BaseActivity).pool {
                             val cabinetDao = Bs.instance.getCabinetDao()
-                            val currentItem = mItems!![position]
-                            currentItem.status = if (isChecked) 1 else 0
-                            cabinetDao.update(currentItem)
+                            item.status = if (isChecked) 1 else 0
+                            cabinetDao.update(item)
+                            EventBus.getDefault().post(UpdateDrawerEvent(item))
                         }
                     }
                 }
