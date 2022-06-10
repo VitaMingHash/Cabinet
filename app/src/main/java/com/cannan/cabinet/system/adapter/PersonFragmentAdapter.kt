@@ -21,7 +21,7 @@ import com.cannan.cabinet.window.EditPersonPopupView
 import com.cannan.cabinet.window.PopManager
 import com.cannan.lib.framework.BaseActivity
 import com.cannan.lib.utils.MainLooper
-import com.cannan.lib.view.alert.ToastUtil
+import com.cannan.lib.view.alert.AlertToastUtil
 
 /**
  * @author Ming
@@ -95,7 +95,7 @@ class PersonFragmentAdapter : RecyclerView.Adapter<PersonFragmentAdapter.Holder>
             holder.delete_img.setOnClickListener {
                 val user = list[position]
                 if (user.role == 1) {
-                    ToastUtil().shortToast(
+                    AlertToastUtil().shortToast(
                             mContext,
                             "无法删除管理员"
                     )

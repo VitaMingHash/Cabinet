@@ -1,0 +1,446 @@
+package com.cannan.cabinet.main
+
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
+import android.view.View
+import android.widget.TextView
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.ContextCompat
+import androidx.fragment.app.Fragment
+import com.cannan.cabinet.*
+import com.cannan.cabinet.add.bean.RemoveBean
+import com.cannan.cabinet.data.LogData
+import com.cannan.cabinet.login.activity.FaceRegisterActivity
+import com.cannan.cabinet.login.activity.FingerRegisterActivity
+import com.cannan.cabinet.login.fragment.LoginFragment
+import com.cannan.cabinet.login.fragment.MainFragment
+import com.cannan.cabinet.main.fragment.HomeFragment
+import com.cannan.cabinet.main.presneter.MainPresenter
+import com.cannan.cabinet.main.view.MainAlert
+import com.cannan.cabinet.room.bean.UserBean
+import com.cannan.cabinet.room.bean.WarnBillBean
+import com.cannan.cabinet.system.fragment.SystemManagerFragment
+import com.cannan.cabinet.utils.aop.AlertCheckUtil
+import com.cannan.cabinet.utils.aop.toast.ToastType
+import com.cannan.cabinet.utils.aop.toast.ToastUtil
+import com.cannan.lib.clickSingle
+import com.cannan.lib.framework.BaseActivity
+import com.cannan.lib.framework.BaseFragment
+import com.cannan.lib.framework.BaseMVPActivity
+import com.cannan.lib.utils.LogUtil
+import com.cannan.lib.utils.TimeUtil
+import com.wbliot.smart.SmartControlEntrance
+import com.wbliot.smart.bean.SmartSendInfo
+import com.wbliot.smart.callback.SmartDeviceControlListener
+import com.wbliot.smart.callback.SmartDeviceInfoListener
+import kotlinx.android.synthetic.main.activity_main.*
+import org.greenrobot.eventbus.EventBus
+import org.greenrobot.eventbus.Subscribe
+import org.greenrobot.eventbus.ThreadMode
+import java.util.concurrent.ScheduledFuture
+
+
+/**
+ * @author Ming
+ * 4/28/22
+ */
+class MainActivity : BaseMVPActivity<MainPresenter>() {
+    var timeChangeReceiver = TimeChangeReceiver()
+    var cabinetList = mutableListOf<String>()
+    lateinit var gridListener: (ArrayList<Boolean>) -> Unit?
+    lateinit var drawerListener: (ArrayList<Boolean>) -> Unit?
+    lateinit var al: AlertCheckUtil
+    lateinit var currentFragment: Fragment
+    var timeout = 200
+    var taskTimeout = 200
+    lateinit var timeFuture: ScheduledFuture<*>
+
+    companion object {
+        var personCode = "001"
+        var personName = "zhangsan"
+        var userBean: UserBean? = null
+    }
+
+
+    override fun getLayoutId(): Int {
+        return R.layout.activity_main
+    }
+
+    override fun initView() {
+        system.clickSingle {
+            showFragment(SystemManagerFragment())
+        }
+
+        head_RL.clickSingle {
+            MainAlert.showInner(this).show()
+        }
+    }
+
+    override fun initData() {
+        p?.getFunctionTimeOut()
+        p?.getTemHum()
+        EventBus.getDefault().register(this)
+        var intentFilter = IntentFilter()
+        intentFilter.addAction(Intent.ACTION_TIME_TICK)
+        registerReceiver(timeChangeReceiver, intentFilter)
+
+        /**
+         * 耗时操作
+         */
+        splash_ll.visibility = View.GONE
+        main_ll.visibility = View.VISIBLE
+        showFragment(MainFragment {
+            showFragment(HomeFragment())
+        })
+        time.text = TimeUtil.getMainTime()
+
+        SmartControlEntrance.getInstance().init(SmartControlEntrance.CONNECTION_TCP_IP, 9000, null)
+        SmartControlEntrance.getInstance().addSmartDeviceInfoListener(mSmartDeviceInfoListener)
+        SmartControlEntrance.getInstance().connect()
+        SmartControlEntrance.getInstance().addSmartDeviceControlListener(mSmartDeviceControlListener)
+
+        pool(3000) {
+            light()
+        }
+//        LogData.fetchDocs()
+    }
+
+
+    fun showFragment(fragment: Fragment) {
+        currentFragment = fragment
+        supportFragmentManager.beginTransaction().addToBackStack(null).add(R.id.main_fl, fragment).commit()
+//        if (fragment is MainFragment) {
+//            showMainBg()
+//        } else {
+        showContentBg()
+//        }
+    }
+
+    fun removeFragment(fragment: Fragment) {
+        supportFragmentManager.beginTransaction().remove(fragment).commit()
+    }
+
+    fun back() {
+        supportFragmentManager.popBackStack()
+    }
+
+    fun showMainBg() {
+        home_ll.background = ContextCompat.getDrawable(this, R.mipmap.mainbg)
+    }
+
+    fun showContentBg() {
+        home_ll.setBackgroundColor(ContextCompat.getColor(this, R.color.color_E9EEF9))
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        if (EventBus.getDefault().isRegistered(this)) {
+            EventBus.getDefault().unregister(this);
+        }
+        unregisterReceiver(timeChangeReceiver)
+    }
+
+    inner class TimeChangeReceiver : BroadcastReceiver() {
+        override fun onReceive(context: Context?, intent: Intent?) {
+            when (intent?.action) {
+                Intent.ACTION_TIME_TICK -> {
+                    time.text = TimeUtil.getMainTime()
+                }
+            }
+        }
+    }
+
+    fun loginSuccess() {
+        login_success_ll1.visibility = View.VISIBLE
+        login_success_ll2.visibility = View.VISIBLE
+    }
+
+    @Subscribe(threadMode = ThreadMode.MAIN)
+    fun Event(fragment: BaseFragment) {
+        showFragment(fragment)
+    }
+
+    @Subscribe(threadMode = ThreadMode.MAIN)
+    fun Event2(removeBean: RemoveBean) {
+        onBackPressed()
+        if (removeBean.position != null) {
+            closeDrawer(removeBean.position!!)
+        }
+    }
+
+    private val mSmartDeviceInfoListener = object : SmartDeviceInfoListener {
+
+        /**
+         * 设备注册 获取设备编号回复
+         */
+        override fun onRegistered(deviceId: String, deviceVersionNumber: String?, deviceRemoteAddress: String?) {
+            if (!cabinetList.contains(deviceId)) {
+                cabinetList.add(deviceId)
+            }
+        }
+
+        /**
+         * 心跳
+         */
+        override fun onHeartbeat(deviceId: String?) {
+
+        }
+
+        /**
+         * 设备掉线
+         */
+        override fun onRemoved(deviceId: String?) {
+
+        }
+
+        /**
+         * 版本信息
+         */
+        override fun onVersionInformation(deviceId: String?, softwareVersion: String?, hardwareVersion: String?) {
+        }
+
+        override fun onSetDeviceId(deviceId: String?, success: Boolean) {
+            LogUtil.e("onSetDeviceId", success.toString())
+        }
+
+        override fun onDeviceRestart(deviceId: String?, success: Boolean) {
+            LogUtil.e("onDeviceRestart", success.toString())
+        }
+
+        override fun onDeviceTest(deviceId: String?, success: Boolean) {
+            LogUtil.e("onTimeSynchronization", success.toString())
+        }
+
+        override fun onTimeSynchronization(deviceId: String?, success: Boolean) {
+            LogUtil.e("onTimeSynchronization", success.toString())
+        }
+    }
+
+
+    private val mSmartDeviceControlListener = object : SmartDeviceControlListener {
+
+        /**
+         * 锁控制
+         */
+        override fun onLockControl(deviceId: String?, success: Boolean) {
+            LogUtil.e("onLockControl", success.toString())
+        }
+
+        /**
+         * 获取锁状态
+         */
+        override fun onGetLockState(deviceId: String?, lockStateList: ArrayList<Boolean>) {
+            LogUtil.e("onGetLockState", lockStateList.toString())
+            if (::drawerListener.isInitialized) {
+                drawerListener.invoke(lockStateList)
+            }
+        }
+
+        /**
+         * 获取是否在位状态
+         */
+        override fun onGetStoreState(deviceId: String?, boxNumber: Int, storeStateList: ArrayList<Boolean>) {
+            if (::gridListener.isInitialized) {
+                gridListener.invoke(storeStateList)
+            }
+        }
+
+        /**
+         * 灯控制
+         */
+        override fun onLightControl(deviceId: String?, success: Boolean) {
+            LogUtil.e("onLightControl", success.toString())
+        }
+
+
+        /**
+         * 称重重量
+         */
+        override fun onGetWeightValue(deviceId: String?, weight: Float) {
+            LogUtil.e("onGetWeightValue", weight.toString())
+        }
+
+
+        /**
+         * 称重去皮回复
+         */
+        override fun onSetPeelWeight(deviceId: String?, success: Boolean) {
+            LogUtil.e("onSetPeelWeight", success.toString())
+        }
+
+        /**
+         * 回收数量回复
+         */
+        override fun onGetRecycleCount(deviceId: String?, count: Int, i: Int) {
+            LogUtil.e("0000", deviceId.toString())
+            LogUtil.e("1111", count.toString())
+        }
+
+        override fun onSetTemperatureHumidity(deviceId: String?, success: Boolean) {
+            LogUtil.e("onSetTemperatureHumidity", success.toString())
+        }
+
+        override fun onGetTemperatureHumidity(deviceId: String?, i: Int, temperature: Float, humidity: Float) {
+            p?.createTemHumWarning(temperature, humidity)
+        }
+
+        /**
+         * 灯亮
+         */
+        override fun onWarningOutput(deviceId: String?, success: Boolean) {
+            LogUtil.e("onWarningLight", success.toString())
+        }
+
+        /**
+         * 红外感应1，微动2，正常0
+         */
+        override fun onWarningControl(deviceId: String?, message: Int) {
+            p?.warning(message)
+        }
+
+        /**
+         * 新增红外阈值配置:红外触发阈值为 0~4096 数值越大，越灵敏
+         */
+        override fun onIrThreshold(deviceId: String?, success: Boolean) {
+
+        }
+
+
+    }
+
+    /**
+     * 开锁
+     */
+    fun openDrawer(position: Int) {
+        if (cabinetList.size > 0) {
+            SmartControlEntrance.getInstance().sendMessage(SmartSendInfo.Builder().lockControl(cabinetList[0], position, 1).build())
+        }
+    }
+
+    /**
+     * 关锁
+     */
+    fun closeDrawer(position: Int) {
+//        if (cabinetList.size > 0) {
+//            SmartControlEntrance.getInstance().sendMessage(SmartSendInfo.Builder().lockControl(cabinetList[0], position, 1).build())
+//        }
+    }
+
+    fun getTem() {
+        if (cabinetList.size > 0) {
+            SmartControlEntrance.getInstance().sendMessage(SmartSendInfo.Builder().getTemperatureHumidity(cabinetList[0], 1).build())
+        }
+    }
+
+    fun openCabinet() {
+        if (cabinetList.size > 0) {
+            SmartControlEntrance.getInstance().sendMessage(SmartSendInfo.Builder().lockControl(cabinetList[0], 7, 1).build())
+        }
+    }
+
+    /**
+     * 开红灯
+     */
+    fun openRedLight() {
+        warning(2)
+    }
+
+    /**
+     * 开绿灯
+     */
+    fun openGreenLight() {
+        warning(4)
+    }
+
+    /**
+     * 开柜子灯
+     */
+    fun openCabinetLight() {
+        warning(1)
+    }
+
+    /**
+     * 关所有灯
+     */
+    fun closeLight() {
+        warning(7)
+    }
+
+    /**
+     * 7全亮 0不亮 1灯
+     */
+    fun warning(position: Int) {
+        if (cabinetList.size > 0) {
+            SmartControlEntrance.getInstance().sendMessage(SmartSendInfo.Builder().warningOutput(cabinetList[0], true, true, true, true, true).build())
+        }
+    }
+
+    fun tem(tem: Int, hum: Int) {
+        if (cabinetList.size > 0) {
+            SmartControlEntrance.getInstance().sendMessage(
+                    SmartSendInfo.Builder().setTemperatureHumidity(
+                            cabinetList[0],
+                            tem,
+                            hum
+                    ).build()
+            )
+        }
+    }
+
+    fun getRecycleCount() {
+        SmartControlEntrance.getInstance().sendMessage(SmartSendInfo.Builder().getRecycleCount(cabinetList[0], 6).build())
+    }
+
+    fun getGridStatus(position: Int, gridListener: (ArrayList<Boolean>) -> Unit) {
+        this.gridListener = gridListener
+        if (cabinetList.size > 0) {
+            SmartControlEntrance.getInstance().sendMessage(SmartSendInfo.Builder().getStoreState(cabinetList[0], position).build())
+        }
+    }
+
+    fun getDrawerStatus(drawerListener: (ArrayList<Boolean>) -> Unit) {
+        this.drawerListener = drawerListener
+        if (cabinetList.size > 0) {
+            SmartControlEntrance.getInstance().sendMessage(SmartSendInfo.Builder().getLockState(cabinetList[0]).build())
+        }
+    }
+
+    fun light() {
+        if (cabinetList.size > 0) {
+            val lightState = arrayListOf<Int>()
+            for (index in 0..63) {
+                lightState.add(0x01)
+            }
+            SmartControlEntrance.getInstance().sendMessage(
+                    SmartSendInfo.Builder().multipleLightControl(
+                            cabinetList[0],
+                            1,
+                            lightState
+                    ).build()
+            )
+        }
+    }
+
+    fun startTime() {
+        time_tv.visibility = View.VISIBLE
+        taskTimeout = timeout
+        timeFuture = poolMainAt(0, 1000) {
+            if (taskTimeout <= 0) {
+                // TODO: 重新登录
+                stopTime()
+            } else {
+                time_tv.text = "锁屏倒计时: ${taskTimeout}"
+                taskTimeout--
+            }
+        }
+    }
+
+    fun stopTime() {
+        time_tv.visibility = View.INVISIBLE
+        if (::timeFuture.isInitialized) {
+            timeFuture.cancel(false)
+        }
+    }
+}
