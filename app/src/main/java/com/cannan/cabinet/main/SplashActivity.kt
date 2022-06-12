@@ -54,6 +54,10 @@ class SplashActivity : BaseActivity() {
 
             val bean5 = ParameterBean("管理员", 1, "管理员", 1, 1, true)
             val bean6 = ParameterBean("用户", 2, "用户", 1, 2, true)
+
+            val bean7 = ParameterBean("2*9", 1, "宽度2 长度9", 5, 1, true)
+            val bean8 = ParameterBean("7*9", 2, "宽度7 长度9", 5, 2, true)
+            val bean9 = ParameterBean("7*6", 3, "宽度7 长度6", 5, 3, true)
             val beanlist = mutableListOf<ParameterBean>().apply {
                 this.add(bean1)
                 this.add(bean2)
@@ -61,6 +65,9 @@ class SplashActivity : BaseActivity() {
                 this.add(bean4)
                 this.add(bean5)
                 this.add(bean6)
+                this.add(bean7)
+                this.add(bean8)
+                this.add(bean9)
             }
             Bs.instance.getParameterDao().insert(beanlist)
         }
@@ -70,10 +77,10 @@ class SplashActivity : BaseActivity() {
     fun initDa() {
         pool {
             //添加用户
-//            var user = UserBean("admin", "管理员", 1, 1, "123456", true, "123", "123", System.currentTimeMillis(), System.currentTimeMillis(), "123", "123", "")
-//            user.codeName = "001"
-//            var userDao = Bs.instance.getUserDao()
-//            userDao.insert(user)
+            var user = UserBean("admin", "管理员", 1, 1, "123456", true, "123", "123", System.currentTimeMillis(), System.currentTimeMillis(), "123", "123", "")
+            user.codeName = "001"
+            var userDao = Bs.instance.getUserDao()
+            userDao.insert(user)
 
             //添加药品
             val drugBean1 = DrugBean("0001", 0, "", "芬太尼", 1, 1, 25.236f, System.currentTimeMillis(), System.currentTimeMillis(), "张三", "张三", 1)

@@ -59,12 +59,15 @@ class StartPickPresenter : BasePresenter() {
                     drawerBean.type = it.type
                     if (it.type == 2 || it.type == 3) {
                         drawerBean.drugCode = it.drugCode
-                        drawerBean.drugName = drugMap[it.drugCode]!!.name
+                        var drugBean = drugMap[it.drugCode]
+                        if (drugBean != null) {
+                            drawerBean.drugName = drugBean.name
+                            drawerBean.kind = drugBean.kind
+                            drawerBean.unit = drugBean.unit
+                            drawerBean.kindName = parMap.get(KIND)?.get(drugBean.kind)?.key.toString()
+                            drawerBean.unitName = parMap.get(UNIT)?.get(drugBean.unit)?.key.toString()
+                        }
                         drawerBean.paramCode = it.paramCode
-                        drawerBean.kind = drugMap[it.drugCode]!!.kind
-                        drawerBean.unit = drugMap[it.drugCode]!!.unit
-                        drawerBean.kindName = parMap.get(KIND)?.get(drugMap[it.drugCode]!!.kind)?.key.toString()
-                        drawerBean.unitName = parMap.get(UNIT)?.get(drugMap[it.drugCode]!!.unit)?.key.toString()
                         drawerBean.allNum = it.width * it.height
                         drawerBean.width = it.width
                         drawerBean.height = it.height

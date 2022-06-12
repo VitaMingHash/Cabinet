@@ -20,7 +20,7 @@ import com.cannan.lib.utils.TimeUtil
  * 2022/5/10
  *
  */
-class WarningListAdapter : RecyclerView.Adapter<WarningListAdapter.Holder>() {
+class WarningListAdapter(var onItemClick:(WarnBillBean)-> Unit) : RecyclerView.Adapter<WarningListAdapter.Holder>() {
     var list: MutableList<WarnBillBean> = mutableListOf()
 
 
@@ -48,7 +48,9 @@ class WarningListAdapter : RecyclerView.Adapter<WarningListAdapter.Holder>() {
         }
         holder.time.text = TimeUtil.getYMDHms(list[position].createTime)
         holder.detail.text = list[position].detail
-
+        holder.itemView.setOnClickListener {
+            onItemClick.invoke(list[position])
+        }
     }
 
     override fun getItemCount(): Int {

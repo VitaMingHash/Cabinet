@@ -55,18 +55,23 @@ class StartAddPresenter : BasePresenter() {
                 cabinetData.cabinetToDrawerListMap[it]?.forEach {
                     val drawerBean = DrawerBean()
                     drawerBean.cabinetCode = it.paramCode
-                    drawerBean.cabinetName = cabinetData.cabinetCodeToBean[it.paramCode]!!.deviceName
+                    drawerBean.cabinetName =
+                        cabinetData.cabinetCodeToBean[it.paramCode]!!.deviceName
                     drawerBean.drawerCode = it.deviceCode
                     drawerBean.drawerName = it.deviceName
                     drawerBean.type = it.type
                     if (it.type == 2 || it.type == 3) {
                         drawerBean.drugCode = it.drugCode
-                        drawerBean.drugName = drugMap[it.drugCode]!!.name
+                        var drugBean = drugMap[it.drugCode]
+                        if (drugBean != null) {
+                            drawerBean.drugName = drugBean.name
+                            drawerBean.kind = drugBean.kind
+                            drawerBean.unit = drugBean.unit
+                            drawerBean.kindName = parMap.get(KIND)?.get(drugBean.kind)?.key.toString()
+                            drawerBean.unitName = parMap.get(UNIT)?.get(drugBean.unit)?.key.toString()
+                        }
                         drawerBean.paramCode = it.paramCode
-                        drawerBean.kind = drugMap[it.drugCode]!!.kind
-                        drawerBean.unit = drugMap[it.drugCode]!!.unit
-                        drawerBean.kindName = parMap.get(KIND)?.get(drugMap[it.drugCode]!!.kind)?.key.toString()
-                        drawerBean.unitName = parMap.get(UNIT)?.get(drugMap[it.drugCode]!!.unit)?.key.toString()
+
                         drawerBean.allNum = it.width * it.height
                         drawerBean.width = it.width
                         drawerBean.height = it.height
@@ -97,13 +102,16 @@ class StartAddPresenter : BasePresenter() {
         }
     }
 
-    fun refreshList(bean: UnAddBillBean, list: MutableList<AddCabinetBean>): MutableList<AddCabinetBean> {
+    fun refreshList(
+        bean: UnAddBillBean,
+        list: MutableList<AddCabinetBean>
+    ): MutableList<AddCabinetBean> {
         list.forEach {
             it.drawerList.forEach {
                 if (it.emptyNum <= 0) {
                     return@forEach
                 }
-                if(bean.addedNum>=bean.num){
+                if (bean.addedNum >= bean.num) {
                     return@forEach
                 }
 

@@ -19,7 +19,7 @@ const val WARNING_TEM_OVER = 2
 const val WARNING_TEM_LOW = 3
 const val WARNING_HUM_OVER = 4
 const val WARNING_HUM_LOW = 5
-
+const val LOGINTYPE = "login_type"
 /**
  * 红外感应时间间隔
  */

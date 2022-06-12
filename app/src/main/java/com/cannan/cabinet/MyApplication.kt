@@ -1,6 +1,7 @@
 package com.cannan.cabinet
 
 import com.cannan.lib.framework.BaseApplication
+import com.tencent.mmkv.MMKV
 import kotlin.properties.Delegates
 
 /**
@@ -18,6 +19,7 @@ class MyApplication : BaseApplication() {
         super.onCreate()
         instance = this
         Bs.instance
+        MMKV.initialize(this)
     }
 
 }

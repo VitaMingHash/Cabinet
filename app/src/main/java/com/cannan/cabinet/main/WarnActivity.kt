@@ -8,6 +8,8 @@ import com.cannan.cabinet.main.adapter.WarningListAdapter
 import com.cannan.cabinet.main.presneter.WarnPresenter
 import com.cannan.cabinet.room.bean.*
 import com.cannan.cabinet.utils.aop.AlertCheckUtil
+import com.cannan.cabinet.window.HandleWarnPopupView
+import com.cannan.cabinet.window.PopManager
 import com.cannan.lib.clickSingle
 import com.cannan.lib.framework.BaseMVPActivity
 import kotlinx.android.synthetic.main.activity_warn.*
@@ -23,18 +25,18 @@ class WarnActivity : BaseMVPActivity<WarnPresenter>() {
 
     override fun initView() {
         alert = AlertCheckUtil.Builder(this)
-                .addItem("全部")
-                .addItem("未处置")
-                .addItem("已处置")
-                .setSize(172)
-                .hideDimAmount(true)
-                .setOnItemClickListener { s, i, dialog ->
-                    getType(i)
-                    add.text = s
-                    dialog.dismiss()
-                }
-                .setCheckedPosition(0)
-                .build(add)
+            .addItem("全部")
+            .addItem("未处置")
+            .addItem("已处置")
+            .setSize(172)
+            .hideDimAmount(true)
+            .setOnItemClickListener { s, i, dialog ->
+                getType(i)
+                add.text = s
+                dialog.dismiss()
+            }
+            .setCheckedPosition(0)
+            .build(add)
 
         close.clickSingle {
             finish()
@@ -48,7 +50,9 @@ class WarnActivity : BaseMVPActivity<WarnPresenter>() {
         changeWindow()
         p?.getWarningNum()
         recyclerview.layoutManager = LinearLayoutManager(this)
-        adapter = WarningListAdapter()
+        adapter = WarningListAdapter {
+            PopManager.showEditPop(HandleWarnPopupView(this, "", it))
+        }
         recyclerview.adapter = adapter
     }
 

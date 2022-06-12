@@ -8,15 +8,15 @@
 
     <FrameLayout
         android:layout_width="match_parent"
+        android:layout_height="60px"
         android:background="@drawable/shape_r10_white"
-        android:padding="10px"
-        android:layout_height="60px">
+        android:padding="10px">
 
         <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="match_parent"
             android:orientation="horizontal"
-            >
+            android:visibility="gone">
 
             <TextView
                 android:id="@+id/params_query_edit"
@@ -50,11 +50,11 @@
             android:layout_gravity="right|center_vertical"
             android:layout_marginRight="10px"
             android:background="@drawable/item_radius_5_29"
-            android:visibility="gone"
             android:gravity="center"
             android:text="新增参数"
             android:textColor="@color/white"
-            android:textSize="20px" />
+            android:textSize="20px"
+            android:visibility="gone" />
 
     </FrameLayout>
 
@@ -66,9 +66,8 @@
         android:background="@drawable/shape_r10_white"
         android:padding="5px">
 
-        <include
-            layout="@layout/layout_system_dictionary_nav"
-            />
+        <include layout="@layout/layout_system_dictionary_nav" />
+
         <include layout="@layout/layout_system_param_nav" />
 
         <include layout="@layout/layout_system_log_nav" />
