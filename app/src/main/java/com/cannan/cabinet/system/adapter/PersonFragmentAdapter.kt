@@ -41,7 +41,10 @@ class PersonFragmentAdapter : RecyclerView.Adapter<PersonFragmentAdapter.Holder>
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): Holder {
         mContext = parent.context
-        return Holder(LayoutInflater.from(parent.context).inflate(R.layout.person_fragment_item, parent, false))
+        return Holder(
+            LayoutInflater.from(parent.context)
+                .inflate(R.layout.person_fragment_item, parent, false)
+        )
     }
 
     override fun onBindViewHolder(holder: Holder, position: Int) {
@@ -59,22 +62,22 @@ class PersonFragmentAdapter : RecyclerView.Adapter<PersonFragmentAdapter.Holder>
                 holder.unrecord_tv.visibility = View.VISIBLE
             }
             holder.role_img.setImageResource(
-                    if (it.role == 1)
-                        R.mipmap.ic_tag_manager
-                    else
-                        R.mipmap.ic_tag_user
+                if (it.role == 1)
+                    R.mipmap.ic_tag_manager
+                else
+                    R.mipmap.ic_tag_user
             )
 
             val fingerEnable = !TextUtils.isEmpty(it.fingerToken)
             if (fingerEnable) {
                 holder.figger_img.setImageResource(
-                        R.mipmap.ic_finger_enable
+                    R.mipmap.ic_finger_enable
                 )
                 holder.figger_tv.setTextColor(Color.parseColor("#297FF9"))
                 holder.figger_tv.setText("指纹已录入")
             } else {
                 holder.figger_img.setImageResource(
-                        R.mipmap.ic_finger_disable
+                    R.mipmap.ic_finger_disable
                 )
                 holder.figger_tv.setTextColor(Color.parseColor("#959BA3"))
                 holder.figger_tv.setText("指纹未录入")
@@ -96,24 +99,23 @@ class PersonFragmentAdapter : RecyclerView.Adapter<PersonFragmentAdapter.Holder>
                 val user = list[position]
                 if (user.role == 1) {
                     AlertToastUtil().shortToast(
-                            mContext,
-                            "无法删除管理员"
+                        mContext,
+                        "无法删除管理员"
                     )
                     return@setOnClickListener
                 }
                 AlertUtil.Builder(mContext)
-                        .setTitle("删除确认")
-                        .setContent("用户「" + user.name + "」的信息将被删除，删除后该用户将无法使用使用系统，是否确定删除？")
-                        .setLeft("取消")
-                        .setRight("确定")
-                        .setLeftClickListener {
-                            it.dismiss()
-                        }
-                        .setRightClickListener {
-                            it.dismiss()
-                            deleteUserData(user);
-                        }.build().show()
-
+                    .setTitle("删除确认")
+                    .setContent("用户「" + user.name + "」的信息将被删除，删除后该用户将无法使用使用系统，是否确定删除？")
+                    .setLeft("取消")
+                    .setRight("确定")
+                    .setLeftClickListener {
+                        it.dismiss()
+                    }
+                    .setRightClickListener {
+                        it.dismiss()
+                        deleteUserData(user);
+                    }.build().show()
 
             }
         }
@@ -138,10 +140,9 @@ class PersonFragmentAdapter : RecyclerView.Adapter<PersonFragmentAdapter.Holder>
     private fun deleteUserData(user: UserBean) {
         (mContext as BaseActivity).pool {
             val userDao = Bs.instance.getUserDao()
-            val userFromDao = userDao.getUser(user.name, user.pwd)
-            userFromDao.delete = 1
+            user.delete = 1
+            userDao.updateUser(user)
             list.remove(user)
-            userDao.updateUser(userFromDao)
             refreshData()
         }
     }

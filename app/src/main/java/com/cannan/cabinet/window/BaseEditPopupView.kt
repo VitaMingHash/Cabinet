@@ -1,24 +1,33 @@
 package com.cannan.cabinet.window
 
-import android.app.AlertDialog
 import android.content.Context
 import android.text.Editable
+import android.text.TextUtils
 import android.text.TextWatcher
 import android.util.Log
+import android.widget.EditText
 import android.widget.ImageView
 import android.widget.TextView
 import com.cannan.cabinet.R
 import com.cannan.cabinet.pool
-import com.cannan.cabinet.utils.aop.AlertCheckUtil
 import com.cannan.lib.framework.BaseActivity
-import com.lxj.xpopup.XPopup
 import com.lxj.xpopup.core.DrawerPopupView
-import kotlin.math.log
 
 abstract class BaseEditPopupView(context: Context) : DrawerPopupView(context), TextWatcher {
 
     var save_tv: TextView? = null
     lateinit var title_tv: TextView
+
+    fun getCheckPosition(types: List<String>, editText: EditText): Int {
+        var checkPosition = 0
+        if (!TextUtils.isEmpty(editText.text)) {
+            checkPosition = types.indexOf(editText.text.toString())
+        }
+        if (checkPosition < 0) {
+            checkPosition = 0
+        }
+        return checkPosition
+    }
 
     override fun onCreate() {
         super.onCreate()
@@ -70,6 +79,11 @@ abstract class BaseEditPopupView(context: Context) : DrawerPopupView(context), T
 
     fun printDebug(message: String) {
         Log.d("BasePop", message)
+    }
+
+    interface DataUpdateListener {
+
+        fun update()
     }
 
 

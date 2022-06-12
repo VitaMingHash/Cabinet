@@ -53,7 +53,7 @@ interface UserDao {
     @Query("select * from user where isDeleted = 0 limit 6 offset :pageNum*6-6")
     fun getAllUserByPage(pageNum: Int): List<UserBean>
 
-    @Query("select count(*) from user")
+    @Query("select count(*) from user where isDeleted = 0")
     fun getUserCount(): Int
 
 }

@@ -36,8 +36,8 @@
             <com.cannan.cabinet.view.ClickableEditText
                 android:id="@+id/edit_drawer_code"
                 style="@style/BaseEditInputStyle"
-                android:enabled="false"
                 android:gravity="center_vertical"
+                android:enabled="false"
                 android:hint="请选择"
                 android:paddingLeft="14px"
                 android:paddingRight="30px" />
@@ -138,6 +138,7 @@
 
 
     <LinearLayout
+        android:visibility="gone"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom|center_horizontal"
@@ -167,5 +168,8 @@
 
 
     </LinearLayout>
+    <include
+        layout="@layout/layout_save_btn"
+        />
 
 </FrameLayout>

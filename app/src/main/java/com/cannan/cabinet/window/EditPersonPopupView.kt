@@ -24,7 +24,8 @@ import com.cannan.lib.framework.BaseActivity
 import com.cannan.lib.utils.MainLooper
 import org.greenrobot.eventbus.EventBus
 
-class EditPersonPopupView(context: Context, user: UserBean?) : BaseEditPopupView(context), View.OnClickListener {
+class EditPersonPopupView(context: Context, user: UserBean?) : BaseEditPopupView(context),
+    View.OnClickListener {
 
     lateinit var userNameEdit: EditText
     lateinit var nameEdit: EditText
@@ -118,11 +119,13 @@ class EditPersonPopupView(context: Context, user: UserBean?) : BaseEditPopupView
             paramsList = keyParam[POSITION]
             paramsList?.let {
                 for (param in it.withIndex()) {
-                    if (param.value.v == mUserInfo?.post) {
-                        postPosition = param.index
-                    }
-                    if (!paramItems.contains(param.value.key)) {
-                        paramItems.add(param.value.key)
+                    if (param.value.status) {
+                        if (param.value.v == mUserInfo?.post) {
+                            postPosition = param.index
+                        }
+                        if (!paramItems.contains(param.value.key)) {
+                            paramItems.add(param.value.key)
+                        }
                     }
 
                 }
@@ -150,24 +153,25 @@ class EditPersonPopupView(context: Context, user: UserBean?) : BaseEditPopupView
     override fun saveEditInfo() {
 
         AlertUtil.Builder(context)
-                .setTitle("保存确认")
-                .setContent("用户「" + nameEdit.text.toString() + "」的信息将被保存覆盖，是否确定保存？")
-                .setLeft("取消")
-                .setLeftClickListener {
-                    it.dismiss()
-                }
-                .setRight("确定")
-                .setRightClickListener {
-                    it.dismiss()
+            .setTitle("保存确认")
+            .setContent("用户「" + nameEdit.text.toString() + "」的信息将被保存覆盖，是否确定保存？")
+            .setLeft("取消")
+            .setLeftClickListener {
+                it.dismiss()
+            }
+            .setRight("确定")
+            .setRightClickListener {
+                it.dismiss()
 
-                    saveUserData()
+                saveUserData()
 
-                }.build().show()
+            }.build().show()
 
 
     }
 
     private fun saveUserData() {
+        dismiss()
         (context as BaseActivity).pool {
             var userDao = Bs.instance.getUserDao()
             val roleInt = if ("管理员".equals(roleEdit.text.toString())) 1 else 0
@@ -184,22 +188,24 @@ class EditPersonPopupView(context: Context, user: UserBean?) : BaseEditPopupView
 
 
             }
-
+            var isAdd = true
             if (mUserInfo == null) {
                 val user = UserBean(
-                        userNameStr,
-                        nameStr,
-                        postInt,
-                        roleInt,
-                        pswStr,
-                        true,
-                        faceTokenStr,
-                        fingerTokenStr,
-                        System.currentTimeMillis(),
-                        System.currentTimeMillis(),
-                        userAcountName, userAcountName, headerUrl)
+                    userNameStr,
+                    nameStr,
+                    postInt,
+                    roleInt,
+                    pswStr,
+                    true,
+                    faceTokenStr,
+                    fingerTokenStr,
+                    System.currentTimeMillis(),
+                    System.currentTimeMillis(),
+                    userAcountName, userAcountName, headerUrl
+                )
                 userDao.insert(user)
             } else {
+                isAdd = false
                 mUserInfo?.apply {
                     userName = userNameEdit.text.toString()
                     name = nameEdit.text.toString()
@@ -212,21 +218,21 @@ class EditPersonPopupView(context: Context, user: UserBean?) : BaseEditPopupView
                 }
                 userDao.update(mUserInfo!!)
             }
-            EventBus.getDefault().post(UpdateUserListEvent())
+            EventBus.getDefault().post(UpdateUserListEvent(isAdd))
         }
     }
 
     override fun isSaveEnable(): Boolean {
         return (!TextUtils.isEmpty(
-                userNameEdit.text
+            userNameEdit.text
         ) && !TextUtils.isEmpty(
-                nameEdit.text
+            nameEdit.text
         ) && !TextUtils.isEmpty(
-                pswEdit.text
+            pswEdit.text
         ) && !TextUtils.isEmpty(
-                officeEdit.text
+            officeEdit.text
         ) && !TextUtils.isEmpty(
-                roleEdit.text
+            roleEdit.text
         ))
     }
 
@@ -247,32 +253,38 @@ class EditPersonPopupView(context: Context, user: UserBean?) : BaseEditPopupView
 
             }
 
-            roleContainer ->
-                AlertCheckUtil.Builder(context)
-                        .addItem("管理员")
-                        .addItem("用户")
-                        .setSize(v.measuredWidth)
-                        .hideDimAmount(true)
-                        .setOnItemClickListener { s, _, dialog ->
-                            roleEdit.setText(s)
-                            dialog.dismiss()
-                        }
-                        .setCheckedPosition(0)
-                        .build(v).show()
+            roleContainer -> {
 
-            officeContainer ->
-                AlertCheckUtil.Builder(context)
-                        .addItems(paramItems)
-                        .setSize(v.measuredWidth)
-                        .hideDimAmount(true)
-                        .setOnItemClickListener { s, i, dialog ->
-                            postPosition = i
-                            officeEdit.setText(s)
-                            dialog.dismiss()
-                        }
-                        .setCheckedPosition(postPosition)
-                        .build(v).show()
 
+                val roleText = roleEdit.text.toString()
+                val position = if ("管理员".equals(roleText)) 0 else 1
+                AlertCheckUtil.Builder(context)
+                    .addItem("管理员")
+                    .addItem("用户")
+                    .setSize(v.measuredWidth)
+                    .hideDimAmount(true)
+                    .setOnItemClickListener { s, _, dialog ->
+                        roleEdit.setText(s)
+                        dialog.dismiss()
+                    }
+                    .setCheckedPosition(position)
+                    .build(v).show()
+            }
+            officeContainer -> {
+
+
+                AlertCheckUtil.Builder(context)
+                    .addItems(paramItems)
+                    .setSize(v.measuredWidth)
+                    .hideDimAmount(true)
+                    .setOnItemClickListener { s, i, dialog ->
+                        postPosition = i
+                        officeEdit.setText(s)
+                        dialog.dismiss()
+                    }
+                    .setCheckedPosition(postPosition)
+                    .build(v).show()
+            }
 
         }
 

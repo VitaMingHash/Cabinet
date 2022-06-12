@@ -31,14 +31,19 @@ interface DrugDao {
     @Query("select * from drug where drugCode in (:list) ")
     fun getDrugList(list: Set<String>): List<DrugBean>
 
+    @Query("select * from drug where drugCode = :code")
+    fun getDrugBean(code: String): DrugBean
 
     @Query("select * from drug")
     fun getAllDrug(): LiveData<List<DrugBean>>
 
-    @Query("select * from drug where isDeleted = 0 limit 10 offset :pageNum*10-10")
-    fun getAllDrugByPage(pageNum: Int):List<DrugBean>
+    @Query("select * from drug")
+    fun getAllDrugs(): List<DrugBean>
 
-    @Query("select count(*) from drug")
+    @Query("select * from drug where isDeleted = 0 limit 10 offset :pageNum*10-10")
+    fun getAllDrugByPage(pageNum: Int): List<DrugBean>
+
+    @Query("select count(*) from drug where isDeleted = 0 ")
     fun getDrugCount(): Int
 
 

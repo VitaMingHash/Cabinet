@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="108px"
+    android:layout_width="124px"
     android:layout_height="match_parent"
     android:background="@drawable/bg_cabinet_item_nav"
     android:gravity="center_vertical"
@@ -14,10 +14,8 @@
         android:layout_height="wrap_content"
         android:ellipsize="end"
         android:maxLines="1"
-        android:text="1号柜子"
-        android:textSize="18px"
         android:textColor="@color/color_262A30"
-       />
+        android:textSize="18px" />
 
     <ImageView
         android:id="@+id/item_nav_img"

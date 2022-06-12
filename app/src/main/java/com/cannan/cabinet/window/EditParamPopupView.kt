@@ -1,130 +1,148 @@
 package com.cannan.cabinet.window
 
 import android.content.Context
-import android.text.InputType
 import android.text.TextUtils
 import android.view.View
 import android.widget.EditText
-import android.widget.TextView
-import com.cannan.cabinet.Bs
-import com.cannan.cabinet.R
-import com.cannan.cabinet.WARNING_TEM_UP
-import com.cannan.cabinet.event.ParamEvent
+import com.cannan.cabinet.*
 import com.cannan.cabinet.room.bean.ArgumentBean
-import com.cannan.cabinet.room.bean.ParameterBean
-import org.greenrobot.eventbus.EventBus
 
-class EditParamPopupView(context: Context) : BaseEditPopupView(context) {
+class EditParamPopupView(context: Context, param: ArgumentBean?) : BaseEditPopupView(context) {
+    var isTemp = false
+    val mParam: ArgumentBean?
+    var mDataUpdateListener: DataUpdateListener? = null
 
-    lateinit var numberEdit: TextView
-    lateinit var paramKeyEdit: EditText
-    lateinit var paramValueEdit: EditText
-    lateinit var configTypeEdit: EditText
-    lateinit var configWrapEdit: View
-    lateinit var remarkEdit: EditText
-    var mParamConfig: ArgumentBean? = null
-    var mDictionaryConfig: ParameterBean? = null
-    var isParamType = true
+    init {
+        mParam = param
+    }
+
+    lateinit var mTempDownEdit: EditText
+    lateinit var mTempUpEdit: EditText
+    lateinit var mTimePointEdit: EditText
+    lateinit var mTimeAheadEdit: EditText
+    lateinit var mCompanyEdit: EditText
+    lateinit var mCallEdit: EditText
+    lateinit var mParamEdit: EditText
+
+    var mCurrentEdit: EditText? = null
+
     override fun getImplLayoutId(): Int {
         return R.layout.layout_edit_param
     }
 
 
-    fun setArgumentBean(param: ArgumentBean?) {
-        mParamConfig = param
-        isParamType = true
+    override fun saveEditInfo() {
+        dialog.dismiss()
+        mParam?.let {
+            if (mCurrentEdit != null) {
+                it.value = mCurrentEdit?.text.toString()
+            }
+            submit {
+//                if (isTemp) {
+//                    val tmpList = Bs.instance.getArgumentDao().getTemList()
+//                    var tmpUpBean: ArgumentBean? = null
+//                    var tmpDownBean: ArgumentBean? = null
+//                    for (tmp in tmpList) {
+//                        if (WARNING_TEM_UP.equals(tmp.key)) {
+//                            tmpUpBean = tmp
+//                        } else if (WARNING_TEM_DOWN.equals(tmp.key)) {
+//                            tmpDownBean = tmp
+//                        }
+//
+//                    }
+//                    if (tmpUpBean != null) {
+//                        if (!TextUtils.isEmpty(mTempUpEdit.text)) {
+//                            tmpUpBean.value = mTempUpEdit.text.toString()
+//                            Bs.instance.getArgumentDao().update(tmpUpBean)
+//                        }
+//
+//                    }
+//                    if (tmpDownBean != null) {
+//                        if (!TextUtils.isEmpty(mTempDownEdit.text)) {
+//                            tmpDownBean.value = mTempDownEdit.text.toString()
+//                            Bs.instance.getArgumentDao().update(tmpDownBean)
+//                        }
+//
+//                    }
+//                }
+                Bs.instance.getArgumentDao().update(mParam)
+                mDataUpdateListener?.update()
+            }
+        }
     }
-
-    fun setDictionary(dictionary: ParameterBean?) {
-        mDictionaryConfig = dictionary
-        isParamType = false
-    }
-
 
     override fun getTitle(): String {
-        return if (isParamType) {
-            (if (mParamConfig != null) "编辑参数" else "新增参数")
-        } else {
-            if (mDictionaryConfig != null) "编辑字段" else "新增字典"
+        return "编辑参数"
+    }
+
+    override fun isSaveEnable(): Boolean {
+
+        if (mCurrentEdit == null) {
+            return false
         }
+        return !isEmpty(mCurrentEdit!!)
+    }
+
+
+    fun isEmpty(edit: EditText): Boolean {
+        return TextUtils.isEmpty(edit.text)
 
     }
 
     override fun initView() {
-        numberEdit = findViewById(R.id.edit_param_number)
-        paramKeyEdit = findViewById(R.id.edit_param_key)
-        paramValueEdit = findViewById(R.id.edit_param_value)
-        configTypeEdit = findViewById(R.id.edit_param_config)
-        configWrapEdit = findViewById(R.id.edit_param_config_wrap)
-        remarkEdit = findViewById(R.id.edit_param_remark)
-        configWrapEdit.setOnClickListener {
-            PopManager.showOptionsPop(it, arrayOf("ddd")) { position, text -> }
-        }
-        if (isParamType) {
-            mParamConfig?.let {
-                paramKeyEdit.setText(it.key)
-                paramValueEdit.setText(it.value)
-                remarkEdit.setText(it.description)
-            }
-            paramValueEdit.inputType = InputType.TYPE_CLASS_NUMBER
-
-        } else {
-            mDictionaryConfig?.let {
-                paramKeyEdit.setText(it.key)
-                paramValueEdit.setText(it.v.toString())
-                remarkEdit.setText(it.descrip)
-                paramKeyEdit.isEnabled = false
-            }
-            paramValueEdit.inputType = InputType.TYPE_CLASS_TEXT
-        }
-
-
-    }
-
-    override fun saveEditInfo() {
-
-        submit {
-            val editKey = paramKeyEdit.text.toString()
-            val editValue = paramValueEdit.text.toString()
-            val editDescription = remarkEdit.text.toString()
-
-
-            if (isParamType) {
-                if (mParamConfig != null) {
-                    mParamConfig?.apply {
-                        key = editKey
-                        value = editValue
-                        description = editDescription
+        val paramContainer: View = findViewById(R.id.edit_param_container)
+        mParamEdit = findViewById(R.id.edit_param)
+        val tempContainer: View = findViewById(R.id.param_temp_container)
+        mTempUpEdit = findViewById(R.id.edit_temp_up)
+        mTempDownEdit = findViewById(R.id.edit_temp_down)
+        val timePointCotainer: View = findViewById(R.id.param_time_point_container)
+        mTimePointEdit = findViewById(R.id.edit_time_point)
+        val timeAheadCotainer: View = findViewById(R.id.param_time_adhead_container)
+        mTimeAheadEdit = findViewById(R.id.edit_time_ahead)
+        val companyContainer: View = findViewById(R.id.param_company_container)
+        mCompanyEdit = findViewById(R.id.edit_company)
+        val callContainer: View = findViewById(R.id.param_aftersale_call_container)
+        mCallEdit = findViewById(R.id.edit_aftersale_call)
+        mParam?.let {
+            when (it.key) {
+                WARNING_TEM_UP, WARNING_TEM_DOWN
+                -> {
+                    isTemp = true
+                    if (it.key == WARNING_TEM_UP) {
+                        mCurrentEdit = mTempUpEdit
+//                        mTempUpEdit.isEnabled = true
+//                        mTempDownEdit.isEnabled = false
+                    } else {
+                        mCurrentEdit = mTempDownEdit
+//                        mTempDownEdit.isEnabled = true
+//                        mTempUpEdit.isEnabled = false
                     }
-                    Bs.instance.getArgumentDao().update(mParamConfig!!)
-
-                } else {
-                    mParamConfig = ArgumentBean(editKey, 1, editValue).apply {
-                        description = editDescription
-                    }
-                    Bs.instance.getArgumentDao().insert(mParamConfig!!)
+                    tempContainer.visibility = View.VISIBLE
                 }
-//                EventBus.getDefault().post(ParamEvent())
-            } else {
-                if (mDictionaryConfig != null) {
-                    mDictionaryConfig?.apply {
-                        key = editKey
-                        v = editValue.toInt()
-                        descrip = editDescription
-                    }
-                    Bs.instance.getParameterDao().update(mDictionaryConfig!!)
-                } else {
-                    mDictionaryConfig = ParameterBean(editKey, 1, editValue, 3, 1, true)
-                    Bs.instance.getParameterDao().insert(mDictionaryConfig!!)
+                TIME_POINT -> {
+                    mCurrentEdit = mTimePointEdit
+                    timePointCotainer.visibility = View.VISIBLE
+                }
+
+                TIME_AHEAD -> {
+                    mCurrentEdit = mTimeAheadEdit
+                    timeAheadCotainer.visibility = View.VISIBLE
+                }
+                COMPANAY -> {
+                    mCurrentEdit = mCompanyEdit
+                    companyContainer.visibility = View.VISIBLE
+                }
+                AFTER_SALE_CALL -> {
+                    mCurrentEdit = mCallEdit
+                    callContainer.visibility = View.VISIBLE
+                }
+                else -> {
+                    mCurrentEdit = mParamEdit
+                    paramContainer.visibility = View.VISIBLE
                 }
             }
         }
-    }
-
-    override fun isSaveEnable(): Boolean {
-        return !TextUtils.isEmpty(paramKeyEdit.text)
-                && !TextUtils.isEmpty(paramValueEdit.text)
-                && !TextUtils.isEmpty(configTypeEdit.text)
-                && !TextUtils.isEmpty(remarkEdit.text)
+        mCurrentEdit?.setText(mParam?.value ?: "")
+        mCurrentEdit?.addTextChangedListener(this)
     }
 }

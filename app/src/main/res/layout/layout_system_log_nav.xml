@@ -23,7 +23,7 @@
         android:text="操作时间"
         android:textColor="@color/color_959BA3"
         android:textSize="14px"
-        android:layout_marginLeft="58px"
+        android:layout_marginLeft="61px"
         android:layout_gravity="center_vertical"
         />
     <TextView
@@ -32,58 +32,20 @@
         android:text="操作用户"
         android:textColor="@color/color_959BA3"
         android:textSize="14px"
-        android:layout_marginLeft="192px"
+        android:layout_marginLeft="230px"
         android:layout_gravity="center_vertical"
         />
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="IP地址"
+        android:text="内容"
         android:textColor="@color/color_959BA3"
         android:textSize="14px"
-        android:layout_marginLeft="268px"
-        android:layout_gravity="center_vertical"
-        />
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="对象类型"
-        android:textColor="@color/color_959BA3"
-        android:textSize="14px"
-        android:layout_marginLeft="342px"
+        android:layout_marginLeft="320px"
         android:layout_gravity="center_vertical"
         />
 
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="对象名称"
-        android:textColor="@color/color_959BA3"
-        android:textSize="14px"
-        android:layout_marginLeft="408px"
-        android:layout_gravity="center_vertical"
-        />
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="审计分类"
-        android:textColor="@color/color_959BA3"
-        android:textSize="14px"
-        android:layout_marginLeft="474px"
-        android:layout_gravity="center_vertical"
-        />
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="操作类型"
-        android:textColor="@color/color_959BA3"
-        android:textSize="14px"
-        android:layout_marginLeft="540px"
-        android:layout_gravity="center_vertical"
-        />
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -102,6 +64,7 @@
         android:textSize="14px"
         android:layout_marginLeft="703px"
         android:layout_gravity="center_vertical"
+        android:visibility="gone"
         />
 
 

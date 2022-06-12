@@ -13,7 +13,9 @@
         <include layout="@layout/layout_edit_title" />
 
 
-        <LinearLayout style="@style/EditTitleContainerStyle">
+        <LinearLayout
+            style="@style/EditTitleContainerStyle"
+            android:visibility="gone">
 
             <ImageView
                 style="@style/EditTitleIconStyle"
@@ -30,7 +32,8 @@
             android:id="@+id/handle_warn_number"
             style="@style/EditInputStyle"
             android:gravity="center_vertical"
-            android:hint="请输入" />
+            android:hint="请输入"
+            android:visibility="gone" />
 
         <LinearLayout style="@style/EditTitleContainerStyle">
 
@@ -63,9 +66,11 @@
         </LinearLayout>
 
 
-        <TextView
+        <com.cannan.cabinet.view.ClickableEditText
             android:id="@+id/handle_warn_content"
             style="@style/EditInputStyle"
+            android:enabled="false"
+            android:gravity="center_vertical"
             android:hint="请输入" />
 
         <LinearLayout style="@style/EditTitleContainerStyle">
@@ -80,8 +85,17 @@
 
         </LinearLayout>
 
+        <com.cannan.cabinet.view.ClickableEditText
+            android:id="@+id/handle_warn_suggest_2"
+            style="@style/EditInputStyle"
+            android:layout_height="100px"
+            android:enabled="false"
+            android:gravity="top"
+            android:hint="请输入"
+            android:visibility="gone"
+            android:padding="14px" />
         <EditText
-            android:id="@+id/handle_warn_suggest"
+            android:id="@+id/handle_warn_suggest_1"
             style="@style/EditInputStyle"
             android:layout_height="100px"
             android:gravity="top"

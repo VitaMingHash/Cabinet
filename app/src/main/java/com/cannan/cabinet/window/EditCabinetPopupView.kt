@@ -1,10 +1,12 @@
 package com.cannan.cabinet.window
 
 import android.content.Context
+import android.text.TextUtils
 import android.widget.EditText
 import android.widget.TextView
 import com.cannan.cabinet.Bs
 import com.cannan.cabinet.R
+import com.cannan.cabinet.data.DatatFactory
 import com.cannan.cabinet.event.UpdateCabinetEvent
 import com.cannan.cabinet.room.bean.CabinetBean
 import org.greenrobot.eventbus.EventBus
@@ -14,7 +16,7 @@ class EditCabinetPopupView(context: Context) : BaseEditPopupView(context) {
     lateinit var numTv: TextView
     lateinit var nameEdit: EditText
     var cabinetBean: CabinetBean? = null
-    var cabinetSize = 1
+    var cabinetNum = "01"
 
 
     override fun getImplLayoutId(): Int {
@@ -28,8 +30,10 @@ class EditCabinetPopupView(context: Context) : BaseEditPopupView(context) {
     override fun initView() {
         numTv = findViewById(R.id.edit_cabinet_number)
         nameEdit = findViewById(R.id.edit_cabinet_name)
+        numTv.addTextChangedListener(this)
+        nameEdit.addTextChangedListener(this)
         if (cabinetBean == null) {
-            numTv.text = if (cabinetSize < 10) "0$cabinetSize" else cabinetSize.toString()
+            numTv.text = cabinetNum
         } else {
             numTv.text = cabinetBean?.deviceCode
             nameEdit.setText(cabinetBean?.deviceName)
@@ -38,24 +42,27 @@ class EditCabinetPopupView(context: Context) : BaseEditPopupView(context) {
     }
 
     override fun saveEditInfo() {
+        dialog.dismiss()
         submit {
             val cabinetDao = Bs.instance.getCabinetDao()
             if (cabinetBean == null) {
                 cabinetDao.insert(
-                        CabinetBean(numTv.text.toString(),
-                                nameEdit.text.toString(), 0, "", "", 1, 1, 0, 0, System.currentTimeMillis(), System.currentTimeMillis(), "张三", "张三")
+                    DatatFactory.createCabinet(
+                        numTv.text.toString(),
+                        nameEdit.text.toString()
+                    )
                 )
             } else {
                 cabinetBean?.apply {
                     deviceName = nameEdit.text.toString()
                 }?.let { cabinetDao.update(it) }
             }
-            EventBus.getDefault().post(UpdateCabinetEvent())
+            EventBus.getDefault().post(UpdateCabinetEvent(false))
         }
 
     }
 
     override fun isSaveEnable(): Boolean {
-        return true
+        return !TextUtils.isEmpty(numTv.text.toString()) && !TextUtils.isEmpty(nameEdit.text.toString())
     }
 }

@@ -1,17 +1,12 @@
 package com.cannan.cabinet.system.adapter
 
-import com.cannan.cabinet.Bs
 import com.cannan.cabinet.Constant
 import com.cannan.cabinet.R
-import com.cannan.cabinet.pool
 import com.cannan.cabinet.room.bean.WarnBillBean
 import com.cannan.cabinet.view.multisteList.ViewHolder
 import com.cannan.cabinet.window.HandleWarnPopupView
 import com.cannan.cabinet.window.PopManager
-import com.cannan.lib.framework.BaseActivity
-import com.cannan.lib.utils.MainLooper
 import com.cannan.lib.utils.TimeUtil
-import java.lang.Exception
 
 class WarnFragmentAdapter(items: List<WarnBillBean>) : BaseRecyclerAdapter<WarnBillBean>(items) {
     override fun getItemLayoutRes(): Int {
@@ -33,16 +28,17 @@ class WarnFragmentAdapter(items: List<WarnBillBean>) : BaseRecyclerAdapter<WarnB
             holder.setBackground(R.id.warn_status_v, getDrawable(R.drawable.shape_circle_green))
             holder.setTextColor(R.id.warn_status_tv, getColor("#27C777"))
             holder.setText(R.id.warn_status_tv, "已处理")
-            holder.itemView.setOnClickListener {
-                PopManager.showEditPop(HandleWarnPopupView(mContext, numberStr, item))
-            }
+
         } else {
             holder.setBackground(R.id.warn_status_v, getDrawable(R.drawable.shape_circle_gray))
             holder.setTextColor(R.id.warn_status_tv, getColor("#959BA3"))
             holder.setText(R.id.warn_status_tv, "未处理")
-            holder.itemView.setOnClickListener(null)
         }
-
+        holder.itemView.setOnClickListener {
+            PopManager.showEditPop(HandleWarnPopupView(mContext, numberStr, item).apply {
+                isHandled = item.status == 1
+            })
+        }
 
     }
 

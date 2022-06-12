@@ -14,24 +14,24 @@
         <include layout="@layout/layout_edit_title" />
 
 
-<!--        <LinearLayout style="@style/EditTitleContainerStyle">-->
+        <!--        <LinearLayout style="@style/EditTitleContainerStyle">-->
 
-<!--            <ImageView-->
-<!--                style="@style/EditTitleIconStyle"-->
-<!--                android:src="@mipmap/ic_number" />-->
+        <!--            <ImageView-->
+        <!--                style="@style/EditTitleIconStyle"-->
+        <!--                android:src="@mipmap/ic_number" />-->
 
-<!--            <TextView-->
-<!--                style="@style/EditTitleStyle"-->
-<!--                android:text="编号" />-->
+        <!--            <TextView-->
+        <!--                style="@style/EditTitleStyle"-->
+        <!--                android:text="编号" />-->
 
-<!--        </LinearLayout>-->
+        <!--        </LinearLayout>-->
 
 
-<!--        <TextView-->
-<!--            android:id="@+id/edit_drug_number"-->
-<!--            style="@style/EditInputStyle"-->
-<!--            android:gravity="center_vertical"-->
-<!--            android:hint="请输入编号" />-->
+        <!--        <TextView-->
+        <!--            android:id="@+id/edit_drug_number"-->
+        <!--            style="@style/EditInputStyle"-->
+        <!--            android:gravity="center_vertical"-->
+        <!--            android:hint="请输入编号" />-->
 
         <LinearLayout style="@style/EditTitleContainerStyle">
 
@@ -49,6 +49,7 @@
         <EditText
             android:id="@+id/edit_drug_code"
             style="@style/EditInputStyle"
+            android:gravity="center_vertical"
             android:hint="请输入代码" />
 
 
@@ -68,7 +69,8 @@
         <EditText
             android:id="@+id/edit_drug_classnmae"
             style="@style/EditInputStyle"
-            android:hint="请输入品名" />
+            android:hint="请输入品名"
+            android:nextFocusDown="@+id/edit_dug_safecount" />
 
 
         <LinearLayout style="@style/EditTitleContainerStyle">
@@ -79,92 +81,64 @@
 
             <TextView
                 style="@style/EditTitleStyle"
-                android:text="规格" />
+                android:text="规格(单位)" />
 
         </LinearLayout>
-
-
-        <FrameLayout
-            android:id="@+id/edit_drug_specification_container"
-            android:layout_width="match_parent"
-            android:layout_height="48px"
-            android:layout_marginTop="10px"
-            android:background="@drawable/bg_edit_input"
-            android:clickable="true">
-
-            <com.cannan.cabinet.view.ClickableEditText
-                android:id="@+id/edit_drug_specification"
-                style="@style/BaseEditInputStyle"
-                android:enabled="false"
-                android:gravity="center_vertical"
-                android:hint="请选择规格"
-                android:paddingLeft="14px"
-                android:paddingRight="30px" />
-
-            <ImageView
-                android:layout_width="12px"
-                android:layout_height="12px"
-                android:layout_gravity="center_vertical|right"
-                android:layout_marginRight="12px"
-                android:scaleType="fitXY"
-                android:src="@mipmap/ic_arrow_down" />
-
-
-        </FrameLayout>
-
-        <LinearLayout style="@style/EditTitleContainerStyle">
-
-            <ImageView
-                style="@style/EditTitleIconStyle"
-                android:src="@mipmap/ic_contain" />
-
-            <TextView
-                style="@style/EditTitleStyle"
-                android:text="含有" />
-
-        </LinearLayout>
-
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="48px"
             android:layout_marginTop="10px"
             android:orientation="horizontal">
 
-
-            <EditText
-                android:id="@+id/edit_dug_count"
-                style="@style/EditInputStyle"
-                android:layout_width="0px"
-                android:layout_marginTop="0px"
-                android:layout_weight="0.45"
-                android:inputType="number"
-                android:hint="请输入数量" />
-
-            <TextView
+            <FrameLayout
+                android:id="@+id/edit_drug_specification_container"
                 android:layout_width="0px"
                 android:layout_height="match_parent"
-                android:layout_weight="0.1"
-                android:gravity="center"
-                android:text="X"
-                android:textColor="@color/color_262A30"
-                android:textSize="18px"
-                android:textStyle="bold" />
+                android:layout_weight="0.45"
+
+                android:background="@drawable/bg_edit_input"
+                android:clickable="true">
+
+                <com.cannan.cabinet.view.ClickableEditText
+                    android:id="@+id/edit_drug_specification"
+                    style="@style/BaseEditInputStyle"
+                    android:enabled="false"
+                    android:gravity="center_vertical"
+                    android:hint="请选择规格"
+                    android:paddingLeft="14px"
+                    android:paddingRight="30px" />
+
+                <ImageView
+                    android:layout_width="12px"
+                    android:layout_height="12px"
+                    android:layout_gravity="center_vertical|right"
+                    android:layout_marginRight="12px"
+                    android:scaleType="fitXY"
+                    android:src="@mipmap/ic_arrow_down" />
+
+
+            </FrameLayout>
+
+            <View
+                android:layout_width="0px"
+                android:layout_height="wrap_content"
+                android:layout_weight="0.1" />
 
             <FrameLayout
-                android:id="@+id/edit_dug_unit_container"
+                android:id="@+id/edit_drug_unit_container"
                 android:layout_width="0px"
-                android:layout_height="48px"
+                android:layout_height="match_parent"
                 android:layout_weight="0.45"
                 android:background="@drawable/bg_edit_input"
                 android:clickable="true">
 
                 <com.cannan.cabinet.view.ClickableEditText
-                    android:id="@+id/edit_dug_unit"
+                    android:id="@+id/edit_drug_unit"
                     style="@style/BaseEditInputStyle"
                     android:enabled="false"
                     android:gravity="center_vertical"
-                    android:hint="请选择"
+                    android:hint="请选择单位"
                     android:paddingLeft="14px"
                     android:paddingRight="30px" />
 
@@ -182,6 +156,87 @@
 
         </LinearLayout>
 
+
+        <LinearLayout
+            android:id="@+id/drug_contain_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+
+            <LinearLayout style="@style/EditTitleContainerStyle">
+
+                <ImageView
+                    style="@style/EditTitleIconStyle"
+                    android:src="@mipmap/ic_contain" />
+
+                <TextView
+                    style="@style/EditTitleStyle"
+                    android:text="含有" />
+
+            </LinearLayout>
+
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10px"
+                android:orientation="horizontal">
+
+
+                <EditText
+                    android:id="@+id/edit_dug_count"
+                    style="@style/EditInputStyle"
+                    android:layout_width="0px"
+                    android:layout_marginTop="0px"
+                    android:layout_weight="0.45"
+                    android:hint="请输入数量"
+                    android:imeOptions="actionDone"
+                    android:inputType="number" />
+
+                <TextView
+                    android:layout_width="0px"
+                    android:layout_height="match_parent"
+                    android:layout_weight="0.1"
+                    android:gravity="center"
+                    android:text="X"
+                    android:textColor="@color/color_262A30"
+                    android:textSize="18px"
+                    android:textStyle="bold" />
+
+                <FrameLayout
+                    android:id="@+id/edit_dug_contain_spec_container"
+                    android:layout_width="0px"
+                    android:layout_height="48px"
+                    android:layout_weight="0.45"
+                    android:background="@drawable/bg_edit_input"
+                    android:clickable="true">
+
+                    <com.cannan.cabinet.view.ClickableEditText
+                        android:id="@+id/edit_dug_contain_spec"
+                        style="@style/BaseEditInputStyle"
+                        android:enabled="false"
+                        android:gravity="center_vertical"
+                        android:hint="请选择"
+                        android:paddingLeft="14px"
+                        android:paddingRight="30px" />
+
+                    <ImageView
+                        android:layout_width="12px"
+                        android:layout_height="12px"
+                        android:layout_gravity="center_vertical|right"
+                        android:layout_marginRight="12px"
+                        android:scaleType="fitXY"
+                        android:src="@mipmap/ic_arrow_down" />
+
+
+                </FrameLayout>
+
+
+            </LinearLayout>
+        </LinearLayout>
+
+
         <LinearLayout style="@style/EditTitleContainerStyle">
 
             <ImageView
@@ -197,8 +252,8 @@
         <EditText
             android:id="@+id/edit_dug_safecount"
             style="@style/EditInputStyle"
-            android:inputType="number"
-            android:hint="请输入数量" />
+            android:hint="请输入数量"
+            android:inputType="number" />
 
 
     </LinearLayout>

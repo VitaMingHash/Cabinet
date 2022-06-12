@@ -26,6 +26,7 @@ abstract class BaseRecyclerAdapter<T>(items: List<T>) : RecyclerView.Adapter<Vie
 
             position?.let { it1 ->
                 if (position < 0) {
+                    notifyDataSetChanged()
                     return
                 }
                 notifyItemChanged(it1)
@@ -62,7 +63,7 @@ abstract class BaseRecyclerAdapter<T>(items: List<T>) : RecyclerView.Adapter<Vie
     }
 
     protected open fun createItemView(parent: ViewGroup) =
-            layoutInflate(getItemLayoutRes(), parent)
+        layoutInflate(getItemLayoutRes(), parent)
 
 
     fun layoutInflate(resId: Int, parent: ViewGroup): View {

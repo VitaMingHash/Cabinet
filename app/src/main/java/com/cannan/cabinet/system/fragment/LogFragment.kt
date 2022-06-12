@@ -4,9 +4,8 @@ import android.os.Bundle
 import android.view.View
 import android.widget.BaseAdapter
 import androidx.recyclerview.widget.RecyclerView
-import com.cannan.cabinet.Bs
-import com.cannan.cabinet.R
-import com.cannan.cabinet.pool
+import com.cannan.cabinet.*
+import com.cannan.cabinet.event.AppLOG
 import com.cannan.cabinet.room.bean.LogBean
 import com.cannan.cabinet.system.adapter.LogFragmentAdapter
 import com.cannan.cabinet.view.LineItemDecoration
@@ -28,26 +27,66 @@ class LogFragment : BasePageFragment() {
     }
 
 
-    override fun showPage(pageNum: Int) {
-
-    }
-
     override fun initData() {
         pool {
-            val list = Bs.instance.getLogDao().getAllLog()
 
-            MainLooper.runOnUiThread {
-                mRecyclerView.addItemDecoration(LineItemDecoration())
-                if (mLogAdapter == null) {
-                    mLogAdapter = LogFragmentAdapter(list)
-                    mRecyclerView.adapter = mLogAdapter
-                } else {
-                    mLogAdapter!!.updateItems(list)
+            val dao = Bs.instance.getLogDao()
+            mToalSize = dao.getLogCount()
+            if (mToalSize > 0) {
+                mMaxPageNum = getMaxPage(USER_LOG_PAGE_COUNT)
+                AppLOG.printMessage("toalSzie__" + mToalSize + "__maxPageNum__" + mMaxPageNum)
+                MainLooper.runOnUiThread {
+                    if (isInit) {
+                        isInit = false
+                        mPageNum = 1
+                    }
+                    showPage(mPageNum)
+                    initSwitchPage()
                 }
-
 
             }
 
+
+        }
+    }
+
+//    override fun initData() {
+//        pool {
+//            val list = Bs.instance.getLogDao().getAllLog()
+//
+//            MainLooper.runOnUiThread {
+//                mRecyclerView.addItemDecoration(LineItemDecoration())
+//                if (mLogAdapter == null) {
+//                    mLogAdapter = LogFragmentAdapter(list)
+//                    mRecyclerView.adapter = mLogAdapter
+//                } else {
+//                    mLogAdapter!!.updateItems(list)
+//                }
+//
+//
+//            }
+//
+//
+//        }
+//
+//
+//    }
+
+    override fun showPage(pageNum: Int) {
+
+        if (mMaxPageNum >= pageNum) {
+            pool {
+                val currentPageUsers = Bs.instance.getLogDao().getAllLogByPage(pageNum)
+                MainLooper.runOnUiThread {
+                    mRecyclerView.addItemDecoration(LineItemDecoration())
+                    if (mLogAdapter == null) {
+                        mLogAdapter = LogFragmentAdapter(currentPageUsers.toMutableList())
+                        mRecyclerView.adapter = mLogAdapter
+                    } else {
+                        mLogAdapter!!.updateItems(currentPageUsers.toMutableList())
+                    }
+                }
+            }
 
         }
 

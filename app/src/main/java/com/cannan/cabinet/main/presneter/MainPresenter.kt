@@ -19,12 +19,12 @@ class MainPresenter : BasePresenter() {
     var humup = 0.0f
     var humdown = 0.0f
 
-    fun getFunctionTimeOut(){
-        Bs.instance.getArgumentDao().getTimeOver().observe(v as MainActivity){
-            (v as MainActivity).timeout = it.value.toInt()
+    fun getFunctionTimeOut() {
+        Bs.instance.getArgumentDao().getTimeOver().observe(v as MainActivity) {
+//            (v as MainActivity).timeout = it.value.toInt()
+            (v as MainActivity).timeout = 100000
         }
     }
-
 
 
     /**
@@ -76,19 +76,23 @@ class MainPresenter : BasePresenter() {
      */
     fun createTemHumWarning(temperature: Float, humidity: Float) {
         if (temperature < temdown) {
-            val warningBean = WarnBillBean("", "", WARNING_TEM_LOW, "", 0, System.currentTimeMillis())
+            val warningBean =
+                WarnBillBean("", "", WARNING_TEM_LOW, "", 0, System.currentTimeMillis())
             Bs.instance.getWarningDao().insert(warningBean)
         }
         if (temperature > temup) {
-            val warningBean = WarnBillBean("", "", WARNING_TEM_OVER, "", 0, System.currentTimeMillis())
+            val warningBean =
+                WarnBillBean("", "", WARNING_TEM_OVER, "", 0, System.currentTimeMillis())
             Bs.instance.getWarningDao().insert(warningBean)
         }
         if (humidity < humdown) {
-            val warningBean = WarnBillBean("", "", WARNING_HUM_LOW, "", 0, System.currentTimeMillis())
+            val warningBean =
+                WarnBillBean("", "", WARNING_HUM_LOW, "", 0, System.currentTimeMillis())
             Bs.instance.getWarningDao().insert(warningBean)
         }
         if (humidity > humup) {
-            val warningBean = WarnBillBean("", "", WARNING_HUM_OVER, "", 0, System.currentTimeMillis())
+            val warningBean =
+                WarnBillBean("", "", WARNING_HUM_OVER, "", 0, System.currentTimeMillis())
             Bs.instance.getWarningDao().insert(warningBean)
         }
     }

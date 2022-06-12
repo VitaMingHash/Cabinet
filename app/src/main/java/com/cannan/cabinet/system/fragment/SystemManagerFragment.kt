@@ -30,24 +30,24 @@ class SystemManagerFragment : BaseFragment(), View.OnClickListener {
 
     companion object {
         val MENU_ITEMS = arrayOf(
-                "人员管理",
-                "药品管理",
-                "药柜管理",
-                "字典管理",
-                "参数配置",
-                "报警管理",
-                "系统日志",
-                "关于系统"
+            "人员管理",
+            "药品管理",
+            "药柜管理",
+            "字典管理",
+            "参数配置",
+            "报警管理",
+            "系统日志",
+            "关于系统"
         )
         val MENU_ICONS = arrayOf(
-                R.mipmap.ic_system_menu_person,
-                R.mipmap.ic_system_menu_drug,
-                R.mipmap.ic_system_menu_cabinet,
-                R.mipmap.ic_system_menu_dictionary,
-                R.mipmap.ic_system_menu_param,
-                R.mipmap.ic_system_menu_warn,
-                R.mipmap.ic_system_menu_log,
-                R.mipmap.ic_system_menu_about
+            R.mipmap.ic_system_menu_person,
+            R.mipmap.ic_system_menu_drug,
+            R.mipmap.ic_system_menu_cabinet,
+            R.mipmap.ic_system_menu_dictionary,
+            R.mipmap.ic_system_menu_param,
+            R.mipmap.ic_system_menu_warn,
+            R.mipmap.ic_system_menu_log,
+            R.mipmap.ic_system_menu_about
         )
 
 
@@ -91,15 +91,12 @@ class SystemManagerFragment : BaseFragment(), View.OnClickListener {
                 when (mPageIndex) {
                     0 -> {
                         //新增人员
-                        if (mPersonEditPopView == null) {
-                            mPersonEditPopView = EditPersonPopupView(it, null)
-                        }
-                        PopManager.showEditPop(mPersonEditPopView!!)
+                        PopManager.showEditPop(EditPersonPopupView(it, null))
 
 
                     }
                     1 -> {
-                        PopManager.showEditPop(EditDrugPopupView(it, null, null))
+                        PopManager.showEditPop(EditDrugPopupView(it, null))
 
                     }
                 }
@@ -136,23 +133,24 @@ class SystemManagerFragment : BaseFragment(), View.OnClickListener {
             leftIcon.setBounds(0, 0, iconWidth, iconWidth)
             menuView.compoundDrawablePadding = iconPad
             menuView.setCompoundDrawables(
-                    leftIcon,
-                    null,
-                    null,
-                    null
+                leftIcon,
+                null,
+                null,
+                null
             )
             menuView.tag = item.index
             menuView.setOnClickListener(this)
             menuView.gravity = Gravity.CENTER_VERTICAL
             menuView.setPadding(
-                    15,
-                    0,
-                    0,
-                    0
+                15,
+                0,
+                0,
+                0
             )
             menuView.setTextSize(TypedValue.COMPLEX_UNIT_PX, 16f)
-            val param = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
-                    50
+            val param = LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                50
             )
             system_manager_menu_container.addView(menuView, param)
         }
@@ -215,9 +213,12 @@ class SystemManagerFragment : BaseFragment(), View.OnClickListener {
                 } else if (mPageIndex == 1) {
                     add_param_tv.setText("新增药品")
                 }
-
-
+                if (mPageIndex == 1) {
+                    initParamKey(null)
+                }
             }
+
+
             else -> add_param_tv.visibility = View.GONE
 
         }
@@ -227,28 +228,35 @@ class SystemManagerFragment : BaseFragment(), View.OnClickListener {
     fun initParamKey(paramEvent: UpdateConfigEvent?) {
         Constant.KIND_TYPES.clear()
         Constant.UNIT_TYPES.clear()
+        Constant.KIND_MAP.clear()
+        Constant.UNIT_MAP.clear()
+        Constant.LAYOUT_TYPES.clear()
         (context as BaseActivity).pool {
             val paramsList = mParameterData.initData()
             paramsList.forEach {
-                when (it.keyValue) {
-                    Constant.getPostType()[KIND] -> Constant.KIND_TYPES.add(Pair(it.key, it.v))
-                    Constant.getPostType()[UNIT] -> Constant.UNIT_TYPES.add(Pair(it.key, it.v))
-                    Constant.getPostType()[LAYOUT_W] -> Constant.LAYOUT_W_TYPES.add(it.key)
-                    Constant.getPostType()[LAYOUT_H] -> Constant.LAYOUT_H_TYPES.add(it.key)
-                }
-            }
-            for (kind in Constant.KIND_TYPES.withIndex()) {
-                for (unit in Constant.UNIT_TYPES.withIndex()) {
-                    Constant.WRAP_SPECIFICATIONS_POSITION.add(Pair(kind.value.second, unit.value.second))
-                    Constant.WRAP_SPECIFICATIONS.add(kind.value.first + " (" + unit.value.first + ")")
-                }
-            }
-            for (w in Constant.LAYOUT_W_TYPES) {
-                for (h in Constant.LAYOUT_H_TYPES) {
-                    Constant.LAYOUT_TYPES.add(w + "*" + h)
-                }
+                if (it.status) {
+                    when (it.keyValue) {
+                        Constant.getPostType()[KIND] -> {
+                            if (!Constant.KIND_TYPES.contains(it.key)) {
+                                Constant.KIND_TYPES.add(it.key)
+                                Constant.KIND_MAP.put(it.key, it.v)
+                            }
+                        }
+                        Constant.getPostType()[UNIT] -> {
+                            if (!Constant.UNIT_TYPES.contains(it.key)) {
+                                Constant.UNIT_TYPES.add(it.key)
+                                Constant.UNIT_MAP.put(it.key, it.v)
+                            }
 
+                        }
+                        Constant.getPostType()[LAYOUT] -> {
+                            if (!Constant.LAYOUT_TYPES.contains(it.key)) {
+                                Constant.LAYOUT_TYPES.add(it.key)
+                            }
 
+                        }
+                    }
+                }
             }
         }
 
@@ -283,20 +291,22 @@ class SystemManagerFragment : BaseFragment(), View.OnClickListener {
 
     }
 
-    private val faceLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
-        if (result.resultCode == FINGER_CODE) {
-            val faceTokenStr = result.data?.getStringExtra(DATA) ?: ""
-            val headerUrl = result.data?.getStringExtra(DATA2) ?: ""
-            mPersonEditPopView?.setFaceInfo(faceTokenStr, headerUrl)
+    private val faceLauncher =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            if (result.resultCode == FINGER_CODE) {
+                val faceTokenStr = result.data?.getStringExtra(DATA) ?: ""
+                val headerUrl = result.data?.getStringExtra(DATA2) ?: ""
+                mPersonEditPopView?.setFaceInfo(faceTokenStr, headerUrl)
+            }
         }
-    }
 
-    private val fingerLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
-        if (result.resultCode == FINGER_CODE) {
-            val fingerTokenStr = result.data?.getStringExtra(DATA) ?: ""
-            mPersonEditPopView?.setFingerInfo(fingerTokenStr)
+    private val fingerLauncher =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            if (result.resultCode == FINGER_CODE) {
+                val fingerTokenStr = result.data?.getStringExtra(DATA) ?: ""
+                mPersonEditPopView?.setFingerInfo(fingerTokenStr)
+            }
         }
-    }
 
 
 }

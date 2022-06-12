@@ -14,6 +14,7 @@
 
 
         <LinearLayout
+            android:visibility="gone"
             style="@style/EditTitleContainerStyle"
             android:layout_marginTop="20px">
 
@@ -31,6 +32,7 @@
         <TextView
             android:id="@+id/edit_cabinet_number"
             style="@style/EditInputStyle"
+            android:visibility="gone"
             android:gravity="center_vertical"
             android:hint="请输入编号" />
 

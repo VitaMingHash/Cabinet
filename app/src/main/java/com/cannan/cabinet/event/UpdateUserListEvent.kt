@@ -1,3 +1,3 @@
 package com.cannan.cabinet.event
 
-class UpdateUserListEvent
+class UpdateUserListEvent(val isNewPerson: Boolean)

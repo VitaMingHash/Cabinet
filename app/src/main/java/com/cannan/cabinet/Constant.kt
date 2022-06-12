@@ -12,8 +12,7 @@ const val KIND = "规格"
 const val UNIT = "单位"
 const val POSITION = "岗位"
 const val ROLE = "角色"
-const val LAYOUT_W = "布局宽"
-const val LAYOUT_H = "布局高"
+const val LAYOUT = "布局"
 const val WARNING_MOVE = 0
 const val WARNING_LIGHT = 1
 const val WARNING_TEM_OVER = 2
@@ -34,6 +33,10 @@ const val WARNING_TEM_UP = "temup"
 const val WARNING_TEM_DOWN = "temdown"
 const val WARNING_HUM_UP = "humup"
 const val WARNING_HUM_DOWN = "humdown"
+const val TIME_POINT = "time_point"//时间点
+const val TIME_AHEAD = "time_ahead"//提前时间(天)
+const val COMPANAY = "compny"//公司
+const val AFTER_SALE_CALL = "after_sale_call"//售后电话
 
 /**
  * 操作超时
@@ -49,8 +52,7 @@ class Constant {
                 this[KIND] = 2
                 this[UNIT] = 3
                 this[ROLE] = 4
-                this[LAYOUT_W] = 5
-                this[LAYOUT_H] = 6
+                this[LAYOUT] = 5
             }
         }
 
@@ -60,8 +62,7 @@ class Constant {
                 this[2] = KIND
                 this[3] = UNIT
                 this[4] = ROLE
-                this[5] = LAYOUT_W
-                this[6] = LAYOUT_H
+                this[5] = LAYOUT
             }
         }
 
@@ -89,20 +90,26 @@ class Constant {
             return ""
         }
 
-        val KIND_TYPES = arrayListOf<Pair<String, Int>>()
-        val UNIT_TYPES = arrayListOf<Pair<String, Int>>()
-        val LAYOUT_W_TYPES = arrayListOf<String>()
-        val LAYOUT_H_TYPES = arrayListOf<String>()
-        val WRAP_SPECIFICATIONS_POSITION = arrayListOf<Pair<Int, Int>>()
-        val WRAP_SPECIFICATIONS = arrayListOf<String>()
-        val CHILD_SPECIFICATIONS = arrayListOf<String>()
-        val CHILD_SPECIFICATIONS_POSITION = arrayListOf<String>()
+        val KIND_TYPES = arrayListOf<String>()
+        val UNIT_TYPES = arrayListOf<String>()
+        val KIND_MAP = mutableMapOf<String, Int>()
+        val UNIT_MAP = mutableMapOf<String, Int>()
+
+        //        val WRAP_SPECIFICATIONS_POSITION = arrayListOf<Pair<Int, Int>>()
+//        val WRAP_SPECIFICATIONS = arrayListOf<String>()
+        val CONTAIN_SPECS = arrayListOf<String>()
+        val CONTAIN_SPECS_MAP = mutableMapOf<String, String>()
+
+        //        val CHILD_SPECIFICATIONS_POSITION = arrayListOf<String>()
         val LAYOUT_TYPES = arrayListOf<String>()
+//        val LAYOUT_V_MAP = mutableMapOf<String, String>()
+
     }
 
 
 }
 
 const val USER_PER_PAGE_COUNT = 6
+const val USER_LOG_PAGE_COUNT = 7
 
 const val DRUG_PER_PAGE_COUNT = 10

@@ -14,16 +14,16 @@
     <TextView
         andorid:id="@+id/param_item_key"
         style="@style/ParamItemTextSyle"
-        andorid:layout_marginLeft="98px"
+        andorid:layout_marginLeft="68px"
         andorid:text="内容" />
 
 
     <TextView
         andorid:id="@+id/param_item_value"
         style="@style/ParamItemTextSyle"
-        andorid:layout_marginLeft="260px"
+        andorid:layout_marginLeft="350px"
         andorid:maxWidth="590px"
-        andorid:text="参数值" />
+         />
 
 
     <TextView
@@ -31,7 +31,8 @@
         style="@style/ParamItemTextSyle"
         andorid:layout_marginLeft="260px"
         andorid:maxWidth="590px"
-        andorid:text="参数描述" />
+        andorid:visibility="gone"
+         />
 
     <CheckBox
         andorid:id="@+id/param_item_cb"

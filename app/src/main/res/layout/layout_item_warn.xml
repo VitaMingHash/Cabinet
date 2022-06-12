@@ -26,8 +26,9 @@
     <TextView
         android:id="@+id/warn_content_tv"
         style="@style/ParamItemTextSyle"
-        android:layout_marginLeft="258px"
-        android:maxWidth="90px"
+        android:layout_marginLeft="300px"
+        android:ellipsize="end"
+        android:maxWidth="50px"
         android:text="有人侵入" />
 
     <TextView

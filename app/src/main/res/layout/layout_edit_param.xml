@@ -12,133 +12,213 @@
 
         <include layout="@layout/layout_edit_title" />
 
+
         <LinearLayout
-            style="@style/EditTitleContainerStyle"
-            android:visibility="gone">
-
-            <ImageView
-                style="@style/EditTitleIconStyle"
-                android:src="@mipmap/ic_number" />
-
-            <TextView
-                style="@style/EditTitleStyle"
-                android:text="序号" />
-
-        </LinearLayout>
-
-        <TextView
-            android:id="@+id/edit_param_number"
-            style="@style/EditInputStyle"
-            android:gravity="center_vertical"
-            android:hint="请输入"
-            android:visibility="gone" />
-
-
-        <LinearLayout style="@style/EditTitleContainerStyle">
-
-            <ImageView
-                style="@style/EditTitleIconStyle"
-                android:src="@mipmap/ic_param_key" />
-
-            <TextView
-                style="@style/EditTitleStyle"
-                android:text="参数键" />
-
-        </LinearLayout>
-
-
-        <com.cannan.cabinet.view.ClickableEditText
-            android:id="@+id/edit_param_key"
-            style="@style/EditInputStyle"
-            android:layout_gravity="center_vertical"
-            android:enabled="true"
-            android:hint="请输入" />
-
-
-        <LinearLayout style="@style/EditTitleContainerStyle">
-
-            <ImageView
-                style="@style/EditTitleIconStyle"
-                android:src="@mipmap/ic_param_value" />
-
-            <TextView
-                style="@style/EditTitleStyle"
-                android:text="参数值" />
-
-        </LinearLayout>
-
-
-        <EditText
-            android:id="@+id/edit_param_value"
-            style="@style/EditInputStyle"
-            android:enabled="true"
-            android:hint="请输入" />
-
-
-        <LinearLayout style="@style/EditTitleContainerStyle">
-
-            <ImageView
-                style="@style/EditTitleIconStyle"
-                android:src="@mipmap/ic_config_type" />
-
-            <TextView
-                style="@style/EditTitleStyle"
-                android:text="配置类型" />
-
-        </LinearLayout>
-
-
-        <FrameLayout
-            android:id="@+id/edit_param_config_wrap"
+            android:id="@+id/param_temp_container"
             android:layout_width="match_parent"
-            android:layout_height="48px"
-            android:layout_marginTop="10px"
-            android:background="@drawable/bg_edit_input"
-            android:clickable="true">
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            android:orientation="vertical">
 
-            <com.cannan.cabinet.view.ClickableEditText
-                android:id="@+id/edit_param_config"
-                style="@style/BaseEditInputStyle"
-                android:enabled="false"
+
+            <LinearLayout style="@style/EditTitleContainerStyle">
+
+                <ImageView
+                    style="@style/EditTitleIconStyle"
+                    android:src="@mipmap/ic_temp_limt" />
+
+                <TextView
+                    style="@style/EditTitleStyle"
+                    android:text="温度上下限" />
+
+            </LinearLayout>
+
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="10px">
+
+                <EditText
+                    android:id="@+id/edit_temp_down"
+                    style="@style/EditInputStyle"
+                    android:layout_width="0dp"
+                    android:layout_weight="0.45"
+                    android:layout_gravity="left"
+                    android:maxLines="1"
+                    android:inputType="number"
+                    android:gravity="center_vertical"
+                    android:hint="请输入" />
+
+                <TextView
+                    android:layout_width="0px"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:layout_gravity="center"
+                    android:layout_weight="0.1"
+                    android:text="～"
+                    android:textColor="@color/color_262A30"
+                    android:textSize="18px" />
+
+
+                <EditText
+                    android:id="@+id/edit_temp_up"
+                    style="@style/EditInputStyle"
+                    android:maxLines="1"
+                    android:inputType="number"
+                    android:layout_width="0px"
+                    android:layout_weight="0.45"
+                    android:layout_gravity="right"
+                    android:gravity="center_vertical"
+                    android:hint="请输入" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/edit_param_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            android:orientation="vertical">
+
+            <LinearLayout style="@style/EditTitleContainerStyle">
+
+                <ImageView
+                    style="@style/EditTitleIconStyle"
+                    android:src="@mipmap/ic_time_point" />
+
+                <TextView
+                    style="@style/EditTitleStyle"
+                    android:text="参数" />
+
+            </LinearLayout>
+
+            <EditText
+                android:id="@+id/edit_param"
+                style="@style/EditInputStyle"
                 android:gravity="center_vertical"
+                android:hint="请输入" />
+
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/param_time_point_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            android:orientation="vertical">
+
+            <LinearLayout style="@style/EditTitleContainerStyle">
+
+                <ImageView
+                    style="@style/EditTitleIconStyle"
+                    android:src="@mipmap/ic_time_point" />
+
+                <TextView
+                    style="@style/EditTitleStyle"
+                    android:text="时间点" />
+
+            </LinearLayout>
+
+            <EditText
+                android:id="@+id/edit_time_point"
+                style="@style/EditInputStyle"
+                android:gravity="center_vertical"
+                android:hint="请输入" />
+
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/param_time_adhead_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            android:orientation="vertical">
+
+            <LinearLayout style="@style/EditTitleContainerStyle">
+
+                <ImageView
+                    style="@style/EditTitleIconStyle"
+                    android:src="@mipmap/ic_ahead_time" />
+
+                <TextView
+                    style="@style/EditTitleStyle"
+                    android:text="提前时间 (天)" />
+
+            </LinearLayout>
+
+            <EditText
+                android:id="@+id/edit_time_ahead"
+                style="@style/EditInputStyle"
+                android:gravity="center_vertical"
+                android:hint="请输入" />
+
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/param_company_container"
+            android:layout_width="match_parent"
+            android:visibility="gone"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <LinearLayout style="@style/EditTitleContainerStyle">
+
+                <ImageView
+                    style="@style/EditTitleIconStyle"
+                    android:src="@mipmap/ic_company" />
+
+                <TextView
+                    style="@style/EditTitleStyle"
+                    android:text="公司" />
+
+            </LinearLayout>
+
+            <EditText
+                android:id="@+id/edit_company"
+                style="@style/EditInputStyle"
+                android:layout_height="100px"
+                android:gravity="top"
                 android:hint="请输入"
-                android:paddingLeft="14px"
-                android:paddingRight="30px" />
-
-            <ImageView
-                android:layout_width="12px"
-                android:layout_height="12px"
-                android:layout_gravity="center_vertical|right"
-                android:layout_marginRight="12px"
-                android:scaleType="fitXY"
-                android:src="@mipmap/ic_arrow_down" />
+                android:paddingTop="14px" />
 
 
-        </FrameLayout>
+        </LinearLayout>
 
+        <LinearLayout
+            android:id="@+id/param_aftersale_call_container"
+            android:visibility="gone"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
 
-        <LinearLayout style="@style/EditTitleContainerStyle">
+            <LinearLayout style="@style/EditTitleContainerStyle">
 
-            <ImageView
-                style="@style/EditTitleIconStyle"
-                android:src="@mipmap/ic_remark" />
+                <ImageView
+                    style="@style/EditTitleIconStyle"
+                    android:src="@mipmap/ic_call" />
 
-            <TextView
-                style="@style/EditTitleStyle"
-                android:text="备注" />
+                <TextView
+                    style="@style/EditTitleStyle"
+                    android:text="售后电话" />
+
+            </LinearLayout>
+
+            <EditText
+                android:id="@+id/edit_aftersale_call"
+                style="@style/EditInputStyle"
+                android:gravity="center_vertical"
+                android:hint="请输入" />
+
 
         </LinearLayout>
 
 
-        <EditText
-            android:id="@+id/edit_param_remark"
-            style="@style/EditInputStyle"
-            android:layout_height="100px"
-            android:gravity="top"
-            android:hint="请输入"
-            android:paddingVertical="14px" />
     </LinearLayout>
 
     <include layout="@layout/layout_save_btn" />
-
 </FrameLayout>

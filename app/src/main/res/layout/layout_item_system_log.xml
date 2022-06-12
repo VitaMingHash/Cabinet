@@ -15,19 +15,19 @@
         android:id="@+id/log_time_tv"
         style="@style/ParamItemTextSyle"
         android:layout_marginLeft="61px"
-        android:text="2022-05-02 10:00" />
+        />
 
     <TextView
         android:id="@+id/log_name_tv"
         style="@style/ParamItemTextSyle"
-        android:layout_marginLeft="192px"
-        android:text="姓名" />
+        android:layout_marginLeft="230px"
+         />
 
     <TextView
         android:id="@+id/log_content_tv"
         style="@style/ParamItemTextSyle"
-        android:layout_marginLeft="268px"
-        android:maxWidth="346px" />
+        android:layout_marginLeft="320px"
+        android:maxWidth="280px" />
 
     <LinearLayout
         android:layout_width="wrap_content"
@@ -46,7 +46,8 @@
             android:id="@+id/log_result_tv"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text=".成功"
+            android:layout_marginLeft="4px"
+            android:text="成功"
             android:textColor="@color/color_27C777"
             android:textSize="16px" />
 

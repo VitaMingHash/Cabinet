@@ -26,6 +26,10 @@ interface CabinetDao {
     fun delete(bean: CabinetBean)
 
 
+    @Query("delete from cabinet where paramCode =:deviceCode")
+    fun deleteDrawers(deviceCode: String)
+
+
     @Query("select * from cabinet order by deviceCode asc")
     fun getAll(): List<CabinetBean>
 
