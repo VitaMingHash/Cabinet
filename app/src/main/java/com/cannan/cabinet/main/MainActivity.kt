@@ -16,6 +16,7 @@ import com.cannan.cabinet.main.fragment.HomeFragment
 import com.cannan.cabinet.main.presneter.MainPresenter
 import com.cannan.cabinet.main.view.MainAlert
 import com.cannan.cabinet.room.bean.UserBean
+import com.cannan.cabinet.system.fragment.SystemManagerFragment
 import com.cannan.cabinet.utils.aop.AlertCheckUtil
 import com.cannan.cabinet.view.time.TimeAlertUtil
 import com.cannan.lib.clickSingle
@@ -64,10 +65,11 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
 
     override fun initView() {
         system.clickSingle {
-            TimeAlertUtil.create(this) {
-                LogUtil.e("1111", it[0])
-                LogUtil.e("2222", it[1])
-            }.setTime("19", "30").show()
+            showFragment(SystemManagerFragment())
+//            TimeAlertUtil.create(this) {
+//                LogUtil.e("1111", it[0])
+//                LogUtil.e("2222", it[1])
+//            }.setTime("19", "30").show()
         }
 
         head_RL.clickSingle {
@@ -93,10 +95,12 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
         time.text = TimeUtil.getMainTime()
 
         if (cabinetList.size == 0) {
-            SmartControlEntrance.getInstance().init(SmartControlEntrance.CONNECTION_TCP_IP, 9000, null)
+            SmartControlEntrance.getInstance()
+                .init(SmartControlEntrance.CONNECTION_TCP_IP, 9000, null)
             SmartControlEntrance.getInstance().addSmartDeviceInfoListener(mSmartDeviceInfoListener)
             SmartControlEntrance.getInstance().connect()
-            SmartControlEntrance.getInstance().addSmartDeviceControlListener(mSmartDeviceControlListener)
+            SmartControlEntrance.getInstance()
+                .addSmartDeviceControlListener(mSmartDeviceControlListener)
         }
 
         pool(3000) {
@@ -119,7 +123,8 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
             fragments.forEach {
                 supportFragmentManager.beginTransaction().remove(it)
             }
-            val appDir = File(getExternalFilesDir(Environment.DIRECTORY_PICTURES).toString() + "/" + userBean?.headImg)
+            val appDir =
+                File(getExternalFilesDir(Environment.DIRECTORY_PICTURES).toString() + "/" + userBean?.headImg)
             if (appDir.exists()) {
                 Glide.with(this).load(appDir).into(head_img)
             }
@@ -130,7 +135,8 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
 
     fun showFragment(fragment: Fragment) {
         currentFragment = fragment
-        supportFragmentManager.beginTransaction().addToBackStack(null).add(R.id.main_fl, fragment).commit()
+        supportFragmentManager.beginTransaction().addToBackStack(null).add(R.id.main_fl, fragment)
+            .commit()
 //        if (fragment is MainFragment) {
 //            showMainBg()
 //        } else {
@@ -194,7 +200,11 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
         /**
          * 设备注册 获取设备编号回复
          */
-        override fun onRegistered(deviceId: String, deviceVersionNumber: String?, deviceRemoteAddress: String?) {
+        override fun onRegistered(
+            deviceId: String,
+            deviceVersionNumber: String?,
+            deviceRemoteAddress: String?
+        ) {
             if (!cabinetList.contains(deviceId)) {
                 cabinetList.add(deviceId)
             }
@@ -217,7 +227,11 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
         /**
          * 版本信息
          */
-        override fun onVersionInformation(deviceId: String?, softwareVersion: String?, hardwareVersion: String?) {
+        override fun onVersionInformation(
+            deviceId: String?,
+            softwareVersion: String?,
+            hardwareVersion: String?
+        ) {
         }
 
         override fun onSetDeviceId(deviceId: String?, success: Boolean) {
@@ -260,7 +274,11 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
         /**
          * 获取是否在位状态
          */
-        override fun onGetStoreState(deviceId: String?, boxNumber: Int, storeStateList: ArrayList<Boolean>) {
+        override fun onGetStoreState(
+            deviceId: String?,
+            boxNumber: Int,
+            storeStateList: ArrayList<Boolean>
+        ) {
             if (::gridListener.isInitialized) {
                 gridListener.invoke(storeStateList)
             }
@@ -301,7 +319,12 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
             LogUtil.e("onSetTemperatureHumidity", success.toString())
         }
 
-        override fun onGetTemperatureHumidity(deviceId: String?, i: Int, temperature: Float, humidity: Float) {
+        override fun onGetTemperatureHumidity(
+            deviceId: String?,
+            i: Int,
+            temperature: Float,
+            humidity: Float
+        ) {
             p?.createTemHumWarning(temperature, humidity)
         }
 
@@ -334,7 +357,9 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
      */
     fun openDrawer(position: Int) {
         if (cabinetList.size > 0) {
-            SmartControlEntrance.getInstance().sendMessage(SmartSendInfo.Builder().lockControl(cabinetList[0], position, 1).build())
+            SmartControlEntrance.getInstance().sendMessage(
+                SmartSendInfo.Builder().lockControl(cabinetList[0], position, 1).build()
+            )
         }
     }
 
@@ -349,13 +374,16 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
 
     fun getTem() {
         if (cabinetList.size > 0) {
-            SmartControlEntrance.getInstance().sendMessage(SmartSendInfo.Builder().getTemperatureHumidity(cabinetList[0], 1).build())
+            SmartControlEntrance.getInstance().sendMessage(
+                SmartSendInfo.Builder().getTemperatureHumidity(cabinetList[0], 1).build()
+            )
         }
     }
 
     fun openCabinet() {
         if (cabinetList.size > 0) {
-            SmartControlEntrance.getInstance().sendMessage(SmartSendInfo.Builder().lockControl(cabinetList[0], 7, 1).build())
+            SmartControlEntrance.getInstance()
+                .sendMessage(SmartSendInfo.Builder().lockControl(cabinetList[0], 7, 1).build())
         }
     }
 
@@ -392,37 +420,44 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
      */
     fun warning(position: Int) {
         if (cabinetList.size > 0) {
-            SmartControlEntrance.getInstance().sendMessage(SmartSendInfo.Builder().warningOutput(cabinetList[0], true, true, true, true, true).build())
+            SmartControlEntrance.getInstance().sendMessage(
+                SmartSendInfo.Builder().warningOutput(cabinetList[0], true, true, true, true, true)
+                    .build()
+            )
         }
     }
 
     fun tem(tem: Int, hum: Int) {
         if (cabinetList.size > 0) {
             SmartControlEntrance.getInstance().sendMessage(
-                    SmartSendInfo.Builder().setTemperatureHumidity(
-                            cabinetList[0],
-                            tem,
-                            hum
-                    ).build()
+                SmartSendInfo.Builder().setTemperatureHumidity(
+                    cabinetList[0],
+                    tem,
+                    hum
+                ).build()
             )
         }
     }
 
     fun getRecycleCount() {
-        SmartControlEntrance.getInstance().sendMessage(SmartSendInfo.Builder().getRecycleCount(cabinetList[0], 6).build())
+        SmartControlEntrance.getInstance()
+            .sendMessage(SmartSendInfo.Builder().getRecycleCount(cabinetList[0], 6).build())
     }
 
     fun getGridStatus(position: Int, gridListener: (ArrayList<Boolean>) -> Unit) {
         this.gridListener = gridListener
         if (cabinetList.size > 0) {
-            SmartControlEntrance.getInstance().sendMessage(SmartSendInfo.Builder().getStoreState(cabinetList[0], position).build())
+            SmartControlEntrance.getInstance().sendMessage(
+                SmartSendInfo.Builder().getStoreState(cabinetList[0], position).build()
+            )
         }
     }
 
     fun getDrawerStatus(drawerListener: (ArrayList<Boolean>) -> Unit) {
         this.drawerListener = drawerListener
         if (cabinetList.size > 0) {
-            SmartControlEntrance.getInstance().sendMessage(SmartSendInfo.Builder().getLockState(cabinetList[0]).build())
+            SmartControlEntrance.getInstance()
+                .sendMessage(SmartSendInfo.Builder().getLockState(cabinetList[0]).build())
         }
     }
 
@@ -433,11 +468,11 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
                 lightState.add(0x01)
             }
             SmartControlEntrance.getInstance().sendMessage(
-                    SmartSendInfo.Builder().multipleLightControl(
-                            cabinetList[0],
-                            1,
-                            lightState
-                    ).build()
+                SmartSendInfo.Builder().multipleLightControl(
+                    cabinetList[0],
+                    1,
+                    lightState
+                ).build()
             )
         }
     }
