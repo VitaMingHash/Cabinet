@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/dictionary_nav_container"
+    android:layout_width="match_parent"
+    android:layout_height="30px"
+    android:visibility="gone"
+    android:background="@drawable/bg_dictionary_nav">
+
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_vertical"
+        android:layout_marginLeft="28px"
+        android:text="类型"
+        android:textColor="@color/color_959BA3"
+        android:textSize="14px" />
+
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_vertical"
+        android:layout_marginLeft="100px"
+        android:text="参数键"
+        android:textColor="@color/color_959BA3"
+        android:textSize="14px" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_vertical"
+        android:layout_marginLeft="254px"
+        android:text="参数值"
+        android:textColor="@color/color_959BA3"
+        android:textSize="14px" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_vertical"
+        android:layout_marginLeft="411px"
+        android:text="备注"
+        android:textColor="@color/color_959BA3"
+        android:textSize="14px" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_vertical"
+        android:layout_marginLeft="555px"
+        android:text="是否启用"
+        android:textColor="@color/color_959BA3"
+        android:textSize="14px" />
+
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_vertical"
+        android:layout_marginLeft="651px"
+        android:text="操作"
+        android:textColor="@color/color_959BA3"
+        android:textSize="14px" />
+</FrameLayout>
+

@@ -1,116 +1,104 @@
 package com.cannan.cabinet.system.fragment
 
-import android.app.AlertDialog
 import android.os.Bundle
 import android.view.View
-import android.widget.EditText
-import android.widget.FrameLayout
-import android.widget.LinearLayout
-import android.widget.TextView
-import androidx.recyclerview.widget.LinearLayoutManager
-import com.cannan.cabinet.Bs
-import com.cannan.cabinet.Constant
-import com.cannan.cabinet.R
-import com.cannan.cabinet.pool
-import com.cannan.cabinet.room.bean.ParameterBean
+import com.cannan.cabinet.*
+import com.cannan.cabinet.event.AppLOG
 import com.cannan.cabinet.system.adapter.ParameterFragmentAdapter
-import com.cannan.lib.framework.BaseFragment
-import com.cannan.lib.px
+import com.cannan.cabinet.system.adapter.WarnFragmentAdapter
+import com.cannan.cabinet.view.LineItemDecoration
+import com.cannan.cabinet.window.ParamQueryPopupView
 import com.cannan.lib.utils.MainLooper
-import com.cannan.lib.view.bubblewindow.BubbleWindow
-import com.cannan.lib.view.bubblewindow.Direction
-import com.cannan.lib.view.bubblewindow.itemview.TextItemView
+import com.lxj.xpopup.XPopup
+import com.lxj.xpopup.enums.PopupPosition
 import kotlinx.android.synthetic.main.fragment_parameter.*
+import kotlinx.android.synthetic.main.layout_system_param_nav.*
 
 /**
  * @author Ming
  * 2022/5/18
  *
  */
-class ParameterFragment : BaseFragment() {
-    lateinit var adapter: ParameterFragmentAdapter
+class ParameterFragment : BasePageFragment() {
+    var mParamAdapter: ParameterFragmentAdapter? = null
     var clicked = ""
+    var queryPopupView: ParamQueryPopupView? = null
 
     override fun getLayoutId(): Int {
         return R.layout.fragment_parameter
     }
 
     override fun initView(view: View, savedInstanceState: Bundle?) {
-        add.setOnClickListener {
-            createDialog()
+        parameter_nav_container.visibility = View.VISIBLE
+        params_query_edit.setOnClickListener {
+            if (queryPopupView == null) {
+                queryPopupView = ParamQueryPopupView(it.context)
+                XPopup.Builder(it.context).atView(it)
+                    .popupPosition(PopupPosition.Bottom)
+                    .asCustom(queryPopupView)
+                    .show()
+            } else {
+                queryPopupView?.show()
+            }
+
         }
+    }
+
+//    override fun initData() {
+//        mParamAdapter = ParameterFragmentAdapter()
+//        params_rlv.addItemDecoration(LineItemDecoration())
+//        params_rlv.adapter = mParamAdapter
+//        getData()
+//    }
+
+
+//    private fun getData() {
+//        pool {
+//            val paramList = Bs.instance.getArgumentDao().getAll().toMutableList()
+//            MainLooper.runOnUiThread {
+//                mParamAdapter.setData(paramList)
+//            }
+//        }
+//    }
+
+    override fun showPage(pageNum: Int) {
+        if (mMaxPageNum >= pageNum) {
+            pool {
+                val currentPageUsers = Bs.instance.getArgumentDao().getAllParamByPage(pageNum)
+                MainLooper.runOnUiThread {
+                    if (mParamAdapter == null) {
+                        params_rlv.addItemDecoration(LineItemDecoration())
+                        mParamAdapter = ParameterFragmentAdapter()
+                        params_rlv.adapter = mParamAdapter
+                    }
+                    mParamAdapter?.setData(currentPageUsers.toMutableList())
+                }
+            }
+
+        }
+
 
     }
 
     override fun initData() {
-        recyclerview.layoutManager = LinearLayoutManager(activity)
-        adapter = ParameterFragmentAdapter()
-        recyclerview.adapter = adapter
-
-        getData()
-    }
-
-
-    private fun createDialog() {
-        var builder = AlertDialog.Builder(activity, R.style.dialog_style)
-        var dialog: AlertDialog = builder.create()
-        var view = View.inflate(activity, R.layout.dialog_system_parameter_add, null)
-        var ll = view?.findViewById<LinearLayout>(R.id.dialog_ll)
-        var key = view?.findViewById<EditText>(R.id.key)
-        var order = view?.findViewById<EditText>(R.id.order)
-        var value = view?.findViewById<EditText>(R.id.value)
-        var remark = view?.findViewById<EditText>(R.id.remark)
-        var type = view?.findViewById<TextView>(R.id.type)
-        var dialog_first_btn = view?.findViewById<TextView>(R.id.dialog_first_btn)
-        var dialog_second_btn = view?.findViewById<TextView>(R.id.dialog_second_btn)
-        type?.setOnClickListener {
-            createBubble(type)
-        }
-        dialog_first_btn?.setOnClickListener {
-            dialog.dismiss()
-        }
-        dialog_second_btn?.setOnClickListener {
-            var parameterBean = ParameterBean(key?.text.toString(), value?.text.toString().toInt(), remark?.text.toString(), Constant.getPostType().get(type?.text.toString())!!, order?.text.toString().toInt(), true)
-            dialog.dismiss()
-            pool {
-                Bs.instance.getParameterDao().insert(parameterBean)
-                getData()
-            }
-        }
-        dialog?.setView(view)
-        dialog.show()
-        var lp = ll?.layoutParams as FrameLayout.LayoutParams
-        lp.width = 300.px
-        lp.height = 260.px
-        ll.layoutParams = lp
-    }
-
-    private fun createBubble(v: TextView) {
-        BubbleWindow.Builder(activity)
-                .apply {
-                    Constant.getPostType().forEach {
-                        this.setItemView(TextItemView(activity, it.key, it.key))
-                    }
-                }
-                .setOnItemClick { tag, i, bubbleWindow ->
-                    clicked = tag
-                    v.text = tag
-                    bubbleWindow.dismiss()
-                }
-                .setDirection(Direction.TOP)
-                .build()
-                .show(v)
-    }
-
-    private fun getData() {
         pool {
-            var personList = Bs.instance.getParameterDao().getAll()
+            mToalSize = Bs.instance.getArgumentDao().getParamCount()
+            if (mToalSize > 0) {
+                mMaxPageNum = getMaxPage(USER_LOG_PAGE_COUNT)
+                AppLOG.printMessage("toalSzie__" + mToalSize + "__maxPageNum__" + mMaxPageNum)
+                MainLooper.runOnUiThread {
+                    if (isInit) {
+                        isInit = false
+                        mPageNum = 1
+                    }
+                    showPage(mPageNum)
+                    initSwitchPage()
+                }
 
-            MainLooper.runOnUiThread {
-                adapter.setData(personList.toMutableList())
             }
+
+
         }
     }
-
 
 }

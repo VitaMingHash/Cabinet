@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="400px"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_window_edit"
+    android:padding="30px">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <include layout="@layout/layout_edit_title" />
+
+
+        <LinearLayout
+            android:visibility="gone"
+            style="@style/EditTitleContainerStyle"
+            android:layout_marginTop="20px">
+
+            <ImageView
+                style="@style/EditTitleIconStyle"
+                android:src="@mipmap/ic_number" />
+
+            <TextView
+                style="@style/EditTitleStyle"
+                android:text="编号" />
+
+        </LinearLayout>
+
+
+        <TextView
+            android:id="@+id/edit_cabinet_number"
+            style="@style/EditInputStyle"
+            android:visibility="gone"
+            android:gravity="center_vertical"
+            android:hint="请输入编号" />
+
+
+        <LinearLayout
+            style="@style/EditTitleContainerStyle"
+            android:layout_marginTop="20px">
+
+            <ImageView
+                style="@style/EditTitleIconStyle"
+                android:src="@mipmap/ic_cabinet" />
+
+            <TextView
+                style="@style/EditTitleStyle"
+                android:text="药柜" />
+
+        </LinearLayout>
+
+
+        <EditText
+            android:id="@+id/edit_cabinet_name"
+            style="@style/EditInputStyle"
+            android:hint="请输入柜名" />
+
+    </LinearLayout>
+
+    <include layout="@layout/layout_save_btn" />
+
+</FrameLayout>

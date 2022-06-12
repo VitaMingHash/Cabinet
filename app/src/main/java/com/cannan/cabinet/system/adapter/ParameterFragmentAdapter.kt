@@ -3,42 +3,70 @@ package com.cannan.cabinet.system.adapter
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.CheckBox
 import android.widget.TextView
-import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
-import com.cannan.cabinet.Constant
+import com.cannan.cabinet.Bs
+import com.cannan.cabinet.MainActivity2
 import com.cannan.cabinet.R
-import com.cannan.cabinet.add.bean.PutAddBean
-import com.cannan.cabinet.room.bean.ParameterBean
-import com.cannan.cabinet.room.bean.UserBean
-import com.cannan.lib.toKind
-import com.cannan.lib.toUnit
+import com.cannan.cabinet.pool
+import com.cannan.cabinet.room.bean.ArgumentBean
+import com.cannan.cabinet.window.BaseEditPopupView
+import com.cannan.cabinet.window.EditParamPopupView
+import com.cannan.cabinet.window.PopManager
+import com.cannan.lib.framework.BaseActivity
+import com.cannan.lib.utils.MainLooper
 
 /**
  * @author Ming
  * 2022/5/10
  *
  */
-class ParameterFragmentAdapter : RecyclerView.Adapter<ParameterFragmentAdapter.Holder>() {
-    var list: MutableList<ParameterBean> = mutableListOf()
+class ParameterFragmentAdapter : RecyclerView.Adapter<ParameterFragmentAdapter.Holder>(),
+    BaseEditPopupView.DataUpdateListener {
+    var list: MutableList<ArgumentBean> = mutableListOf()
 
 
-    fun setData(list: MutableList<ParameterBean>) {
+    fun setData(list: MutableList<ArgumentBean>) {
         this.list.clear()
         this.list.addAll(list)
         notifyDataSetChanged()
     }
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ParameterFragmentAdapter.Holder {
-        return Holder(LayoutInflater.from(parent.context).inflate(R.layout.parameter_fragment_item, parent, false))
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): Holder {
+        return Holder(
+            LayoutInflater.from(parent.context)
+                .inflate(R.layout.layout_parameter_item, parent, false)
+        )
     }
 
-    override fun onBindViewHolder(holder: ParameterFragmentAdapter.Holder, position: Int) {
-        holder.key.text = list[position].key
-        holder.value.text = list[position].v.toString()
-        holder.remark.text = list[position].descrip
-        holder.type.text = Constant.getPostKey()[list[position].keyValue].toString()
-        holder.order.text = list[position].orderNum.toString()
+    override fun onBindViewHolder(holder: Holder, position: Int) {
+        holder.numTv.setText((position + 1).toString())
+        val item = list[position]
+        item.let {
+            holder.keyTV.text = it.key
+            holder.valueTv.text = it.value
+            holder.desTv.text = it.description
+            holder.checkBox.isChecked = it.status == 1
+        }
+        holder.editTv.setOnClickListener { v ->
+            PopManager.showEditPop(EditParamPopupView(v.context, list[position]).apply {
+                mDataUpdateListener = this@ParameterFragmentAdapter
+            })
+        }
+        holder.checkBox.setOnCheckedChangeListener { buttonView, isChecked ->
+
+
+            (buttonView.context as BaseActivity).pool {
+                item.status = if (isChecked) 1 else 0
+                Bs.instance.getArgumentDao().update(item)
+                MainLooper.runOnUiThread {
+                    notifyDataSetChanged()
+                }
+
+            }
+
+        }
 
     }
 
@@ -47,12 +75,19 @@ class ParameterFragmentAdapter : RecyclerView.Adapter<ParameterFragmentAdapter.H
     }
 
     class Holder(itemView: View) : RecyclerView.ViewHolder(itemView) {
-        var key = itemView.findViewById<TextView>(R.id.key)
-        var value = itemView.findViewById<TextView>(R.id.value)
-        var remark = itemView.findViewById<TextView>(R.id.remark)
-        var type = itemView.findViewById<TextView>(R.id.type)
-        var order = itemView.findViewById<TextView>(R.id.order)
-        var edit = itemView.findViewById<TextView>(R.id.edit)
-        var del = itemView.findViewById<TextView>(R.id.del)
+
+        val numTv: TextView = itemView.findViewById(R.id.param_item_num)
+        val keyTV: TextView = itemView.findViewById(R.id.param_item_key)
+        val valueTv: TextView = itemView.findViewById(R.id.param_item_value)
+        val desTv: TextView = itemView.findViewById(R.id.param_item_des)
+        val checkBox: CheckBox = itemView.findViewById(R.id.param_item_cb)
+        val editTv: TextView = itemView.findViewById(R.id.param_item_edit)
+    }
+
+    override fun update() {
+        MainLooper.runOnUiThread {
+            notifyDataSetChanged()
+        }
+
     }
 }

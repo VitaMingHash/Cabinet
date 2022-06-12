@@ -1,116 +1,101 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/white"
     android:orientation="vertical">
 
 
-    <LinearLayout
+    <FrameLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:background="@drawable/shape_r10_white"
+        android:padding="10px"
+        android:layout_height="60px">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:orientation="horizontal"
+            >
+
+            <TextView
+                android:id="@+id/params_query_edit"
+                android:layout_width="240px"
+                android:layout_height="match_parent"
+                android:background="@drawable/bg_input_query"
+                android:gravity="center_vertical"
+                android:hint="请输入要查询的条件"
+                android:paddingLeft="10px"
+                android:textColor="@color/color_262A30"
+                android:textSize="20px"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/params_query_btn"
+                android:layout_width="80px"
+                android:layout_height="match_parent"
+                android:background="@drawable/bg_query_button"
+                android:gravity="center"
+                android:text="查询"
+                android:textColor="@color/white"
+                android:textSize="20px" />
+
+
+        </LinearLayout>
 
         <TextView
-            android:id="@+id/add"
+            android:id="@+id/add_param_tv"
+            android:layout_width="120px"
+            android:layout_height="40px"
+            android:layout_gravity="right|center_vertical"
+            android:layout_marginRight="10px"
+            android:background="@drawable/item_radius_5_29"
+            android:visibility="gone"
+            android:gravity="center"
+            android:text="新增参数"
+            android:textColor="@color/white"
+            android:textSize="20px" />
+
+    </FrameLayout>
+
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginTop="20px"
+        android:background="@drawable/shape_r10_white"
+        android:padding="5px">
+
+        <include
+            layout="@layout/layout_system_dictionary_nav"
+            />
+        <include layout="@layout/layout_system_param_nav" />
+
+        <include layout="@layout/layout_system_log_nav" />
+
+        <include layout="@layout/layout_system_warn_nav" />
+
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/params_rlv"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginTop="30px"
+            android:layout_marginBottom="63px"
+            android:orientation="vertical"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+
+
+        <include
+            layout="@layout/layout_page_switch"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:padding="15dp"
-            android:text="增"
-            android:textSize="24sp" />
-
-    </LinearLayout>
-
-    <androidx.appcompat.widget.LinearLayoutCompat
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="@color/color_CCCCCC">
-
-        <TextView
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:paddingTop="10dp"
-            android:paddingBottom="10dp"
-            android:text="参数键"
-            android:textSize="24sp" />
-
-        <TextView
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:paddingTop="10dp"
-            android:paddingBottom="10dp"
-            android:text="参数值"
-            android:textSize="24sp" />
-
-        <TextView
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="2.5"
-            android:gravity="center"
-            android:paddingTop="10dp"
-            android:paddingBottom="10dp"
-            android:text="参数描述"
-            android:textSize="24sp" />
-
-        <TextView
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:paddingTop="10dp"
-            android:paddingBottom="10dp"
-            android:text="配置类型"
-            android:textSize="24sp" />
-
-        <TextView
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:paddingTop="10dp"
-            android:paddingBottom="10dp"
-            android:text="排序号"
-            android:textSize="24sp" />
+            android:layout_gravity="bottom|right"
+            android:layout_marginRight="5px"
+            android:layout_marginBottom="5px" />
 
 
-        <TextView
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:paddingTop="10dp"
-            android:paddingBottom="10dp"
-            android:text="状态"
-            android:textSize="24sp" />
-
-        <TextView
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:paddingTop="10dp"
-            android:paddingBottom="10dp"
-            android:textSize="24sp" />
-
-        <TextView
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:paddingTop="10dp"
-            android:paddingBottom="10dp"
-            android:textSize="24sp" />
+    </FrameLayout>
 
 
-    </androidx.appcompat.widget.LinearLayoutCompat>
-
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/recyclerview"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent" />
 </LinearLayout>

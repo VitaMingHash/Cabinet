@@ -39,6 +39,12 @@ class AlertCheckUtil(var context: Context) {
             return this
         }
 
+        fun addItems(str: List<String>): Builder {
+            alertUtil.itemList.addAll(str)
+            return this
+        }
+
+
         /**
          * 初始化选中位置
          */
@@ -116,6 +122,9 @@ class AlertCheckUtil(var context: Context) {
     }
 
     fun show() {
+        if (dialog.isShowing) {
+            return
+        }
         val window = dialog.window
         window!!.setGravity(Gravity.TOP or Gravity.LEFT)
         val attr = window.attributes

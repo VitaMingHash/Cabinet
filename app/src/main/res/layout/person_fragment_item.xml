@@ -1,94 +1,143 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.appcompat.widget.LinearLayoutCompat xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:orientation="vertical">
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="372px"
+    android:layout_height="140px"
+    android:layout_marginRight="20px"
+    android:layout_marginBottom="20px"
+    android:background="@drawable/shape_r10_white"
+    android:padding="20px">
+
+
+    <de.hdodenhof.circleimageview.CircleImageView
+        android:id="@+id/person_item_avatar"
+        android:layout_width="50px"
+        android:layout_height="50px"
+        android:src="@mipmap/ic_launcher"
+        android:visibility="invisible"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+    
+    <TextView
+        android:id="@+id/person_item_avatar_unrecord"
+        android:layout_width="50px"
+        android:layout_height="50px"
+        android:gravity="center"
+        android:visibility="invisible"
+        android:text="未录入"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:textSize="12px"
+        android:textColor="@color/color_959BA3"
+        android:background="@drawable/bg_un_record"
+        />
+    
+
+    <TextView
+        android:id="@+id/person_item_name"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="10px"
+        android:layout_marginTop="3px"
+        android:includeFontPadding="false"
+        android:padding="0dp"
+        android:textColor="@color/color_262A30"
+        android:textSize="20px"
+        android:textStyle="bold"
+        app:layout_constraintLeft_toRightOf="@+id/person_item_avatar"
+        app:layout_constraintTop_toTopOf="@+id/person_item_avatar" />
+
+
+    <TextView
+        android:id="@+id/person_item_username"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="3px"
+        android:textColor="@color/color_959BA3"
+        android:textSize="12px"
+        app:layout_constraintBottom_toBottomOf="@+id/person_item_avatar"
+        app:layout_constraintLeft_toLeftOf="@+id/person_item_name" />
+
+
+    <ImageView
+        android:id="@+id/person_item_role"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="10px"
+        app:layout_constraintBottom_toBottomOf="@+id/person_item_name"
+        app:layout_constraintLeft_toRightOf="@+id/person_item_name"
+        app:layout_constraintTop_toTopOf="@+id/person_item_name" />
+
+
+    <CheckBox
+        android:id="@+id/person_item_switch"
+        android:layout_width="50px"
+        android:layout_height="20px"
+        android:background="@drawable/bg_check_box"
+        android:button="@null"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
 
     <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal">
+        android:layout_width="118px"
+        android:layout_height="40px"
+        android:background="@drawable/bg_finger_info"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintLeft_toLeftOf="parent">
 
+        <FrameLayout
+            android:layout_width="36px"
+            android:layout_height="36px"
+            android:layout_marginLeft="2px"
+            android:background="@drawable/shape_circle_white">
+
+            <ImageView
+                android:id="@+id/person_item_finger_img"
+                android:layout_width="24px"
+                android:layout_height="24px"
+                android:layout_gravity="center"
+                android:scaleType="fitXY"
+                android:src="@mipmap/ic_finger_enable" />
+
+
+        </FrameLayout>
 
 
         <TextView
-            android:id="@+id/code"
-            android:layout_width="0dp"
+            android:id="@+id/person_item_finger_tv"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:padding="20dp"
-            android:textSize="15sp" />
+            android:layout_marginLeft="5px"
+            android:textColor="@color/color_959BA3"
+            android:textSize="12px" />
 
-        <TextView
-            android:id="@+id/username"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:padding="20dp"
-            android:textSize="15sp" />
-
-        <TextView
-            android:id="@+id/name"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:padding="20dp"
-            android:textSize="15sp" />
-
-        <TextView
-            android:id="@+id/position"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:padding="20dp"
-            android:textSize="15sp" />
-
-        <TextView
-            android:id="@+id/role"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:padding="20dp"
-            android:textSize="15sp" />
-
-        <TextView
-            android:id="@+id/figger"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:padding="20dp"
-            android:textSize="15sp" />
-
-        <TextView
-            android:id="@+id/face"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:padding="20dp"
-            android:textSize="15sp" />
-
-        <TextView
-            android:id="@+id/status"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:padding="20dp"
-            android:textSize="15sp" />
     </LinearLayout>
 
+    <ImageView
+        android:id="@+id/person_item_edit"
+        android:layout_width="40px"
+        android:layout_height="40px"
+        android:layout_marginRight="20px"
+        android:background="@drawable/bg_person_edit"
+        android:padding="8px"
+        android:scaleType="fitXY"
+        android:src="@mipmap/ic_person_edit"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintRight_toLeftOf="@+id/person_item_delete" />
 
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:layout_marginLeft="10dp"
-        android:layout_marginRight="10dp"
-        android:background="@color/color_999999" />
-</androidx.appcompat.widget.LinearLayoutCompat>
+    <ImageView
+        android:id="@+id/person_item_delete"
+        android:layout_width="40px"
+        android:layout_height="40px"
+        android:background="@drawable/bg_person_delete"
+        android:padding="8px"
+        android:scaleType="fitXY"
+        android:src="@mipmap/ic_person_delete"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintRight_toRightOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
+

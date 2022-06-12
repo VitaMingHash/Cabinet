@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="kind_type" type="id"/>
+    <item name="unit_type" type="id"/>
+    <item name="item_index" type="id"/>
+    <item name="item_device_code" type="id"/>
+
+
+</resources>

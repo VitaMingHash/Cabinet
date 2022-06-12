@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="50px"
+    android:orientation="horizontal">
+
+
+    <TextView
+        android:id="@+id/warn_number_tv"
+        style="@style/ParamItemTextSyle"
+        android:layout_marginLeft="25px"
+        android:text="1" />
+
+    <TextView
+        android:id="@+id/warn_time_tv"
+        style="@style/ParamItemTextSyle"
+        android:layout_marginLeft="61px"
+        android:text="2022-05-02 10:00" />
+
+    <TextView
+        android:id="@+id/warn_type_tv"
+        style="@style/ParamItemTextSyle"
+        android:layout_marginLeft="206px"
+        android:text="红外" />
+
+    <TextView
+        android:id="@+id/warn_content_tv"
+        style="@style/ParamItemTextSyle"
+        android:layout_marginLeft="300px"
+        android:ellipsize="end"
+        android:maxWidth="50px"
+        android:text="有人侵入" />
+
+    <TextView
+        android:id="@+id/warn_handle_person_tv"
+        style="@style/ParamItemTextSyle"
+        android:layout_marginLeft="352px"
+        android:text="处理人" />
+
+    <TextView
+        android:id="@+id/warn_handle_time_tv"
+        style="@style/ParamItemTextSyle"
+        android:layout_marginLeft="430px"
+        android:text="2022-05-02 10:00" />
+
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_vertical"
+        android:layout_marginLeft="571px"
+        android:gravity="center_vertical">
+
+        <View
+            android:id="@+id/warn_status_v"
+            android:layout_width="6px"
+            android:layout_height="6px"
+            android:background="@drawable/shape_circle_green" />
+
+        <TextView
+            android:id="@+id/warn_status_tv"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="5px"
+            android:text="已处理"
+            android:textColor="@color/color_27C777"
+            android:textSize="16px" />
+
+
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/log_suggest_tv"
+        style="@style/ParamItemTextSyle"
+        android:layout_marginLeft="670px"
+        android:text="确认正常" />
+
+
+</FrameLayout>

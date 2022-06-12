@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout
+
+    xmlns:andorid="http://schemas.android.com/apk/res/android"
+    andorid:layout_width="match_parent"
+    andorid:layout_height="50px">
+
+    <TextView
+        andorid:id="@+id/param_item_num"
+        style="@style/ParamItemTextSyle"
+        andorid:layout_marginLeft="25px"
+        andorid:text="1" />
+
+    <TextView
+        andorid:id="@+id/param_item_key"
+        style="@style/ParamItemTextSyle"
+        andorid:layout_marginLeft="68px"
+        andorid:text="内容" />
+
+
+    <TextView
+        andorid:id="@+id/param_item_value"
+        style="@style/ParamItemTextSyle"
+        andorid:layout_marginLeft="350px"
+        andorid:maxWidth="590px"
+         />
+
+
+    <TextView
+        andorid:id="@+id/param_item_des"
+        style="@style/ParamItemTextSyle"
+        andorid:layout_marginLeft="260px"
+        andorid:maxWidth="590px"
+        andorid:visibility="gone"
+         />
+
+    <CheckBox
+        andorid:id="@+id/param_item_cb"
+        andorid:layout_width="50px"
+        andorid:layout_height="20px"
+        andorid:layout_gravity="center_vertical"
+        andorid:layout_marginLeft="595px"
+        andorid:background="@drawable/bg_check_box"
+        andorid:button="@null" />
+
+    <TextView
+        andorid:id="@+id/param_item_edit"
+        andorid:layout_width="wrap_content"
+        andorid:layout_height="match_parent"
+        andorid:layout_marginLeft="688px"
+        andorid:gravity="center_vertical"
+        andorid:text="编辑"
+        andorid:textColor="@color/color_297FF9"
+        andorid:textSize="16px"
+        andorid:textStyle="bold" />
+
+
+</FrameLayout>

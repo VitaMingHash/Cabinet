@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="50px">
+
+    <TextView
+        android:id="@+id/dictionary_item_key"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_vertical"
+        android:layout_marginLeft="100px"
+        android:maxWidth="150px"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textColor="@color/color_262A30"
+        android:textSize="16px"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/dictionary_item_value"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_vertical"
+        android:layout_marginLeft="254px"
+        android:textColor="@color/color_262A30"
+        android:textSize="16px"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/dictionary_item_mean"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_vertical"
+        android:layout_marginLeft="411px"
+        android:textColor="@color/color_262A30"
+        android:textSize="16px"
+        android:textStyle="bold" />
+
+    <CheckBox
+        android:id="@+id/dictionary_item_cb"
+        android:layout_width="50px"
+        android:layout_height="20px"
+        android:layout_gravity="center_vertical"
+        android:layout_marginLeft="555px"
+        android:background="@drawable/bg_check_box"
+        android:button="@null" />
+
+    <TextView
+        android:id="@+id/dictionary_item_edit"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:layout_marginLeft="650px"
+        android:gravity="center"
+        android:text="编辑"
+        android:textColor="@color/color_297FF9"
+        android:textSize="16px"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/dictionary_item_delete"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:layout_marginLeft="702px"
+        android:gravity="center"
+        android:text="删除"
+        android:textColor="@color/color_DC5C1C"
+        android:textSize="16px"
+        android:textStyle="bold" />
+
+</FrameLayout>

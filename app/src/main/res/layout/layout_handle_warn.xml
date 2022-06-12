@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="400px"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_window_edit"
+    android:padding="30px">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <include layout="@layout/layout_edit_title" />
+
+
+        <LinearLayout
+            style="@style/EditTitleContainerStyle"
+            android:visibility="gone">
+
+            <ImageView
+                style="@style/EditTitleIconStyle"
+                android:src="@mipmap/ic_number" />
+
+            <TextView
+                style="@style/EditTitleStyle"
+                android:text="序号" />
+
+        </LinearLayout>
+
+
+        <TextView
+            android:id="@+id/handle_warn_number"
+            style="@style/EditInputStyle"
+            android:gravity="center_vertical"
+            android:hint="请输入"
+            android:visibility="gone" />
+
+        <LinearLayout style="@style/EditTitleContainerStyle">
+
+            <ImageView
+                style="@style/EditTitleIconStyle"
+                android:src="@mipmap/ic_time" />
+
+            <TextView
+                style="@style/EditTitleStyle"
+                android:text="时间" />
+
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/handle_warn_time"
+            style="@style/EditInputStyle"
+            android:gravity="center_vertical"
+            android:hint="请输入" />
+
+        <LinearLayout style="@style/EditTitleContainerStyle">
+
+            <ImageView
+                style="@style/EditTitleIconStyle"
+                android:src="@mipmap/ic_param_value" />
+
+            <TextView
+                style="@style/EditTitleStyle"
+                android:text="内容" />
+
+        </LinearLayout>
+
+
+        <com.cannan.cabinet.view.ClickableEditText
+            android:id="@+id/handle_warn_content"
+            style="@style/EditInputStyle"
+            android:enabled="false"
+            android:gravity="center_vertical"
+            android:hint="请输入" />
+
+        <LinearLayout style="@style/EditTitleContainerStyle">
+
+            <ImageView
+                style="@style/EditTitleIconStyle"
+                android:src="@mipmap/ic_remark" />
+
+            <TextView
+                style="@style/EditTitleStyle"
+                android:text="处理意见" />
+
+        </LinearLayout>
+
+        <com.cannan.cabinet.view.ClickableEditText
+            android:id="@+id/handle_warn_suggest_2"
+            style="@style/EditInputStyle"
+            android:layout_height="100px"
+            android:enabled="false"
+            android:gravity="top"
+            android:hint="请输入"
+            android:visibility="gone"
+            android:padding="14px" />
+        <EditText
+            android:id="@+id/handle_warn_suggest_1"
+            style="@style/EditInputStyle"
+            android:layout_height="100px"
+            android:gravity="top"
+            android:hint="请输入"
+            android:padding="14px" />
+
+
+        <!--        ic_remark-->
+
+    </LinearLayout>
+
+
+    <include layout="@layout/layout_save_btn" />
+
+
+</FrameLayout>

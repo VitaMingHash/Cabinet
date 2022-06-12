@@ -1,9 +1,7 @@
 package com.cannan.cabinet.room.dao
 
 import androidx.lifecycle.LiveData
-import androidx.room.Dao
-import androidx.room.Insert
-import androidx.room.Query
+import androidx.room.*
 import com.cannan.cabinet.room.bean.DataBean
 import com.cannan.cabinet.room.bean.DrugBean
 import com.cannan.cabinet.room.bean.ParameterBean
@@ -29,4 +27,13 @@ interface ParameterDao {
 
     @Query("select * from parameter where keyValue = :keyValue order by orderNum desc")
     fun getByKeyValue(keyValue: Int): List<ParameterBean>
+
+    @Update
+    fun update(bean: ParameterBean)
+
+    @Delete
+    fun delete(bean: ParameterBean)
+
+
+
 }

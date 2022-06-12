@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="50px"
+    android:paddingLeft="28px"
+    android:paddingRight="13px">
+
+    <TextView
+        android:id="@+id/dictionary_item_type"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_vertical"
+        android:text="内容"
+        android:textColor="@color/color_262A30"
+        android:textSize="16px"
+        android:textStyle="bold" />
+
+
+    <ImageView
+        android:id="@+id/dictionary_item_arrow"
+        android:layout_width="24px"
+        android:layout_height="24px"
+        android:layout_gravity="right|center_vertical"
+        android:scaleType="fitXY"
+        android:src="@mipmap/ic_dic_arrow_down" />
+
+
+</FrameLayout>

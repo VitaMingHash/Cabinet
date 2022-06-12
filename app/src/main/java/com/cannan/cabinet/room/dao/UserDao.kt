@@ -1,10 +1,6 @@
 package com.cannan.cabinet.room.dao
 
-import androidx.lifecycle.LiveData
-import androidx.room.Dao
-import androidx.room.Insert
-import androidx.room.Query
-import androidx.room.Update
+import androidx.room.*
 import com.cannan.cabinet.room.bean.UserBean
 
 /**
@@ -19,6 +15,10 @@ interface UserDao {
 
     @Update
     fun update(bean: UserBean)
+
+    @Insert
+    fun insert(bean: List<UserBean>)
+
 
     @Query("select * from user")
     fun getAllUser(): List<UserBean>
@@ -36,11 +36,24 @@ interface UserDao {
     @Query("select * from user where codeName = :code")
     fun getUser(code: String): UserBean
 
+    @Query("select * from user where codeName = :codeName")
+    fun getUserByCodeName(codeName: String): UserBean
+
     @Update
     fun updateUser(bean: UserBean)
+
+    @Delete
+    fun deleteUser(bean: UserBean)
+
 
     @Query("select * from user where fingerToken = :b")
     fun getUserByFinger(b: ByteArray): List<UserBean>
 
+
+    @Query("select * from user where isDeleted = 0 limit 6 offset :pageNum*6-6")
+    fun getAllUserByPage(pageNum: Int): List<UserBean>
+
+    @Query("select count(*) from user where isDeleted = 0")
+    fun getUserCount(): Int
 
 }

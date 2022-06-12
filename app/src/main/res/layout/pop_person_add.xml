@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="400px"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_window_edit"
+    android:padding="30px">
+
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <include layout="@layout/layout_edit_title" />
+
+
+        <LinearLayout
+            style="@style/EditTitleContainerStyle"
+            android:layout_marginTop="20px">
+
+            <ImageView
+                style="@style/EditTitleIconStyle"
+                android:src="@mipmap/ic_username" />
+
+            <TextView
+                style="@style/EditTitleStyle"
+                android:text="用户名" />
+
+        </LinearLayout>
+
+
+        <EditText
+            android:id="@+id/person_add_username"
+            style="@style/EditInputStyle"
+            android:hint="请输入用户名" />
+
+        <LinearLayout style="@style/EditTitleContainerStyle">
+
+            <ImageView
+                style="@style/EditTitleIconStyle"
+                android:src="@mipmap/ic_name" />
+
+            <TextView
+                style="@style/EditTitleStyle"
+                android:text="姓名" />
+
+        </LinearLayout>
+
+
+        <EditText
+            android:id="@+id/person_add_name"
+            style="@style/EditInputStyle"
+            android:hint="请输入姓名" />
+
+        <LinearLayout style="@style/EditTitleContainerStyle">
+
+            <ImageView
+                style="@style/EditTitleIconStyle"
+                android:src="@mipmap/ic_password" />
+
+            <TextView
+                style="@style/EditTitleStyle"
+                android:text="密码" />
+
+        </LinearLayout>
+
+
+        <EditText
+            android:id="@+id/person_add_psw"
+            style="@style/EditInputStyle"
+            android:hint="请输入密码" />
+
+
+        <LinearLayout style="@style/EditTitleContainerStyle">
+
+            <ImageView
+                style="@style/EditTitleIconStyle"
+                android:src="@mipmap/ic_office" />
+
+            <TextView
+                style="@style/EditTitleStyle"
+                android:text="科室" />
+
+        </LinearLayout>
+
+        <FrameLayout
+            android:id="@+id/person_add_office_container"
+            android:layout_width="match_parent"
+            android:layout_height="48px"
+            android:layout_marginTop="10px"
+            android:background="@drawable/bg_edit_input">
+
+            <com.cannan.cabinet.view.ClickableEditText
+                android:id="@+id/person_add_office"
+                style="@style/BaseEditInputStyle"
+                android:gravity="center_vertical"
+                android:enabled="false"
+                android:hint="请选择科室"
+                android:paddingLeft="14px"
+                android:paddingRight="30px" />
+
+            <ImageView
+                android:layout_width="12px"
+                android:layout_height="12px"
+                android:layout_gravity="center_vertical|right"
+                android:layout_marginRight="12px"
+                android:scaleType="fitXY"
+                android:src="@mipmap/ic_arrow_down" />
+
+
+        </FrameLayout>
+
+
+        <LinearLayout style="@style/EditTitleContainerStyle">
+
+            <ImageView
+                style="@style/EditTitleIconStyle"
+                android:src="@mipmap/ic_role" />
+
+            <TextView
+                style="@style/EditTitleStyle"
+                android:text="角色" />
+
+        </LinearLayout>
+
+        <FrameLayout
+            android:id="@+id/person_add_role_container"
+            android:layout_width="match_parent"
+            android:layout_height="48px"
+            android:layout_marginTop="10px"
+            android:background="@drawable/bg_edit_input"
+            android:clickable="true">
+
+            <com.cannan.cabinet.view.ClickableEditText
+                android:id="@+id/person_add_role"
+                style="@style/BaseEditInputStyle"
+                android:gravity="center_vertical"
+                android:enabled="false"
+                android:hint="请选择角色"
+                android:paddingLeft="14px"
+                android:paddingRight="30px" />
+
+            <ImageView
+                android:layout_width="12px"
+                android:layout_height="12px"
+                android:layout_gravity="center_vertical|right"
+                android:layout_marginRight="12px"
+                android:scaleType="fitXY"
+                android:src="@mipmap/ic_arrow_down" />
+
+
+        </FrameLayout>
+
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20px">
+
+
+            <LinearLayout
+                style="@style/EditTitleContainerStyle"
+                android:layout_gravity="center_vertical"
+                android:layout_marginTop="0px">
+
+                <ImageView
+                    style="@style/EditTitleIconStyle"
+                    android:src="@mipmap/ic_finger" />
+
+                <TextView
+                    style="@style/EditTitleStyle"
+                    android:text="指纹" />
+
+                <TextView
+                    android:id="@+id/person_add_finger_tv"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="10px"
+                    android:text="未录入"
+                    android:textColor="@color/color_ADB0B8"
+                    android:textSize="20px" />
+
+            </LinearLayout>
+
+
+            <LinearLayout
+                style="@style/EditTitleContainerStyle"
+                android:layout_gravity="right|center_vertical"
+                android:layout_marginTop="0px">
+
+                <ImageView
+                    style="@style/EditTitleIconStyle"
+                    android:src="@mipmap/ic_finger" />
+
+                <TextView
+                    style="@style/EditTitleStyle"
+                    android:text="人脸" />
+
+
+                <TextView
+                    android:id="@+id/person_add_face_tv"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="10px"
+                    android:text="未录入"
+                    android:textColor="@color/color_ADB0B8"
+                    android:textSize="20px" />
+            </LinearLayout>
+
+
+        </FrameLayout>
+
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10px">
+
+            <TextView
+                android:id="@+id/person_addfinger_btn"
+                android:layout_width="138px"
+                android:layout_height="40px"
+                android:background="@drawable/bg_face_add"
+                android:gravity="center"
+                android:text="去录入"
+                android:textColor="@color/color_297FF9"
+                android:textSize="20px" />
+
+
+            <TextView
+                android:id="@+id/person_addface_btn"
+                android:layout_width="138px"
+                android:layout_height="40px"
+                android:layout_gravity="right"
+                android:background="@drawable/bg_face_add"
+                android:gravity="center"
+                android:text="去录入"
+                android:textColor="@color/color_297FF9"
+                android:textSize="20px" />
+
+        </FrameLayout>
+
+
+    </LinearLayout>
+
+
+    <TextView
+        android:id="@+id/edit_save_btn"
+        android:layout_width="240px"
+        android:layout_height="40px"
+        android:layout_gravity="bottom|center_horizontal"
+        android:background="@drawable/bg_save_button"
+        android:enabled="false"
+        android:gravity="center"
+        android:text="保存"
+        android:textColor="@color/white"
+        android:textSize="20px" />
+</FrameLayout>

@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/shape_r10_white"
+    android:gravity="center_horizontal"
+    android:orientation="vertical">
+
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="120px"
+        android:layout_margin="20px"
+        android:background="@drawable/bg_version_info">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="版本信息"
+            android:textColor="@color/color_959BA3"
+            android:textSize="32px"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintRight_toLeftOf="@+id/about_version_line"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <View
+            android:id="@+id/about_version_line"
+            android:layout_width="1px"
+            android:layout_height="80px"
+            android:layout_marginLeft="208px"
+            android:background="@color/color_E9ECF0"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/about_version_name"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="40px"
+            android:text="系统版本"
+            android:textColor="@color/color_262A30"
+            android:textSize="12px"
+            app:layout_constraintBottom_toTopOf="@+id/about_version_date"
+            app:layout_constraintLeft_toRightOf="@+id/about_version_line"
+            app:layout_constraintTop_toTopOf="@+id/about_version_line" />
+
+        <TextView
+            android:id="@+id/about_version_name_tv"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="18px"
+            android:text="芬太尼类药物专用智能药柜V1.0"
+            android:textColor="@color/color_262A30"
+            android:textSize="12px"
+            android:textStyle="bold"
+            app:layout_constraintLeft_toRightOf="@+id/about_version_name"
+            app:layout_constraintTop_toTopOf="@+id/about_version_name" />
+
+        <TextView
+            android:id="@+id/about_version_date"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="发布日期"
+            android:textColor="@color/color_262A30"
+            android:textSize="12px"
+            app:layout_constraintBottom_toTopOf="@+id/about_version_company"
+            app:layout_constraintLeft_toLeftOf="@+id/about_version_name"
+            app:layout_constraintTop_toBottomOf="@+id/about_version_name" />
+
+        <TextView
+            android:id="@+id/about_version_date_tv"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="18px"
+            android:text="2022-05-30"
+            android:textColor="@color/color_262A30"
+            android:textSize="12px"
+            android:textStyle="bold"
+            app:layout_constraintLeft_toRightOf="@+id/about_version_date"
+            app:layout_constraintTop_toTopOf="@+id/about_version_date" />
+
+        <TextView
+            android:id="@+id/about_version_company"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="公        司"
+            android:textColor="@color/color_262A30"
+            android:textSize="12px"
+            app:layout_constraintBottom_toTopOf="@+id/about_version_aftersafe"
+            app:layout_constraintLeft_toLeftOf="@+id/about_version_name"
+            app:layout_constraintTop_toBottomOf="@+id/about_version_date" />
+
+
+        <TextView
+            android:id="@+id/about_version_company_tv"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="18px"
+            android:text="北京XXXXXXXX公司"
+            android:textColor="@color/color_262A30"
+            android:textSize="12px"
+            android:textStyle="bold"
+            app:layout_constraintLeft_toRightOf="@+id/about_version_company"
+            app:layout_constraintTop_toTopOf="@+id/about_version_company" />
+
+
+        <TextView
+            android:id="@+id/about_version_aftersafe"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="售后热线"
+            android:textColor="@color/color_262A30"
+            android:textSize="12px"
+            app:layout_constraintBottom_toBottomOf="@+id/about_version_line"
+            app:layout_constraintLeft_toLeftOf="@+id/about_version_name"
+            app:layout_constraintTop_toBottomOf="@+id/about_version_company" />
+
+        <TextView
+            android:id="@+id/about_version_aftersafe_tv"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="18px"
+            android:text="400-800-XXXXX"
+            android:textColor="@color/color_262A30"
+            android:textSize="12px"
+            android:textStyle="bold"
+            app:layout_constraintLeft_toRightOf="@+id/about_version_aftersafe"
+            app:layout_constraintTop_toTopOf="@+id/about_version_aftersafe" />
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+    <ImageView
+        android:layout_width="360px"
+        android:layout_height="85px"
+        android:layout_marginTop="80px"
+        android:scaleType="fitXY"
+        android:src="@mipmap/ic_abount_bottom1" />
+
+
+    <ImageView
+        android:layout_width="322px"
+        android:layout_height="21px"
+        android:layout_marginTop="28px"
+        android:scaleType="fitXY"
+        android:src="@mipmap/ic_abount_bottom2" />
+
+    <ImageView
+        android:layout_width="324px"
+        android:layout_height="9px"
+        android:layout_marginTop="8px"
+        android:scaleType="fitXY"
+        android:src="@mipmap/ic_abount_bottom3" />
+
+
+</LinearLayout>

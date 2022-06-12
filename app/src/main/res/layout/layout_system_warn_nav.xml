@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:id="@+id/warn_nav_container"
+    android:background="@drawable/bg_dictionary_nav"
+    android:layout_width="match_parent"
+    android:layout_height="30px"
+    android:visibility="gone"
+    xmlns:android="http://schemas.android.com/apk/res/android">
+
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="20px"
+        android:text="序号"
+        android:layout_gravity="center_vertical"
+        android:textColor="@color/color_959BA3"
+        android:textSize="14px" />
+
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="报警时间"
+        android:textColor="@color/color_959BA3"
+        android:textSize="14px"
+        android:layout_marginLeft="58px"
+        android:layout_gravity="center_vertical"
+        />
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="类型"
+        android:textColor="@color/color_959BA3"
+        android:textSize="14px"
+        android:layout_marginLeft="204px"
+        android:layout_gravity="center_vertical"
+        />
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="内容"
+        android:textColor="@color/color_959BA3"
+        android:textSize="14px"
+        android:layout_marginLeft="300px"
+        android:layout_gravity="center_vertical"
+        />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="处理人"
+        android:textColor="@color/color_959BA3"
+        android:textSize="14px"
+        android:layout_marginLeft="352px"
+        android:layout_gravity="center_vertical"
+        />
+
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="处理时间"
+        android:textColor="@color/color_959BA3"
+        android:textSize="14px"
+        android:layout_marginLeft="430px"
+        android:layout_gravity="center_vertical"
+        />
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="状态"
+        android:textColor="@color/color_959BA3"
+        android:textSize="14px"
+        android:layout_marginLeft="573px"
+        android:layout_gravity="center_vertical"
+        />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="处理意见"
+        android:textColor="@color/color_959BA3"
+        android:textSize="14px"
+        android:layout_marginLeft="670px"
+        android:layout_gravity="center_vertical"
+        />
+
+
+
+</FrameLayout>

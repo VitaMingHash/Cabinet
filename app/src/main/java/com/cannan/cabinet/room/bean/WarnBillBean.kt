@@ -19,6 +19,7 @@ data class WarnBillBean(
          */
         var personCode: String,
 
+
         /**
          * 内容
          */
@@ -51,6 +52,12 @@ data class WarnBillBean(
     override fun toString(): String {
         return "WarnBillBean(personCode='$personCode', detail='$detail', type=$type, remark='$remark', status=$status, createTime=$createTime, id=$id)"
     }
+
+    @ColumnInfo(name = "updateTime")
+    var updateTime: Long = System.currentTimeMillis()
+
+    @ColumnInfo(name = "name")
+    var name: String = ""
 
 
 }
