@@ -13,13 +13,11 @@ import com.cannan.lib.utils.LogUtil
 class EmptyFragment(var code: Int, var callBack: LifecycleCallBack) : Fragment() {
     override fun onResume() {
         super.onResume()
-        LogUtil.e("onResume")
         callBack.onStart()
     }
 
     override fun onPause() {
         super.onPause()
-        LogUtil.e("onPause")
         callBack.onPause()
     }
 
@@ -27,7 +25,5 @@ class EmptyFragment(var code: Int, var callBack: LifecycleCallBack) : Fragment()
     override fun onDestroy() {
         callBack.onDestory(code)
         super.onDestroy()
-        LogUtil.e("onDestroy")
-
     }
 }

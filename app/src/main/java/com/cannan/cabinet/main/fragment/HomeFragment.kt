@@ -7,6 +7,7 @@ import com.cannan.cabinet.Bs
 import com.cannan.cabinet.R
 import com.cannan.cabinet.add.fragments.AddMainFragment
 import com.cannan.cabinet.check.fragment.CheckMainFragment
+import com.cannan.cabinet.login.fragment.MainFragment
 import com.cannan.lib.clickSingle
 import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.main.WarnActivity
@@ -26,26 +27,33 @@ class HomeFragment : BaseFragment() {
     }
 
     override fun initView(view: View, savedInstanceState: Bundle?) {
-        add.clickSingle{
-            (activity as MainActivity).showFragment(AddMainFragment())
-            (activity as MainActivity).startTime()
+        var activity = activity as MainActivity
+        add.clickSingle {
+//            activity.showFragment(MainFragment {
+            activity.showFragment(AddMainFragment())
+            activity.startTime()
+//            })
         }
 
         pick.clickSingle {
-            (activity as MainActivity).showFragment(PickMainFragment())
-            (activity as MainActivity).startTime()
-
+//            activity.showFragment(MainFragment {
+            activity.showFragment(PickMainFragment())
+            activity.startTime()
+//            })
         }
 
         reback.clickSingle {
-            (activity as MainActivity).showFragment(RebackMainFragment())
-            (activity as MainActivity).startTime()
-
+//            activity.showFragment(MainFragment {
+            activity.showFragment(RebackMainFragment())
+            activity.startTime()
+//            })
         }
 
         check.clickSingle {
-            (activity as MainActivity).showFragment(CheckMainFragment())
-            (activity as MainActivity).startTime()
+//            activity.showFragment(MainFragment {
+            activity.showFragment(CheckMainFragment())
+            activity.startTime()
+//            })
         }
 
         warning.clickSingle {

@@ -4,29 +4,21 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.os.Environment
 import android.view.View
-import android.widget.TextView
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
+import com.bumptech.glide.Glide
 import com.cannan.cabinet.*
 import com.cannan.cabinet.add.bean.RemoveBean
-import com.cannan.cabinet.data.LogData
-import com.cannan.cabinet.login.activity.FaceRegisterActivity
-import com.cannan.cabinet.login.activity.FingerRegisterActivity
-import com.cannan.cabinet.login.fragment.LoginFragment
 import com.cannan.cabinet.login.fragment.MainFragment
 import com.cannan.cabinet.main.fragment.HomeFragment
 import com.cannan.cabinet.main.presneter.MainPresenter
 import com.cannan.cabinet.main.view.MainAlert
 import com.cannan.cabinet.room.bean.UserBean
-import com.cannan.cabinet.room.bean.WarnBillBean
-import com.cannan.cabinet.system.fragment.SystemManagerFragment
 import com.cannan.cabinet.utils.aop.AlertCheckUtil
-import com.cannan.cabinet.utils.aop.toast.ToastType
-import com.cannan.cabinet.utils.aop.toast.ToastUtil
+import com.cannan.cabinet.view.time.TimeAlertUtil
 import com.cannan.lib.clickSingle
-import com.cannan.lib.framework.BaseActivity
 import com.cannan.lib.framework.BaseFragment
 import com.cannan.lib.framework.BaseMVPActivity
 import com.cannan.lib.utils.LogUtil
@@ -39,6 +31,7 @@ import kotlinx.android.synthetic.main.activity_main.*
 import org.greenrobot.eventbus.EventBus
 import org.greenrobot.eventbus.Subscribe
 import org.greenrobot.eventbus.ThreadMode
+import java.io.File
 import java.util.concurrent.ScheduledFuture
 
 
@@ -58,8 +51,8 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
     lateinit var timeFuture: ScheduledFuture<*>
 
     companion object {
-        var personCode = "001"
-        var personName = "zhangsan"
+        var userCode = "001"
+        var userName = "zhangsan"
         var userBean: UserBean? = null
     }
 
@@ -68,9 +61,13 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
         return R.layout.activity_main
     }
 
+
     override fun initView() {
         system.clickSingle {
-            showFragment(SystemManagerFragment())
+            TimeAlertUtil.create(this) {
+                LogUtil.e("1111", it[0])
+                LogUtil.e("2222", it[1])
+            }.setTime("19", "30").show()
         }
 
         head_RL.clickSingle {
@@ -79,6 +76,7 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
     }
 
     override fun initData() {
+        LogUtil.e("重新登录")
         p?.getFunctionTimeOut()
         p?.getTemHum()
         EventBus.getDefault().register(this)
@@ -91,15 +89,15 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
          */
         splash_ll.visibility = View.GONE
         main_ll.visibility = View.VISIBLE
-        showFragment(MainFragment {
-            showFragment(HomeFragment())
-        })
+        login()
         time.text = TimeUtil.getMainTime()
 
-        SmartControlEntrance.getInstance().init(SmartControlEntrance.CONNECTION_TCP_IP, 9000, null)
-        SmartControlEntrance.getInstance().addSmartDeviceInfoListener(mSmartDeviceInfoListener)
-        SmartControlEntrance.getInstance().connect()
-        SmartControlEntrance.getInstance().addSmartDeviceControlListener(mSmartDeviceControlListener)
+        if (cabinetList.size == 0) {
+            SmartControlEntrance.getInstance().init(SmartControlEntrance.CONNECTION_TCP_IP, 9000, null)
+            SmartControlEntrance.getInstance().addSmartDeviceInfoListener(mSmartDeviceInfoListener)
+            SmartControlEntrance.getInstance().connect()
+            SmartControlEntrance.getInstance().addSmartDeviceControlListener(mSmartDeviceControlListener)
+        }
 
         pool(3000) {
             light()
@@ -107,6 +105,28 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
 //        LogData.fetchDocs()
     }
 
+    /**
+     * 登录
+     */
+    fun login() {
+        showFragment(MainFragment {
+            if (it != null) {
+                userBean = it
+                userCode = it!!.codeName
+                userName = it!!.userName
+            }
+            var fragments = supportFragmentManager.fragments
+            fragments.forEach {
+                supportFragmentManager.beginTransaction().remove(it)
+            }
+            val appDir = File(getExternalFilesDir(Environment.DIRECTORY_PICTURES).toString() + "/" + userBean?.headImg)
+            if (appDir.exists()) {
+                Glide.with(this).load(appDir).into(head_img)
+            }
+
+            showFragment(HomeFragment())
+        })
+    }
 
     fun showFragment(fragment: Fragment) {
         currentFragment = fragment
@@ -134,13 +154,6 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
         home_ll.setBackgroundColor(ContextCompat.getColor(this, R.color.color_E9EEF9))
     }
 
-    override fun onDestroy() {
-        super.onDestroy()
-        if (EventBus.getDefault().isRegistered(this)) {
-            EventBus.getDefault().unregister(this);
-        }
-        unregisterReceiver(timeChangeReceiver)
-    }
 
     inner class TimeChangeReceiver : BroadcastReceiver() {
         override fun onReceive(context: Context?, intent: Intent?) {
@@ -155,6 +168,12 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
     fun loginSuccess() {
         login_success_ll1.visibility = View.VISIBLE
         login_success_ll2.visibility = View.VISIBLE
+    }
+
+    fun mainHint() {
+        login_success_ll1.visibility = View.GONE
+        login_success_ll2.visibility = View.GONE
+        stopTime()
     }
 
     @Subscribe(threadMode = ThreadMode.MAIN)
@@ -442,5 +461,13 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
         if (::timeFuture.isInitialized) {
             timeFuture.cancel(false)
         }
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        if (EventBus.getDefault().isRegistered(this)) {
+            EventBus.getDefault().unregister(this);
+        }
+        unregisterReceiver(timeChangeReceiver)
     }
 }

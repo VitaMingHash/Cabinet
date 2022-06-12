@@ -24,12 +24,12 @@ class CheckMainPresenter : BasePresenter() {
                 LogUtil.e("11111", it)
             }
 
-            val addBillBean = AddBillBean(TimeUtil.getCurrentTime(), MainActivity.personCode, MainActivity.personName, MainActivity.personCode, 0, 0, 0, 1, 0)
+            val addBillBean = AddBillBean(TimeUtil.getCurrentTime(), MainActivity.userCode, MainActivity.userName, MainActivity.userCode, 0, 0, 0, 1, 0)
             Bs.instance.getAddBillDao().insert(addBillBean)
 
             val unList = mutableListOf<UnAddBillBean>()
             drugList.forEach {
-                val unBillBean = UnAddBillBean(addBillBean.addBillCode, MainActivity.personCode, it.drugCode, it.name, it.kind, it.unit, 2, 0)
+                val unBillBean = UnAddBillBean(addBillBean.addBillCode, MainActivity.userCode, it.drugCode, it.name, it.kind, it.unit, 2, 0)
                 unList.add(unBillBean)
             }
             Bs.instance.getUnAddBillDao().insert(unList)
@@ -44,7 +44,7 @@ class CheckMainPresenter : BasePresenter() {
 
 
 
-        Bs.instance.getCheckDrugDao().getCheckedBill(MainActivity.personCode).observe(v as CheckMainFragment) {
+        Bs.instance.getCheckDrugDao().getCheckedBill(MainActivity.userCode).observe(v as CheckMainFragment) {
             (v as CheckMainFragment).showCheckedList(it)
         }
     }

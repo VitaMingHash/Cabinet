@@ -89,10 +89,10 @@
                     android:background="@drawable/item_radius_25_white"
                     android:padding="2px">
 
-                    <ImageView
+                    <com.cannan.cabinet.view.RoundImageView
+                        android:id="@+id/head_img"
                         android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:src="@mipmap/ic_launcher" />
+                        android:layout_height="match_parent"/>
                 </RelativeLayout>
             </LinearLayout>
 

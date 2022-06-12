@@ -6,6 +6,8 @@ import com.cannan.cabinet.data.DatatFactory
 import com.cannan.cabinet.event.AppLOG
 import com.cannan.cabinet.room.bean.*
 import com.cannan.lib.framework.BaseActivity
+import com.cannan.lib.utils.ActivityStackManager
+import com.zkteco.android.biometric.module.fingerprintreader.ZKFingerService
 
 class SplashActivity : BaseActivity() {
     override fun getLayoutId(): Int? {
@@ -13,7 +15,7 @@ class SplashActivity : BaseActivity() {
     }
 
     override fun initView() {
-
+        ActivityStackManager.instance.removeAllActivity(this)
     }
 
     override fun initData() {
@@ -74,62 +76,10 @@ class SplashActivity : BaseActivity() {
 //            userDao.insert(user)
 
             //添加药品
-            val drugBean1 = DrugBean(
-                "0001",
-                0,
-                "",
-                "芬太尼",
-                1,
-                1,
-                25.236f,
-                System.currentTimeMillis(),
-                System.currentTimeMillis(),
-                "张三",
-                "张三",
-                1
-            )
-            val drugBean2 = DrugBean(
-                "0002",
-                0,
-                "",
-                "芬太尼",
-                2,
-                1,
-                3.825f,
-                System.currentTimeMillis(),
-                System.currentTimeMillis(),
-                "张三",
-                "张三",
-                1
-            )
-            val drugBean3 = DrugBean(
-                "0003",
-                0,
-                "",
-                "芬太尼",
-                1,
-                2,
-                13.9f,
-                System.currentTimeMillis(),
-                System.currentTimeMillis(),
-                "张三",
-                "张三",
-                1
-            )
-            val drugBean4 = DrugBean(
-                "0004",
-                0,
-                "",
-                "芬太尼",
-                2,
-                2,
-                13.9f,
-                System.currentTimeMillis(),
-                System.currentTimeMillis(),
-                "张三",
-                "张三",
-                1
-            )
+            val drugBean1 = DrugBean("0001", 0, "", "芬太尼", 1, 1, 25.236f, System.currentTimeMillis(), System.currentTimeMillis(), "张三", "张三", 1)
+            val drugBean2 = DrugBean("0002", 0, "", "芬太尼", 2, 1, 3.825f, System.currentTimeMillis(), System.currentTimeMillis(), "张三", "张三", 1)
+            val drugBean3 = DrugBean("0003", 0, "", "芬太尼", 1, 2, 13.9f, System.currentTimeMillis(), System.currentTimeMillis(), "张三", "张三", 1)
+            val drugBean4 = DrugBean("0004", 0, "", "芬太尼", 2, 2, 13.9f, System.currentTimeMillis(), System.currentTimeMillis(), "张三", "张三", 1)
             val drugDao = Bs.instance.getDrugDao()
             val drugList = mutableListOf<DrugBean>().apply {
                 this.add(drugBean1)
@@ -224,200 +174,7 @@ class SplashActivity : BaseActivity() {
 //                "张三"
 //            )
 
-
-//            var cabinetBean2 = CabinetBean("02", "2号柜子", 1, "", "", 1, 1, 0, 0, System.currentTimeMillis(), System.currentTimeMillis(), "张三", "张三")
-
-//            val cabinetBean3 = CabinetBean(
-//                "0101",
-//                "1号抽屉",
-//                2,
-//                "0001",
-//                "01",
-//                1,
-//                1,
-//                9,
-//                7,
-//                System.currentTimeMillis(),
-//                System.currentTimeMillis(),
-//                "张三",
-//                "张三"
-//            )
-//            val cabinetBean4 = CabinetBean(
-//                "0102",
-//                "2号抽屉",
-//                2,
-//                "0002",
-//                "01",
-//                1,
-//                1,
-//                9,
-//                7,
-//                System.currentTimeMillis(),
-//                System.currentTimeMillis(),
-//                "张三",
-//                "张三"
-//            )
-//            val cabinetBean5 = CabinetBean(
-//                "0103",
-//                "3号抽屉",
-//                2,
-//                "0003",
-//                "01",
-//                1,
-//                1,
-//                9,
-//                7,
-//                System.currentTimeMillis(),
-//                System.currentTimeMillis(),
-//                "张三",
-//                "张三"
-//            )
-//            val cabinetBean6 = CabinetBean(
-//                "0104",
-//                "4号抽屉",
-//                2,
-//                "0004",
-//                "01",
-//                1,
-//                1,
-//                9,
-//                7,
-//                System.currentTimeMillis(),
-//                System.currentTimeMillis(),
-//                "张三",
-//                "张三"
-//            )
-//            val cabinetBean7 = CabinetBean(
-//                "0105",
-//                "5号抽屉",
-//                2,
-//                "0001",
-//                "01",
-//                1,
-//                1,
-//                9,
-//                7,
-//                System.currentTimeMillis(),
-//                System.currentTimeMillis(),
-//                "张三",
-//                "张三"
-//            )
-//            val cabinetBean8 = CabinetBean(
-//                "0106",
-//                "6号抽屉",
-//                4,
-//                "",
-//                "01",
-//                1,
-//                1,
-//                0,
-//                0,
-//                System.currentTimeMillis(),
-//                System.currentTimeMillis(),
-//                "张三",
-//                "张三"
-//            )
-//
-//            var cabinetBean9 = CabinetBean(
-//                "0201",
-//                "1号抽屉",
-//                2,
-//                "0001",
-//                "02",
-//                1,
-//                1,
-//                3,
-//                5,
-//                System.currentTimeMillis(),
-//                System.currentTimeMillis(),
-//                "张三",
-//                "张三"
-//            )
-//            var cabinetBean10 = CabinetBean(
-//                "0202",
-//                "2号抽屉",
-//                2,
-//                "0002",
-//                "02",
-//                1,
-//                1,
-//                3,
-//                5,
-//                System.currentTimeMillis(),
-//                System.currentTimeMillis(),
-//                "张三",
-//                "张三"
-//            )
-//            var cabinetBean11 = CabinetBean(
-//                "0203",
-//                "3号抽屉",
-//                2,
-//                "0003",
-//                "02",
-//                1,
-//                1,
-//                2,
-//                7,
-//                System.currentTimeMillis(),
-//                System.currentTimeMillis(),
-//                "张三",
-//                "张三"
-//            )
-//            var cabinetBean12 = CabinetBean(
-//                "0204",
-//                "4号抽屉",
-//                2,
-//                "0004",
-//                "02",
-//                1,
-//                1,
-//                2,
-//                7,
-//                System.currentTimeMillis(),
-//                System.currentTimeMillis(),
-//                "张三",
-//                "张三"
-//            )
-//            var cabinetBean13 = CabinetBean(
-//                "0205",
-//                "5号抽屉",
-//                2,
-//                "0001",
-//                "02",
-//                1,
-//                1,
-//                2,
-//                4,
-//                System.currentTimeMillis(),
-//                System.currentTimeMillis(),
-//                "张三",
-//                "张三"
-//            )
-//            var cabinetBean14 = CabinetBean(
-//                "0206",
-//                "6号抽屉",
-//                2,
-//                "0001",
-//                "02",
-//                1,
-//                1,
-//                2,
-//                4,
-//                System.currentTimeMillis(),
-//                System.currentTimeMillis(),
-//                "张三",
-//                "张三"
-//            )
-//
-//            val cabinetDao = Bs.instance.getCabinetDao()
-//            val cabinetList = mutableListOf<CabinetBean>().apply {
-//                this.add(cabinetBean1)
-//                this.add(cabinetBean3)
-//                this.add(cabinetBean4)
-//                this.add(cabinetBean5)
-//                this.add(cabinetBean6)
-//                this.add(cabinetBean7)
-//                this.add(cabinetBean8)
+//                this.add(cabinetBean2)
 //                this.add(cabinetBean9)
 //                this.add(cabinetBean10)
 //                this.add(cabinetBean11)

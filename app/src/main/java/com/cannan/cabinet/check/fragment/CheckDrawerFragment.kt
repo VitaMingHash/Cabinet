@@ -25,6 +25,7 @@ import com.cannan.cabinet.utils.aop.CabinetConversion
 import com.cannan.lib.clickSingle
 import com.cannan.lib.framework.BaseMVPFragment
 import com.cannan.lib.utils.ActivityStackManager
+import com.cannan.lib.utils.LogUtil
 import com.cannan.lib.utils.MainLooper
 import kotlinx.android.synthetic.main.fragment_drawer_check.*
 import java.lang.StringBuilder
@@ -49,9 +50,6 @@ class CheckDrawerFragment(var cabinetName: String, var position: Int, var drawer
         all.text = drawerBean.allNum.toString()
         err.text = drawerBean.errdatamap?.size.toString()
 
-        inputTV.clickSingle() {
-            startActivityForResult(Intent(activity, DrugMsgActivity::class.java), 1)
-        }
     }
 
 
@@ -85,12 +83,13 @@ class CheckDrawerFragment(var cabinetName: String, var position: Int, var drawer
                 adapter2.list[data2].finish = true
                 adapter2.list[data2].result = 3
                 adapter2.notifyDataSetChanged()
-            }else if(data == HAS && data2 != null){
+            } else if (data == HAS && data2 != null) {
                 adapter2.list[data2].finish = true
                 adapter2.list[data2].result = 4
                 adapter2.list[data2].batch = result.data?.getStringExtra(DATA3).toString()
                 adapter2.list[data2].validity = result.data?.getStringExtra(DATA4).toString()
                 adapter2.list[data2].factory = result.data?.getStringExtra(DATA5).toString()
+                LogUtil.e("1111", adapter2.list)
                 adapter2.notifyDataSetChanged()
             }
         }

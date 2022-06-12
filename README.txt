@@ -6,6 +6,13 @@ val blobFeature: ByteArray = Base64.decode(it.fingerToken, Base64.NO_WRAP)
 Base64.encodeToString(byte, 0, mergeNum, Base64.NO_WRAP)
 
 
+时间选择器 it[0]小时  it[1]分钟
+TimeAlertUtil.create(this) {
+    LogUtil.e("1111", it[0])
+    LogUtil.e("2222", it[1])
+}.setTime("19", "30").show()
+
+
 
 登录
 showFragment(MainFragment{

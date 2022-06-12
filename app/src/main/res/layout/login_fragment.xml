@@ -400,12 +400,63 @@
                     android:src="@mipmap/unsee" />
             </LinearLayout>
 
+            <LinearLayout
+                android:id="@+id/pwd_success"
+                android:layout_width="wrap_content"
+                android:layout_height="30px"
+                android:layout_marginTop="10px"
+                android:layout_marginRight="30px"
+                android:visibility="invisible">
+
+                <View
+                    android:layout_width="0px"
+                    android:layout_height="0px"
+                    android:layout_weight="1" />
+
+                <ImageView
+                    android:layout_width="22px"
+                    android:layout_height="22px"
+                    android:src="@mipmap/success_icon" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="10px"
+                    android:text="登录成功"
+                    android:textSize="16px" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/pwd_err"
+                android:layout_width="wrap_content"
+                android:layout_height="30px"
+                android:layout_marginTop="10px"
+                android:layout_marginRight="30px"
+                android:visibility="gone">
+
+                <View
+                    android:layout_width="0px"
+                    android:layout_height="0px"
+                    android:layout_weight="1" />
+
+                <ImageView
+                    android:layout_width="22px"
+                    android:layout_height="22px"
+                    android:src="@mipmap/err_icon" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="10px"
+                    android:text="登录失败"
+                    android:textSize="16px" />
+            </LinearLayout>
 
             <TextView
                 android:id="@+id/login_btn"
                 android:layout_width="380px"
                 android:layout_height="48px"
-                android:layout_marginTop="80px"
+                android:layout_marginTop="40px"
                 android:background="@drawable/item_radius_10_blue"
                 android:gravity="center"
                 android:text="登录"

@@ -86,6 +86,21 @@ class ActivityStackManager {
     }
 
     /**
+     * 除了该Activity移除所有
+     */
+    fun removeAllActivity(activity: Activity) {
+        var list = mutableListOf<Activity>()
+        activityStack.forEach {
+            if (it != activity) {
+                list.add(it)
+            }
+        }
+        list.forEach {
+            activityStack.remove(it)
+        }
+    }
+
+    /**
      * 是否展示在前台
      */
     fun isShowing(): Activity? {

@@ -58,14 +58,12 @@ class CheckDirectDrawerGridAdapter(var activity: MainActivity, var clickItem: (C
             }
         }
         val map = list[position].errdatamap
-        if (map != null) {
-            if (map.isEmpty()) {
-                holder.normal.visibility = View.VISIBLE
-                holder.err.visibility = View.GONE
-            } else if (map.isNotEmpty()) {
-                holder.normal.visibility = View.GONE
-                holder.err.visibility = View.VISIBLE
-            }
+        if (map == null || map.isEmpty()) {
+            holder.normal.visibility = View.VISIBLE
+            holder.err.visibility = View.GONE
+        } else {
+            holder.normal.visibility = View.GONE
+            holder.err.visibility = View.VISIBLE
         }
 
 

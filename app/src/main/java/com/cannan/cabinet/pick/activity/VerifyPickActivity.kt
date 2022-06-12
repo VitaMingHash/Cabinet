@@ -123,7 +123,7 @@ class VerifyPickActivity : BaseActivity() {
                 Bs.instance.getDataDao().updateList(dataList)
                 Bs.instance.getPickDetailDao().insertList(pickDetailList)
             } else {
-                var pickBillBean = PickBillBean(TimeUtil.getCurrentTime(), MainActivity.personCode, MainActivity.personName, MainActivity.personName, System.currentTimeMillis(), 0, System.currentTimeMillis(), 1, 0)
+                var pickBillBean = PickBillBean(TimeUtil.getCurrentTime(), MainActivity.userCode, MainActivity.userName, MainActivity.userName, System.currentTimeMillis(), 0, System.currentTimeMillis(), 1, 0)
                 Bs.instance.getPickBillDao().insert(pickBillBean)
                 var addNum = 0
                 gridBeanList.list.forEach {
@@ -131,7 +131,7 @@ class VerifyPickActivity : BaseActivity() {
                         addNum++
                     }
                 }
-                var unPickBillBean = UnPickBillBean(pickBillBean.pickBillCode, MainActivity.personCode, drawerBean.drugCode, drawerBean.drugName, drawerBean.kind, drawerBean.unit, addNum, addNum, 1)
+                var unPickBillBean = UnPickBillBean(pickBillBean.pickBillCode, MainActivity.userCode, drawerBean.drugCode, drawerBean.drugName, drawerBean.kind, drawerBean.unit, addNum, addNum, 1)
                 Bs.instance.getUnPickBillDao().insert(unPickBillBean)
             }
 

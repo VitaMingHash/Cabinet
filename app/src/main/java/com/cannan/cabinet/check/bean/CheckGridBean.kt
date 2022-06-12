@@ -35,6 +35,8 @@ class CheckGridBean : Serializable {
     }
 
     override fun toString(): String {
-        return "GridBean(code=$code, put=$put)"
+        return "CheckGridBean(factory='$factory', code=$code, put=$put, finish=$finish, result=$result)"
     }
+
+
 }
