@@ -1,4 +1,4 @@
-package com.cannan.cabinet.view.time
+package com.cannan.cabinet.view.time.day
 
 /**
  * @author Ming
@@ -8,23 +8,17 @@ package com.cannan.cabinet.view.time
 
 
 
-object TimeConstant {
+object TimeDayConstant {
     var list1 = mutableListOf<String>()
     var list2 = mutableListOf<String>()
+    var list3 = mutableListOf<String>()
 
     init {
-        for (index in 1..23) {
-            var time = ""
-            time = if (index < 10) {
-                "0${index}"
-            } else {
-                index.toString()
-            }
-            list1.add(time)
+        for (index in 2020..2121) {
+            list1.add(index.toString())
         }
-        list1.add("")
-        list1.add("")
-        for (index in 1..59) {
+
+        for (index in 1..12) {
             var time = ""
             time = if (index < 10) {
                 "0${index}"
@@ -33,8 +27,16 @@ object TimeConstant {
             }
             list2.add(time)
         }
-        list2.add("")
-        list2.add("")
+
+        for (index in 1..31) {
+            var time = ""
+            time = if (index < 10) {
+                "0${index}"
+            } else {
+                index.toString()
+            }
+            list3.add(time)
+        }
     }
 
 }

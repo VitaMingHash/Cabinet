@@ -1,4 +1,4 @@
-package com.cannan.cabinet.view.time
+package com.cannan.cabinet.view.time.hour
 
 import android.view.LayoutInflater
 import android.view.View
@@ -7,10 +7,6 @@ import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.cannan.cabinet.R
-import com.cannan.cabinet.add.bean.PutAddBean
-import com.cannan.lib.clickSingle
-import com.cannan.lib.toKind
-import com.cannan.lib.toUnit
 
 /**
  * @author Ming
@@ -23,7 +19,7 @@ class TimeHourAdapter1 : RecyclerView.Adapter<TimeHourAdapter1.Holder>() {
     var list: MutableList<String> = mutableListOf()
 
     init {
-        list = TimeConstant.list1
+        list = TimeHourConstant.list1
     }
 
     fun setData(list: MutableList<String>) {

@@ -147,6 +147,7 @@
         <entry key="app/src/main/res/layout/alert_check_item_util_layout.xml" value="0.435546875" />
         <entry key="app/src/main/res/layout/alert_check_util_layout.xml" value="0.435546875" />
         <entry key="app/src/main/res/layout/alert_main_check_util_layout.xml" value="0.24330900243309003" />
+        <entry key="app/src/main/res/layout/alert_time_day.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/alert_time_hour.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/alert_util_layout.xml" value="0.75" />
         <entry key="app/src/main/res/layout/cabinet_fragment_item_layout.xml" value="2.0" />
@@ -193,6 +194,9 @@
         <entry key="app/src/main/res/layout/item_start_add_drug_grid.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/item_start_drawer_grid.xml" value="0.9738095238095238" />
         <entry key="app/src/main/res/layout/item_start_pick_drug_grid.xml" value="0.45316301703163014" />
+        <entry key="app/src/main/res/layout/item_time_day1.xml" value="0.45316301703163014" />
+        <entry key="app/src/main/res/layout/item_time_day2.xml" value="0.45316301703163014" />
+        <entry key="app/src/main/res/layout/item_time_day3.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/item_time_hour1.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/item_time_hour2.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/item_verifty.xml" value="0.49575757575757573" />

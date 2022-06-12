@@ -1,4 +1,4 @@
-package com.cannan.cabinet.view.time
+package com.cannan.cabinet.view.time.hour
 
 import android.content.Context
 import androidx.recyclerview.widget.LinearLayoutManager

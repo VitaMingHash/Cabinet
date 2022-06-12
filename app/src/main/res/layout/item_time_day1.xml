@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="40px">
+
+
+    <TextView
+        android:id="@+id/time"
+        android:layout_width="30px"
+        android:layout_height="match_parent"
+        android:layout_marginLeft="40px"
+        android:gravity="center"
+        android:textColor="@color/color_297FF9"
+        android:textSize="22px"
+        android:textStyle="bold" />
+</LinearLayout>
+
+

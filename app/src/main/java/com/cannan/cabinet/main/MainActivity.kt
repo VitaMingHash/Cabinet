@@ -17,7 +17,8 @@ import com.cannan.cabinet.main.presneter.MainPresenter
 import com.cannan.cabinet.main.view.MainAlert
 import com.cannan.cabinet.room.bean.UserBean
 import com.cannan.cabinet.utils.aop.AlertCheckUtil
-import com.cannan.cabinet.view.time.TimeAlertUtil
+import com.cannan.cabinet.view.time.day.TimeDayAlertUtil
+import com.cannan.cabinet.view.time.hour.TimeHourAlertUtil
 import com.cannan.lib.clickSingle
 import com.cannan.lib.framework.BaseFragment
 import com.cannan.lib.framework.BaseMVPActivity
@@ -64,10 +65,9 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
 
     override fun initView() {
         system.clickSingle {
-            TimeAlertUtil.create(this) {
-                LogUtil.e("1111", it[0])
-                LogUtil.e("2222", it[1])
-            }.setTime("19", "30").show()
+//            TimeDayAlertUtil.create(this) {
+//
+//            }.setTime("19", "30").show()
         }
 
         head_RL.clickSingle {

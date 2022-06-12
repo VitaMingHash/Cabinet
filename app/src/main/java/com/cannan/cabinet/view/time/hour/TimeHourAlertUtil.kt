@@ -1,4 +1,4 @@
-package com.cannan.cabinet.view.time
+package com.cannan.cabinet.view.time.hour
 
 import android.app.AlertDialog
 import android.content.Context
@@ -7,21 +7,16 @@ import android.view.View
 import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.TextView
-import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.cannan.cabinet.R
 import com.cannan.lib.threadpool.Pool
-import com.cannan.lib.utils.LogUtil
-import com.cannan.lib.utils.MainLooper
 
 /**
  * @author Ming
  * 2022/6/10
  *
  */
-object TimeAlertUtil {
-    var hour = ""
-    var minute = ""
+object TimeHourAlertUtil {
     lateinit var dialog: AlertDialog
     lateinit var dialog_ll: LinearLayout
     lateinit var adapter1: TimeHourAdapter1
@@ -30,7 +25,7 @@ object TimeAlertUtil {
     lateinit var recyclerview2: RecyclerView
     val HEIGHT = 40
 
-    fun create(context: Context, onClick: (Array<String>) -> Unit): TimeAlertUtil {
+    fun create(context: Context, onClick: (Array<String>) -> Unit): TimeHourAlertUtil {
         var builder = AlertDialog.Builder(context, R.style.dialog_style)
         dialog = builder.create()
         var view = View.inflate(context, R.layout.alert_time_hour, null)
@@ -104,7 +99,7 @@ object TimeAlertUtil {
         return this
     }
 
-    fun setTime(hour: String, minute: String): TimeAlertUtil {
+    fun setTime(hour: String, minute: String): TimeHourAlertUtil {
         var adapter1Position = adapter1.list.indexOf(hour) + 2
         adapter1.checkedPosition = adapter1Position - 2
         Pool.instance.scheduleMain(0) {
@@ -122,7 +117,7 @@ object TimeAlertUtil {
         return arrayOf(adapter1.list[adapter1.checkedPosition], adapter2.list[adapter2.checkedPosition])
     }
 
-    fun show(): TimeAlertUtil {
+    fun show(): TimeHourAlertUtil {
         dialog.show()
         var lp = dialog_ll?.layoutParams as FrameLayout.LayoutParams
         lp.width = 480
