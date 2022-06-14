@@ -130,17 +130,19 @@ class Pool {
     /**
      * 重复任务 子线程 上一个任务执行后再定时执行
      */
-    fun scheduleWithFixedDelay(fragment: Fragment, initialDelay: Long, delay: Long, runnable: Runnable) {
+    fun scheduleWithFixedDelay(fragment: Fragment, initialDelay: Long, delay: Long, runnable: Runnable): ScheduledFuture<*>  {
         val future = initScheduledPool().scheduleWithFixedDelay(runnable, initialDelay, delay, TimeUnit.MILLISECONDS)
         removeFuture(fragment, future)
+        return future
     }
 
     /**
      * 重复任务 子线程 上一个任务执行后再定时执行
      */
-    fun scheduleWithFixedDelay(activity: FragmentActivity, initialDelay: Long, delay: Long, runnable: Runnable) {
+    fun scheduleWithFixedDelay(activity: FragmentActivity, initialDelay: Long, delay: Long, runnable: Runnable): ScheduledFuture<*> {
         val future = initScheduledPool().scheduleWithFixedDelay(runnable, initialDelay, delay, TimeUnit.MILLISECONDS)
         removeFuture(activity, future)
+        return future
     }
 
     /**

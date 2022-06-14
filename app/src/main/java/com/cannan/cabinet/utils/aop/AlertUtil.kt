@@ -25,11 +25,13 @@ class AlertUtil(var context: Context) {
     var titleStr = "提示"
     var contentStr = ""
     var left_tvStr = "取消"
+    var center_tvStr = ""
     var right_tvStr = "确认"
     var width = 480
-    var height= 280
+    var height = 280
     lateinit var leftLick: (AlertDialog) -> Unit
     lateinit var rightLick: (AlertDialog) -> Unit
+    lateinit var centerLick: (AlertDialog) -> Unit
     lateinit var dialog: AlertDialog
     lateinit var dialog_ll: LinearLayout
 
@@ -51,6 +53,11 @@ class AlertUtil(var context: Context) {
             return this
         }
 
+        fun setCenter(str: String): Builder {
+            alertUtil.center_tvStr = str
+            return this
+        }
+
         fun setRight(str: String): Builder {
             alertUtil.right_tvStr = str
             return this
@@ -63,6 +70,11 @@ class AlertUtil(var context: Context) {
 
         fun setRightClickListener(rightLick: (AlertDialog) -> Unit): Builder {
             alertUtil.rightLick = rightLick
+            return this
+        }
+
+        fun setCenterClickListener(centerLick: (AlertDialog) -> Unit): Builder {
+            alertUtil.centerLick = centerLick
             return this
         }
 
@@ -88,10 +100,14 @@ class AlertUtil(var context: Context) {
         var content = view.findViewById<TextView>(R.id.content)
         var left_tv = view.findViewById<TextView>(R.id.left_tv)
         var right_tv = view.findViewById<TextView>(R.id.right_tv)
+        var center_tv = view.findViewById<TextView>(R.id.center_tv)
+        var right_ll = view.findViewById<LinearLayout>(R.id.right_ll)
+        var center_ll = view.findViewById<LinearLayout>(R.id.center_ll)
         title.text = titleStr
         content.text = contentStr
         left_tv.text = left_tvStr
         right_tv.text = right_tvStr
+        center_tv.text =center_tvStr
         left_tv.clickSingle() {
             if (::leftLick.isInitialized) {
                 leftLick.invoke(dialog)
@@ -101,6 +117,18 @@ class AlertUtil(var context: Context) {
             if (::rightLick.isInitialized) {
                 rightLick.invoke(dialog)
             }
+        }
+        center_tv.clickSingle {
+            if (::centerLick.isInitialized) {
+                centerLick.invoke(dialog)
+            }
+        }
+        if (center_tvStr == "") {
+            right_ll.visibility = View.VISIBLE
+            center_ll.visibility = View.GONE
+        }else{
+            center_ll.visibility = View.VISIBLE
+            right_ll.visibility = View.GONE
         }
         dialog.setView(view)
     }

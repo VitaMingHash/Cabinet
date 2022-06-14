@@ -15,6 +15,8 @@ import com.cannan.cabinet.add.bean.DrawerBean
 import com.cannan.cabinet.check.bean.CheckDrawerBean
 import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.room.bean.UnAddBillAll
+import com.cannan.cabinet.utils.aop.toast.ToastType
+import com.cannan.cabinet.utils.aop.toast.ToastUtil
 import com.cannan.lib.clickSingle
 import com.cannan.lib.threadpool.Pool
 import com.cannan.lib.utils.LogUtil
@@ -27,7 +29,10 @@ import java.util.concurrent.ScheduledFuture
  * 2022/5/10
  *
  */
-class CheckDirectDrawerGridAdapter(var activity: MainActivity, var clickItem: (CheckDrawerBean, Int) -> Unit) : RecyclerView.Adapter<CheckDirectDrawerGridAdapter.Holder>() {
+class CheckDirectDrawerGridAdapter(
+    var activity: MainActivity,
+    var clickItem: (CheckDrawerBean, Int) -> Unit
+) : RecyclerView.Adapter<CheckDirectDrawerGridAdapter.Holder>() {
     var emptyNum = 0
     var list: MutableList<CheckDrawerBean> = mutableListOf()
     lateinit var future: ScheduledFuture<*>
@@ -44,17 +49,26 @@ class CheckDirectDrawerGridAdapter(var activity: MainActivity, var clickItem: (C
         notifyDataSetChanged()
     }
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): CheckDirectDrawerGridAdapter.Holder {
-        return Holder(LayoutInflater.from(parent.context).inflate(R.layout.item_check_drawer_grid, parent, false))
+    override fun onCreateViewHolder(
+        parent: ViewGroup,
+        viewType: Int
+    ): CheckDirectDrawerGridAdapter.Holder {
+        return Holder(
+            LayoutInflater.from(parent.context)
+                .inflate(R.layout.item_check_drawer_grid, parent, false)
+        )
     }
 
-    override fun onBindViewHolder(holder: CheckDirectDrawerGridAdapter.Holder, @SuppressLint("RecyclerView") position: Int) {
+    override fun onBindViewHolder(
+        holder: CheckDirectDrawerGridAdapter.Holder,
+        @SuppressLint("RecyclerView") position: Int
+    ) {
         holder.drawerName.text = list[position].drawerName
 
 
         holder.clear_empty.clickSingle {
             if (list[position].type == 4) {
-                //清空抽屉
+                activity.openDrawer(position)
             }
         }
         val map = list[position].errdatamap
@@ -104,6 +118,10 @@ class CheckDirectDrawerGridAdapter(var activity: MainActivity, var clickItem: (C
             }
 
             holder.itemView.clickSingle {
+                if (map == null || map.isEmpty()) {
+                    ToastUtil.create(ToastType.FALSE, "该抽屉数据正常", holder.itemView.context)
+                    return@clickSingle
+                }
                 activity.openDrawer(position)
                 clickItem.invoke(list[position], position)
             }

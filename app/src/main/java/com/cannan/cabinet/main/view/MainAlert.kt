@@ -48,7 +48,7 @@ object MainAlert {
         if (appDir.exists()) {
             Glide.with(context).load(appDir).into(head_img)
         }
-        head_img
+
         change.clickSingle {
             context.startActivity(Intent(context, ChangePwdActivity::class.java))
             dialog.dismiss()

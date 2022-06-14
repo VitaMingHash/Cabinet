@@ -1,5 +1,6 @@
 package com.cannan.cabinet.login.fragment
 
+import android.app.Activity
 import android.content.BroadcastReceiver
 import android.content.Intent
 import android.os.Bundle
@@ -12,6 +13,10 @@ import androidx.core.content.ContextCompat
 import com.cannan.cabinet.*
 import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.room.bean.UserBean
+import com.cannan.cabinet.utils.aop.AlertUtil
+import com.cannan.cabinet.utils.aop.toast.ToastType
+import com.cannan.cabinet.utils.aop.toast.ToastUtil
+import com.cannan.cabinet.view.time.day.TimeDayAlertUtil
 import com.cannan.lib.aop.monitor.Monitor
 import com.cannan.lib.clickSingle
 import com.cannan.lib.framework.BaseFragment
@@ -50,13 +55,33 @@ class LoginFragment(
     var fingerClick = true
     var pwdLogin = false
     lateinit var back: LinearLayout
+    lateinit var fingerPool1: ScheduledFuture<*>
+    lateinit var fingerPool2: ScheduledFuture<*>
+    lateinit var alertUtil: AlertUtil
 
     override fun getLayoutId(): Int {
         return R.layout.login_fragment
     }
 
+    override fun onAttach(activity: Activity) {
+        super.onAttach(activity)
+
+    }
+
+    override fun onResume() {
+        super.onResume()
+    }
+
+
 
     override fun initView(view: View, savedInstanceState: Bundle?) {
+//        alertUtil = AlertUtil.Builder(activity as MainActivity)
+//            .setTitle("标题")
+//            .setContent("内容内容内容")
+//            .setCenter("右侧")
+//            .build()
+//        alertUtil.show()
+
         back = view.findViewById(R.id.back)
         back.clickSingle {
             parentFragmentManager.popBackStack()
@@ -107,7 +132,8 @@ class LoginFragment(
 
         login_btn.clickSingle {
 //            pool {
-//                passwordUserBean = Bs.instance.getUserDao().getUser(username_edit.text.toString(), pwd_edit.text.toString())
+//                passwordUserBean = Bs.instance.getUserDao()
+//                    .getUser(username_edit.text.toString(), pwd_edit.text.toString())
 //                MainLooper.runOnUiThread {
 //                    if (passwordUserBean == null) {
 //                        pwd_success.visibility = View.GONE
@@ -119,7 +145,10 @@ class LoginFragment(
 //                    login()
 //                }
 //            }
+
             loginSuccess(null)
+
+//            ToastUtil.create(ToastType.FALSE, "请选择日期", activity as MainActivity)
         }
     }
 
@@ -135,7 +164,6 @@ class LoginFragment(
             saveFingerMsg()
             if (!list.contains(2)) {
                 ZKFingerEntrance.getInstance().setOnFingerPrintInputListener {
-                    LogUtil.e("1111", fingerClick)
                     if (fingerClick) {
                         fingerClick = false
                         MainLooper.runOnUiThread {
@@ -146,7 +174,7 @@ class LoginFragment(
                         if (identifyNum > 0) {
                             val strRes = String(bufids).split("\t".toRegex()).toTypedArray()
                             fingerUserBean = Bs.instance.getUserDao().getUser(strRes[0])
-                            poolMain(1900) {
+                            fingerPool1 = poolMain(1900) {
                                 successFinger()
                                 if (!pwdLogin && username_edit.text.toString() == "") {
                                     username_edit.setText(fingerUserBean?.userName)
@@ -154,7 +182,7 @@ class LoginFragment(
                                 login()
                             }
                         } else {
-                            poolMain(1900) {
+                            fingerPool2 = poolMain(1900) {
                                 errFinger()
                             }
                         }
@@ -175,8 +203,7 @@ class LoginFragment(
                 activity?.startActivity(Intent(activity, FaceActiveActivity::class.java))
             }
             faceCameraView.stop()
-            val faceConfiguration =
-                FaceServerManager.getInstance().createFaceConfiguration(activity, true, this)
+            val faceConfiguration = FaceServerManager.getInstance().createFaceConfiguration(activity, true, this)
             faceCameraView.setConfiguration(faceConfiguration, true, true)
             faceCameraView.start()
         }
@@ -276,7 +303,15 @@ class LoginFragment(
      * 登录失败
      */
     fun loginFailed() {
-        LogUtil.e("1111", "失败")
+        AlertUtil.Builder(activity as MainActivity)
+            .setTitle("提示")
+            .setContent("登录失败")
+            .setCenter("右侧")
+            .setCenterClickListener {
+                activity?.onBackPressed()
+            }
+            .build()
+            .show()
     }
 
 
@@ -317,7 +352,7 @@ class LoginFragment(
 
     private fun startFinger() {
         trl.isClickable = false
-        finger_fl.animate().translationY(120f).setDuration(2000).start()
+        finger_fl.animate().translationY(120f).setDuration(1000).start()
         finger_tv.visibility = View.GONE
         finger_err.visibility = View.GONE
         finger_reload.visibility = View.GONE
@@ -326,12 +361,14 @@ class LoginFragment(
     }
 
     private fun errFinger() {
-        trl.isClickable = true
-        finger_reload.visibility = View.VISIBLE
-        finger_tv.visibility = View.GONE
-        finger_err.visibility = View.VISIBLE
-        finger_loading.visibility = View.GONE
-        finger_success.visibility = View.GONE
+        if (trl != null && finger_reload != null && finger_tv != null && finger_err != null && finger_loading != null && finger_success != null) {
+            trl.isClickable = true
+            finger_reload.visibility = View.VISIBLE
+            finger_tv.visibility = View.GONE
+            finger_err.visibility = View.VISIBLE
+            finger_loading.visibility = View.GONE
+            finger_success.visibility = View.GONE
+        }
 //        fingerClick = true
     }
 
@@ -363,9 +400,9 @@ class LoginFragment(
         face_loading.visibility = View.VISIBLE
         face_success.visibility = View.GONE
         future = poolMainWith(0, 4000) {
-            face_fl.animate().translationY(170f).setDuration(2000).start()
-            future2 = poolMain(2000) {
-                face_fl.animate().translationY(0f).setDuration(2000).start()
+            face_fl.animate().translationY(170f).setDuration(1000).start()
+            future2 = poolMain(1000) {
+                face_fl.animate().translationY(0f).setDuration(1000).start()
             }
         }
     }
@@ -417,6 +454,13 @@ class LoginFragment(
         }
         if (::future2.isInitialized) {
             future2.cancel(false)
+        }
+        if (::fingerPool1.isInitialized) {
+            fingerPool1.cancel(false)
+        }
+        if (::fingerPool2.isInitialized) {
+            LogUtil.e("取消")
+            fingerPool2.cancel(false)
         }
     }
 

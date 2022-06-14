@@ -38,6 +38,12 @@ class ViewHolder(var view: View) : RecyclerView.ViewHolder(view) {
         imageView.setImageDrawable(drawable)
     }
 
+    fun setVisibility(resourceId: Int, visibility: Int) {
+        val view = view.findViewById<View>(resourceId)
+        view.visibility = visibility
+    }
+
+
     /**
      * 通过id获取控件
      *

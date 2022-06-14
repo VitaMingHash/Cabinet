@@ -36,8 +36,8 @@
             <com.cannan.cabinet.view.ClickableEditText
                 android:id="@+id/edit_drawer_code"
                 style="@style/BaseEditInputStyle"
-                android:gravity="center_vertical"
                 android:enabled="false"
+                android:gravity="center_vertical"
                 android:hint="请选择"
                 android:paddingLeft="14px"
                 android:paddingRight="30px" />
@@ -134,15 +134,41 @@
 
         </FrameLayout>
 
+
+        <LinearLayout
+            android:id="@+id/isRecyclerDrawer"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10px"
+            android:gravity="center_vertical"
+            android:paddingTop="10px"
+            android:paddingRight="20px"
+            android:paddingBottom="20px">
+
+            <ImageView
+                android:id="@+id/img"
+                android:layout_width="30px"
+                android:layout_height="30px"
+                android:src="@mipmap/uncheck" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="10px"
+                android:text="是否为回收抽屉"
+                android:textSize="18px" />
+        </LinearLayout>
+
+
     </LinearLayout>
 
 
     <LinearLayout
-        android:visibility="gone"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom|center_horizontal"
-        android:orientation="horizontal">
+        android:orientation="horizontal"
+        android:visibility="gone">
 
 
         <TextView
@@ -168,8 +194,15 @@
 
 
     </LinearLayout>
-    <include
-        layout="@layout/layout_save_btn"
-        />
+
+    <FrameLayout
+        android:id="@+id/fl"
+        android:layout_width="match_parent"
+        android:layout_height="410px"
+        android:layout_marginTop="50px"
+        android:visibility="gone"
+        android:background="@color/color_50_white" />
+
+    <include layout="@layout/layout_save_btn" />
 
 </FrameLayout>

@@ -34,7 +34,12 @@ object ToastUtil {
             }
             ToastType.TRUE -> {
                 toast_img.visibility = View.VISIBLE
-                toast_img.setImageDrawable(ContextCompat.getDrawable(context, R.mipmap.success_icon))
+                toast_img.setImageDrawable(
+                    ContextCompat.getDrawable(
+                        context,
+                        R.mipmap.success_icon
+                    )
+                )
             }
             ToastType.FALSE -> {
                 toast_img.visibility = View.VISIBLE
@@ -42,12 +47,12 @@ object ToastUtil {
             }
         }
         var lp = dialog_ll.layoutParams as LinearLayout.LayoutParams
-        lp.height = 40
+        lp.height = 80
         dialog_ll.layoutParams = lp
         toast_tv.text = content
         toast.view = view
         toast.duration = Toast.LENGTH_LONG
-        toast.setGravity(Gravity.BOTTOM or Gravity.LEFT, 40, 10)
+        toast.setGravity(Gravity.BOTTOM or Gravity.RIGHT, 0, 80)
         toast.show()
 
     }

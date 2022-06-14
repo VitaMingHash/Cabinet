@@ -3,6 +3,7 @@ package com.cannan.cabinet.reback.fragment
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.cannan.cabinet.*
@@ -27,12 +28,19 @@ import java.lang.StringBuilder
  * 2022/5/20
  *
  */
-class DrawerRebackFragment(var position: Int, var drawerBean: DrawerBean, var unAddBillBean: UnAddBillBean?, var cabinetList: MutableList<AddCabinetBean>) : BaseMVPFragment<DrawerRebackPresenter>() {
+class DrawerRebackFragment(
+    var position: Int,
+    var drawerBean: DrawerBean,
+    var unAddBillBean: UnAddBillBean?,
+    var cabinetList: MutableList<AddCabinetBean>
+) : BaseMVPFragment<DrawerRebackPresenter>() {
     lateinit var adapter: DrawerFragmentCabinetListAdapter
     lateinit var adapter2: DrawerGridAdapter
     var needAddNum = 0
     var gridList = arrayListOf<Boolean>()
     var lock = true
+    var lockNum = 0
+    var backNum = 0
 
     override fun getLayoutId(): Int {
         return R.layout.fragment_drawer_reback
@@ -47,7 +55,9 @@ class DrawerRebackFragment(var position: Int, var drawerBean: DrawerBean, var un
         empty.text = drawerBean.emptyNum.toString()
 
         inputTV.clickSingle {
-            startActivityForResult(Intent(activity, DrugMsgActivity::class.java), 1)
+            var intent = Intent(activity, DrugMsgActivity::class.java)
+            intent.putExtra("type", 0)
+            requestDataLauncher2.launch(intent)
         }
 
         name.text = drawerBean.drugName
@@ -81,7 +91,7 @@ class DrawerRebackFragment(var position: Int, var drawerBean: DrawerBean, var un
     }
 
     fun getGridStatus() {
-        poolAt(0, 1000) {
+        poolAt(0, 100) {
             (activity as MainActivity).getGridStatus(position + 1) {
                 var butten = StringBuilder()
                 it.forEachIndexed { index, b ->
@@ -111,13 +121,13 @@ class DrawerRebackFragment(var position: Int, var drawerBean: DrawerBean, var un
                         addNum++
                     }
                 }
-                if (unAddBillBean != null && addNum >= needAddNum) {
-                    return@getGridStatus
-                }
+//                if (unAddBillBean != null && addNum >= needAddNum) {
+//                    return@getGridStatus
+//                }
 
                 var list = adapter2.list
                 calculateList.forEachIndexed { index, b ->
-                    if (index <= list.size) {
+                    if (index < list.size) {
                         val bean = list[index]
                         if (!bean.put && !bean.finish && bean.batch != "" && bean.validity != "" && bean.factory != "") {
 
@@ -143,14 +153,70 @@ class DrawerRebackFragment(var position: Int, var drawerBean: DrawerBean, var un
                 }
             }
 
-
+            var open = true
+            //关抽屉感应
             (activity as MainActivity).getDrawerStatus {
-                if (!ActivityStackManager.instance.containActivity(VerifyRebackActivity::class.java)) {
-                    if (it[position] && !lock) {
-                        p?.verify()
+//                if (it[position] && !lock) {
+//                    if (!ActivityStackManager.instance.containActivity(DrugMsgActivity::class.java) && !ActivityStackManager.instance.containActivity(
+//                            VerifyRebackActivity::class.java
+//                        )
+//                    ) {
+//                        lock = it[position]
+//                        adapter2.list.forEach {
+//                            if (it.put && !it.finish) {
+//                                var intent = Intent(activity, DrugMsgActivity::class.java)
+//                                intent.putExtra("type", 1)
+//                                requestDataLauncher2.launch(intent)
+//                                return@getDrawerStatus
+//                            }
+//                        }
+//                        p?.verify()
+//                    }
+//
+//                } else if (!it[position] && lock) {
+//                    lock = it[position]
+//                }
+                if (it[position] && !lock) {
+                    adapter2.list.forEach {
+                        if (it.put || it.finish || it.clicked) {
+                            open = false
+                            return@forEach
+                        }
                     }
+                    if (open) {
+                        if (backNum >= 4) {
+                            MainLooper.runOnUiThread {
+                                activity?.onBackPressed()
+                            }
+                        }
+                        backNum++
+                        return@getDrawerStatus
+                    }
+                    backNum = 0
+                    if (!ActivityStackManager.instance.containActivity(DrugMsgActivity::class.java) && !ActivityStackManager.instance.containActivity(
+                            VerifyActivity::class.java
+                        )
+                    ) {
+                        if (lockNum >= 3) {
+                            lock = it[position]
+                            adapter2.list.forEach {
+                                if (it.put && !it.finish) {
+                                    var intent = Intent(activity, DrugMsgActivity::class.java)
+                                    intent.putExtra("type", 1)
+                                    requestDataLauncher2.launch(intent)
+                                    return@getDrawerStatus
+                                }
+                            }
+                            p?.verify()
+                        }
+                        lockNum++
+                    } else {
+                        lockNum = 0
+                    }
+
+                } else if (!it[position] && lock) {
+                    lock = it[position]
                 }
-                lock = it[position]
             }
         }
     }
@@ -194,6 +260,38 @@ class DrawerRebackFragment(var position: Int, var drawerBean: DrawerBean, var un
         intent.putExtra(DATA2, drawerBean)
         intent.putExtra(DATA3, unAddBillBean)
         intent.putExtra(DATA4, position - 1)
-        startActivity(intent)
+        requestDataLauncher.launch(intent)
     }
+
+    private val requestDataLauncher =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            if (result.resultCode == OPEN_DRAWER) {
+                (activity as MainActivity).openDrawer(position)
+            }
+        }
+
+    private val requestDataLauncher2 =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            if (result.resultCode == OPEN_DRAWER) {
+                (activity as MainActivity).openDrawer(position)
+            } else if (result.resultCode == PUT) {
+                val batch = result.data?.getStringExtra("batch")
+                val validity = result.data?.getStringExtra("validity")
+                val factory = result.data?.getStringExtra("factory")
+                val type = result.data?.getIntExtra("type", 0)
+                adapter2.list.forEach {
+                    if (it.put || it.clicked) {
+                        it.batch = batch.toString()
+                        it.validity = validity.toString()
+                        it.factory = factory.toString()
+                        it.put = false
+                        it.finish = true
+                    }
+                }
+                adapter2.notifyDataSetChanged()
+                if (type == 1) {
+                    p?.verify()
+                }
+            }
+        }
 }

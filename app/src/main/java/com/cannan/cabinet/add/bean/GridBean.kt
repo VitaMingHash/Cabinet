@@ -31,6 +31,8 @@ class GridBean : Serializable {
     }
 
     override fun toString(): String {
-        return "GridBean(code=$code, put=$put)"
+        return "GridBean(code=$code, put=$put, finish=$finish)"
     }
+
+
 }

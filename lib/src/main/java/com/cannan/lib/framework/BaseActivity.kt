@@ -27,6 +27,10 @@ abstract class BaseActivity : RxFragmentActivity() {
         ActivityStackManager.instance.removeActivity(this)
     }
 
+    open fun createLoading(){
+
+    }
+
     /**
      * 初始化 加载布局前调用
      */

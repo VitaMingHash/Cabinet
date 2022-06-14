@@ -1,6 +1,8 @@
 https://www.yuque.com/docs/share/78cebdcd-782c-4560-81d8-bf1787ff8afd?#
 
 
+ToastUtil提示
+ToastUtil.create(ToastType.FALSE, "请选择日期", this)
 
 val blobFeature: ByteArray = Base64.decode(it.fingerToken, Base64.NO_WRAP)
 Base64.encodeToString(byte, 0, mergeNum, Base64.NO_WRAP)
@@ -73,11 +75,15 @@ AlertUtil.Builder(this)
         .setContent("内容内容内容")
         .setLeft("左侧")
         .setRight("右侧")
+        .setCenter("右侧")
         .setLeftClickListener {
             LogUtil.e("左侧")
         }
         .setRightClickListener {
             LogUtil.e("右侧")
+        }
+        .setCenterClickListener {
+            it.dismiss()
         }
         .build()
         .show()

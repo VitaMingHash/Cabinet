@@ -3,6 +3,7 @@ package com.cannan.cabinet.system.adapter
 import android.content.Context
 import android.graphics.BitmapFactory
 import android.graphics.Color
+import android.os.Environment
 import android.text.TextUtils
 import android.view.LayoutInflater
 import android.view.View
@@ -11,9 +12,11 @@ import android.widget.CheckBox
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
+import com.bumptech.glide.Glide
 import com.cannan.cabinet.Bs
 import com.cannan.cabinet.R
 import com.cannan.cabinet.data.ParameterData
+import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.pool
 import com.cannan.cabinet.room.bean.UserBean
 import com.cannan.cabinet.utils.aop.AlertUtil
@@ -22,6 +25,7 @@ import com.cannan.cabinet.window.PopManager
 import com.cannan.lib.framework.BaseActivity
 import com.cannan.lib.utils.MainLooper
 import com.cannan.lib.view.alert.AlertToastUtil
+import java.io.File
 
 /**
  * @author Ming
@@ -53,10 +57,15 @@ class PersonFragmentAdapter : RecyclerView.Adapter<PersonFragmentAdapter.Holder>
             holder.username_tv.text = "用户名 " + it.userName
             holder.name_tv.text = it.name
             if (!TextUtils.isEmpty(it.headImg)) {
-                val bmp = BitmapFactory.decodeFile(it.headImg)
                 holder.avatar_img.visibility = View.VISIBLE
+                val appDir = File(
+                    holder.avatar_img.context.getExternalFilesDir(Environment.DIRECTORY_PICTURES)
+                        .toString() + "/" + it.headImg
+                )
+                if (appDir.exists()) {
+                    Glide.with(holder.avatar_img.context).load(appDir).into(holder.avatar_img)
+                }
                 holder.unrecord_tv.visibility = View.INVISIBLE
-                holder.avatar_img.setImageBitmap(bmp)
             } else {
                 holder.avatar_img.visibility = View.INVISIBLE
                 holder.unrecord_tv.visibility = View.VISIBLE

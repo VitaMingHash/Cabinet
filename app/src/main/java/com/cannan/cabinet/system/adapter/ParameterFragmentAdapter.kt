@@ -6,10 +6,7 @@ import android.view.ViewGroup
 import android.widget.CheckBox
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
-import com.cannan.cabinet.Bs
-import com.cannan.cabinet.MainActivity2
-import com.cannan.cabinet.R
-import com.cannan.cabinet.pool
+import com.cannan.cabinet.*
 import com.cannan.cabinet.room.bean.ArgumentBean
 import com.cannan.cabinet.window.BaseEditPopupView
 import com.cannan.cabinet.window.EditParamPopupView
@@ -44,7 +41,7 @@ class ParameterFragmentAdapter : RecyclerView.Adapter<ParameterFragmentAdapter.H
         holder.numTv.setText((position + 1).toString())
         val item = list[position]
         item.let {
-            holder.keyTV.text = it.key
+            holder.keyTV.text = Constant.getArgument(it.key)
             holder.valueTv.text = it.value
             holder.desTv.text = it.description
             holder.checkBox.isChecked = it.status == 1

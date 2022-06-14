@@ -20,7 +20,7 @@ class TimeDayAdapter3 : RecyclerView.Adapter<TimeDayAdapter3.Holder>() {
     var list: MutableList<String> = mutableListOf()
 
     init {
-        list = TimeHourConstant.list1
+        list = TimeDayConstant.list3
     }
 
     fun setData(list: MutableList<String>) {

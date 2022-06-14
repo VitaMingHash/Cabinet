@@ -61,7 +61,7 @@ class WarnActivity : BaseMVPActivity<WarnPresenter>() {
         win.setDimAmount(0f)
         win.decorView.setPadding(0, 0, 0, 0)
         var lp: WindowManager.LayoutParams = win.attributes
-        lp.width = 360
+        lp.width = 400
         lp.height = 768
         lp.gravity = Gravity.RIGHT
         win.setAttributes(lp)
@@ -75,7 +75,6 @@ class WarnActivity : BaseMVPActivity<WarnPresenter>() {
                 num++
             }
         }
-        warning_num.text = num.toString()
         getType(alert.checkPosition)
     }
 

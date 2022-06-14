@@ -26,13 +26,20 @@ import java.util.concurrent.ScheduledFuture
  * 2022/5/20
  *
  */
-class PickDrawerFragment(var position: Int, var drawerBean: DrawerBean, var unPickBillBean: UnPickBillBean?, var cabinetList: MutableList<AddCabinetBean>) : BaseMVPFragment<PickDrawerPresenter>() {
+class PickDrawerFragment(
+    var position: Int,
+    var drawerBean: DrawerBean,
+    var unPickBillBean: UnPickBillBean?,
+    var cabinetList: MutableList<AddCabinetBean>
+) : BaseMVPFragment<PickDrawerPresenter>() {
     lateinit var adapter: DrawerFragmentCabinetListAdapter
     lateinit var adapter2: DrawerPickGridAdapter
     lateinit var future: ScheduledFuture<*>
     var gridList = arrayListOf<Boolean>()
     var needAddNum = 0
     var lock = true
+    var lockNum = 0
+    var backNum = 0
 
     override fun getLayoutId(): Int {
         return R.layout.fragment_drawer_pick
@@ -78,7 +85,7 @@ class PickDrawerFragment(var position: Int, var drawerBean: DrawerBean, var unPi
 
     fun getGridStatus() {
         var pickNum = 0
-        future = poolAt(0, 1000) {
+        future = poolAt(0, 100) {
             (activity as MainActivity).getGridStatus(position + 1) {
                 var calculateList: MutableList<Boolean>
                 if (drawerBean.width == 2 && drawerBean.height == 9) {
@@ -97,13 +104,11 @@ class PickDrawerFragment(var position: Int, var drawerBean: DrawerBean, var unPi
 
                 var list = adapter2.list
                 calculateList.forEachIndexed { index, b ->
-//                    if (index > 41) {
                     LogUtil.e(list.size, it.size)
                     val bean = list[index]
                     if (bean.batch != "" && bean.validity != "" && bean.factory != "") {
                         bean.put = !b
                     }
-//                    }
                 }
                 list.forEach {
                     if (it.put) {
@@ -116,14 +121,19 @@ class PickDrawerFragment(var position: Int, var drawerBean: DrawerBean, var unPi
                         added_num.text = pickNum.toString()
                     }
                     adapter2.setData(list)
-//                    adapter2.notifyDataSetChanged()
                 }
             }
             (activity as MainActivity).getDrawerStatus {
                 if (!ActivityStackManager.instance.containActivity(VerifyPickActivity::class.java)) {
-                    if (it[position] && !lock) {
-                        p?.verify()
+                    if (lockNum >= 3) {
+                        if (it[position] && !lock) {
+                            p?.verify()
+                        }
                     }
+                    lockNum++
+
+                } else {
+                    lockNum = 0
                 }
                 lock = it[position]
             }

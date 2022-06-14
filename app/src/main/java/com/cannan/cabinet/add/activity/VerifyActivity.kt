@@ -1,5 +1,6 @@
 package com.cannan.cabinet.add.activity
 
+import android.content.Intent
 import android.view.Gravity
 import android.view.WindowManager
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -32,10 +33,10 @@ class VerifyActivity : BaseActivity() {
 
     override fun initView() {
         err.clickSingle {
-            finish()
+            fail()
         }
         close.clickSingle {
-            finish()
+            fail()
         }
         success.clickSingle {
             success()
@@ -83,6 +84,7 @@ class VerifyActivity : BaseActivity() {
 
     private fun changeWindow() {
         var win = this.window
+        win.setDimAmount(0f)
         win.decorView.setPadding(0, 0, 0, 0)
         var lp: WindowManager.LayoutParams = win.attributes
         lp.width = 400
@@ -91,6 +93,11 @@ class VerifyActivity : BaseActivity() {
         win.setAttributes(lp)
     }
 
+    private fun fail(){
+        var intent = Intent()
+        setResult(OPEN_DRAWER, intent)
+        finish()
+    }
 
     private fun success() {
         pool {

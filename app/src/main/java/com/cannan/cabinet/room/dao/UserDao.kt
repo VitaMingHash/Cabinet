@@ -26,6 +26,8 @@ interface UserDao {
     @Query("select * from user where userName = 'test'")
     fun getUser(): UserBean
 
+    @Query("select max(code) from user")
+    fun getMaxCode(): Int
 
     @Query("select * from user where userName = 'test'")
     fun getUserBy(): UserBean

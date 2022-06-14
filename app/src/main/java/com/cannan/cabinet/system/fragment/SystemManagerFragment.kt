@@ -22,6 +22,7 @@ import com.cannan.cabinet.window.EditPersonPopupView
 import com.cannan.cabinet.window.PopManager
 import com.cannan.lib.framework.BaseActivity
 import com.cannan.lib.framework.BaseFragment
+import com.cannan.lib.utils.LogUtil
 import kotlinx.android.synthetic.main.fragment_system_manager.*
 import org.greenrobot.eventbus.EventBus
 import org.greenrobot.eventbus.Subscribe
@@ -267,25 +268,21 @@ class SystemManagerFragment : BaseFragment(), View.OnClickListener {
     fun startRecord(event: InfoRecordEvent) {
         mPersonEditPopView = event.window
         if (event.isFinger) {
-
-            recordFinger()
-
+            recordFinger(event.codeName)
         } else {
-            recordFace()
+            recordFace(event.codeName)
         }
-
-
     }
 
-    fun recordFinger() {
+    fun recordFinger(codeName: String) {
         val intent = Intent(context, FingerRegisterActivity::class.java)
-        intent.putExtra(DATA, "xxx")
+        intent.putExtra(DATA, codeName)
         fingerLauncher.launch(intent)
     }
 
-    fun recordFace() {
+    fun recordFace(codeName: String) {
         val intent = Intent(context, FaceRegisterActivity::class.java)
-        intent.putExtra(DATA, "xxx")
+        intent.putExtra(DATA, codeName)
         faceLauncher.launch(intent)
 
 
@@ -293,9 +290,11 @@ class SystemManagerFragment : BaseFragment(), View.OnClickListener {
 
     private val faceLauncher =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
-            if (result.resultCode == FINGER_CODE) {
+            if (result.resultCode == FACE_CODE) {
                 val faceTokenStr = result.data?.getStringExtra(DATA) ?: ""
                 val headerUrl = result.data?.getStringExtra(DATA2) ?: ""
+                LogUtil.e("1111", faceTokenStr)
+                LogUtil.e("2222", headerUrl)
                 mPersonEditPopView?.setFaceInfo(faceTokenStr, headerUrl)
             }
         }

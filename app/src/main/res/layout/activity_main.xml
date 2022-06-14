@@ -27,9 +27,9 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_alignParentBottom="true"
-                android:visibility="gone"
                 android:layout_marginLeft="20px"
-                android:orientation="vertical">
+                android:orientation="vertical"
+                android:visibility="gone">
 
                 <TextView
                     android:id="@+id/time_tv"
@@ -42,8 +42,8 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="11px"
-                    android:visibility="invisible"
-                    android:orientation="horizontal">
+                    android:orientation="horizontal"
+                    android:visibility="invisible">
 
                     <ImageView
                         android:layout_width="78px"
@@ -75,24 +75,51 @@
                 android:orientation="horizontal"
                 android:visibility="gone">
 
-                <Button
+                <TextView
                     android:id="@+id/system"
-                    android:layout_width="108px"
-                    android:layout_height="39px"
-                    android:background="@mipmap/system_icon" />
+                    android:layout_width="50px"
+                    android:layout_height="50px"
+                    android:layout_marginTop="4px"
+                    android:layout_marginRight="20px"
+                    android:background="@mipmap/setting_icon"
+                    android:padding="5px" />
+
+                <RelativeLayout
+                    android:layout_width="50px"
+                    android:layout_height="57px"
+                    android:layout_marginRight="20px">
+
+                    <TextView
+                        android:id="@+id/warning"
+                        android:layout_width="50px"
+                        android:layout_height="50px"
+                        android:layout_alignParentBottom="true"
+                        android:background="@mipmap/warning_icon2"
+                        android:padding="5px" />
+
+                    <TextView
+                        android:id="@+id/warning_num"
+                        android:layout_width="24px"
+                        android:layout_height="14px"
+                        android:layout_alignParentRight="true"
+                        android:background="@drawable/item_radius_10_80white"
+                        android:gravity="center"
+                        android:textColor="@color/color_FF6D46"
+                        android:textSize="8px" />
+
+                </RelativeLayout>
 
                 <RelativeLayout
                     android:id="@+id/head_RL"
                     android:layout_width="50px"
                     android:layout_height="50px"
-                    android:layout_marginLeft="12px"
                     android:background="@drawable/item_radius_25_white"
                     android:padding="2px">
 
                     <com.cannan.cabinet.view.RoundImageView
                         android:id="@+id/head_img"
                         android:layout_width="match_parent"
-                        android:layout_height="match_parent"/>
+                        android:layout_height="match_parent" />
                 </RelativeLayout>
             </LinearLayout>
 

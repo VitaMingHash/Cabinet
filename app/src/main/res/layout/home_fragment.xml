@@ -10,9 +10,9 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical"
-        android:paddingLeft="92px"
+        android:paddingLeft="74px"
         android:paddingTop="40px"
-        android:paddingRight="92px">
+        android:paddingRight="74px">
 
         <LinearLayout
             android:layout_width="wrap_content"
@@ -21,25 +21,37 @@
 
             <RelativeLayout
                 android:id="@+id/add"
-                android:layout_width="400px"
+                android:layout_width="272px"
                 android:layout_height="255px">
 
                 <ImageView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
                     android:src="@mipmap/home_add" />
             </RelativeLayout>
 
             <RelativeLayout
                 android:id="@+id/pick"
-                android:layout_width="400px"
+                android:layout_width="272px"
                 android:layout_height="255px"
-                android:layout_marginLeft="40px">
+                android:layout_marginLeft="30px">
 
                 <ImageView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
                     android:src="@mipmap/home_pick" />
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:layout_width="272px"
+                android:layout_height="255px"
+                android:layout_marginLeft="30px">
+
+                <ImageView
+                    android:id="@+id/reback"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:src="@mipmap/home_return" />
             </RelativeLayout>
         </LinearLayout>
 
@@ -50,26 +62,39 @@
             android:orientation="horizontal">
 
             <RelativeLayout
-                android:layout_width="400px"
+                android:layout_width="272px"
                 android:layout_height="255px">
 
                 <ImageView
-                    android:id="@+id/reback"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:src="@mipmap/home_return" />
+                    android:id="@+id/back"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:src="@mipmap/reback_icon" />
             </RelativeLayout>
 
             <RelativeLayout
-                android:layout_width="400px"
+                android:layout_width="272px"
                 android:layout_height="255px"
-                android:layout_marginLeft="40px">
+                android:layout_marginLeft="30px">
 
                 <ImageView
                     android:id="@+id/check"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
                     android:src="@mipmap/home_pandian" />
+            </RelativeLayout>
+
+
+            <RelativeLayout
+                android:layout_width="272px"
+                android:layout_height="255px"
+                android:layout_marginLeft="30px">
+
+                <ImageView
+                    android:id="@+id/search"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:src="@mipmap/search_icon" />
             </RelativeLayout>
         </LinearLayout>
     </LinearLayout>
@@ -79,10 +104,11 @@
         android:id="@+id/warning"
         android:layout_width="wrap_content"
         android:layout_height="232px"
-        android:layout_gravity="bottom"
         android:layout_alignParentRight="true"
         android:layout_alignParentBottom="true"
-        android:layout_marginBottom="28px">
+        android:layout_gravity="bottom"
+        android:layout_marginBottom="28px"
+        android:visibility="gone">
 
         <ImageView
             android:layout_width="60px"
@@ -100,5 +126,6 @@
             android:text="12"
             android:textColor="@color/white"
             android:textSize="14px" />
-    </RelativeLayout>s
+    </RelativeLayout>
+    s
 </RelativeLayout>

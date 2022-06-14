@@ -90,9 +90,18 @@ fun BaseFragment.poolAt(initialDelay: Long, delay: Long, runnable: Runnable): Sc
 /**
  * 重复任务 子线程 上一个任务执行后再定时执行
  */
-fun BaseActivity.poolWith(initialDelay: Long, delay: Long, runnable: Runnable) {
-    Pool.instance.scheduleWithFixedDelay(this, initialDelay, delay, runnable)
+fun BaseActivity.poolWith(initialDelay: Long, delay: Long, runnable: Runnable): ScheduledFuture<*> {
+    return Pool.instance.scheduleWithFixedDelay(this, initialDelay, delay, runnable)
 }
+
+
+/**
+ * 重复任务 子线程 上一个任务执行后再定时执行
+ */
+fun BaseFragment.poolWith(initialDelay: Long, delay: Long, runnable: Runnable): ScheduledFuture<*> {
+    return Pool.instance.scheduleWithFixedDelay(this, initialDelay, delay, runnable)
+}
+
 
 /**
  * 重复任务 主线程 任务之间没有关联

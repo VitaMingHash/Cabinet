@@ -21,8 +21,7 @@ class MainPresenter : BasePresenter() {
 
     fun getFunctionTimeOut() {
         Bs.instance.getArgumentDao().getTimeOver().observe(v as MainActivity) {
-//            (v as MainActivity).timeout = it.value.toInt()
-            (v as MainActivity).timeout = 100000
+            (v as MainActivity).timeout = it.value.toInt()
         }
     }
 
@@ -32,16 +31,12 @@ class MainPresenter : BasePresenter() {
      * 判断时间，是否在感应时间
      */
     fun warning(message: Int) {
-        if (message == 2) {
+        if (message == 2 && createWarningLight) {
+            pauseCreate()
             val warningBean = WarnBillBean("", "", WARNING_MOVE, "", 0, System.currentTimeMillis())
             Bs.instance.getWarningDao().insert(warningBean)
+            createWarningLight = false
         }
-        if (message == 1 && createWarningLight) {
-            pauseCreate()
-            val warningBean = WarnBillBean("", "", WARNING_LIGHT, "", 0, System.currentTimeMillis())
-            Bs.instance.getWarningDao().insert(warningBean)
-        }
-
     }
 
     private fun pauseCreate() {

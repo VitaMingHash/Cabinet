@@ -31,6 +31,9 @@ interface DataDao {
     @Query("select * from data where type = 0")
     fun getEmptyDrug(): List<DataBean>
 
+    @Query("select * from data where type = 0 and drawerCode = :drawerCode")
+    fun getEmptyDrugByDrawerCode(drawerCode: String): List<DataBean>
+
     @Query("select * from data where drugCode in (:drugCode) and type = 1")
     fun getDataByDrugCode(drugCode: List<String>): List<DataBean>
 

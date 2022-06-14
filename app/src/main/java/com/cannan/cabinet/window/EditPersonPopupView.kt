@@ -21,6 +21,8 @@ import com.cannan.cabinet.room.dao.ParameterDao
 import com.cannan.cabinet.utils.aop.AlertCheckUtil
 import com.cannan.cabinet.utils.aop.AlertUtil
 import com.cannan.lib.framework.BaseActivity
+import com.cannan.lib.threadpool.Pool
+import com.cannan.lib.utils.LogUtil
 import com.cannan.lib.utils.MainLooper
 import org.greenrobot.eventbus.EventBus
 
@@ -45,21 +47,37 @@ class EditPersonPopupView(context: Context, user: UserBean?) : BaseEditPopupView
     var paramsList: List<ParameterBean>? = null
     var paramItems = arrayListOf<String>()
     var postPosition = 0
-
+    var maxCodeName = ""
 
     init {
         mUserInfo = user
-
+        if (mUserInfo == null) {
+            Pool.instance.schedule {
+                val maxCode = Bs.instance.getUserDao().getMaxCode() + 1
+                if (maxCode < 10) {
+                    maxCodeName = "00${maxCode}"
+                } else if (maxCode < 100) {
+                    maxCodeName = "0${maxCode}"
+                } else {
+                    maxCodeName = maxCode.toString()
+                }
+            }
+        } else {
+            maxCodeName = mUserInfo?.codeName.toString()
+        }
     }
 
 
     fun setFaceInfo(faceTokenStr: String, headerUrl: String) {
         this.faceTokenStr = faceTokenStr
         this.headerUrl = headerUrl
+        LogUtil.e("1111", headerUrl)
+        setRecordUserInfo(!TextUtils.isEmpty(faceTokenStr), faceTv, faceAddBtn)
     }
 
     fun setFingerInfo(fingerToken: String) {
         fingerTokenStr = fingerToken
+        setRecordUserInfo(!TextUtils.isEmpty(fingerToken), fingerTv, fingerAddBtn)
     }
 
     override fun getTitle(): String {
@@ -127,7 +145,6 @@ class EditPersonPopupView(context: Context, user: UserBean?) : BaseEditPopupView
                             paramItems.add(param.value.key)
                         }
                     }
-
                 }
 
             }
@@ -203,6 +220,7 @@ class EditPersonPopupView(context: Context, user: UserBean?) : BaseEditPopupView
                     System.currentTimeMillis(),
                     userAcountName, userAcountName, headerUrl
                 )
+                user.codeName = maxCodeName
                 userDao.insert(user)
             } else {
                 isAdd = false
@@ -245,11 +263,11 @@ class EditPersonPopupView(context: Context, user: UserBean?) : BaseEditPopupView
         when (v) {
             fingerAddBtn -> {
 
-                EventBus.getDefault().post(InfoRecordEvent(this, true))
+                EventBus.getDefault().post(InfoRecordEvent(this, true, maxCodeName))
 
             }
             faceAddBtn -> {
-                EventBus.getDefault().post(InfoRecordEvent(this, false))
+                EventBus.getDefault().post(InfoRecordEvent(this, false, maxCodeName))
 
             }
 

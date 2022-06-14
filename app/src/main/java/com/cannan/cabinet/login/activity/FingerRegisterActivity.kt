@@ -10,6 +10,7 @@ import android.view.View
 import android.view.WindowManager
 import com.cannan.cabinet.*
 import com.cannan.lib.framework.BaseActivity
+import com.cannan.lib.utils.LogUtil
 import com.cannan.lib.utils.MainLooper
 import com.wbliot.finger.ZKFingerEntrance
 import com.zkteco.android.biometric.module.fingerprintreader.ZKFingerService
@@ -26,6 +27,7 @@ class FingerRegisterActivity : BaseActivity() {
     var byte1 = ByteArray(1024 * 3)
     var byte2 = ByteArray(1024 * 3)
     var byte3 = ByteArray(1024 * 3)
+    var unRegisted = false
 
     override fun getLayoutId(): Int? {
         return R.layout.activity_finger_register
@@ -62,6 +64,7 @@ class FingerRegisterActivity : BaseActivity() {
                         finger1Move()
                         tv.text = "请继续放置手指以获取边缘指纹"
                     }
+                    LogUtil.e("第一次指纹", it.size)
                 } else if (time == 2) {
                     byte2 = it
                     time++
@@ -69,25 +72,27 @@ class FingerRegisterActivity : BaseActivity() {
                         finger2Move()
                         tv.text = "请继续放置手指以获取边缘指纹"
                     }
+                    LogUtil.e("第二次指纹", it.size)
                 } else if (time == 3) {
                     byte3 = it
                     var byte = ByteArray(1024 * 3)
                     var mergeNum = ZKFingerService.merge(byte1, byte2, byte3, byte)
                     var result = ZKFingerService.save(byte, code)
-
+                    MainLooper.runOnUiThread {
+                        finger3Move()
+                    }
                     ZKFingerEntrance.getInstance().stopCapture()
                     ZKFingerEntrance.getInstance().close()
                     ZKFingerService.free()
                     unRegister()
-                    MainLooper.runOnUiThread {
-                        finger3Move()
-                    }
-                    pool(2000) {
+                    pool(1000) {
                         if (result == 0) {
-                            val strFeature = Base64.encodeToString(byte, 0, mergeNum, Base64.NO_WRAP)
+                            val strFeature =
+                                Base64.encodeToString(byte, 0, mergeNum, Base64.NO_WRAP)
                             saveFingerToken(strFeature)
                         }
                     }
+                    LogUtil.e("第三次指纹", it.size)
                 }
             }
         }
@@ -102,24 +107,24 @@ class FingerRegisterActivity : BaseActivity() {
     }
 
     private fun finger1Move() {
-        finger_fl1.animate().translationY(120f).setDuration(2000).start()
-        poolMain(2000) {
+        finger_fl1.animate().translationY(120f).setDuration(1000).start()
+        poolMain(1000) {
             fingerrl1.visibility = View.GONE
             fingerrl2.visibility = View.VISIBLE
         }
     }
 
     private fun finger2Move() {
-        finger_fl2.animate().translationY(120f).setDuration(2000).start()
-        poolMain(2000) {
+        finger_fl2.animate().translationY(120f).setDuration(1000).start()
+        poolMain(1000) {
             fingerrl2.visibility = View.GONE
             fingerrl3.visibility = View.VISIBLE
         }
     }
 
     private fun finger3Move() {
-        finger_fl3.animate().translationY(120f).setDuration(2000).start()
-        poolMain(2000) {
+        finger_fl3.animate().translationY(120f).setDuration(1000).start()
+        poolMain(1000) {
             fingerrl2.visibility = View.GONE
             fingerrl3.visibility = View.VISIBLE
         }
@@ -131,9 +136,17 @@ class FingerRegisterActivity : BaseActivity() {
     }
 
     private fun unRegister() {
+        if (unRegisted) {
+            return
+        }
+        unRegisted = true
         var field = ZKFingerEntrance::class.java.getDeclaredField("mUsbReceiver")
         field.isAccessible = true
         var mUsbReceiver = field.get(ZKFingerEntrance.getInstance()) as BroadcastReceiver
-        unregisterReceiver(mUsbReceiver)
+        try {
+            unregisterReceiver(mUsbReceiver)
+        } catch (e: Exception) {
+            LogUtil.e("1111", e)
+        }
     }
 }

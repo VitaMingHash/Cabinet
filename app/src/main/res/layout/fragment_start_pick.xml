@@ -19,6 +19,7 @@
 
 
         <RelativeLayout
+            android:id="@+id/back"
             android:layout_width="48px"
             android:layout_height="48px"
             android:layout_marginLeft="10px"

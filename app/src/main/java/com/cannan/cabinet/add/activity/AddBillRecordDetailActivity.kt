@@ -48,7 +48,7 @@ class AddBillRecordDetailActivity : BaseActivity() {
         var drugNum = 0
         var drugAll = 0
         bean?.detailList?.forEach {
-            drugAll += it.num
+            drugAll += it.realNum
         }
         drugNumTV.text = bean?.detailList?.size.toString()
         drugAllTV.text = drugAll.toString()

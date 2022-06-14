@@ -4,8 +4,8 @@ import android.content.Context
 import android.text.TextUtils
 import android.view.View
 import android.view.ViewGroup
-import android.widget.EditText
-import android.widget.TextView
+import android.widget.*
+import androidx.core.content.ContextCompat
 import com.cannan.cabinet.*
 import com.cannan.cabinet.data.ParameterData
 import com.cannan.cabinet.event.AppLOG
@@ -35,6 +35,10 @@ class EditDrawerPoupView(context: Context, cabinetBean: CabinetBean, drugBean: D
     lateinit var mSpecTv: TextView
     lateinit var mLayoutEdit: EditText
     lateinit var mLayoutWrap: ViewGroup
+    lateinit var isRecyclerDrawer: LinearLayout
+    lateinit var fl: FrameLayout
+    lateinit var img: ImageView
+    var isRecycler = false
 
     //    lateinit var mSaveTv: TextView
 //    lateinit var mClearTv: TextView
@@ -43,8 +47,7 @@ class EditDrawerPoupView(context: Context, cabinetBean: CabinetBean, drugBean: D
     var intMap: MutableMap<String, MutableMap<Int, ParameterBean>>? = null
 
     override fun isSaveEnable(): Boolean {
-        return !TextUtils.isEmpty(mCodeEdit.text)
-                && !TextUtils.isEmpty(mLayoutEdit.text)
+        return !TextUtils.isEmpty(mCodeEdit.text) && !TextUtils.isEmpty(mLayoutEdit.text)
     }
 
     override fun getImplLayoutId(): Int {
@@ -63,6 +66,9 @@ class EditDrawerPoupView(context: Context, cabinetBean: CabinetBean, drugBean: D
         mSpecTv = findViewById(R.id.edit_drawer_specification)
         mLayoutEdit = findViewById(R.id.edit_drawer_layout)
         mLayoutWrap = findViewById(R.id.edit_drawer_layout_container)
+        isRecyclerDrawer = findViewById(R.id.isRecyclerDrawer)
+        img = findViewById(R.id.img)
+        fl = findViewById(R.id.fl)
         mCodeEdit.addTextChangedListener(this)
         mLayoutEdit.addTextChangedListener(this)
 //        mSaveTv = findViewById(R.id.edit_drawer_save)
@@ -76,6 +82,19 @@ class EditDrawerPoupView(context: Context, cabinetBean: CabinetBean, drugBean: D
         mLayoutEdit.setText(mCabinetBean.layout)
         if (mDrugBean != null) {
             mClassTv.setText(mDrugBean?.name)
+        }
+
+        if (mCabinetBean.type == 4) {
+            isRecycler = true
+            fl.visibility = View.VISIBLE
+            mCodeEdit.isClickable = false
+            mClassTv.isClickable = false
+            mSpecTv.isClickable = false
+            mLayoutEdit.isClickable = false
+            mLayoutWrap.isClickable = false
+            mCodeWrap.isClickable = false
+            save_tv?.isEnabled = true
+            img.setImageDrawable(ContextCompat.getDrawable(context, R.mipmap.checked))
         }
         submit {
             val drugList = Bs.instance.getDrugDao().getAllDrugs()
@@ -99,8 +118,31 @@ class EditDrawerPoupView(context: Context, cabinetBean: CabinetBean, drugBean: D
                     )
                 }
             }
+        }
 
-
+        isRecyclerDrawer.setOnClickListener {
+            isRecycler = !isRecycler
+            if (isRecycler) {
+                fl.visibility = View.VISIBLE
+                mCodeEdit.isClickable = false
+                mClassTv.isClickable = false
+                mSpecTv.isClickable = false
+                mLayoutEdit.isClickable = false
+                mLayoutWrap.isClickable = false
+                mCodeWrap.isClickable = false
+                save_tv?.isEnabled = true
+                img.setImageDrawable(ContextCompat.getDrawable(context, R.mipmap.checked))
+            } else {
+                fl.visibility = View.GONE
+                mCodeEdit.isClickable = true
+                mClassTv.isClickable = true
+                mSpecTv.isClickable = true
+                mLayoutEdit.isClickable = true
+                mLayoutWrap.isClickable = true
+                mCodeWrap.isClickable = true
+                save_tv?.isEnabled = isSaveEnable()
+                img.setImageDrawable(ContextCompat.getDrawable(context, R.mipmap.uncheck))
+            }
         }
 
 //        mSaveTv.setOnClickListener {
@@ -147,9 +189,22 @@ class EditDrawerPoupView(context: Context, cabinetBean: CabinetBean, drugBean: D
         val layoutStr = mLayoutEdit.text.toString()
         submit {
             val dao = Bs.instance.getCabinetDao()
+            if (isRecycler) {
+                mCabinetBean
+            }
             mCabinetBean.apply {
-                drugCode = mDrugCode
-                layout = layoutStr
+                if (isRecycler) {
+                    mCabinetBean.type = 4
+                    drugCode = ""
+                } else {
+                    mCabinetBean.type = 2
+                    drugCode = mDrugCode
+                    layout = layoutStr
+                    if(layoutStr.isNotEmpty()){
+                        width = layoutStr.split("*")[0].toInt()
+                        height = layoutStr.split("*")[1].toInt()
+                    }
+                }
             }
             AppLOG.printMessage("code__" + mCabinetBean.drugCode + "__layout__" + mCabinetBean.layout)
             dao.update(mCabinetBean)

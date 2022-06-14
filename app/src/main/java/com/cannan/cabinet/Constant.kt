@@ -7,12 +7,15 @@ const val DATA3 = "data3"
 const val DATA4 = "data4"
 const val DATA5 = "data5"
 const val FINGER_CODE = 102
+const val OPEN_DRAWER = 101
+const val PUT = 104
 const val FACE_CODE = 103
 const val KIND = "规格"
 const val UNIT = "单位"
 const val POSITION = "岗位"
 const val ROLE = "角色"
 const val LAYOUT = "布局"
+const val FACTORY = "厂家"
 const val WARNING_MOVE = 0
 const val WARNING_LIGHT = 1
 const val WARNING_TEM_OVER = 2
@@ -20,6 +23,7 @@ const val WARNING_TEM_LOW = 3
 const val WARNING_HUM_OVER = 4
 const val WARNING_HUM_LOW = 5
 const val LOGINTYPE = "login_type"
+
 /**
  * 红外感应时间间隔
  */
@@ -53,6 +57,7 @@ class Constant {
                 this[UNIT] = 3
                 this[ROLE] = 4
                 this[LAYOUT] = 5
+                this[FACTORY] = 6
             }
         }
 
@@ -63,7 +68,41 @@ class Constant {
                 this[3] = UNIT
                 this[4] = ROLE
                 this[5] = LAYOUT
+                this[6] = FACTORY
             }
+        }
+
+        fun getArgument(argument: String) :String{
+            when(argument){
+                WARNING_TEM_UP->{
+                    return "温度上限"
+                }
+                WARNING_TEM_DOWN->{
+                    return "温度上限"
+                }
+                WARNING_HUM_UP->{
+                    return "湿度上限"
+                }
+                WARNING_HUM_DOWN->{
+                    return "湿度上限"
+                }
+                TIME_POINT->{
+                    return "报警时间点"
+                }
+                TIME_AHEAD->{
+                    return "效期提前天数"
+                }
+                COMPANAY->{
+                    return "公司名称"
+                }
+                AFTER_SALE_CALL->{
+                    return "联系电话"
+                }
+                WARNING_FUNCTION_TIMEOVER->{
+                    return "操作超时"
+                }
+            }
+            return ""
         }
 
         fun getWarningType(type: Int): String {

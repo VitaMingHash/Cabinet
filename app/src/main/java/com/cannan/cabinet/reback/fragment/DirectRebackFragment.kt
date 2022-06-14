@@ -12,6 +12,7 @@ import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.pool
 import com.cannan.cabinet.reback.presenter.DirectRebackPresenter
 import com.cannan.cabinet.room.bean.*
+import com.cannan.cabinet.utils.aop.AlertUtil
 import com.cannan.lib.clickSingle
 import com.cannan.lib.framework.BaseMVPFragment
 import kotlinx.android.synthetic.main.fragment_start_direct.*
@@ -49,6 +50,21 @@ class DirectRebackFragment() : BaseMVPFragment<DirectRebackPresenter>() {
         add_bill.clickSingle {
             if (addBillCode != "") {
                 p?.complete(bean)
+            } else {
+                AlertUtil.Builder(activity as MainActivity)
+                    .setTitle("提示")
+                    .setContent("暂未执行退药操作，是否结束退药")
+                    .setLeft("是")
+                    .setRight("否")
+                    .setLeftClickListener {
+                        it.dismiss()
+                        activity?.onBackPressed()
+                    }
+                    .setRightClickListener {
+                        it.dismiss()
+                    }
+                    .build()
+                    .show()
             }
         }
     }
@@ -71,21 +87,33 @@ class DirectRebackFragment() : BaseMVPFragment<DirectRebackPresenter>() {
         cabinet_ll.adapter = adapterCabinet
 
         recyclerview2.layoutManager = GridLayoutManager(activity, 2)
-        adapterDrawer = StartDirectDrawerGridAdapter(null, activity as MainActivity) { drawerBean, position ->
-            var unAdd: UnAddBillBean? = null
-            bean?.detailList?.forEach {
-                if (it.clicked) {
-                    unAdd = it
+        adapterDrawer =
+            StartDirectDrawerGridAdapter(null, activity as MainActivity) { drawerBean, position ->
+                var unAdd: UnAddBillBean? = null
+                bean?.detailList?.forEach {
+                    if (it.clicked) {
+                        unAdd = it
+                    }
                 }
-            }
-            (activity as MainActivity).showFragment(DrawerRebackFragment(position, drawerBean, unAdd, list))
+                (activity as MainActivity).showFragment(
+                    DrawerRebackFragment(
+                        position,
+                        drawerBean,
+                        unAdd,
+                        list
+                    )
+                )
 
-        }
+            }
         recyclerview2.adapter = adapterDrawer
         p?.getList(addBillCode)
     }
 
-    fun showDrugList(list: List<UnAddBillBean>, map: MutableMap<String, DrugBean>, parMap: MutableMap<String, MutableMap<Int, ParameterBean>>) {
+    fun showDrugList(
+        list: List<UnAddBillBean>,
+        map: MutableMap<String, DrugBean>,
+        parMap: MutableMap<String, MutableMap<Int, ParameterBean>>
+    ) {
         if (list.isEmpty()) {
             return
         }

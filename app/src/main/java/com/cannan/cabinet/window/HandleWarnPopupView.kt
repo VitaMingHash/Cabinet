@@ -6,6 +6,7 @@ import android.view.View
 import android.widget.EditText
 import android.widget.TextView
 import com.cannan.cabinet.Bs
+import com.cannan.cabinet.Constant
 import com.cannan.cabinet.R
 import com.cannan.cabinet.event.WarnEvent
 import com.cannan.cabinet.room.bean.WarnBillBean
@@ -49,7 +50,7 @@ class HandleWarnPopupView(context: Context, number: String, warnBillBean: WarnBi
         numberTv.setText(mNumberStr)
         currentTime = System.currentTimeMillis()
         timeTv.setText(TimeUtil.getYMDHm(currentTime))
-        contentEdit.setText(mWarnBillBean.detail)
+        contentEdit.setText(Constant.getWarningType(mWarnBillBean.type))
         suggestEdit1.setText(mWarnBillBean.remark)
         suggestEdit2.setText(mWarnBillBean.remark)
 

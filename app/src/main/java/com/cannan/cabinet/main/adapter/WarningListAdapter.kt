@@ -8,6 +8,7 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
+import com.cannan.cabinet.Constant
 import com.cannan.cabinet.R
 import com.cannan.cabinet.add.bean.PutAddBean
 import com.cannan.cabinet.room.bean.WarnBillBean
@@ -30,11 +31,11 @@ class WarningListAdapter(var onItemClick:(WarnBillBean)-> Unit) : RecyclerView.A
         notifyDataSetChanged()
     }
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): WarningListAdapter.Holder {
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): Holder {
         return Holder(LayoutInflater.from(parent.context).inflate(R.layout.warning_item_layout, parent, false))
     }
 
-    override fun onBindViewHolder(holder: WarningListAdapter.Holder, position: Int) {
+    override fun onBindViewHolder(holder: Holder, position: Int) {
         if (list[position].status == 0) {
             holder.status.text = "未处理"
             holder.status_img.setImageDrawable(ContextCompat.getDrawable(holder.itemView.context, R.drawable.drawer_point3))
@@ -47,7 +48,7 @@ class WarningListAdapter(var onItemClick:(WarnBillBean)-> Unit) : RecyclerView.A
             holder.bg.background = ContextCompat.getDrawable(holder.itemView.context,R.drawable.item_radius_10_white_2_27c777)
         }
         holder.time.text = TimeUtil.getYMDHms(list[position].createTime)
-        holder.detail.text = list[position].detail
+        holder.detail.text = Constant.getWarningType(list[position].type)
         holder.itemView.setOnClickListener {
             onItemClick.invoke(list[position])
         }

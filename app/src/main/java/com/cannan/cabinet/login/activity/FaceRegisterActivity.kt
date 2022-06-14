@@ -59,9 +59,9 @@ class FaceRegisterActivity : BaseActivity(), OnRecognizeCallback {
         val fileName = BitmapUtil.saveImageToGallery(this, bitmap)
         val strFeature = Base64.encodeToString(feature, 0, feature.size, Base64.NO_WRAP)
 
-        var bean = Bs.instance.getUserDao().getUser()
-        bean.faceToken = strFeature
-        Bs.instance.getUserDao().update(bean)
+//        var bean = Bs.instance.getUserDao().getUser()
+//        bean.faceToken = strFeature
+//        Bs.instance.getUserDao().update(bean)
 
         faceCameraView.stop()
         saveFaceToken(strFeature, fileName)
@@ -77,7 +77,7 @@ class FaceRegisterActivity : BaseActivity(), OnRecognizeCallback {
         var intent = Intent()
         intent.putExtra(DATA, token)
         intent.putExtra(DATA2, fileName)
-        setResult(FINGER_CODE, intent)
+        setResult(FACE_CODE, intent)
         finish()
     }
 

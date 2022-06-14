@@ -5,19 +5,37 @@
     android:layout_height="116px"
     android:layout_marginRight="20px"
     android:layout_marginBottom="20px"
-    android:background="@drawable/shape_r10_white">
+    android:background="@drawable/shape_r10_white"
+    android:paddingLeft="20px">
 
-    <TextView
-        android:id="@+id/cabinet_drawer_num"
+    <LinearLayout
+        android:id="@+id/cabinet_drawer_ll"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginLeft="10px"
         android:layout_marginTop="10px"
-        android:textColor="@color/color_262A30"
-        android:textSize="20px"
-        android:textStyle="bold"
+        android:orientation="horizontal"
         app:layout_constraintLeft_toLeftOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toTopOf="parent">
+
+        <TextView
+            android:id="@+id/cabinet_drawer_num"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="123123123"
+            android:textColor="@color/color_262A30"
+            android:textSize="20px"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/empty_tv"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:layout_marginLeft="20px"
+            android:text="(该抽屉为空瓶抽屉)"
+            android:textColor="@color/color_959BA3"
+            android:textSize="10px" />
+    </LinearLayout>
 
 
     <TextView
@@ -28,8 +46,8 @@
         android:text="代码"
         android:textColor="@color/color_959BA3"
         android:textSize="12px"
-        app:layout_constraintLeft_toLeftOf="@+id/cabinet_drawer_num"
-        app:layout_constraintTop_toBottomOf="@+id/cabinet_drawer_num" />
+        app:layout_constraintLeft_toLeftOf="@+id/cabinet_drawer_ll"
+        app:layout_constraintTop_toBottomOf="@+id/cabinet_drawer_ll" />
 
 
     <TextView
@@ -97,8 +115,8 @@
         android:id="@+id/cabinet_item_layout"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:textColor="@color/color_262A30"
         android:layout_marginLeft="2px"
+        android:textColor="@color/color_262A30"
         android:textSize="12px"
         app:layout_constraintLeft_toRightOf="@+id/cabinet_layout_title"
         app:layout_constraintTop_toTopOf="@+id/cabinet_layout_title" />

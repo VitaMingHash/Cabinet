@@ -7,6 +7,7 @@ import com.cannan.cabinet.event.AppLOG
 import com.cannan.cabinet.room.bean.*
 import com.cannan.lib.framework.BaseActivity
 import com.cannan.lib.utils.ActivityStackManager
+import com.wbliot.arcface.face.FaceServerManager
 import com.zkteco.android.biometric.module.fingerprintreader.ZKFingerService
 
 class SplashActivity : BaseActivity() {
@@ -28,6 +29,7 @@ class SplashActivity : BaseActivity() {
         pool {
             initDatabase()
         }
+        FaceServerManager.getInstance().initFaceServer(this)
     }
 
 

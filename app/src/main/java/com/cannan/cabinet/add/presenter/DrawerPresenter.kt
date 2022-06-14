@@ -55,12 +55,15 @@ class DrawerPresenter : BasePresenter() {
 
 
     fun verify() {
-        pool{
+        pool {
             var list = GridBeanList()
             (v as DrawerFragment).adapter2.list.forEach {
-                if(it.finish){
+                if (it.finish) {
                     list.list.add(it)
                 }
+            }
+            if (list.list.size == 0) {
+                return@pool
             }
             MainLooper.runOnUiThread {
                 (v as DrawerFragment).startVerfy(list)

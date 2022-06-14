@@ -49,7 +49,7 @@ class StartDrawerGridAdapter(var bean: UnAddBillAll?, var activity: MainActivity
 
         holder.clear_empty.clickSingle {
             if (list[position].type == 4) {
-                //清空抽屉
+                activity.openDrawer(position)
             }
         }
 
@@ -98,9 +98,8 @@ class StartDrawerGridAdapter(var bean: UnAddBillAll?, var activity: MainActivity
             holder.itemView.clickSingle {
                 if (list[position].checked || bean == null) {
                     activity.openDrawer(position)
-                    activity.openDrawer(7)
+//                    activity.openDrawer(6)
                     activity.getDrawerStatus{
-                        LogUtil.e("0000000", it)
                     }
                     clickItem.invoke(list[position], position)
                 }
@@ -133,7 +132,7 @@ class StartDrawerGridAdapter(var bean: UnAddBillAll?, var activity: MainActivity
     }
 
     fun itemMove(view: View) {
-        future = Pool.instance.scheduleMainWithFixedDelay(0, 2000) {
+        future = Pool.instance.scheduleMainWithFixedDelay(0, 1000) {
             view.animate().scaleX(1.06f).scaleY(1.06f).setDuration(1000).start()
             future2 = Pool.instance.scheduleMain(1000) {
                 view.animate().scaleX(1f).scaleY(1f).setDuration(1000).start()

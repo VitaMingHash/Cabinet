@@ -14,6 +14,12 @@ object TimeDayConstant {
     var list3 = mutableListOf<String>()
 
     init {
+        list1.add("")
+        list1.add("")
+        list2.add("")
+        list2.add("")
+        list3.add("")
+        list3.add("")
         for (index in 2020..2121) {
             list1.add(index.toString())
         }

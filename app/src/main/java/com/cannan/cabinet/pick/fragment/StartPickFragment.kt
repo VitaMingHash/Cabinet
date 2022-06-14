@@ -12,6 +12,7 @@ import com.cannan.cabinet.pick.adapter.StartPickDrugContentListAdapter
 import com.cannan.cabinet.pick.adapter.StartPickDrugGridAdapter
 import com.cannan.cabinet.pick.presenter.StartPickPresenter
 import com.cannan.cabinet.room.bean.*
+import com.cannan.cabinet.utils.aop.AlertUtil
 import com.cannan.lib.clickSingle
 import com.cannan.lib.framework.BaseMVPFragment
 import kotlinx.android.synthetic.main.fragment_start_pick.*
@@ -35,7 +36,28 @@ class StartPickFragment(var bean: UnPickBillAll?) : BaseMVPFragment<StartPickPre
     override fun initView(view: View, savedInstanceState: Bundle?) {
         code.text = bean?.billBean?.pickBillCode
 
+        back.setOnClickListener {
+            activity?.onBackPressed()
+        }
+
         add_bill.clickSingle {
+            if(adapterDrug.list.isEmpty()){
+                AlertUtil.Builder(activity as MainActivity)
+                    .setTitle("提示")
+                    .setContent("暂未执行退药操作，是否结束退药")
+                    .setLeft("是")
+                    .setRight("否")
+                    .setLeftClickListener {
+                        it.dismiss()
+                        activity?.onBackPressed()
+                    }
+                    .setRightClickListener {
+                        it.dismiss()
+                    }
+                    .build()
+                    .show()
+                return@clickSingle
+            }
             p?.complete(bean)
         }
     }

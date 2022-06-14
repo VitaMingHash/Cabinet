@@ -1,5 +1,6 @@
 package com.cannan.cabinet.reback.activity
 
+import android.content.Intent
 import android.view.Gravity
 import android.view.WindowManager
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -32,10 +33,10 @@ class VerifyRebackActivity : BaseActivity() {
 
     override fun initView() {
         err.clickSingle {
-            finish()
+            fail()
         }
         close.clickSingle {
-            finish()
+            fail()
         }
         success.clickSingle {
             success()
@@ -83,6 +84,7 @@ class VerifyRebackActivity : BaseActivity() {
 
     private fun changeWindow() {
         var win = this.window
+        win.setDimAmount(0f)
         win.decorView.setPadding(0, 0, 0, 0)
         var lp: WindowManager.LayoutParams = win.attributes
         lp.width = 400
@@ -99,7 +101,21 @@ class VerifyRebackActivity : BaseActivity() {
             if (unAddBillBean != null) {
                 //添加数据到Data表、AddDetail表
                 gridBeanList.list.forEach {
-                    var dataBean = DataBean(unAddBillBean!!.addBillCode, drawerBean.cabinetCode, drawerBean.drawerCode, it.code, drawerBean.drugCode, "1", 1, "", it.batch, it.validity, it.factory, System.currentTimeMillis(), MainActivity.userCode)
+                    var dataBean = DataBean(
+                        unAddBillBean!!.addBillCode,
+                        drawerBean.cabinetCode,
+                        drawerBean.drawerCode,
+                        it.code,
+                        drawerBean.drugCode,
+                        "1",
+                        1,
+                        "",
+                        it.batch,
+                        it.validity,
+                        it.factory,
+                        System.currentTimeMillis(),
+                        MainActivity.userCode
+                    )
                     dataList.add(dataBean)
 
                     var addDetail = AddDetailBean()
@@ -121,11 +137,35 @@ class VerifyRebackActivity : BaseActivity() {
                 Bs.instance.getDataDao().insertList(dataList)
                 Bs.instance.getAddDetailDao().insertList(addDetailList)
             } else {
-                var addBillBean = AddBillBean(TimeUtil.getCurrentTime(), MainActivity.userCode, MainActivity.userName, MainActivity.userName, System.currentTimeMillis(), 0, System.currentTimeMillis(), 2, 0)
+                var addBillBean = AddBillBean(
+                    TimeUtil.getCurrentTime(),
+                    MainActivity.userCode,
+                    MainActivity.userName,
+                    MainActivity.userName,
+                    System.currentTimeMillis(),
+                    0,
+                    System.currentTimeMillis(),
+                    2,
+                    0
+                )
                 Bs.instance.getAddBillDao().insert(addBillBean)
                 var addNum = 0
                 gridBeanList.list.forEach {
-                    var dataBean = DataBean(addBillBean.addBillCode, drawerBean.cabinetCode, drawerBean.drawerCode, it.code, drawerBean.drugCode, "1", 1, "", it.batch, it.validity, it.factory, System.currentTimeMillis(), MainActivity.userCode)
+                    var dataBean = DataBean(
+                        addBillBean.addBillCode,
+                        drawerBean.cabinetCode,
+                        drawerBean.drawerCode,
+                        it.code,
+                        drawerBean.drugCode,
+                        "1",
+                        1,
+                        "",
+                        it.batch,
+                        it.validity,
+                        it.factory,
+                        System.currentTimeMillis(),
+                        MainActivity.userCode
+                    )
                     dataList.add(dataBean)
                     addNum++
                     var addDetail = AddDetailBean()
@@ -145,7 +185,17 @@ class VerifyRebackActivity : BaseActivity() {
                     addDetailList.add(addDetail)
                 }
                 Bs.instance.getDataDao().insertList(dataList)
-                var unAddBillBean = UnAddBillBean(addBillBean.addBillCode, MainActivity.userCode, drawerBean.drugCode, drawerBean.drugName, drawerBean.kind, drawerBean.unit, addNum, addNum, 1)
+                var unAddBillBean = UnAddBillBean(
+                    addBillBean.addBillCode,
+                    MainActivity.userCode,
+                    drawerBean.drugCode,
+                    drawerBean.drugName,
+                    drawerBean.kind,
+                    drawerBean.unit,
+                    addNum,
+                    addNum,
+                    1
+                )
 
                 Bs.instance.getAddDetailDao().insertList(addDetailList)
                 Bs.instance.getUnAddBillDao().insert(unAddBillBean)
@@ -161,8 +211,11 @@ class VerifyRebackActivity : BaseActivity() {
                 EventBus.getDefault().post(removeBean)
             }
         }
-
-
     }
 
+    private fun fail() {
+        var intent = Intent()
+        setResult(OPEN_DRAWER, intent)
+        finish()
+    }
 }

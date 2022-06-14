@@ -153,7 +153,7 @@ object TimeHourAlertUtil {
     }
 
     private fun change2List(position: Int, adapter: TimeHourAdapter2) {
-        adapter.checkedPosition = position
-        adapter.notifyDataSetChanged()
+        adapter2.checkedPosition = position
+        adapter2.notifyDataSetChanged()
     }
 }

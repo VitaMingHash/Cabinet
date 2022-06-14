@@ -3,8 +3,8 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="wrap_content"
-    android:layout_height="40px"
-    android:background="@drawable/item_radius_4_white_2_e9ecf0">
+    android:layout_height="80px"
+    android:background="@drawable/toast_bg">
 
     <LinearLayout
         android:id="@+id/dialog_ll"
@@ -12,23 +12,22 @@
         android:layout_height="match_parent"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingLeft="15px"
-        android:paddingRight="22px">
+        android:paddingRight="20px">
 
         <ImageView
             android:id="@+id/toast_img"
-            android:layout_width="15px"
-            android:layout_height="15px"
-            android:layout_marginRight="8px"
-            android:src="@mipmap/success_icon" />
+            android:layout_width="80px"
+            android:layout_height="80px"
+            android:src="@mipmap/toast_success" />
 
         <TextView
             android:id="@+id/toast_tv"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginLeft="10px"
             android:text="该抽屉已放满"
             android:textColor="@color/color_5C626B"
-            android:textSize="12px" />
+            android:textSize="22px" />
     </LinearLayout>
 
 </LinearLayout>

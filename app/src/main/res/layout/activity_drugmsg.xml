@@ -90,16 +90,15 @@
             android:textSize="16px" />
     </LinearLayout>
 
-    <EditText
+    <TextView
         android:id="@+id/validityEd"
         android:layout_width="match_parent"
         android:layout_height="48px"
         android:layout_marginTop="10px"
         android:background="@drawable/item_stoke_2_f7f8fa"
-        android:hint="请输入效期"
+        android:gravity="center_vertical"
         android:paddingLeft="14px"
         android:textColor="@color/color_262A30"
-        android:textColorHint="@color/color_ADB0B8"
         android:textSize="18px" />
 
     <LinearLayout
@@ -110,6 +109,7 @@
         <ImageView
             android:layout_width="24px"
             android:layout_height="24px"
+            android:layout_gravity="center_vertical"
             android:src="@mipmap/factory" />
 
         <TextView
@@ -119,6 +119,23 @@
             android:layout_marginLeft="8px"
             android:gravity="center_vertical"
             android:text="厂家"
+            android:textSize="16px" />
+
+
+        <View
+            android:layout_width="0px"
+            android:layout_height="0px"
+            android:layout_weight="1" />
+
+        <TextView
+            android:id="@+id/choice_factory"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingLeft="20px"
+            android:paddingTop="10px"
+            android:paddingBottom="10px"
+            android:text="选择厂家"
+            android:textColor="@color/color_297FF9"
             android:textSize="16px" />
     </LinearLayout>
 
@@ -138,36 +155,11 @@
         android:textColorHint="@color/color_ADB0B8"
         android:textSize="18px" />
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="60px"
-        android:orientation="horizontal">
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="最近药品信息"
-            android:textColor="@color/color_262A30"
-            android:textSize="16px"
-            android:textStyle="bold" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center_vertical"
-            android:layout_marginLeft="10px"
-            android:text="点击下方可将信息快速填入"
-            android:textColor="@color/color_297FF9"
-            android:textSize="12px" />
-    </LinearLayout>
-
-
-    <RelativeLayout
-        android:id="@+id/recyclerview"
-        android:layout_width="match_parent"
-        android:layout_height="104px"
-        android:layout_marginTop="10px" />
+    <View
+        android:layout_width="0px"
+        android:layout_height="0px"
+        android:layout_weight="1" />
 
     <TextView
         android:id="@+id/ok"
@@ -175,6 +167,7 @@
         android:layout_height="40px"
         android:layout_gravity="center_horizontal"
         android:layout_marginTop="52px"
+        android:layout_marginBottom="40px"
         android:background="@drawable/item_radius_5_29"
         android:gravity="center"
         android:text="录入信息"

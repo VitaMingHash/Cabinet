@@ -1,6 +1,7 @@
 package com.cannan.cabinet.system.adapter
 
 import android.text.TextUtils
+import android.view.View
 import android.widget.CheckBox
 import android.widget.CompoundButton
 import com.cannan.cabinet.*
@@ -47,6 +48,13 @@ class CabinetFragmentAdapter(drugMap: Map<String, DrugBean>, items: List<Cabinet
                 R.id.cabinet_item_code,
                 if (!TextUtils.isEmpty(item.drugCode)) item.drugCode else "-"
             )
+
+            if (item.type == 4) {
+                holder.setVisibility(R.id.empty_tv, View.VISIBLE)
+            } else {
+                holder.setVisibility(R.id.empty_tv, View.GONE)
+            }
+
             holder.setText(R.id.cabinet_item_class, "-")
             holder.setText(R.id.cabinet_item_specification, "-")
             holder.setText(R.id.cabinet_item_layout, item.layout)

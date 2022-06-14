@@ -1,6 +1,7 @@
 package com.cannan.cabinet.add.adapter
 
 import android.annotation.SuppressLint
+import android.app.AlertDialog
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -14,6 +15,8 @@ import com.cannan.cabinet.*
 import com.cannan.cabinet.add.bean.DrawerBean
 import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.room.bean.UnAddBillAll
+import com.cannan.cabinet.utils.aop.AlertCheckUtil
+import com.cannan.cabinet.utils.aop.AlertUtil
 import com.cannan.lib.clickSingle
 import com.cannan.lib.threadpool.Pool
 import com.cannan.lib.utils.LogUtil
@@ -26,7 +29,11 @@ import java.util.concurrent.ScheduledFuture
  * 2022/5/10
  *
  */
-class StartDirectDrawerGridAdapter(var bean: UnAddBillAll?, var activity: MainActivity, var clickItem: (DrawerBean, Int) -> Unit) : RecyclerView.Adapter<StartDirectDrawerGridAdapter.Holder>() {
+class StartDirectDrawerGridAdapter(
+    var bean: UnAddBillAll?,
+    var activity: MainActivity,
+    var clickItem: (DrawerBean, Int) -> Unit
+) : RecyclerView.Adapter<StartDirectDrawerGridAdapter.Holder>() {
     var emptyNum = 0
     var list: MutableList<DrawerBean> = mutableListOf()
     lateinit var future: ScheduledFuture<*>
@@ -39,11 +46,20 @@ class StartDirectDrawerGridAdapter(var bean: UnAddBillAll?, var activity: MainAc
         notifyDataSetChanged()
     }
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): StartDirectDrawerGridAdapter.Holder {
-        return Holder(LayoutInflater.from(parent.context).inflate(R.layout.item_start_drawer_grid, parent, false))
+    override fun onCreateViewHolder(
+        parent: ViewGroup,
+        viewType: Int
+    ): StartDirectDrawerGridAdapter.Holder {
+        return Holder(
+            LayoutInflater.from(parent.context)
+                .inflate(R.layout.item_start_drawer_grid, parent, false)
+        )
     }
 
-    override fun onBindViewHolder(holder: StartDirectDrawerGridAdapter.Holder, @SuppressLint("RecyclerView") position: Int) {
+    override fun onBindViewHolder(
+        holder: StartDirectDrawerGridAdapter.Holder,
+        @SuppressLint("RecyclerView") position: Int
+    ) {
         holder.drawerName.text = list[position].drawerName
 
 
@@ -91,11 +107,31 @@ class StartDirectDrawerGridAdapter(var bean: UnAddBillAll?, var activity: MainAc
 
             if (list[position].checked) {
                 itemMove(holder.bg)
-                holder.bg.background = ContextCompat.getDrawable(holder.itemView.context, R.drawable.drawer_load)
+                holder.bg.background =
+                    ContextCompat.getDrawable(holder.itemView.context, R.drawable.drawer_load)
             } else {
-                holder.bg.setBackgroundColor(ContextCompat.getColor(holder.itemView.context, R.color.color_E9ECF0))
+                holder.bg.setBackgroundColor(
+                    ContextCompat.getColor(
+                        holder.itemView.context,
+                        R.color.color_E9ECF0
+                    )
+                )
             }
+
             holder.itemView.clickSingle {
+                if (list[position].drugName == "") {
+                    AlertUtil.Builder(activity)
+                        .setTitle("提示")
+                        .setContent("请在系统管理中配置抽屉信息")
+                        .setCenter("确认")
+                        .setCenterClickListener {
+                            it.dismiss()
+                        }
+                        .build()
+                        .show()
+                    return@clickSingle
+                }
+
                 if (list[position].checked || bean == null) {
                     activity.openDrawer(position)
                     clickItem.invoke(list[position], position)
@@ -129,7 +165,7 @@ class StartDirectDrawerGridAdapter(var bean: UnAddBillAll?, var activity: MainAc
     }
 
     fun itemMove(view: View) {
-        future = Pool.instance.scheduleMainWithFixedDelay(0, 2000) {
+        future = Pool.instance.scheduleMainWithFixedDelay(0, 1000) {
             view.animate().scaleX(1.06f).scaleY(1.06f).setDuration(1000).start()
             future2 = Pool.instance.scheduleMain(1000) {
                 view.animate().scaleX(1f).scaleY(1f).setDuration(1000).start()
