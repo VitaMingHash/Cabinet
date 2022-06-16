@@ -59,13 +59,10 @@ class CheckDirectDrawerGridAdapter(
         )
     }
 
-    override fun onBindViewHolder(
-        holder: CheckDirectDrawerGridAdapter.Holder,
+    override fun onBindViewHolder(holder: CheckDirectDrawerGridAdapter.Holder,
         @SuppressLint("RecyclerView") position: Int
     ) {
         holder.drawerName.text = list[position].drawerName
-
-
         holder.clear_empty.clickSingle {
             if (list[position].type == 4) {
                 activity.openDrawer(position)

@@ -13,6 +13,7 @@ import com.cannan.cabinet.view.multisteList.BaseSecondListAdapter
 import com.cannan.cabinet.view.multisteList.ViewHolder
 import com.cannan.cabinet.window.EditDictionaryPopupView
 import com.cannan.cabinet.window.PopManager
+import com.cannan.lib.clickSingle
 import com.cannan.lib.framework.BaseActivity
 import com.cannan.lib.utils.MainLooper
 import org.greenrobot.eventbus.EventBus
@@ -46,15 +47,13 @@ class DictionaryAdapter : BaseSecondListAdapter<ParameterBean>() {
                 holder.setText(R.id.dictionary_item_key, secondItemBean.key)
                 holder.setText(R.id.dictionary_item_value, secondItemBean.v.toString())
                 holder.setText(R.id.dictionary_item_mean, secondItemBean.descrip)
-                holder.getView(R.id.dictionary_item_edit)?.setOnClickListener {
-                    PopManager.showEditPop(EditDictionaryPopupView(it.context).apply {
+                holder.getView(R.id.dictionary_item_edit)?.clickSingle() {
+                    PopManager.showEditPop(EditDictionaryPopupView(holder.getView(R.id.dictionary_item_edit)!!.context).apply {
                         mDictionaryConfig = secondItemBean
                     })
                 }
-                holder.getView(R.id.dictionary_item_delete)?.setOnClickListener {
-
-                        v ->
-                    AlertUtil.Builder(v.context)
+                holder.getView(R.id.dictionary_item_delete)?.clickSingle {
+                    AlertUtil.Builder(holder.getView(R.id.dictionary_item_delete)!!.context)
                         .setContent("字典信息将被删除，确认删除? ")
                         .setLeft("取消")
                         .setLeftClickListener {
@@ -62,7 +61,7 @@ class DictionaryAdapter : BaseSecondListAdapter<ParameterBean>() {
                         }.setRight("确认")
                         .setRightClickListener {
                             it.dismiss()
-                            (v.context as BaseActivity).pool {
+                            (holder.getView(R.id.dictionary_item_delete)!!.context as BaseActivity).pool {
                                 showList.remove(secondItemBean)
                                 Bs.instance.getParameterDao().delete(secondItemBean)
                                 EventBus.getDefault().post(UpdateDictionEvent(null))

@@ -18,6 +18,7 @@ import com.cannan.cabinet.window.EditCabinetPopupView
 import com.cannan.cabinet.window.EditDrawerPoupView
 import com.cannan.cabinet.window.EditDrugPopupView
 import com.cannan.cabinet.window.PopManager
+import com.cannan.lib.clickSingle
 import com.cannan.lib.framework.BaseActivity
 import com.cannan.lib.utils.MainLooper
 import org.greenrobot.eventbus.EventBus
@@ -80,7 +81,7 @@ class CabinetFragmentAdapter(drugMap: Map<String, DrugBean>, items: List<Cabinet
 
 
             }
-            holder.getView(R.id.person_item_edit)?.setOnClickListener {
+            holder.getView(R.id.person_item_edit)?.clickSingle {
                 PopManager.showEditPop(
                     EditDrawerPoupView(
                         mContext,

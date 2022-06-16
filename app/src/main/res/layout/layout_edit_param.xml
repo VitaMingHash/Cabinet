@@ -44,6 +44,7 @@
                     android:id="@+id/edit_temp_down"
                     style="@style/EditInputStyle"
                     android:layout_width="0dp"
+                    android:imeOptions="actionDone"
                     android:layout_weight="0.45"
                     android:layout_gravity="left"
                     android:maxLines="1"
@@ -66,6 +67,7 @@
                     android:id="@+id/edit_temp_up"
                     style="@style/EditInputStyle"
                     android:maxLines="1"
+                    android:imeOptions="actionDone"
                     android:inputType="number"
                     android:layout_width="0px"
                     android:layout_weight="0.45"
@@ -96,6 +98,7 @@
 
             <EditText
                 android:id="@+id/edit_param"
+                android:imeOptions="actionDone"
                 style="@style/EditInputStyle"
                 android:gravity="center_vertical"
                 android:hint="请输入" />
@@ -125,6 +128,7 @@
             <EditText
                 android:id="@+id/edit_time_point"
                 style="@style/EditInputStyle"
+                android:imeOptions="actionDone"
                 android:gravity="center_vertical"
                 android:hint="请输入" />
 
@@ -153,6 +157,7 @@
             <EditText
                 android:id="@+id/edit_time_ahead"
                 style="@style/EditInputStyle"
+                android:imeOptions="actionDone"
                 android:gravity="center_vertical"
                 android:hint="请输入" />
 
@@ -183,6 +188,7 @@
                 style="@style/EditInputStyle"
                 android:layout_height="100px"
                 android:gravity="top"
+                android:imeOptions="actionDone"
                 android:hint="请输入"
                 android:paddingTop="14px" />
 
@@ -211,6 +217,7 @@
             <EditText
                 android:id="@+id/edit_aftersale_call"
                 style="@style/EditInputStyle"
+                android:imeOptions="actionDone"
                 android:gravity="center_vertical"
                 android:hint="请输入" />
 

@@ -60,6 +60,7 @@
 
     <EditText
         android:id="@+id/batchEd"
+        android:imeOptions="actionDone"
         android:layout_width="match_parent"
         android:layout_height="48px"
         android:layout_marginTop="10px"
@@ -141,6 +142,7 @@
 
     <EditText
         android:id="@+id/factoryEd"
+        android:imeOptions="actionDone"
         android:layout_width="match_parent"
         android:layout_height="100px"
         android:layout_marginTop="10px"

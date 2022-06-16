@@ -1,28 +1,25 @@
 package com.cannan.cabinet.recycle.fragment
 
-import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.cannan.cabinet.Bs
-import com.cannan.cabinet.DATA
 import com.cannan.cabinet.R
-import com.cannan.cabinet.add.activity.AddBillDetailActivity
-import com.cannan.cabinet.add.activity.AddBillRecordDetailActivity
-import com.cannan.cabinet.add.adapter.AddFragmentMainListAdapter
-import com.cannan.cabinet.add.adapter.AddFragmentMainRecordListAdapter
 import com.cannan.cabinet.data.CabinetData
 import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.pool
+import com.cannan.cabinet.poolWith
 import com.cannan.cabinet.recycle.adapter.RecycleMainFragmentAdapter
 import com.cannan.cabinet.recycle.adapter.RecycleMainFragmentAdapter2
 import com.cannan.cabinet.room.bean.CabinetBean
 import com.cannan.cabinet.room.bean.DataBean
+import com.cannan.lib.clickSingle
 import com.cannan.lib.framework.BaseFragment
 import com.cannan.lib.utils.LogUtil
 import com.cannan.lib.utils.MainLooper
 import kotlinx.android.synthetic.main.recycler_fragment.*
+import java.util.concurrent.ScheduledFuture
 
 /**
  * @author Ming
@@ -32,14 +29,14 @@ import kotlinx.android.synthetic.main.recycler_fragment.*
 class RecycleMainFragment : BaseFragment() {
     lateinit var adapter: RecycleMainFragmentAdapter
     lateinit var adapter2: RecycleMainFragmentAdapter2
-
+    lateinit var future: ScheduledFuture<*>
 
     override fun getLayoutId(): Int? {
         return R.layout.recycler_fragment
     }
 
     override fun initView(view: View, savedInstanceState: Bundle?) {
-        back.setOnClickListener {
+        back.clickSingle {
             activity?.onBackPressed()
         }
     }
@@ -63,6 +60,31 @@ class RecycleMainFragment : BaseFragment() {
         })
         recyclerview2.adapter = adapter2
         getDrawerList()
+
+        //开启监听任务
+        future = poolWith(0, 100) {
+            (activity as MainActivity).getRecycleCount(1) { drawerCode, count ->
+                var drawer = adapter2.list[drawerCode]
+                var bean =
+                    DataBean(
+                        "",
+                        adapter.list[adapter.clickPosition],
+                        drawer.deviceCode,
+                        0,
+                        "",
+                        "0",
+                        1,
+                        "",
+                        "",
+                        "",
+                        "",
+                        System.currentTimeMillis(),
+                        MainActivity.userCode
+                    )
+                Bs.instance.getDataDao().insert(bean)
+            }
+        }
+
     }
 
     private fun getDrawerList() {
@@ -93,5 +115,6 @@ class RecycleMainFragment : BaseFragment() {
     override fun onDestroy() {
         super.onDestroy()
         (activity as MainActivity).stopTime()
+        future.cancel(false)
     }
 }

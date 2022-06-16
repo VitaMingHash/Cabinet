@@ -17,13 +17,13 @@ import com.cannan.cabinet.main.presneter.MainPresenter
 import com.cannan.cabinet.main.view.MainAlert
 import com.cannan.cabinet.room.bean.UserBean
 import com.cannan.cabinet.system.fragment.SystemManagerFragment
-import com.cannan.cabinet.utils.aop.AlertCheckUtil
-import com.cannan.cabinet.view.time.day.TimeDayAlertUtil
-import com.cannan.cabinet.view.time.hour.TimeHourAlertUtil
+import com.cannan.cabinet.utils.aop.loading.LoadingType
+import com.cannan.cabinet.utils.aop.loading.LoadingUtil
 import com.cannan.lib.clickSingle
 import com.cannan.lib.framework.BaseFragment
 import com.cannan.lib.framework.BaseMVPActivity
 import com.cannan.lib.utils.LogUtil
+import com.cannan.lib.utils.MainLooper
 import com.cannan.lib.utils.TimeUtil
 import com.wbliot.smart.SmartControlEntrance
 import com.wbliot.smart.bean.SmartSendInfo
@@ -48,6 +48,8 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
     lateinit var gridListener: (ArrayList<Boolean>) -> Unit?
     lateinit var drawerListener: (ArrayList<Boolean>) -> Unit?
     lateinit var currentFragment: Fragment
+    lateinit var onRecycler: (Int, Int) -> Unit
+
     var timeout = 200
     var taskTimeout = 200
     lateinit var timeFuture: ScheduledFuture<*>
@@ -319,10 +321,14 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
 
         /**
          * 回收数量回复
+         * 设备编号
+         * 抽屉号
+         * 个数
          */
         override fun onGetRecycleCount(deviceId: String?, count: Int, i: Int) {
-            LogUtil.e("0000", deviceId.toString())
-            LogUtil.e("1111", count.toString())
+            if (::onRecycler.isInitialized) {
+                onRecycler.invoke(count, i)
+            }
         }
 
         override fun onSetTemperatureHumidity(deviceId: String?, success: Boolean) {
@@ -454,9 +460,10 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
         }
     }
 
-    fun getRecycleCount() {
+    fun getRecycleCount(drawer: Int, onRecycler: (Int, Int) -> Unit) {
+        this.onRecycler = onRecycler
         SmartControlEntrance.getInstance()
-            .sendMessage(SmartSendInfo.Builder().getRecycleCount(cabinetList[0], 6).build())
+            .sendMessage(SmartSendInfo.Builder().getRecycleCount(cabinetList[0], drawer).build())
     }
 
     fun getGridStatus(position: Int, gridListener: (ArrayList<Boolean>) -> Unit) {
@@ -521,7 +528,7 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
         unregisterReceiver(timeChangeReceiver)
     }
 
-    private fun getWarningMsg(){
+    private fun getWarningMsg() {
         Bs.instance.getWarningDao().getAll().observe(this) {
             var num = 0
             it.forEach {
@@ -531,5 +538,21 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
             }
             warning_num.text = num.toString()
         }
+    }
+
+    fun startCommonLoading() {
+        MainLooper.runOnUiThread {
+            LoadingUtil.create(LoadingType.COMMON, this).show()
+        }
+    }
+
+    fun startLoading() {
+        MainLooper.runOnUiThread {
+            LoadingUtil.create(LoadingType.LOADING, this).show()
+        }
+    }
+
+    fun stopLoading() {
+        LoadingUtil.dismiss()
     }
 }

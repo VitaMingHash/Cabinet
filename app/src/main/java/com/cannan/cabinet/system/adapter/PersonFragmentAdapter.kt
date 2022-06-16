@@ -22,6 +22,7 @@ import com.cannan.cabinet.room.bean.UserBean
 import com.cannan.cabinet.utils.aop.AlertUtil
 import com.cannan.cabinet.window.EditPersonPopupView
 import com.cannan.cabinet.window.PopManager
+import com.cannan.lib.clickSingle
 import com.cannan.lib.framework.BaseActivity
 import com.cannan.lib.utils.MainLooper
 import com.cannan.lib.view.alert.AlertToastUtil
@@ -93,7 +94,7 @@ class PersonFragmentAdapter : RecyclerView.Adapter<PersonFragmentAdapter.Holder>
             }
             holder.switch_cb.isChecked = it.status
             holder.edit_img.setTag(it)
-            holder.edit_img.setOnClickListener {
+            holder.edit_img.clickSingle() {
 
                 PopManager.showEditPop(EditPersonPopupView(mContext, list[position]))
 
@@ -104,14 +105,14 @@ class PersonFragmentAdapter : RecyclerView.Adapter<PersonFragmentAdapter.Holder>
 
 
             }
-            holder.delete_img.setOnClickListener {
+            holder.delete_img.clickSingle{
                 val user = list[position]
                 if (user.role == 1) {
                     AlertToastUtil().shortToast(
                         mContext,
                         "无法删除管理员"
                     )
-                    return@setOnClickListener
+                    return@clickSingle
                 }
                 AlertUtil.Builder(mContext)
                     .setTitle("删除确认")

@@ -31,7 +31,7 @@ class DrugMsgActivity : BaseActivity() {
 
     override fun initView() {
         validityEd.text = "请选择日期"
-        validityEd.setOnClickListener {
+        validityEd.clickSingle {
             if (year == "" && month == "" && day == "") {
                 TimeDayAlertUtil.create(this) {
                     year = it[0]
@@ -70,9 +70,9 @@ class DrugMsgActivity : BaseActivity() {
             success()
         }
 
-        choice_factory.setOnClickListener {
+        choice_factory.clickSingle {
             if (!::parameterList.isInitialized || parameterList.isEmpty()) {
-                return@setOnClickListener
+                return@clickSingle
             }
             var alert = AlertCheckUtil.Builder(this)
                 .setCheckedPosition(clickPosition)
@@ -87,7 +87,7 @@ class DrugMsgActivity : BaseActivity() {
                     clickPosition = i
                     alertDialog.dismiss()
                 }
-                .build(it)
+                .build(choice_factory)
             alert.show()
         }
     }

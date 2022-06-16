@@ -36,7 +36,7 @@ class StartPickFragment(var bean: UnPickBillAll?) : BaseMVPFragment<StartPickPre
     override fun initView(view: View, savedInstanceState: Bundle?) {
         code.text = bean?.billBean?.pickBillCode
 
-        back.setOnClickListener {
+        back.clickSingle {
             activity?.onBackPressed()
         }
 

@@ -10,6 +10,7 @@ import android.widget.ImageView
 import android.widget.TextView
 import com.cannan.cabinet.R
 import com.cannan.cabinet.pool
+import com.cannan.lib.clickSingle
 import com.cannan.lib.framework.BaseActivity
 import com.lxj.xpopup.core.DrawerPopupView
 
@@ -35,10 +36,10 @@ abstract class BaseEditPopupView(context: Context) : DrawerPopupView(context), T
         title_tv = findViewById(R.id.edit_title_tv)
         title_tv.setText(getTitle())
         save_tv = findViewById(R.id.edit_save_btn)
-        close_img.setOnClickListener {
+        close_img.clickSingle {
             dialog.dismiss()
         }
-        save_tv?.setOnClickListener {
+        save_tv?.clickSingle {
             saveEditInfo()
         }
         initView()

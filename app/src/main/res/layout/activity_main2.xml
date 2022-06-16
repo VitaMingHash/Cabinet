@@ -20,6 +20,7 @@
 
         <EditText
             android:id="@+id/username"
+            android:imeOptions="actionDone"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"/>
     </LinearLayout>
@@ -37,6 +38,7 @@
 
         <EditText
             android:id="@+id/pwd"
+            android:imeOptions="actionDone"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"/>
     </LinearLayout>

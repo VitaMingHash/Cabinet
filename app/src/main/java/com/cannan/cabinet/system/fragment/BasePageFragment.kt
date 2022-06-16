@@ -2,6 +2,7 @@ package com.cannan.cabinet.system.fragment
 
 import android.os.Bundle
 import android.view.View
+import com.cannan.lib.clickSingle
 import com.cannan.lib.framework.BaseFragment
 import kotlinx.android.synthetic.main.layout_page_switch.*
 
@@ -12,13 +13,15 @@ abstract class BasePageFragment : BaseFragment() {
     var isInit = true
 
     override fun initView(view: View, savedInstanceState: Bundle?) {
-        switch_page_pre.setOnClickListener(switchPageListener)
-        switch_page_next.setOnClickListener(switchPageListener)
-
-
+        switch_page_pre.clickSingle{
+            listener(switch_page_pre)
+        }
+        switch_page_next.clickSingle{
+            listener(switch_page_pre)
+        }
     }
 
-    private val switchPageListener = View.OnClickListener { v ->
+    private fun listener(v: View){
         if (v == switch_page_next) {
             mPageNum++
 

@@ -17,6 +17,7 @@ import com.cannan.cabinet.system.adapter.CabinetFragmentAdapter
 import com.cannan.cabinet.system.adapter.CabinetNavigationAdapter
 import com.cannan.cabinet.window.EditCabinetPopupView
 import com.cannan.cabinet.window.PopManager
+import com.cannan.lib.clickSingle
 import com.cannan.lib.framework.BaseActivity
 import com.cannan.lib.framework.BaseFragment
 import com.cannan.lib.utils.MainLooper
@@ -49,7 +50,7 @@ class CabinetFragment : BaseFragment(), CabinetNavigationAdapter.OnCabinetSelect
     override fun initView(view: View, savedInstanceState: Bundle?) {
         EventBus.getDefault().register(this)
         cabinet_arrow_pre.isEnabled = false
-        cabinet_arrow_next.setOnClickListener {
+        cabinet_arrow_next.clickSingle() {
             pagePosition++
             pagePosition = Math.min(pagePosition, navPageList.size - 1)
             cabinet_nav_vp.currentItem = pagePosition
@@ -57,15 +58,15 @@ class CabinetFragment : BaseFragment(), CabinetNavigationAdapter.OnCabinetSelect
             setPageNext()
 
         }
-        cabinet_arrow_pre.setOnClickListener {
+        cabinet_arrow_pre.clickSingle {
             pagePosition--
             pagePosition = Math.max(0, pagePosition)
             cabinet_nav_vp.currentItem = pagePosition
             setPagePre()
         }
-        cabinet_add_tv.setOnClickListener {
+        cabinet_add_tv.clickSingle {
             PopManager.showEditPop(
-                EditCabinetPopupView(it.context).apply {
+                EditCabinetPopupView(cabinet_add_tv.context).apply {
                     if (navPageList.size > 0) {
                         val itemList = navPageList.get(navPageList.size - 1)
                         if (itemList.size > 0) {

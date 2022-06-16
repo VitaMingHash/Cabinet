@@ -198,8 +198,9 @@ fun <T> MutableList<T>.fc(condition: (t: T) -> Boolean) {
     }
 }
 
-fun View.clickSingle(onClickListener: AntiShakeUtil.OnClickListener) {
+fun View.clickSingle(onClickListener: AntiShakeUtil.OnClickListener):View {
     AntiShakeUtil.setAntiShake(this, onClickListener)
+    return this
 }
 
 

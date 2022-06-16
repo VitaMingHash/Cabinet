@@ -11,6 +11,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.cannan.cabinet.R
 import com.cannan.cabinet.view.time.hour.SmoothLinearLayoutManager
 import com.cannan.cabinet.view.time.hour.TimeHourAlertUtil.HEIGHT
+import com.cannan.lib.clickSingle
 import com.cannan.lib.threadpool.Pool
 
 /**
@@ -41,10 +42,10 @@ object TimeDayAlertUtil {
         adapter1 = TimeDayAdapter1()
         adapter2 = TimeDayAdapter2()
         adapter3 = TimeDayAdapter3()
-        cancel.setOnClickListener {
+        cancel.clickSingle {
             dialog.dismiss()
         }
-        success.setOnClickListener {
+        success.clickSingle {
             onClick(arrayOf(adapter1.list[adapter1.checkedPosition], adapter2.list[adapter2.checkedPosition], adapter3.list[adapter3.checkedPosition]))
             dialog.dismiss()
         }

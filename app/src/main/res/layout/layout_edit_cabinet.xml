@@ -55,6 +55,7 @@
         <EditText
             android:id="@+id/edit_cabinet_name"
             style="@style/EditInputStyle"
+            android:imeOptions="actionDone"
             android:hint="请输入柜名" />
 
     </LinearLayout>

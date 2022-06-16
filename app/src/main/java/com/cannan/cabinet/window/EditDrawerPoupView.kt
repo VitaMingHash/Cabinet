@@ -14,6 +14,7 @@ import com.cannan.cabinet.room.bean.CabinetBean
 import com.cannan.cabinet.room.bean.DrugBean
 import com.cannan.cabinet.room.bean.ParameterBean
 import com.cannan.cabinet.utils.aop.AlertUtil
+import com.cannan.lib.clickSingle
 import com.cannan.lib.utils.MainLooper
 import org.greenrobot.eventbus.EventBus
 
@@ -120,7 +121,7 @@ class EditDrawerPoupView(context: Context, cabinetBean: CabinetBean, drugBean: D
             }
         }
 
-        isRecyclerDrawer.setOnClickListener {
+        isRecyclerDrawer.clickSingle {
             isRecycler = !isRecycler
             if (isRecycler) {
                 fl.visibility = View.VISIBLE

@@ -70,7 +70,7 @@
                 android:layout_height="wrap_content"
                 android:layout_alignParentRight="true"
                 android:layout_centerVertical="true"
-                android:layout_marginRight="20px"
+                android:layout_marginRight="15px"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
                 android:visibility="gone">
@@ -87,7 +87,7 @@
                 <RelativeLayout
                     android:layout_width="50px"
                     android:layout_height="57px"
-                    android:layout_marginRight="20px">
+                    android:layout_marginRight="15px">
 
                     <TextView
                         android:id="@+id/warning"
@@ -113,6 +113,7 @@
                     android:id="@+id/head_RL"
                     android:layout_width="50px"
                     android:layout_height="50px"
+                    android:layout_marginTop="4px"
                     android:background="@drawable/item_radius_25_white"
                     android:padding="2px">
 

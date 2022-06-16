@@ -12,6 +12,7 @@ import com.cannan.cabinet.Constant
 import com.cannan.cabinet.R
 import com.cannan.cabinet.add.bean.PutAddBean
 import com.cannan.cabinet.room.bean.WarnBillBean
+import com.cannan.lib.clickSingle
 import com.cannan.lib.toKind
 import com.cannan.lib.toUnit
 import com.cannan.lib.utils.TimeUtil
@@ -49,7 +50,7 @@ class WarningListAdapter(var onItemClick:(WarnBillBean)-> Unit) : RecyclerView.A
         }
         holder.time.text = TimeUtil.getYMDHms(list[position].createTime)
         holder.detail.text = Constant.getWarningType(list[position].type)
-        holder.itemView.setOnClickListener {
+        holder.itemView.clickSingle {
             onItemClick.invoke(list[position])
         }
     }

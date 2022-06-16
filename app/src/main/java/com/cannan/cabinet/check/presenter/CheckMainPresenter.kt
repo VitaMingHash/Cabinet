@@ -42,8 +42,6 @@ class CheckMainPresenter : BasePresenter() {
             (v as CheckMainFragment).showCabinet(it)
         }
 
-
-
         Bs.instance.getCheckDrugDao().getCheckedBill(MainActivity.userCode).observe(v as CheckMainFragment) {
             (v as CheckMainFragment).showCheckedList(it)
         }

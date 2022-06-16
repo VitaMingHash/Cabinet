@@ -8,6 +8,7 @@ import com.cannan.cabinet.system.adapter.ParameterFragmentAdapter
 import com.cannan.cabinet.system.adapter.WarnFragmentAdapter
 import com.cannan.cabinet.view.LineItemDecoration
 import com.cannan.cabinet.window.ParamQueryPopupView
+import com.cannan.lib.clickSingle
 import com.cannan.lib.utils.MainLooper
 import com.lxj.xpopup.XPopup
 import com.lxj.xpopup.enums.PopupPosition
@@ -30,10 +31,10 @@ class ParameterFragment : BasePageFragment() {
 
     override fun initView(view: View, savedInstanceState: Bundle?) {
         parameter_nav_container.visibility = View.VISIBLE
-        params_query_edit.setOnClickListener {
+        params_query_edit.clickSingle {
             if (queryPopupView == null) {
-                queryPopupView = ParamQueryPopupView(it.context)
-                XPopup.Builder(it.context).atView(it)
+                queryPopupView = ParamQueryPopupView(params_query_edit.context)
+                XPopup.Builder(params_query_edit.context).atView(params_query_edit)
                     .popupPosition(PopupPosition.Bottom)
                     .asCustom(queryPopupView)
                     .show()

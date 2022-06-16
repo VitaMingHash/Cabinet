@@ -56,18 +56,18 @@ class PickBillGridAdapter(var refresh: () -> Unit) : RecyclerView.Adapter<PickBi
             refresh.invoke()
         }
 
-        holder.sub.setOnClickListener {
+        holder.sub.clickSingle {
             if (list[position].num == 0) {
-                return@setOnClickListener
+                return@clickSingle
             }
             list[position].num -= 1
             notifyDataSetChanged()
             refresh.invoke()
         }
 
-        holder.add.setOnClickListener {
+        holder.add.clickSingle {
             if (holder.edit.text.toString().toInt() > list[position].allNum) {
-                return@setOnClickListener
+                return@clickSingle
             }
             list[position].num += 1
             notifyDataSetChanged()

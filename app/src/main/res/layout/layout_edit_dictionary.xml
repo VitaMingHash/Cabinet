@@ -51,6 +51,7 @@
             android:id="@+id/edit_param_key"
             style="@style/EditInputStyle"
             android:gravity="center_vertical"
+            android:imeOptions="actionDone"
             android:enabled="true"
             android:hint="请输入" />
 
@@ -72,6 +73,7 @@
             android:id="@+id/edit_param_value"
             style="@style/EditInputStyle"
             android:enabled="true"
+            android:imeOptions="actionDone"
             android:hint="请输入" />
 
 
@@ -133,6 +135,7 @@
         <EditText
             android:id="@+id/edit_param_remark"
             style="@style/EditInputStyle"
+            android:imeOptions="actionDone"
             android:layout_height="100px"
             android:gravity="top"
             android:hint="请输入"

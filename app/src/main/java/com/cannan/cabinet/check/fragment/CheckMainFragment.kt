@@ -15,6 +15,7 @@ import com.cannan.cabinet.room.bean.CabinetBean
 import com.cannan.cabinet.room.bean.CheckDrugBean
 import com.cannan.lib.clickSingle
 import com.cannan.lib.framework.BaseMVPFragment
+import com.cannan.lib.utils.LogUtil
 import kotlinx.android.synthetic.main.fragment_add_main.*
 import kotlinx.android.synthetic.main.fragment_check_main.*
 import kotlinx.android.synthetic.main.fragment_check_main.back
@@ -91,6 +92,7 @@ class CheckMainFragment : BaseMVPFragment<CheckMainPresenter>() {
     }
 
     fun showCheckedList(list: List<CheckDrugBean>) {
+        LogUtil.e("1111", list)
         if (list.isEmpty()) {
             check_record_empty.visibility = View.VISIBLE
             title.visibility = View.GONE

@@ -52,17 +52,17 @@ class RecycleMainFragmentAdapter2(
     override fun onBindViewHolder(holder: Holder, position: Int) {
         holder.title.text = list[position].deviceName
         holder.num.text = mutableMap[list[position].deviceCode]?.size.toString()
-        holder.recycler.setOnClickListener {
+        holder.recycler.clickSingle {
             if (holder.num.text == "0") {
                 ToastUtil.create(ToastType.COMMON, "该抽屉空瓶数量为0", holder.num.context)
-                return@setOnClickListener
+                return@clickSingle
             }
             onRecyclerClick.invoke(list[position])
         }
-        holder.clear.setOnClickListener {
+        holder.clear.clickSingle {
             if (holder.num.text == "0") {
                 ToastUtil.create(ToastType.COMMON, "该抽屉空瓶数量为0", holder.num.context)
-                return@setOnClickListener
+                return@clickSingle
             }
             onClearClick.invoke(list[position])
         }

@@ -15,6 +15,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.cannan.cabinet.R
 import com.cannan.cabinet.add.bean.CreateAddBillBean
 import com.cannan.cabinet.room.bean.DrugBean
+import com.cannan.lib.clickSingle
 import com.cannan.lib.toKind
 import com.cannan.lib.view.bubblewindow.BubbleWindow
 import com.cannan.lib.view.bubblewindow.Direction
@@ -52,7 +53,7 @@ class CreateAddBillListAdapter(var drugList: MutableList<DrugBean>) : RecyclerVi
 
     override fun onBindViewHolder(holder: CreateAddBillListAdapter.Holder, @SuppressLint("RecyclerView") position: Int) {
         val context = holder.itemView.context as Activity
-        holder.unit.setOnClickListener {
+        holder.unit.clickSingle {
             BubbleWindow.Builder(context)
                     .setItemView(TextItemView(context, "支", "支"))
                     .setItemView(TextItemView(context, "盒", "盒"))
@@ -63,16 +64,16 @@ class CreateAddBillListAdapter(var drugList: MutableList<DrugBean>) : RecyclerVi
                     }
                     .setDirection(Direction.BOTTOM)
                     .build()
-                    .show(it)
+                    .show(holder.unit)
         }
-        holder.kind.setOnClickListener {
-            checkDrug(it, context, holder, position)
+        holder.kind.clickSingle {
+            checkDrug(holder.kind, context, holder, position)
         }
 
-        holder.name.setOnClickListener {
-            checkDrug(it, context, holder, position)
+        holder.name.clickSingle {
+            checkDrug(holder.name, context, holder, position)
         }
-        holder.check.setOnClickListener {
+        holder.check.clickSingle {
             list[position].clicked = !list[position].clicked
             notifyDataSetChanged()
         }

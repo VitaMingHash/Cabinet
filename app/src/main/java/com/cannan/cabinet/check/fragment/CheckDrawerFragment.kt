@@ -89,7 +89,6 @@ class CheckDrawerFragment(var cabinetName: String, var position: Int, var drawer
                 adapter2.list[data2].batch = result.data?.getStringExtra(DATA3).toString()
                 adapter2.list[data2].validity = result.data?.getStringExtra(DATA4).toString()
                 adapter2.list[data2].factory = result.data?.getStringExtra(DATA5).toString()
-                LogUtil.e("1111", adapter2.list)
                 adapter2.notifyDataSetChanged()
             }
         }

@@ -15,6 +15,7 @@ import com.cannan.cabinet.room.bean.*
 import com.cannan.lib.clickSingle
 import com.cannan.lib.framework.BaseMVPFragment
 import com.cannan.lib.utils.LogUtil
+import com.cannan.lib.utils.MainLooper
 import kotlinx.android.synthetic.main.fragment_check_direct.*
 import org.greenrobot.eventbus.Subscribe
 import org.greenrobot.eventbus.ThreadMode
@@ -24,9 +25,12 @@ import org.greenrobot.eventbus.ThreadMode
  * 2022/5/30
  *
  */
-class DirectCheckFragment(var cabinetName: String, var cabinetBean: CabinetBean) : BaseMVPFragment<DirectCheckPresenter>() {
+class DirectCheckFragment(var cabinetName: String, var cabinetBean: CabinetBean) :
+    BaseMVPFragment<DirectCheckPresenter>() {
     var bean: UnAddBillAll? = null
     lateinit var adapterDrawer: CheckDirectDrawerGridAdapter
+    var errnum = 0
+    var normal = 0
 
     override fun getLayoutId(): Int {
         return R.layout.fragment_check_direct
@@ -38,17 +42,26 @@ class DirectCheckFragment(var cabinetName: String, var cabinetBean: CabinetBean)
         }
 
         complete.clickSingle {
-
+            createCheckBill()
         }
+
+
         cabinet_name.text = cabinetBean.deviceName
     }
 
     override fun initData() {
         recyclerview2.layoutManager = GridLayoutManager(activity, 2)
-        adapterDrawer = CheckDirectDrawerGridAdapter(activity as MainActivity) { drawerBean, position ->
-            (activity as MainActivity).showFragment(CheckDrawerFragment(cabinetName, position, drawerBean))
+        adapterDrawer =
+            CheckDirectDrawerGridAdapter(activity as MainActivity) { drawerBean, position ->
+                (activity as MainActivity).showFragment(
+                    CheckDrawerFragment(
+                        cabinetName,
+                        position,
+                        drawerBean
+                    )
+                )
 
-        }
+            }
         recyclerview2.adapter = adapterDrawer
         p?.getList(cabinetBean.deviceCode)
     }
@@ -85,6 +98,33 @@ class DirectCheckFragment(var cabinetName: String, var cabinetBean: CabinetBean)
             notmal_img.visibility = View.GONE
             err_ll.visibility = View.VISIBLE
             err_num.text = errnum.toString()
+        }
+    }
+
+    fun createCheckBill() {
+        var err = 0
+        if (errnum == 0) {
+            err = 0
+        } else {
+            err = 1
+        }
+
+        var checkBill = CheckDrugBean(
+            MainActivity.userCode,
+            MainActivity.userName,
+            System.currentTimeMillis().toString(),
+            cabinetBean.deviceCode,
+            cabinetBean.deviceName,
+            "",
+            err,
+            0,
+            System.currentTimeMillis()
+        )
+        pool{
+            Bs.instance.getCheckDrugDao().insert(checkBill)
+            MainLooper.runOnUiThread{
+                activity?.onBackPressed()
+            }
         }
     }
 

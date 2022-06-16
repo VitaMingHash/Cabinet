@@ -6,6 +6,7 @@ import android.util.Base64
 import androidx.appcompat.app.AppCompatActivity
 import com.cannan.cabinet.main.SplashActivity
 import com.cannan.cabinet.room.bean.UserBean
+import com.cannan.lib.clickSingle
 import com.cannan.lib.utils.DtUtil
 import com.cannan.lib.utils.LogUtil
 import com.cannan.lib.utils.MainLooper
@@ -68,15 +69,15 @@ class MainActivity2 : AppCompatActivity() {
         //人脸
 
 
-        btn.setOnClickListener {
+        btn.clickSingle() {
             position = 4
         }
 
-        btn1.setOnClickListener {
+        btn1.clickSingle {
             ZKFingerEntrance.getInstance().startCapture()
         }
 
-        btn3.setOnClickListener {
+        btn3.clickSingle {
             ZKFingerEntrance.getInstance().stopCapture()
             ZKFingerEntrance.getInstance().close()
             startActivity(Intent(this, SplashActivity::class.java))

@@ -64,7 +64,7 @@ class StartPickDrawerGridAdapter(
         holder.drawerName.text = list[position].drawerName
 
 
-        holder.clear_empty.setOnClickListener {
+        holder.clear_empty.clickSingle() {
             if (list[position].type == 4) {
                 activity.openDrawer(position)
             }

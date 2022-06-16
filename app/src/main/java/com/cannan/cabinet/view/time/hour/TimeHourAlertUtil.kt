@@ -9,6 +9,7 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.cannan.cabinet.R
+import com.cannan.lib.clickSingle
 import com.cannan.lib.threadpool.Pool
 
 /**
@@ -36,10 +37,10 @@ object TimeHourAlertUtil {
         var success = view.findViewById<TextView>(R.id.success)
         adapter1 = TimeHourAdapter1()
         adapter2 = TimeHourAdapter2()
-        cancel.setOnClickListener {
+        cancel.clickSingle {
             dialog.dismiss()
         }
-        success.setOnClickListener {
+        success.clickSingle {
             onClick(arrayOf(adapter1.list[adapter1.checkedPosition], adapter2.list[adapter2.checkedPosition]))
             dialog.dismiss()
         }

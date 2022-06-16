@@ -11,6 +11,7 @@ import com.cannan.cabinet.room.bean.ArgumentBean
 import com.cannan.cabinet.window.BaseEditPopupView
 import com.cannan.cabinet.window.EditParamPopupView
 import com.cannan.cabinet.window.PopManager
+import com.cannan.lib.clickSingle
 import com.cannan.lib.framework.BaseActivity
 import com.cannan.lib.utils.MainLooper
 
@@ -46,8 +47,8 @@ class ParameterFragmentAdapter : RecyclerView.Adapter<ParameterFragmentAdapter.H
             holder.desTv.text = it.description
             holder.checkBox.isChecked = it.status == 1
         }
-        holder.editTv.setOnClickListener { v ->
-            PopManager.showEditPop(EditParamPopupView(v.context, list[position]).apply {
+        holder.editTv.clickSingle() {
+            PopManager.showEditPop(EditParamPopupView(holder.editTv.context, list[position]).apply {
                 mDataUpdateListener = this@ParameterFragmentAdapter
             })
         }

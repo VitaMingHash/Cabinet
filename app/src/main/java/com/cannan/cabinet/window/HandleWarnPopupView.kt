@@ -10,6 +10,7 @@ import com.cannan.cabinet.Constant
 import com.cannan.cabinet.R
 import com.cannan.cabinet.event.WarnEvent
 import com.cannan.cabinet.room.bean.WarnBillBean
+import com.cannan.lib.clickSingle
 import com.cannan.lib.utils.TimeUtil
 import org.greenrobot.eventbus.EventBus
 
@@ -61,7 +62,7 @@ class HandleWarnPopupView(context: Context, number: String, warnBillBean: WarnBi
 
             save_tv?.apply {
                 setText("关闭")
-                setOnClickListener {
+                clickSingle {
                     dialog.dismiss()
                 }
             }
