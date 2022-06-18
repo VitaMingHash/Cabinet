@@ -13,6 +13,7 @@ import com.cannan.cabinet.add.adapter.*
 import com.cannan.cabinet.add.bean.*
 import com.cannan.cabinet.add.presenter.DrawerPresenter
 import com.cannan.cabinet.main.MainActivity
+import com.cannan.cabinet.room.bean.UnAddBillAll
 import com.cannan.cabinet.room.bean.UnAddBillBean
 import com.cannan.cabinet.utils.aop.CabinetConversion
 import com.cannan.lib.clickSingle
@@ -21,7 +22,17 @@ import com.cannan.lib.utils.ActivityStackManager
 import com.cannan.lib.utils.LogUtil
 import com.cannan.lib.utils.MainLooper
 import kotlinx.android.synthetic.main.fragment_drawer_add.*
+import kotlinx.android.synthetic.main.fragment_drawer_add.added_num
+import kotlinx.android.synthetic.main.fragment_drawer_add.all
+import kotlinx.android.synthetic.main.fragment_drawer_add.drawerlist
+import kotlinx.android.synthetic.main.fragment_drawer_add.empty
+import kotlinx.android.synthetic.main.fragment_drawer_add.kind
+import kotlinx.android.synthetic.main.fragment_drawer_add.name
+import kotlinx.android.synthetic.main.fragment_drawer_add.need_add_num
+import kotlinx.android.synthetic.main.fragment_drawer_add.recycler
+import kotlinx.android.synthetic.main.fragment_drawer_pick.*
 import java.lang.StringBuilder
+import java.util.concurrent.ScheduledFuture
 
 /**
  * @author Ming
@@ -29,6 +40,7 @@ import java.lang.StringBuilder
  *
  */
 class DrawerFragment(
+    var bean: UnAddBillAll?,
     var position: Int,
     var drawerBean: DrawerBean,
     var unAddBillBean: UnAddBillBean?,
@@ -36,6 +48,7 @@ class DrawerFragment(
 ) : BaseMVPFragment<DrawerPresenter>() {
     lateinit var adapter: DrawerFragmentCabinetListAdapter
     lateinit var adapter2: DrawerGridAdapter
+    lateinit var future: ScheduledFuture<*>
     var needAddNum = 0
     var gridList = arrayListOf<Boolean>()
     var lock = true
@@ -91,7 +104,8 @@ class DrawerFragment(
     }
 
     fun getGridStatus() {
-        poolWith(0, 100) {
+        future = poolWith(0, 100) {
+            var pickNum = 0
             (activity as MainActivity).getGridStatus(position + 1) {
                 var butten = StringBuilder()
                 it.forEachIndexed { index, b ->
@@ -129,28 +143,41 @@ class DrawerFragment(
                 calculateList.forEachIndexed { index, b ->
                     if (index < list.size) {
                         val bean = list[index]
-                        if (!bean.put && !bean.finish && bean.batch != "" && bean.validity != "" && bean.factory != "") {
+                        if (!bean.put && !bean.finish && bean.batch != "" && bean.validity != "" && bean.factory != "" && !bean.input) {
 
+                        } else if (!bean.put && !bean.finish && bean.batch != "" && bean.validity != "" && bean.factory != "" && bean.input) {
+                            bean.put = false
+                            bean.finish = true
                         } else if (bean.finish && !b) {
-                            bean.batch = ""
-                            bean.validity = ""
-                            bean.factory = ""
+//                            bean.batch = ""
+//                            bean.validity = ""
+//                            bean.factory = ""
                             bean.put = false
                             bean.finish = false
                         } else if (bean.put && !b) {
-                            bean.batch = ""
-                            bean.validity = ""
-                            bean.factory = ""
+//                            bean.batch = ""
+//                            bean.validity = ""
+//                            bean.factory = ""
                             bean.put = false
                             bean.finish = false
                         } else {
                             bean.put = b
                         }
                     }
+                }
 
-
+                list.forEach {
+                    if (it.put || it.finish) {
+                        pickNum++
+                    }
                 }
                 MainLooper.runOnUiThread {
+                    if (added_num?.text?.toString() == "null") {
+                        return@runOnUiThread
+                    }
+                    if (added_num?.text?.toString()?.toInt() != pickNum) {
+                        added_num?.text = pickNum.toString()
+                    }
                     adapter2.setData(list)
                 }
             }
@@ -219,6 +246,7 @@ class DrawerFragment(
         intent.putExtra(DATA2, drawerBean)
         intent.putExtra(DATA3, unAddBillBean)
         intent.putExtra(DATA4, position - 1)
+        intent.putExtra(DATA5, bean)
         requestDataLauncher.launch(intent)
     }
 
@@ -240,10 +268,11 @@ class DrawerFragment(
                 val factory = result.data?.getStringExtra("factory")
                 val type = result.data?.getIntExtra("type", 0)
                 adapter2.list.forEach {
-                    if (it.put || it.clicked) {
+                    if ((it.put && !it.finish) || (it.clicked && it.finish)) {
                         it.batch = batch.toString()
                         it.validity = validity.toString()
                         it.factory = factory.toString()
+                        it.input = true
                         it.put = false
                         it.finish = true
                     }
@@ -254,4 +283,12 @@ class DrawerFragment(
                 }
             }
         }
+
+
+    override fun onDestroy() {
+        super.onDestroy()
+        if (::future.isInitialized) {
+            future.cancel(false)
+        }
+    }
 }

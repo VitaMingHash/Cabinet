@@ -19,6 +19,8 @@ class GridBean : Serializable {
 
     var code = 0
 
+    var input = false
+
     var put = false
 
     var finish = false
@@ -31,7 +33,7 @@ class GridBean : Serializable {
     }
 
     override fun toString(): String {
-        return "GridBean(code=$code, put=$put, finish=$finish)"
+        return "GridBean(factory='$factory', input=$input, put=$put, finish=$finish)"
     }
 
 

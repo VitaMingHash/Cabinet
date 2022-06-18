@@ -13,6 +13,7 @@ import com.cannan.cabinet.add.adapter.*
 import com.cannan.cabinet.add.bean.*
 import com.cannan.cabinet.add.presenter.DrawerPresenter
 import com.cannan.cabinet.check.activity.CheckVerifyActivity
+import com.cannan.cabinet.check.activity.ERR
 import com.cannan.cabinet.check.activity.HAS
 import com.cannan.cabinet.check.activity.WITHOUT
 import com.cannan.cabinet.check.adapter.CheckDrawerGridAdapter
@@ -35,7 +36,11 @@ import java.lang.StringBuilder
  * 2022/5/20
  *
  */
-class CheckDrawerFragment(var cabinetName: String, var position: Int, var drawerBean: CheckDrawerBean) : BaseMVPFragment<CheckDrawerPresenter>() {
+class CheckDrawerFragment(
+    var cabinetName: String,
+    var position: Int,
+    var drawerBean: CheckDrawerBean
+) : BaseMVPFragment<CheckDrawerPresenter>() {
     lateinit var adapter: DrawerFragmentCabinetListAdapter
     lateinit var adapter2: CheckDrawerGridAdapter
     var gridList = arrayListOf<Boolean>()
@@ -46,10 +51,8 @@ class CheckDrawerFragment(var cabinetName: String, var position: Int, var drawer
     }
 
     override fun initView(view: View, savedInstanceState: Bundle?) {
-
         all.text = drawerBean.allNum.toString()
         err.text = drawerBean.errdatamap?.size.toString()
-
     }
 
 
@@ -75,24 +78,29 @@ class CheckDrawerFragment(var cabinetName: String, var position: Int, var drawer
     }
 
 
-    private val requestDataLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
-        if (result.resultCode == 1) {
-            val data: Int? = result.data?.getIntExtra(DATA, 0)
-            val data2: Int? = result.data?.getIntExtra(DATA2, 0)
-            if (data == WITHOUT && data2 != null) {
-                adapter2.list[data2].finish = true
-                adapter2.list[data2].result = 3
-                adapter2.notifyDataSetChanged()
-            } else if (data == HAS && data2 != null) {
-                adapter2.list[data2].finish = true
-                adapter2.list[data2].result = 4
-                adapter2.list[data2].batch = result.data?.getStringExtra(DATA3).toString()
-                adapter2.list[data2].validity = result.data?.getStringExtra(DATA4).toString()
-                adapter2.list[data2].factory = result.data?.getStringExtra(DATA5).toString()
-                adapter2.notifyDataSetChanged()
+    private val requestDataLauncher =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            if (result.resultCode == CHECK_CODE) {
+                val data: Int? = result.data?.getIntExtra(DATA, 0)
+                val data2: Int? = result.data?.getIntExtra(DATA2, 0)
+                if (data == WITHOUT && data2 != null) {
+                    adapter2.list[data2].finish = true
+                    adapter2.list[data2].result = 3
+                    adapter2.notifyDataSetChanged()
+                } else if (data == HAS && data2 != null) {
+                    adapter2.list[data2].finish = true
+                    adapter2.list[data2].result = 4
+                    adapter2.list[data2].batch = result.data?.getStringExtra(DATA3).toString()
+                    adapter2.list[data2].validity = result.data?.getStringExtra(DATA4).toString()
+                    adapter2.list[data2].factory = result.data?.getStringExtra(DATA5).toString()
+                    adapter2.notifyDataSetChanged()
+                } else if (data == ERR && data2 != null) {
+                    adapter2.list[data2].finish = true
+                    adapter2.list[data2].result = 5
+                    adapter2.notifyDataSetChanged()
+                }
             }
         }
-    }
 
     fun showCabinetList(list: MutableList<DrawerFragmentCabinetBean>) {
         adapter.setData(list)

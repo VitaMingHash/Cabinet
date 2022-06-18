@@ -92,7 +92,6 @@ class CheckMainFragment : BaseMVPFragment<CheckMainPresenter>() {
     }
 
     fun showCheckedList(list: List<CheckDrugBean>) {
-        LogUtil.e("1111", list)
         if (list.isEmpty()) {
             check_record_empty.visibility = View.VISIBLE
             title.visibility = View.GONE

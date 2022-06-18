@@ -11,11 +11,20 @@ import com.cannan.cabinet.add.bean.AddCabinetBean
 import com.cannan.cabinet.add.presenter.DirectAddPresenter
 import com.cannan.lib.clickSingle
 import com.cannan.cabinet.main.MainActivity
+import com.cannan.cabinet.pick.bean.DirectBean
+import com.cannan.cabinet.pick.fragment.DirectPickFragment
 import com.cannan.cabinet.pool
 import com.cannan.cabinet.room.bean.*
 import com.cannan.cabinet.utils.aop.AlertUtil
 import com.cannan.lib.framework.BaseMVPFragment
+import com.cannan.lib.utils.LogUtil
+import kotlinx.android.synthetic.main.fragment_pick_direct.*
 import kotlinx.android.synthetic.main.fragment_start_direct.*
+import kotlinx.android.synthetic.main.fragment_start_direct.add_bill
+import kotlinx.android.synthetic.main.fragment_start_direct.back
+import kotlinx.android.synthetic.main.fragment_start_direct.cabinet_ll
+import kotlinx.android.synthetic.main.fragment_start_direct.recyclerview1
+import kotlinx.android.synthetic.main.fragment_start_direct.recyclerview2
 import org.greenrobot.eventbus.EventBus
 import org.greenrobot.eventbus.Subscribe
 import org.greenrobot.eventbus.ThreadMode
@@ -72,10 +81,7 @@ class DirectAddFragment() : BaseMVPFragment<DirectAddPresenter>() {
     override fun initData() {
         EventBus.getDefault().register(this)
         recyclerview1.layoutManager = GridLayoutManager(activity, 2)
-        adapterDrug = StartDirectDrugGridAdapter {
-            var list = p?.refreshList(it, adapterCabinet.list)
-            adapterDrawer.setData(emptyNum, list?.get(0)!!.drawerList)
-        }
+        adapterDrug = StartDirectDrugGridAdapter()
         recyclerview1.adapter = adapterDrug
 
         var layoutManager = LinearLayoutManager(activity)
@@ -97,6 +103,7 @@ class DirectAddFragment() : BaseMVPFragment<DirectAddPresenter>() {
                 }
                 (activity as MainActivity).showFragment(
                     DrawerFragment(
+                        bean,
                         position,
                         drawerBean,
                         unAdd,
@@ -110,7 +117,7 @@ class DirectAddFragment() : BaseMVPFragment<DirectAddPresenter>() {
     }
 
     fun showDrugList(
-        list: List<UnAddBillBean>,
+        list: List<DirectBean>,
         map: MutableMap<String, DrugBean>,
         parMap: MutableMap<String, MutableMap<Int, ParameterBean>>
     ) {
@@ -133,10 +140,12 @@ class DirectAddFragment() : BaseMVPFragment<DirectAddPresenter>() {
 
     @Subscribe(threadMode = ThreadMode.MAIN)
     fun Event(addBillBean: AddBillBean) {
-        addBillCode = addBillBean.addBillCode
-        back.visibility = View.GONE
+        if (addBillCode != addBillBean.addBillCode) {
+            addBillCode = addBillBean.addBillCode
+            back.visibility = View.GONE
+        }
         pool {
-            bean = Bs.instance.getAddBillDao().getUnAddedByCode(addBillBean.addBillCode)
+            bean = Bs.instance.getAddBillDao().getUnAddedByCodeAll(addBillBean.addBillCode)
             p?.getList(addBillBean.addBillCode)
         }
     }
@@ -147,6 +156,8 @@ class DirectAddFragment() : BaseMVPFragment<DirectAddPresenter>() {
         if (EventBus.getDefault().isRegistered(this)) {
             EventBus.getDefault().unregister(this);
         }
+        bean = null
+        addBillCode = ""
         adapterDrawer.removeFutrue()
     }
 }

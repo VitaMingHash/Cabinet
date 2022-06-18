@@ -7,11 +7,13 @@ import android.view.Gravity
 import android.view.WindowManager
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.cannan.cabinet.Bs
 import com.cannan.cabinet.DATA
 import com.cannan.cabinet.R
 import com.cannan.cabinet.add.adapter.AddBillDetailGridAdapter
 import com.cannan.cabinet.add.adapter.AddBillRecordDetailListAdapter
 import com.cannan.cabinet.add.bean.AddBillDetailBean
+import com.cannan.cabinet.add.bean.AddRecordBean
 import com.cannan.cabinet.add.fragments.StartAddFragment
 import com.cannan.cabinet.data.DrugData
 import com.cannan.cabinet.data.ParameterData
@@ -40,22 +42,19 @@ class AddBillRecordDetailActivity : BaseActivity() {
         close.clickSingle {
             finish()
         }
-
     }
 
     override fun initData() {
         bean = intent.getSerializableExtra(DATA) as UnAddBillAll
-        var drugNum = 0
-        var drugAll = 0
-        bean?.detailList?.forEach {
-            drugAll += it.realNum
-        }
-        drugNumTV.text = bean?.detailList?.size.toString()
-        drugAllTV.text = drugAll.toString()
-        showList(bean)
+        LogUtil.e("-------", bean.toString())
         recycler.layoutManager = GridLayoutManager(this, 4)
         adapter = AddBillRecordDetailListAdapter()
         recycler.adapter = adapter
+        if (bean != null) {
+            pool {
+                getList(bean!!.billBean.addBillCode)
+            }
+        }
     }
 
     private fun changeSize() {
@@ -68,16 +67,36 @@ class AddBillRecordDetailActivity : BaseActivity() {
         win.setAttributes(lp);
     }
 
+    fun getList(addBillCode: String) {
+        var detailList = Bs.instance.getAddDetailDao().getDetailByCode(addBillCode)
+        var recordBeanList = mutableListOf<AddRecordBean>()
+        var map = DrugData().getDrugMap()
+        var parMap = ParameterData().getValueToParameterMapIntMap()
 
-    fun showList(bean: UnAddBillAll?) {
-        pool {
-            var map = DrugData().getDrugMap()
-            var parMap = ParameterData().getValueToParameterMapIntMap()
-            MainLooper.runOnUiThread {
-                adapter.setData(bean?.detailList!!.toMutableList(), map, parMap)
-            }
+        detailList.forEach { addDetailBean ->
+            recordBeanList.fc({
+                it.drugCode == addDetailBean.drugCode
+            }, {
+                it.realNum++
+            }, {
+                var addRecordBean = AddRecordBean()
+                addRecordBean.drugCode = addDetailBean.drugCode
+                addRecordBean.realNum = 1
+                addRecordBean.name = map[addDetailBean.drugCode]?.name.toString()
+                it.add(addRecordBean)
+
+            })
         }
+        MainLooper.runOnUiThread {
+            adapter.setData(recordBeanList, map, parMap)
 
+            drugNumTV.text = recordBeanList.size.toString()
+            var allNum = 0
+            recordBeanList.forEach {
+                allNum += it.realNum
+            }
+            drugAllTV.text = allNum.toString()
+        }
     }
 
 }

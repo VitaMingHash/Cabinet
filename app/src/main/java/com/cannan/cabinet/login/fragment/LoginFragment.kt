@@ -126,24 +126,22 @@ class LoginFragment(
         }
 
         login_btn.clickSingle {
-            pool {
-                passwordUserBean = Bs.instance.getUserDao()
-                    .getUser(username_edit.text.toString(), pwd_edit.text.toString())
-                MainLooper.runOnUiThread {
-                    if (passwordUserBean == null) {
-                        pwd_success.visibility = View.GONE
-                        pwd_err.visibility = View.VISIBLE
-                    } else {
-                        pwd_success.visibility = View.VISIBLE
-                        pwd_err.visibility = View.GONE
-                    }
-                    login()
-                }
-            }
-//            ToastUtil.create(ToastType.FALSE, "请选择日期", activity as MainActivity)
-//            ToastUtil.show2(activity as MainActivity)
+//            pool {
+//                passwordUserBean = Bs.instance.getUserDao()
+//                    .getUser(username_edit.text.toString(), pwd_edit.text.toString())
+//                MainLooper.runOnUiThread {
+//                    if (passwordUserBean == null) {
+//                        pwd_success.visibility = View.GONE
+//                        pwd_err.visibility = View.VISIBLE
+//                    } else {
+//                        pwd_success.visibility = View.VISIBLE
+//                        pwd_err.visibility = View.GONE
+//                    }
+//                    login()
+//                }
+//            }
 
-//            loginSuccess(null)
+            loginSuccess(null)
         }
     }
 

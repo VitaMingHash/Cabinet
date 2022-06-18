@@ -73,8 +73,8 @@ class DirectCheckPresenter : BasePresenter() {
                 (v as DirectCheckFragment).showCabinet(emptyNum, drawerList)
             }
 
-//            checkInner(drawerList, 1)
-            checkTest(drawerList)
+            checkInner(drawerList, 1)
+//            checkTest(drawerList)
         }
     }
 

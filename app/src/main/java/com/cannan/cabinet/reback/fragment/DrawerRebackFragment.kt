@@ -14,14 +14,17 @@ import com.cannan.cabinet.add.bean.*
 import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.reback.activity.VerifyRebackActivity
 import com.cannan.cabinet.reback.presenter.DrawerRebackPresenter
+import com.cannan.cabinet.room.bean.UnAddBillAll
 import com.cannan.cabinet.room.bean.UnAddBillBean
 import com.cannan.cabinet.utils.aop.CabinetConversion
 import com.cannan.lib.clickSingle
 import com.cannan.lib.framework.BaseMVPFragment
 import com.cannan.lib.utils.ActivityStackManager
+import com.cannan.lib.utils.LogUtil
 import com.cannan.lib.utils.MainLooper
 import kotlinx.android.synthetic.main.fragment_drawer_reback.*
 import java.lang.StringBuilder
+import java.util.concurrent.ScheduledFuture
 
 /**
  * @author Ming
@@ -29,6 +32,7 @@ import java.lang.StringBuilder
  *
  */
 class DrawerRebackFragment(
+    var bean: UnAddBillAll?,
     var position: Int,
     var drawerBean: DrawerBean,
     var unAddBillBean: UnAddBillBean?,
@@ -37,6 +41,7 @@ class DrawerRebackFragment(
     lateinit var adapter: DrawerFragmentCabinetListAdapter
     lateinit var adapter2: DrawerGridAdapter
     var needAddNum = 0
+    lateinit var future: ScheduledFuture<*>
     var gridList = arrayListOf<Boolean>()
     var lock = true
     var lockNum = 0
@@ -47,6 +52,7 @@ class DrawerRebackFragment(
     }
 
     override fun initView(view: View, savedInstanceState: Bundle?) {
+        LogUtil.e("接收bean", bean?.billBean.toString())
         if (unAddBillBean != null) {
             needAddNum = unAddBillBean?.num!! - unAddBillBean?.addedNum!!
         }
@@ -91,7 +97,8 @@ class DrawerRebackFragment(
     }
 
     fun getGridStatus() {
-        poolAt(0, 100) {
+        future = poolWith(0, 100) {
+            var pickNum = 0
             (activity as MainActivity).getGridStatus(position + 1) {
                 var butten = StringBuilder()
                 it.forEachIndexed { index, b ->
@@ -121,61 +128,45 @@ class DrawerRebackFragment(
                         addNum++
                     }
                 }
-//                if (unAddBillBean != null && addNum >= needAddNum) {
-//                    return@getGridStatus
-//                }
-
                 var list = adapter2.list
                 calculateList.forEachIndexed { index, b ->
                     if (index < list.size) {
                         val bean = list[index]
-                        if (!bean.put && !bean.finish && bean.batch != "" && bean.validity != "" && bean.factory != "") {
+                        if (!bean.put && !bean.finish && bean.batch != "" && bean.validity != "" && bean.factory != "" && !bean.input) {
 
+                        } else if (!bean.put && !bean.finish && bean.batch != "" && bean.validity != "" && bean.factory != "" && bean.input) {
+                            bean.put = false
+                            bean.finish = true
                         } else if (bean.finish && !b) {
-                            bean.batch = ""
-                            bean.validity = ""
-                            bean.factory = ""
                             bean.put = false
                             bean.finish = false
                         } else if (bean.put && !b) {
-                            bean.batch = ""
-                            bean.validity = ""
-                            bean.factory = ""
                             bean.put = false
                             bean.finish = false
                         } else {
                             bean.put = b
                         }
                     }
-                    MainLooper.runOnUiThread {
-                        adapter2.setData(list)
+                }
+
+                list.forEach {
+                    if (it.put || it.finish) {
+                        pickNum++
                     }
                 }
+                MainLooper.runOnUiThread {
+                    if (added_num?.text?.toString() == "null") {
+                        return@runOnUiThread
+                    }
+                    if (added_num?.text?.toString()?.toInt() != pickNum) {
+                        added_num?.text = pickNum.toString()
+                    }
+                    adapter2.setData(list)
+                }
             }
-
             var open = true
             //关抽屉感应
             (activity as MainActivity).getDrawerStatus {
-//                if (it[position] && !lock) {
-//                    if (!ActivityStackManager.instance.containActivity(DrugMsgActivity::class.java) && !ActivityStackManager.instance.containActivity(
-//                            VerifyRebackActivity::class.java
-//                        )
-//                    ) {
-//                        lock = it[position]
-//                        adapter2.list.forEach {
-//                            if (it.put && !it.finish) {
-//                                var intent = Intent(activity, DrugMsgActivity::class.java)
-//                                intent.putExtra("type", 1)
-//                                requestDataLauncher2.launch(intent)
-//                                return@getDrawerStatus
-//                            }
-//                        }
-//                        p?.verify()
-//                    }
-//
-//                } else if (!it[position] && lock) {
-//                    lock = it[position]
-//                }
                 if (it[position] && !lock) {
                     adapter2.list.forEach {
                         if (it.put || it.finish || it.clicked) {
@@ -194,7 +185,7 @@ class DrawerRebackFragment(
                     }
                     backNum = 0
                     if (!ActivityStackManager.instance.containActivity(DrugMsgActivity::class.java) && !ActivityStackManager.instance.containActivity(
-                            VerifyActivity::class.java
+                            VerifyRebackActivity::class.java
                         )
                     ) {
                         if (lockNum >= 3) {
@@ -255,11 +246,12 @@ class DrawerRebackFragment(
     }
 
     fun startVerfy(list: GridBeanList) {
-        val intent = Intent(activity, VerifyActivity::class.java)
+        val intent = Intent(activity, VerifyRebackActivity::class.java)
         intent.putExtra(DATA, list)
         intent.putExtra(DATA2, drawerBean)
         intent.putExtra(DATA3, unAddBillBean)
         intent.putExtra(DATA4, position - 1)
+        intent.putExtra(DATA5, bean)
         requestDataLauncher.launch(intent)
     }
 
@@ -275,15 +267,17 @@ class DrawerRebackFragment(
             if (result.resultCode == OPEN_DRAWER) {
                 (activity as MainActivity).openDrawer(position)
             } else if (result.resultCode == PUT) {
+                LogUtil.e("刷新数据")
                 val batch = result.data?.getStringExtra("batch")
                 val validity = result.data?.getStringExtra("validity")
                 val factory = result.data?.getStringExtra("factory")
                 val type = result.data?.getIntExtra("type", 0)
                 adapter2.list.forEach {
-                    if (it.put || it.clicked) {
+                    if ((it.put && !it.finish) || (it.clicked && it.finish)) {
                         it.batch = batch.toString()
                         it.validity = validity.toString()
                         it.factory = factory.toString()
+                        it.input = true
                         it.put = false
                         it.finish = true
                     }

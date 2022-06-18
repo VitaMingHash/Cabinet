@@ -1,14 +1,12 @@
 package com.cannan.cabinet.pick.activity
 
-import android.app.Activity
-import android.content.Intent
-import android.os.Bundle
 import android.view.Gravity
 import android.view.WindowManager
 import androidx.recyclerview.widget.GridLayoutManager
-import androidx.recyclerview.widget.LinearLayoutManager
+import com.cannan.cabinet.Bs
 import com.cannan.cabinet.DATA
 import com.cannan.cabinet.R
+import com.cannan.cabinet.add.bean.AddRecordBean
 import com.cannan.cabinet.data.DrugData
 import com.cannan.cabinet.data.ParameterData
 import com.cannan.cabinet.pick.adapter.PickBillRecordDetailListAdapter
@@ -16,7 +14,6 @@ import com.cannan.cabinet.pool
 import com.cannan.cabinet.room.bean.UnPickBillAll
 import com.cannan.lib.*
 import com.cannan.lib.framework.BaseActivity
-import com.cannan.lib.utils.LogUtil
 import com.cannan.lib.utils.MainLooper
 import kotlinx.android.synthetic.main.activity_pick_bill_record_detail.*
 
@@ -39,18 +36,14 @@ class PickBillRecordDetailActivity : BaseActivity() {
 
     override fun initData() {
         bean = intent.getSerializableExtra(DATA) as UnPickBillAll
-        LogUtil.e("1111", bean.toString())
-        var drugNum = 0
-        var drugAll = 0
-        bean?.detailList?.forEach {
-            drugAll += it.num
-        }
-        drugNumTV.text = bean?.detailList?.size.toString()
-        drugAllTV.text = drugAll.toString()
-        showList(bean)
         recycler.layoutManager = GridLayoutManager(this, 4)
         adapter = PickBillRecordDetailListAdapter()
         recycler.adapter = adapter
+        if (bean != null) {
+            pool {
+                getList(bean!!.billBean.pickBillCode)
+            }
+        }
     }
 
     private fun changeSize() {
@@ -64,15 +57,36 @@ class PickBillRecordDetailActivity : BaseActivity() {
     }
 
 
-    fun showList(bean: UnPickBillAll?) {
-        pool {
-            var map = DrugData().getDrugMap()
-            var parMap = ParameterData().getValueToParameterMapIntMap()
-            MainLooper.runOnUiThread {
-                adapter.setData(bean?.detailList!!.toMutableList(), map, parMap)
-            }
-        }
+    fun getList(addBillCode: String) {
+        var detailList = Bs.instance.getPickDetailDao().getDetailByCode(addBillCode)
+        var recordBeanList = mutableListOf<AddRecordBean>()
+        var map = DrugData().getDrugMap()
+        var parMap = ParameterData().getValueToParameterMapIntMap()
 
+        detailList.forEach { pickDetailBean ->
+            recordBeanList.fc({
+                it.drugCode == pickDetailBean.drugCode
+            }, {
+                it.realNum++
+            }, {
+                var addRecordBean = AddRecordBean()
+                addRecordBean.drugCode = pickDetailBean.drugCode
+                addRecordBean.realNum = 1
+                addRecordBean.name = map[pickDetailBean.drugCode]?.name.toString()
+                it.add(addRecordBean)
+
+            })
+        }
+        MainLooper.runOnUiThread {
+            adapter.setData(recordBeanList, map, parMap)
+
+            drugNumTV.text = recordBeanList.size.toString()
+            var allNum = 0
+            recordBeanList.forEach {
+                allNum += it.realNum
+            }
+            drugAllTV.text = allNum.toString()
+        }
     }
 
 }

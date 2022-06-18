@@ -16,8 +16,10 @@ import com.cannan.cabinet.room.bean.DrugBean
 import com.cannan.cabinet.room.bean.ParameterBean
 import com.cannan.cabinet.room.bean.UnAddBillAll
 import com.cannan.cabinet.room.bean.UnAddBillBean
+import com.cannan.cabinet.utils.aop.AlertUtil
+import com.cannan.lib.fc
 import com.cannan.lib.framework.BaseMVPFragment
-import kotlinx.android.synthetic.main.fragment_start_reback.*
+import kotlinx.android.synthetic.main.fragment_start_add.*
 
 /**
  * @author Ming
@@ -32,17 +34,52 @@ class StartAddFragment(var bean: UnAddBillAll?) : BaseMVPFragment<StartAddPresen
     var emptyNum = 0
 
     override fun getLayoutId(): Int {
-        return R.layout.fragment_start_reback
+        return R.layout.fragment_start_add
     }
 
     override fun initView(view: View, savedInstanceState: Bundle?) {
         code.text = bean?.billBean?.addBillCode
 
         add_bill.clickSingle {
-            p?.complete(bean)
+            adapterDrug.list.fc({
+                it.addedNum > 0
+            }, {
+                p?.complete(bean)
+            }, {
+                AlertUtil.Builder(activity as MainActivity)
+                    .setTitle("提示")
+                    .setContent("请在加药后执行完成加药操作")
+                    .setCenter("确认")
+                    .setCenterClickListener {
+                        it.dismiss()
+                    }
+                    .build()
+                    .show()
+            })
         }
 
         back.clickSingle {
+            adapterDrug.list.forEach {
+                if (it.addedNum > 0) {
+                    AlertUtil.Builder(activity as MainActivity)
+                        .setTitle("提示")
+                        .setContent("是否完成加药")
+                        .setLeft("否")
+                        .setRight("是")
+                        .setLeftClickListener {
+                            it.dismiss()
+                            activity?.onBackPressed()
+                        }
+                        .setRightClickListener {
+                            it.dismiss()
+                            p?.complete(bean)
+                        }
+                        .build()
+                        .show()
+
+                    return@clickSingle
+                }
+            }
             activity?.onBackPressed()
         }
     }
@@ -64,16 +101,25 @@ class StartAddFragment(var bean: UnAddBillAll?) : BaseMVPFragment<StartAddPresen
         cabinet_ll.adapter = adapterCabinet
 
         recyclerview2.layoutManager = GridLayoutManager(activity, 2)
-        adapterDrawer = StartDrawerGridAdapter(bean, activity as MainActivity) { drawerBean, position ->
-            var unAdd: UnAddBillBean? = null
-            bean?.detailList?.forEach {
-                if (it.clicked) {
-                    unAdd = it
+        adapterDrawer =
+            StartDrawerGridAdapter(bean, activity as MainActivity) { drawerBean, position ->
+                var unAdd: UnAddBillBean? = null
+                bean?.detailList?.forEach {
+                    if (it.clicked) {
+                        unAdd = it
+                    }
                 }
-            }
 
-            (activity as MainActivity).showFragment(DrawerFragment(position, drawerBean, unAdd, list))
-        }
+                (activity as MainActivity).showFragment(
+                    DrawerFragment(
+                        bean,
+                        position,
+                        drawerBean,
+                        unAdd,
+                        list
+                    )
+                )
+            }
 
         recyclerview2.adapter = adapterDrawer
     }
@@ -87,7 +133,11 @@ class StartAddFragment(var bean: UnAddBillAll?) : BaseMVPFragment<StartAddPresen
         }
     }
 
-    fun showDrugList(bean: UnAddBillAll, map: MutableMap<String, DrugBean>, parMap: MutableMap<String, MutableMap<Int, ParameterBean>>) {
+    fun showDrugList(
+        bean: UnAddBillAll,
+        map: MutableMap<String, DrugBean>,
+        parMap: MutableMap<String, MutableMap<Int, ParameterBean>>
+    ) {
         if (bean.detailList.isEmpty()) {
             return
         }

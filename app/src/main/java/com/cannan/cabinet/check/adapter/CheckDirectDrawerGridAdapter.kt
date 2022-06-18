@@ -123,8 +123,6 @@ class CheckDirectDrawerGridAdapter(
                 clickItem.invoke(list[position], position)
             }
         }
-
-
     }
 
     override fun getItemCount(): Int {

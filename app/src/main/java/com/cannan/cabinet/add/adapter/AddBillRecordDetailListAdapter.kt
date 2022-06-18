@@ -10,6 +10,7 @@ import com.cannan.cabinet.KIND
 import com.cannan.cabinet.R
 import com.cannan.cabinet.UNIT
 import com.cannan.cabinet.add.bean.AddBillDetailBean
+import com.cannan.cabinet.add.bean.AddRecordBean
 import com.cannan.cabinet.room.bean.DrugBean
 import com.cannan.cabinet.room.bean.ParameterBean
 import com.cannan.cabinet.room.bean.UnAddBillBean
@@ -20,11 +21,11 @@ import com.cannan.cabinet.room.bean.UnAddBillBean
  *
  */
 class AddBillRecordDetailListAdapter : RecyclerView.Adapter<AddBillRecordDetailListAdapter.Holder>() {
-    var list: MutableList<UnAddBillBean> = mutableListOf()
+    var list: MutableList<AddRecordBean> = mutableListOf()
     var map = mutableMapOf<String, DrugBean>()
     var parMap = mutableMapOf<String, MutableMap<Int, ParameterBean>>()
 
-    fun setData(list: MutableList<UnAddBillBean>, map: MutableMap<String, DrugBean>, parMap: MutableMap<String, MutableMap<Int, ParameterBean>>) {
+    fun setData(list: MutableList<AddRecordBean>, map: MutableMap<String, DrugBean>, parMap: MutableMap<String, MutableMap<Int, ParameterBean>>) {
         this.list = list
         this.map = map
         this.parMap = parMap

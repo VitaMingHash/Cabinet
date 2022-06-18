@@ -3,15 +3,18 @@ package com.cannan.cabinet.pick.fragment
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.cannan.cabinet.*
+import com.cannan.cabinet.add.activity.VerifyActivity
 import com.cannan.cabinet.add.adapter.*
 import com.cannan.cabinet.add.bean.*
 import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.pick.activity.VerifyPickActivity
 import com.cannan.cabinet.pick.adapter.DrawerPickGridAdapter
 import com.cannan.cabinet.pick.presenter.PickDrawerPresenter
+import com.cannan.cabinet.room.bean.UnPickBillAll
 import com.cannan.cabinet.room.bean.UnPickBillBean
 import com.cannan.cabinet.utils.aop.CabinetConversion
 import com.cannan.lib.framework.BaseMVPFragment
@@ -27,6 +30,7 @@ import java.util.concurrent.ScheduledFuture
  *
  */
 class PickDrawerFragment(
+    var bean: UnPickBillAll?,
     var position: Int,
     var drawerBean: DrawerBean,
     var unPickBillBean: UnPickBillBean?,
@@ -84,8 +88,8 @@ class PickDrawerFragment(
     }
 
     fun getGridStatus() {
-        var pickNum = 0
         future = poolAt(0, 100) {
+            var pickNum = 0
             (activity as MainActivity).getGridStatus(position + 1) {
                 var calculateList: MutableList<Boolean>
                 if (drawerBean.width == 2 && drawerBean.height == 9) {
@@ -104,10 +108,11 @@ class PickDrawerFragment(
 
                 var list = adapter2.list
                 calculateList.forEachIndexed { index, b ->
-                    LogUtil.e(list.size, it.size)
-                    val bean = list[index]
-                    if (bean.batch != "" && bean.validity != "" && bean.factory != "") {
-                        bean.put = !b
+                    if (index < list.size) {
+                        val bean = list[index]
+                        if (bean.batch != "" && bean.validity != "" && bean.factory != "") {
+                            bean.put = !b
+                        }
                     }
                 }
                 list.forEach {
@@ -117,8 +122,11 @@ class PickDrawerFragment(
                 }
 
                 MainLooper.runOnUiThread {
-                    if (added_num.text.toString().toInt() != pickNum) {
-                        added_num.text = pickNum.toString()
+                    if(added_num?.text?.toString()=="null"){
+                        return@runOnUiThread
+                    }
+                    if (added_num?.text?.toString()?.toInt() != pickNum) {
+                        added_num?.text = pickNum.toString()
                     }
                     adapter2.setData(list)
                 }
@@ -140,28 +148,6 @@ class PickDrawerFragment(
         }
     }
 
-
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        super.onActivityResult(requestCode, resultCode, data)
-        if (requestCode == 1) {
-            if (resultCode == 1) {
-                val batch = data?.getStringExtra("batch")
-                val validity = data?.getStringExtra("validity")
-                val factory = data?.getStringExtra("factory")
-                adapter2.list.forEach {
-                    if (it.put || it.clicked) {
-                        it.batch = batch.toString()
-                        it.validity = validity.toString()
-                        it.factory = factory.toString()
-                        it.put = false
-                        it.finish = true
-                    }
-                }
-                adapter2.notifyDataSetChanged()
-            }
-        }
-    }
-
     override fun onResume() {
         super.onResume()
         var num = 0
@@ -179,7 +165,8 @@ class PickDrawerFragment(
         intent.putExtra(DATA2, drawerBean)
         intent.putExtra(DATA3, unPickBillBean)
         intent.putExtra(DATA4, position)
-        startActivity(intent)
+        intent.putExtra(DATA5, bean)
+        requestDataLauncher.launch(intent)
     }
 
     override fun onDestroy() {
@@ -188,4 +175,25 @@ class PickDrawerFragment(
             future.cancel(false)
         }
     }
+
+    private val requestDataLauncher =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            if (result.resultCode == OPEN_DRAWER) {
+                (activity as MainActivity).openDrawer(position)
+            } else if (result.resultCode == RES) {
+                val batch = result.data?.getStringExtra("batch")
+                val validity = result.data?.getStringExtra("validity")
+                val factory = result.data?.getStringExtra("factory")
+                adapter2.list.forEach {
+                    if (it.put || it.clicked) {
+                        it.batch = batch.toString()
+                        it.validity = validity.toString()
+                        it.factory = factory.toString()
+                        it.put = false
+                        it.finish = true
+                    }
+                }
+                adapter2.notifyDataSetChanged()
+            }
+        }
 }

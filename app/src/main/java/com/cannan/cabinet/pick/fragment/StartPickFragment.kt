@@ -4,18 +4,31 @@ import android.os.Bundle
 import android.view.View
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.cannan.cabinet.Bs
 import com.cannan.cabinet.R
 import com.cannan.cabinet.add.bean.AddCabinetBean
+import com.cannan.cabinet.add.fragments.DirectAddFragment
 import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.pick.adapter.StartPickDrawerGridAdapter
 import com.cannan.cabinet.pick.adapter.StartPickDrugContentListAdapter
 import com.cannan.cabinet.pick.adapter.StartPickDrugGridAdapter
 import com.cannan.cabinet.pick.presenter.StartPickPresenter
+import com.cannan.cabinet.pool
 import com.cannan.cabinet.room.bean.*
 import com.cannan.cabinet.utils.aop.AlertUtil
 import com.cannan.lib.clickSingle
+import com.cannan.lib.fc
 import com.cannan.lib.framework.BaseMVPFragment
+import com.cannan.lib.utils.LogUtil
+import kotlinx.android.synthetic.main.fragment_start_direct.*
 import kotlinx.android.synthetic.main.fragment_start_pick.*
+import kotlinx.android.synthetic.main.fragment_start_pick.add_bill
+import kotlinx.android.synthetic.main.fragment_start_pick.back
+import kotlinx.android.synthetic.main.fragment_start_pick.cabinet_ll
+import kotlinx.android.synthetic.main.fragment_start_pick.recyclerview1
+import kotlinx.android.synthetic.main.fragment_start_pick.recyclerview2
+import org.greenrobot.eventbus.Subscribe
+import org.greenrobot.eventbus.ThreadMode
 
 /**
  * @author Ming
@@ -37,28 +50,45 @@ class StartPickFragment(var bean: UnPickBillAll?) : BaseMVPFragment<StartPickPre
         code.text = bean?.billBean?.pickBillCode
 
         back.clickSingle {
+            adapterDrug.list.forEach {
+                if (it.pickedNum > 0) {
+                    AlertUtil.Builder(activity as MainActivity)
+                        .setTitle("提示")
+                        .setContent("是否完成加药")
+                        .setLeft("否")
+                        .setRight("是")
+                        .setLeftClickListener {
+                            it.dismiss()
+                            activity?.onBackPressed()
+                        }
+                        .setRightClickListener {
+                            it.dismiss()
+                            p?.complete(bean)
+                        }
+                        .build()
+                        .show()
+                    return@clickSingle
+                }
+            }
             activity?.onBackPressed()
         }
 
         add_bill.clickSingle {
-            if(adapterDrug.list.isEmpty()){
+            adapterDrug.list.fc({
+                it.pickedNum > 0
+            }, {
+                p?.complete(bean)
+            }, {
                 AlertUtil.Builder(activity as MainActivity)
                     .setTitle("提示")
-                    .setContent("暂未执行退药操作，是否结束退药")
-                    .setLeft("是")
-                    .setRight("否")
-                    .setLeftClickListener {
-                        it.dismiss()
-                        activity?.onBackPressed()
-                    }
-                    .setRightClickListener {
+                    .setContent("请在取药后执行完成取药操作")
+                    .setCenter("确认")
+                    .setCenterClickListener {
                         it.dismiss()
                     }
                     .build()
                     .show()
-                return@clickSingle
-            }
-            p?.complete(bean)
+            })
         }
     }
 
@@ -79,30 +109,34 @@ class StartPickFragment(var bean: UnPickBillAll?) : BaseMVPFragment<StartPickPre
         cabinet_ll.adapter = adapterCabinet
 
         recyclerview2.layoutManager = GridLayoutManager(activity, 2)
-        adapterDrawer = StartPickDrawerGridAdapter(bean, activity as MainActivity) { drawerBean, position ->
-            var unAdd: UnPickBillBean? = null
-            bean?.detailList?.forEach {
-                if (it.clicked) {
-                    unAdd = it
+        adapterDrawer =
+            StartPickDrawerGridAdapter(bean, activity as MainActivity) { drawerBean, position ->
+                var unAdd: UnPickBillBean? = null
+                bean?.detailList?.forEach {
+                    if (it.clicked) {
+                        unAdd = it
+                    }
                 }
-            }
 
-            (activity as MainActivity).showFragment(PickDrawerFragment(position, drawerBean, unAdd, list))
-        }
+                (activity as MainActivity).showFragment(
+                    PickDrawerFragment(
+                        bean,
+                        position,
+                        drawerBean,
+                        unAdd,
+                        list
+                    )
+                )
+            }
 
         recyclerview2.adapter = adapterDrawer
     }
 
-    override fun onResume() {
-        super.onResume()
-        if (bean == null) {
-            p?.getList("")
-        } else {
-            p?.getList(bean?.billBean!!.pickBillCode)
-        }
-    }
-
-    fun showDrugList(bean: UnPickBillAll, map: MutableMap<String, DrugBean>, parMap: MutableMap<String, MutableMap<Int, ParameterBean>>) {
+    fun showDrugList(
+        bean: UnPickBillAll,
+        map: MutableMap<String, DrugBean>,
+        parMap: MutableMap<String, MutableMap<Int, ParameterBean>>
+    ) {
         if (bean.detailList.isEmpty()) {
             return
         }
@@ -121,8 +155,29 @@ class StartPickFragment(var bean: UnPickBillAll?) : BaseMVPFragment<StartPickPre
         adapterDrawer.setData(emptyNum, list[0].drawerList)
     }
 
+//
+//    @Subscribe(threadMode = ThreadMode.MAIN)
+//    fun Event(pickBillBean: PickBillBean) {
+//        pool {
+//            var bean = Bs.instance.getPickBillDao().getUnPickedByCode(pickBillBean.pickBillCode)
+//            this.bean = bean
+//            LogUtil.e("取出数据", bean.toString())
+//            p?.getList(bean?.billBean!!.pickBillCode)
+//        }
+//
+//    }
+
     override fun onDestroy() {
         super.onDestroy()
         adapterDrawer.removeFutrue()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (bean == null) {
+            p?.getList("")
+        } else {
+            p?.getList(bean?.billBean!!.pickBillCode)
+        }
     }
 }

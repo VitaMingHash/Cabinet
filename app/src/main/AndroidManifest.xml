@@ -5,6 +5,10 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.READ_PHONE_STATE" />
     <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.BLUETOOTH" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN" />
 
     <application
         android:name=".MyApplication"
@@ -14,10 +18,23 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
+        <activity
+            android:name=".print.PrintActivity"
+            android:configChanges="keyboard|keyboardHidden|navigation"
+            android:exported="true"
+            android:screenOrientation="landscape">
+            <!--            <intent-filter>-->
+            <!--                <action android:name="android.intent.action.MAIN" />-->
 
+            <!--                <category android:name="android.intent.category.LAUNCHER" />-->
+            <!--            </intent-filter>-->
+
+        </activity>
         <activity
             android:name=".main.SplashActivity"
+            android:configChanges="keyboard|keyboardHidden|navigation"
             android:exported="true"
+            android:screenOrientation="landscape"
             android:theme="@style/AppTheme.SplashTheme">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -25,45 +42,56 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-
         <activity
             android:name=".add.activity.ChoiceActivity"
-            android:exported="false" />
+            android:exported="false"
+            android:screenOrientation="landscape" />
         <activity
             android:name=".main.HomeActivity"
-            android:exported="true"></activity>
+            android:exported="true"
+            android:screenOrientation="landscape" />
         <activity
             android:name=".pick.activity.CreatePickActivity"
-            android:exported="false" />
+            android:exported="false"
+            android:screenOrientation="landscape" />
         <activity
             android:name=".pick.activity.PickMainActivity"
-            android:exported="false" />
+            android:exported="false"
+            android:screenOrientation="landscape" />
         <activity
             android:name=".inventory.InventoryActivity"
-            android:exported="false" />
+            android:exported="false"
+            android:screenOrientation="landscape" />
         <activity
             android:name=".add.activity.PutDetailActivity"
-            android:exported="false" />
+            android:exported="false"
+            android:screenOrientation="landscape" />
         <activity
             android:name=".add.activity.DrawerActivity"
-            android:exported="false" />
+            android:exported="false"
+            android:screenOrientation="landscape" />
         <activity
             android:name=".add.activity.AddActivity"
-            android:exported="false" />
+            android:exported="false"
+            android:screenOrientation="landscape" />
         <activity
             android:name=".add.activity.CreateAddBillActivity"
-            android:exported="true" />
+            android:exported="true"
+            android:screenOrientation="landscape" />
         <activity
             android:name=".add.activity.AddBillRecordDetailActivity"
             android:exported="false"
+            android:screenOrientation="landscape"
             android:theme="@style/dialog_style" />
         <activity
             android:name=".add.activity.AddBillActivity"
             android:exported="true"
+            android:screenOrientation="landscape"
             android:theme="@style/dialog_style" />
         <activity
             android:name=".MainActivity2"
-            android:exported="true">
+            android:exported="true"
+            android:screenOrientation="landscape">
 
             <!-- <intent-filter> -->
             <!-- <action android:name="android.intent.action.MAIN" /> -->
@@ -74,6 +102,7 @@
         </activity>
         <activity
             android:name=".main.MainActivity"
+            android:configChanges="keyboard|keyboardHidden|navigation"
             android:exported="true" />
         <activity
             android:name=".pick.activity.PickActivity"
@@ -83,13 +112,13 @@
             android:exported="false" />
         <activity
             android:name=".add.activity.VerifyActivity"
-            android:theme="@style/dialog_style" />
+            android:theme="@style/dialog_style_outside" />
         <activity
             android:name=".add.activity.AddBillDetailActivity"
             android:theme="@style/dialog_style" />
         <activity
             android:name=".add.activity.DrugMsgActivity"
-            android:theme="@style/dialog_style" />
+            android:theme="@style/dialog_style_outside" />
         <activity
             android:name=".pick.activity.PickBillActivity"
             android:theme="@style/dialog_style" />
@@ -98,7 +127,7 @@
             android:theme="@style/dialog_style" />
         <activity
             android:name=".pick.activity.VerifyPickActivity"
-            android:theme="@style/dialog_style" />
+            android:theme="@style/dialog_style_outside" />
         <activity
             android:name=".main.Camera2Activity"
             android:exported="true">
@@ -121,13 +150,13 @@
             android:theme="@style/dialog_style" />
         <activity
             android:name=".reback.activity.VerifyRebackActivity"
-            android:theme="@style/dialog_style" />
+            android:theme="@style/dialog_style_outside" />
         <activity
             android:name=".login.activity.FaceRegisterActivity"
             android:theme="@style/dialog_style" />
         <activity
             android:name=".check.activity.CheckVerifyActivity"
-            android:theme="@style/dialog_style" />
+            android:theme="@style/dialog_style_outside" />
         <activity
             android:name=".main.activity.ChangePwdActivity"
             android:theme="@style/dialog_style" />

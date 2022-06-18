@@ -7,18 +7,25 @@ import android.view.ViewGroup
 import android.widget.*
 import androidx.core.content.ContextCompat
 import com.cannan.cabinet.*
+import com.cannan.cabinet.data.CabinetData
 import com.cannan.cabinet.data.ParameterData
 import com.cannan.cabinet.event.AppLOG
 import com.cannan.cabinet.event.UpdateDrawerEvent
 import com.cannan.cabinet.room.bean.CabinetBean
 import com.cannan.cabinet.room.bean.DrugBean
 import com.cannan.cabinet.room.bean.ParameterBean
-import com.cannan.cabinet.utils.aop.AlertUtil
+import com.cannan.cabinet.utils.aop.toast.ToastType
+import com.cannan.cabinet.utils.aop.toast.ToastUtil
 import com.cannan.lib.clickSingle
 import com.cannan.lib.utils.MainLooper
 import org.greenrobot.eventbus.EventBus
 
-class EditDrawerPoupView(context: Context, cabinetBean: CabinetBean, drugBean: DrugBean?) :
+class EditDrawerPoupView(
+    context: Context,
+    cabinetBean: CabinetBean,
+    drugBean: DrugBean?,
+    var cabinetData: CabinetData
+) :
     BaseEditPopupView(context), View.OnClickListener {
 
     val mCabinetBean: CabinetBean
@@ -61,6 +68,13 @@ class EditDrawerPoupView(context: Context, cabinetBean: CabinetBean, drugBean: D
     }
 
     override fun initView() {
+        var recyclerAble = true
+        cabinetData.cabinetToDrawerListMap[mCabinetBean.paramCode]?.forEach {
+            if (it.type == 4) {
+                recyclerAble = false
+                return@forEach
+            }
+        }
         mCodeEdit = findViewById(R.id.edit_drawer_code)
         mCodeWrap = findViewById(R.id.edit_drawer_code_container)
         mClassTv = findViewById(R.id.edit_drawer_classname)
@@ -122,6 +136,10 @@ class EditDrawerPoupView(context: Context, cabinetBean: CabinetBean, drugBean: D
         }
 
         isRecyclerDrawer.clickSingle {
+            if (!recyclerAble) {
+                ToastUtil.create(ToastType.FALSE, "已有回收抽屉", context)
+                return@clickSingle
+            }
             isRecycler = !isRecycler
             if (isRecycler) {
                 fl.visibility = View.VISIBLE
@@ -201,7 +219,7 @@ class EditDrawerPoupView(context: Context, cabinetBean: CabinetBean, drugBean: D
                     mCabinetBean.type = 2
                     drugCode = mDrugCode
                     layout = layoutStr
-                    if(layoutStr.isNotEmpty()){
+                    if (layoutStr.isNotEmpty()) {
                         width = layoutStr.split("*")[0].toInt()
                         height = layoutStr.split("*")[1].toInt()
                     }

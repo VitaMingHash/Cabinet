@@ -5,6 +5,7 @@ import com.cannan.cabinet.add.bean.*
 import com.cannan.cabinet.reback.fragment.DrawerRebackFragment
 import com.cannan.cabinet.room.bean.DataBean
 import com.cannan.lib.framework.BasePresenter
+import com.cannan.lib.utils.LogUtil
 import com.cannan.lib.utils.MainLooper
 
 
@@ -47,6 +48,13 @@ class DrawerRebackPresenter : BasePresenter() {
                 }
                 list.add(gridBean)
             }
+            list.forEach {
+                if(it.code == 57){
+                    LogUtil.e("57数据", it)
+                    return@forEach
+                }
+            }
+
             MainLooper.runOnUiThread {
                 (v as DrawerRebackFragment).showGridList(list)
             }

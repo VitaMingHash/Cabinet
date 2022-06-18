@@ -3,14 +3,17 @@ package com.cannan.cabinet.reback.presenter
 import com.cannan.cabinet.*
 import com.cannan.cabinet.add.bean.AddCabinetBean
 import com.cannan.cabinet.add.bean.DrawerBean
+import com.cannan.cabinet.add.fragments.DirectAddFragment
 import com.cannan.cabinet.data.CabinetData
 import com.cannan.cabinet.data.DataData
 import com.cannan.cabinet.data.DrugData
 import com.cannan.cabinet.data.ParameterData
+import com.cannan.cabinet.pick.bean.DirectBean
 import com.cannan.cabinet.reback.fragment.DirectRebackFragment
 import com.cannan.cabinet.room.bean.AddDetailBean
 import com.cannan.cabinet.room.bean.UnAddBillAll
 import com.cannan.cabinet.room.bean.UnAddBillBean
+import com.cannan.lib.fc
 import com.cannan.lib.framework.BasePresenter
 import com.cannan.lib.utils.MainLooper
 
@@ -30,17 +33,25 @@ class DirectRebackPresenter : BasePresenter() {
             val parMap = ParameterData().getValueToParameterMapIntMap()
             val dataMap = DataData().getDrawerToData()
             if (billCode != "") {
-                bean = Bs.instance.getAddBillDao().getUnAddedByCode(billCode)
+                var directBeanList = mutableListOf<DirectBean>()
                 addedBean = Bs.instance.getAddDetailDao().getDetailByCode(billCode)
-                bean.detailList.forEach { un ->
-                    addedBean.forEach {
-                        if (un.drugCode == it.drugCode) {
-                            un.addedNum++
+                addedBean.forEach { pickDetailBean ->
+                    directBeanList.fc(
+                        {
+                            pickDetailBean.drugCode == it.drugCode
+                        }, {
+                            it.pickedNum++
+                        }, {
+                            var bean = DirectBean()
+                            bean.pickedNum = 1
+                            bean.drugCode = pickDetailBean.drugCode
+                            bean.name = pickDetailBean.drawerName
+                            it.add(bean)
                         }
-                    }
+                    )
                 }
                 MainLooper.runOnUiThread {
-                    (v as DirectRebackFragment).showDrugList(bean.detailList, drugMap, parMap)
+                    (v as DirectRebackFragment).showDrugList(directBeanList, drugMap, parMap)
                 }
             }
 
@@ -54,7 +65,8 @@ class DirectRebackPresenter : BasePresenter() {
                 cabinetData.cabinetToDrawerListMap[it]?.forEach {
                     val drawerBean = DrawerBean()
                     drawerBean.cabinetCode = it.paramCode
-                    drawerBean.cabinetName = cabinetData.cabinetCodeToBean[it.paramCode]!!.deviceName
+                    drawerBean.cabinetName =
+                        cabinetData.cabinetCodeToBean[it.paramCode]!!.deviceName
                     drawerBean.drawerCode = it.deviceCode
                     drawerBean.drawerName = it.deviceName
                     drawerBean.type = it.type
@@ -65,8 +77,10 @@ class DirectRebackPresenter : BasePresenter() {
                             drawerBean.drugName = drugBean.name
                             drawerBean.kind = drugBean.kind
                             drawerBean.unit = drugBean.unit
-                            drawerBean.kindName = parMap.get(KIND)?.get(drugBean.kind)?.key.toString()
-                            drawerBean.unitName = parMap.get(UNIT)?.get(drugBean.unit)?.key.toString()
+                            drawerBean.kindName =
+                                parMap.get(KIND)?.get(drugBean.kind)?.key.toString()
+                            drawerBean.unitName =
+                                parMap.get(UNIT)?.get(drugBean.unit)?.key.toString()
                         }
                         drawerBean.paramCode = it.paramCode
                         drawerBean.allNum = it.width * it.height
@@ -89,17 +103,20 @@ class DirectRebackPresenter : BasePresenter() {
                 cabinetBean.drawerList = drawerList
                 cabinetList.add(cabinetBean)
             }
-            if (billCode != "") {
-                cabinetList = refreshList(bean!!.detailList[0], cabinetList)
-                cabinetList[0].clicked = true
-            }
+//            if (billCode != "") {
+//                cabinetList = refreshList(bean!!.detailList[0], cabinetList)
+//                cabinetList[0].clicked = true
+//            }
             MainLooper.runOnUiThread {
                 (v as DirectRebackFragment).showCabinet(emptyNum, cabinetList)
             }
         }
     }
 
-    fun refreshList(bean: UnAddBillBean, list: MutableList<AddCabinetBean>): MutableList<AddCabinetBean> {
+    fun refreshList(
+        bean: UnAddBillBean,
+        list: MutableList<AddCabinetBean>
+    ): MutableList<AddCabinetBean> {
         list.forEach {
             it.drawerList.forEach {
                 if (it.emptyNum <= 0) {

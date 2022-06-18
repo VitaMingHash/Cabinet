@@ -1,0 +1,86 @@
+package com.cannan.cabinet.pick.adapter
+
+import android.annotation.SuppressLint
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.RelativeLayout
+import android.widget.TextView
+import androidx.core.content.ContextCompat
+import androidx.recyclerview.widget.RecyclerView
+import com.cannan.cabinet.KIND
+import com.cannan.cabinet.R
+import com.cannan.cabinet.UNIT
+import com.cannan.cabinet.pick.bean.DirectBean
+import com.cannan.cabinet.room.bean.DrugBean
+import com.cannan.cabinet.room.bean.ParameterBean
+import com.cannan.cabinet.room.bean.UnAddBillBean
+import com.cannan.cabinet.room.bean.UnPickBillBean
+
+/**
+ * @author Ming
+ * 2022/5/10
+ *
+ */
+class PickDirectDrugGridAdapter() : RecyclerView.Adapter<PickDirectDrugGridAdapter.Holder>() {
+    var list: MutableList<DirectBean> = mutableListOf()
+    var map = mutableMapOf<String, DrugBean>()
+    var parMap = mutableMapOf<String, MutableMap<Int, ParameterBean>>()
+
+    fun setData(list: MutableList<DirectBean>, map: MutableMap<String, DrugBean>, parMap: MutableMap<String, MutableMap<Int, ParameterBean>>) {
+        this.list = list
+        this.map = map
+        this.parMap = parMap
+        notifyDataSetChanged()
+    }
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): PickDirectDrugGridAdapter.Holder {
+        return Holder(LayoutInflater.from(parent.context).inflate(R.layout.item_start_pick_direct_drug_grid, parent, false))
+    }
+
+    override fun onBindViewHolder(holder: PickDirectDrugGridAdapter.Holder, @SuppressLint("RecyclerView") position: Int) {
+        holder.position.text = "00${position + 1}"
+        holder.code.text = list[position].drugCode
+        holder.name.text = list[position].name
+        holder.kind.text = "${parMap[KIND]?.get(map[list[position].drugCode]?.kind)?.key} (${parMap[UNIT]?.get(map[list[position].drugCode]?.unit)?.key})"
+        holder.num.text = list[position].pickedNum.toString()
+
+
+        holder.parrl.background = ContextCompat.getDrawable(holder.itemView.context, R.mipmap.addbill2)
+
+        holder.tv1.setTextColor(ContextCompat.getColor(holder.itemView.context, R.color.color_959BA3))
+        holder.tv2.setTextColor(ContextCompat.getColor(holder.itemView.context, R.color.color_959BA3))
+        holder.tv3.setTextColor(ContextCompat.getColor(holder.itemView.context, R.color.color_959BA3))
+        holder.tv4.setTextColor(ContextCompat.getColor(holder.itemView.context, R.color.color_959BA3))
+        holder.tv5.setTextColor(ContextCompat.getColor(holder.itemView.context, R.color.color_959BA3))
+
+        holder.position.setTextColor(ContextCompat.getColor(holder.itemView.context, R.color.color_262A30))
+        holder.code.setTextColor(ContextCompat.getColor(holder.itemView.context, R.color.color_262A30))
+        holder.name.setTextColor(ContextCompat.getColor(holder.itemView.context, R.color.color_262A30))
+        holder.kind.setTextColor(ContextCompat.getColor(holder.itemView.context, R.color.color_262A30))
+        holder.num.setTextColor(ContextCompat.getColor(holder.itemView.context, R.color.color_262A30))
+
+    }
+
+    override fun getItemCount(): Int {
+        return list.size
+    }
+
+    class Holder(itemView: View) : RecyclerView.ViewHolder(itemView) {
+        var position = itemView.findViewById<TextView>(R.id.position)
+        var code = itemView.findViewById<TextView>(R.id.code)
+        var name = itemView.findViewById<TextView>(R.id.name)
+        var kind = itemView.findViewById<TextView>(R.id.kind)
+        var num = itemView.findViewById<TextView>(R.id.num)
+        var status = itemView.findViewById<TextView>(R.id.status)
+        var addedNum = itemView.findViewById<TextView>(R.id.addedNum)
+        var parrl = itemView.findViewById<RelativeLayout>(R.id.parrl)
+        var tv1 = itemView.findViewById<TextView>(R.id.tv1)
+        var tv2 = itemView.findViewById<TextView>(R.id.tv2)
+        var tv3 = itemView.findViewById<TextView>(R.id.tv3)
+        var tv4 = itemView.findViewById<TextView>(R.id.tv4)
+        var tv5 = itemView.findViewById<TextView>(R.id.tv5)
+    }
+
+
+}

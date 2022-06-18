@@ -8,6 +8,7 @@ import androidx.core.content.ContextCompat
 import com.cannan.cabinet.*
 import com.cannan.lib.clickSingle
 import com.cannan.lib.framework.BaseActivity
+import com.cannan.lib.utils.LogUtil
 import kotlinx.android.synthetic.main.activity_check_verify.*
 
 
@@ -15,6 +16,11 @@ import kotlinx.android.synthetic.main.activity_check_verify.*
  * 无药
  */
 const val WITHOUT = 0
+
+/**
+ * 光感异常
+ */
+const val ERR = 2
 
 /**
  * 有药
@@ -79,8 +85,14 @@ class CheckVerifyActivity : BaseActivity() {
                 intent.putExtra(DATA3, batchEd.text.toString())
                 intent.putExtra(DATA4, validityEd.text.toString())
                 intent.putExtra(DATA5, factoryEd.text.toString())
+            } else if (clickPosition == 1 && result == 2) {
+                intent.putExtra(DATA, ERR)
+                intent.putExtra(DATA2, position)
+            } else if (clickPosition == 1 && result == 1) {
+                intent.putExtra(DATA, ERR)
+                intent.putExtra(DATA2, position)
             }
-            setResult(1, intent)
+            setResult(CHECK_CODE, intent)
             finish()
         }
 

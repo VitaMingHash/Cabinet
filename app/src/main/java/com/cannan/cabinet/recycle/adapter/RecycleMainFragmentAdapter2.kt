@@ -20,6 +20,7 @@ import com.cannan.cabinet.utils.aop.toast.ToastType
 import com.cannan.cabinet.utils.aop.toast.ToastUtil
 import com.cannan.lib.clickSingle
 import com.cannan.lib.utils.DtUtil
+import com.cannan.lib.utils.LogUtil
 import com.cannan.lib.utils.TimeUtil
 
 /**
@@ -53,10 +54,10 @@ class RecycleMainFragmentAdapter2(
         holder.title.text = list[position].deviceName
         holder.num.text = mutableMap[list[position].deviceCode]?.size.toString()
         holder.recycler.clickSingle {
-            if (holder.num.text == "0") {
-                ToastUtil.create(ToastType.COMMON, "该抽屉空瓶数量为0", holder.num.context)
-                return@clickSingle
-            }
+//            if (holder.num.text == "0") {
+//                ToastUtil.create(ToastType.COMMON, "该抽屉空瓶数量为0", holder.num.context)
+//                return@clickSingle
+//            }
             onRecyclerClick.invoke(list[position])
         }
         holder.clear.clickSingle {

@@ -1,8 +1,10 @@
 package com.cannan.cabinet.pick.activity
 
+import android.content.Intent
 import android.view.Gravity
 import android.view.WindowManager
 import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.room.Ignore
 import com.cannan.cabinet.*
 import com.cannan.cabinet.add.adapter.VerifyAdapter
 import com.cannan.cabinet.add.bean.*
@@ -11,6 +13,7 @@ import com.cannan.cabinet.room.bean.*
 import com.cannan.lib.clickSingle
 import com.cannan.lib.fc
 import com.cannan.lib.framework.BaseActivity
+import com.cannan.lib.utils.LogUtil
 import com.cannan.lib.utils.MainLooper
 import com.cannan.lib.utils.TimeUtil
 import kotlinx.android.synthetic.main.activity_verify_pick.*
@@ -22,6 +25,7 @@ class VerifyPickActivity : BaseActivity() {
     lateinit var drawerBean: DrawerBean
     var position: Int = -1
     var unPickBillBean: UnPickBillBean? = null
+    var unPickAll: UnPickBillAll? = null
 
     override fun getLayoutId(): Int {
         return R.layout.activity_verify_pick
@@ -29,10 +33,10 @@ class VerifyPickActivity : BaseActivity() {
 
     override fun initView() {
         err.clickSingle {
-            finish()
+            fail()
         }
         close.clickSingle {
-            finish()
+            fail()
         }
         success.clickSingle {
             success()
@@ -45,6 +49,7 @@ class VerifyPickActivity : BaseActivity() {
         gridBeanList = intent.getSerializableExtra(DATA) as GridBeanList
         drawerBean = intent.getSerializableExtra(DATA2) as DrawerBean
         unPickBillBean = intent.getSerializableExtra(DATA3) as UnPickBillBean?
+        unPickAll = intent.getSerializableExtra(DATA5) as UnPickBillAll?
         position = intent.getIntExtra(DATA4, -1)
         code.text = drawerBean.drugCode
         kind.text = drawerBean.kindName
@@ -78,6 +83,7 @@ class VerifyPickActivity : BaseActivity() {
 
     private fun changeWindow() {
         var win = this.window
+        win.setDimAmount(0f)
         win.decorView.setPadding(0, 0, 0, 0)
         var lp: WindowManager.LayoutParams = win.attributes
         lp.width = 400
@@ -103,7 +109,6 @@ class VerifyPickActivity : BaseActivity() {
                         dataList.add(dataBean)
                     }
 
-
                     var pickDetail = PickDetailBean()
                     pickDetail.pickBillCode = unPickBillBean!!.pickBillCode
                     pickDetail.cabinetCode = drawerBean.cabinetCode
@@ -122,8 +127,69 @@ class VerifyPickActivity : BaseActivity() {
                 }
                 Bs.instance.getDataDao().updateList(dataList)
                 Bs.instance.getPickDetailDao().insertList(pickDetailList)
+            } else if (unPickAll != null) {
+                var addNum = 0
+                gridBeanList.list.forEach {
+                    if (it.finish) {
+                        addNum++
+                    }
+                }
+                var unPickBillBean = UnPickBillBean(
+                    unPickAll?.billBean?.pickBillCode.toString(),
+                    MainActivity.userCode,
+                    drawerBean.drugCode,
+                    drawerBean.drugName,
+                    drawerBean.kind,
+                    drawerBean.unit,
+                    addNum,
+                    addNum,
+                    1
+                )
+                Bs.instance.getUnPickBillDao().insert(unPickBillBean)
+
+                var dataList = mutableListOf<DataBean>()
+                gridBeanList.list.forEach {
+                    var bean = it.dataBean
+                    if (bean != null) {
+                        bean.type = "2"
+                        dataList.add(bean)
+                    }
+                }
+                Bs.instance.getDataDao().updateList(dataList)
+
+                var pickDetail = mutableListOf<PickDetailBean>()
+                gridBeanList.list.forEach {
+                    var pickDetailBean = PickDetailBean()
+                    pickDetailBean.pickBillCode = unPickAll?.billBean?.pickBillCode.toString()
+                    pickDetailBean.cabinetCode = drawerBean.cabinetCode
+                    pickDetailBean.cabinetName = drawerBean.cabinetName
+                    pickDetailBean.drawerCode = drawerBean.drawerCode
+                    pickDetailBean.drawerName = drawerBean.drawerName
+                    pickDetailBean.gridCode = it.dataBean?.gridCode.toString()
+                    pickDetailBean.gridName = ""
+                    pickDetailBean.drugCode = it.dataBean?.drugCode.toString()
+                    pickDetailBean.createTime = System.currentTimeMillis()
+                    pickDetailBean.num = 1
+                    pickDetailBean.batch = it.dataBean?.batch.toString()
+                    pickDetailBean.validity = it.dataBean?.validity.toString()
+                    pickDetailBean.factory = it.dataBean?.factory.toString()
+                    pickDetailBean.qrcode = ""
+                    pickDetail.add(pickDetailBean)
+                }
+                Bs.instance.getPickDetailDao().insertList(pickDetail)
+                EventBus.getDefault().post(unPickAll?.billBean)
             } else {
-                var pickBillBean = PickBillBean(TimeUtil.getCurrentTime(), MainActivity.userCode, MainActivity.userName, MainActivity.userName, System.currentTimeMillis(), 0, System.currentTimeMillis(), 1, 0)
+                var pickBillBean = PickBillBean(
+                    TimeUtil.getCurrentTime(),
+                    MainActivity.userCode,
+                    MainActivity.userName,
+                    MainActivity.userName,
+                    System.currentTimeMillis(),
+                    0,
+                    System.currentTimeMillis(),
+                    1,
+                    0
+                )
                 Bs.instance.getPickBillDao().insert(pickBillBean)
                 var addNum = 0
                 gridBeanList.list.forEach {
@@ -131,8 +197,51 @@ class VerifyPickActivity : BaseActivity() {
                         addNum++
                     }
                 }
-                var unPickBillBean = UnPickBillBean(pickBillBean.pickBillCode, MainActivity.userCode, drawerBean.drugCode, drawerBean.drugName, drawerBean.kind, drawerBean.unit, addNum, addNum, 1)
+                var unPickBillBean = UnPickBillBean(
+                    pickBillBean.pickBillCode,
+                    MainActivity.userCode,
+                    drawerBean.drugCode,
+                    drawerBean.drugName,
+                    drawerBean.kind,
+                    drawerBean.unit,
+                    addNum,
+                    addNum,
+                    1
+                )
                 Bs.instance.getUnPickBillDao().insert(unPickBillBean)
+
+                var dataList = mutableListOf<DataBean>()
+                gridBeanList.list.forEach {
+                    var bean = it.dataBean
+                    if (bean != null) {
+                        bean.type = "2"
+                        dataList.add(bean)
+                    }
+                }
+                Bs.instance.getDataDao().updateList(dataList)
+
+
+                var pickDetail = mutableListOf<PickDetailBean>()
+                gridBeanList.list.forEach {
+                    var pickDetailBean = PickDetailBean()
+                    pickDetailBean.pickBillCode = pickBillBean.pickBillCode
+                    pickDetailBean.cabinetCode = drawerBean.cabinetCode
+                    pickDetailBean.cabinetName = drawerBean.cabinetName
+                    pickDetailBean.drawerCode = drawerBean.drawerCode
+                    pickDetailBean.drawerName = drawerBean.drawerName
+                    pickDetailBean.gridCode = it.dataBean?.gridCode.toString()
+                    pickDetailBean.gridName = ""
+                    pickDetailBean.drugCode = it.dataBean?.drugCode.toString()
+                    pickDetailBean.createTime = System.currentTimeMillis()
+                    pickDetailBean.num = 1
+                    pickDetailBean.batch = it.dataBean?.batch.toString()
+                    pickDetailBean.validity = it.dataBean?.validity.toString()
+                    pickDetailBean.factory = it.dataBean?.factory.toString()
+                    pickDetailBean.qrcode = ""
+                    pickDetail.add(pickDetailBean)
+                }
+                Bs.instance.getPickDetailDao().insertList(pickDetail)
+                EventBus.getDefault().post(pickBillBean)
             }
 
 
@@ -145,7 +254,12 @@ class VerifyPickActivity : BaseActivity() {
             }
         }
 
+    }
 
+    private fun fail() {
+        var intent = Intent()
+        setResult(OPEN_DRAWER, intent)
+        finish()
     }
 
 }

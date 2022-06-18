@@ -58,6 +58,7 @@
         android:layout_marginRight="10px"
         android:background="@drawable/item_radius_5_29"
         android:gravity="center"
+        android:visibility="invisible"
         android:text="新增柜子"
         android:textColor="@color/white"
         android:textSize="20px" />

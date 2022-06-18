@@ -32,7 +32,9 @@ class DrawerGridAdapter() : RecyclerView.Adapter<DrawerGridAdapter.Holder>() {
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): Holder {
-        return Holder(LayoutInflater.from(parent.context).inflate(R.layout.putgrid_item_layout, parent, false))
+        return Holder(
+            LayoutInflater.from(parent.context).inflate(R.layout.putgrid_item_layout, parent, false)
+        )
     }
 
     override fun onBindViewHolder(holder: Holder, position: Int) {
@@ -48,25 +50,75 @@ class DrawerGridAdapter() : RecyclerView.Adapter<DrawerGridAdapter.Holder>() {
         if (list[position].batch == "" && list[position].validity == "" && list[position].factory == "") {
             holder.detailll.visibility = View.GONE
             holder.emptytv.visibility = View.VISIBLE
-            holder.title_bg.setBackgroundColor(ContextCompat.getColor(holder.itemView.context, R.color.white))
-            holder.gridbg.setBackgroundColor(ContextCompat.getColor(holder.itemView.context, R.color.color_F7F8FA))
+            holder.title_bg.setBackgroundColor(
+                ContextCompat.getColor(
+                    holder.itemView.context,
+                    R.color.white
+                )
+            )
+            holder.gridbg.setBackgroundColor(
+                ContextCompat.getColor(
+                    holder.itemView.context,
+                    R.color.color_F7F8FA
+                )
+            )
+        } else if (list[position].input && !list[position].finish) {
+            holder.detailll.visibility = View.GONE
+            holder.emptytv.visibility = View.VISIBLE
+            holder.title_bg.setBackgroundColor(
+                ContextCompat.getColor(
+                    holder.itemView.context,
+                    R.color.white
+                )
+            )
+            holder.gridbg.setBackgroundColor(
+                ContextCompat.getColor(
+                    holder.itemView.context,
+                    R.color.color_F7F8FA
+                )
+            )
         } else if (!list[position].finish && !list[position].put) {
             holder.detailll.visibility = View.VISIBLE
             holder.emptytv.visibility = View.GONE
-            holder.title_bg.setBackgroundColor(ContextCompat.getColor(holder.itemView.context, R.color.white))
-            holder.gridbg.setBackgroundColor(ContextCompat.getColor(holder.itemView.context, R.color.white))
+            holder.title_bg.setBackgroundColor(
+                ContextCompat.getColor(
+                    holder.itemView.context,
+                    R.color.white
+                )
+            )
+            holder.gridbg.setBackgroundColor(
+                ContextCompat.getColor(
+                    holder.itemView.context,
+                    R.color.white
+                )
+            )
         } else {
             holder.detailll.visibility = View.VISIBLE
             holder.emptytv.visibility = View.GONE
-            holder.title_bg.setBackgroundColor(ContextCompat.getColor(holder.itemView.context, R.color.color_10_27C777))
+            holder.title_bg.setBackgroundColor(
+                ContextCompat.getColor(
+                    holder.itemView.context,
+                    R.color.color_10_27C777
+                )
+            )
         }
 
         if (list[position].finish) {
             holder.check_img.visibility = View.VISIBLE
             if (list[position].clicked) {
-                holder.check_img.setImageDrawable(ContextCompat.getDrawable(holder.itemView.context, R.mipmap.success_icon))
+                holder.check_img.setImageDrawable(
+                    ContextCompat.getDrawable(
+                        holder.itemView.context,
+                        R.mipmap.success_icon
+                    )
+                )
             } else {
-                holder.check_img.setImageDrawable(ContextCompat.getDrawable(holder.itemView.context, R.mipmap.checkedicon))
+                holder.check_img.setImageDrawable(
+                    ContextCompat.getDrawable(
+                        holder.itemView.context,
+                        R.mipmap.checkedicon
+                    )
+                )
             }
             holder.putTV.visibility = View.GONE
             holder.emptytv.visibility = View.GONE

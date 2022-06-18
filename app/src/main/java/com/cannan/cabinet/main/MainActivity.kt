@@ -48,8 +48,9 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
     lateinit var gridListener: (ArrayList<Boolean>) -> Unit?
     lateinit var drawerListener: (ArrayList<Boolean>) -> Unit?
     lateinit var currentFragment: Fragment
-    lateinit var onRecycler: (Int, Int) -> Unit
+    lateinit var onRecycler: (Int) -> Unit
 
+    var putNum = 0
     var timeout = 200
     var taskTimeout = 200
     lateinit var timeFuture: ScheduledFuture<*>
@@ -267,7 +268,7 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
          * 锁控制
          */
         override fun onLockControl(deviceId: String?, success: Boolean) {
-            LogUtil.e("onLockControl", success.toString())
+//            LogUtil.e("onLockControl", success.toString())
         }
 
         /**
@@ -289,7 +290,7 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
             storeStateList: ArrayList<Boolean>
         ) {
             if (storeStateList[7]) {
-                LogUtil.e("关闭大门")
+//                LogUtil.e("关闭大门")
             }
             if (::gridListener.isInitialized) {
                 gridListener.invoke(storeStateList)
@@ -326,15 +327,23 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
          * 个数
          */
         override fun onGetRecycleCount(deviceId: String?, count: Int, i: Int) {
-            if (::onRecycler.isInitialized) {
-                onRecycler.invoke(count, i)
+            if (::onRecycler.isInitialized && putNum != i) {
+                var put = i - putNum
+                putNum = i
+                onRecycler.invoke(put)
             }
         }
 
+        /**
+         * 设置温湿度
+         */
         override fun onSetTemperatureHumidity(deviceId: String?, success: Boolean) {
             LogUtil.e("onSetTemperatureHumidity", success.toString())
         }
 
+        /**
+         * 获取温湿度
+         */
         override fun onGetTemperatureHumidity(
             deviceId: String?,
             i: Int,
@@ -348,7 +357,7 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
          * 灯亮
          */
         override fun onWarningOutput(deviceId: String?, success: Boolean) {
-            LogUtil.e("onWarningLight", success.toString())
+//            LogUtil.e("onWarningLight", success.toString())
         }
 
         /**
@@ -363,6 +372,14 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
          */
         override fun onIrThreshold(deviceId: String?, success: Boolean) {
 
+        }
+
+
+        /**
+         * 温度感应
+         */
+        override fun onGetBoxTemperature(p0: String?, p1: Float) {
+//            LogUtil.e("1111", )
         }
 
 
@@ -418,13 +435,13 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
     }
 
     /**
-     * 开柜子灯
+     * 柜子灯控制
      */
-    fun openCabinetLight() {
+    fun openCabinetLight(open: Boolean) {
         if (cabinetList.size > 0) {
             SmartControlEntrance.getInstance().sendMessage(
                 SmartSendInfo.Builder()
-                    .warningOutput(cabinetList[0], true, false, false, false, false).build()
+                    .warningOutput(cabinetList[0], open, false, false, false, false).build()
             )
         }
     }
@@ -460,7 +477,7 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
         }
     }
 
-    fun getRecycleCount(drawer: Int, onRecycler: (Int, Int) -> Unit) {
+    fun getRecycleCount(drawer: Int, onRecycler: ( Int) -> Unit) {
         this.onRecycler = onRecycler
         SmartControlEntrance.getInstance()
             .sendMessage(SmartSendInfo.Builder().getRecycleCount(cabinetList[0], drawer).build())

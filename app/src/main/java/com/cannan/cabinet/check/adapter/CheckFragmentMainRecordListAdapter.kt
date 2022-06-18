@@ -35,7 +35,7 @@ class CheckFragmentMainRecordListAdapter(var onClick: (CheckDrugBean) -> Unit) :
         holder.time.text = TimeUtil.getYMD(list[position].createTime)
         holder.name.text = list[position].personName
         holder.cabinetname.text = list[position].cabinetName
-        if (list[position].result == 1) {
+        if (list[position].result == 0) {
             holder.img.setImageDrawable(ContextCompat.getDrawable(holder.itemView.context, R.drawable.drawer_point2))
             holder.result.text = "正常"
             holder.result.setTextColor(ContextCompat.getColor(holder.itemView.context, R.color.color_27C777))

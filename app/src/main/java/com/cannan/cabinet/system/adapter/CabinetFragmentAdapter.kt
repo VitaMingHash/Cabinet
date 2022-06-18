@@ -20,6 +20,7 @@ import com.cannan.cabinet.window.EditDrugPopupView
 import com.cannan.cabinet.window.PopManager
 import com.cannan.lib.clickSingle
 import com.cannan.lib.framework.BaseActivity
+import com.cannan.lib.threadpool.Pool
 import com.cannan.lib.utils.MainLooper
 import org.greenrobot.eventbus.EventBus
 import java.sql.ParameterMetaData
@@ -73,22 +74,24 @@ class CabinetFragmentAdapter(drugMap: Map<String, DrugBean>, items: List<Cabinet
                         MainLooper.runOnUiThread {
                             holder.setText(R.id.cabinet_item_specification, value)
                         }
-
-
                     }
-
                 }
-
-
             }
             holder.getView(R.id.person_item_edit)?.clickSingle {
-                PopManager.showEditPop(
-                    EditDrawerPoupView(
-                        mContext,
-                        mItems!![position],
-                        mDrugMap[item.drugCode]
-                    )
-                )
+                Pool.instance.schedule {
+                    var cabinetData = CabinetData().getData()
+                    MainLooper.runOnUiThread {
+                        PopManager.showEditPop(
+                            EditDrawerPoupView(
+                                mContext,
+                                mItems!![position],
+                                mDrugMap[item.drugCode],
+                                cabinetData
+                            )
+                        )
+                    }
+                }
+
             }
             (holder.getView(R.id.cabinet_item_cb) as CheckBox).apply {
 

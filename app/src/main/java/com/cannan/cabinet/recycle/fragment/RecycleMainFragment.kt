@@ -51,39 +51,20 @@ class RecycleMainFragment : BaseFragment() {
         recyclerview2.layoutManager = GridLayoutManager(activity, 2)
         adapter2 = RecycleMainFragmentAdapter2({
             val deviceCode = it?.deviceCode
-            val num = deviceCode?.substring(deviceCode.length - 2, deviceCode.length - 1) as Int
-            (activity as MainActivity).openDrawer(num)
+            val num = deviceCode?.substring(deviceCode.length - 3, deviceCode.length - 2)?.toInt()
+            if (num != null) {
+                (activity as MainActivity).openDrawer(num - 1)
+            }
         }, {
             val deviceCode = it?.deviceCode
-            val num = deviceCode?.substring(deviceCode.length - 2, deviceCode.length - 1) as Int
-            (activity as MainActivity).openDrawer(num)
+            val num = deviceCode?.substring(deviceCode.length - 3, deviceCode.length - 2)?.toInt()
+            if (num != null) {
+                (activity as MainActivity).openDrawer(num - 1)
+            }
         })
         recyclerview2.adapter = adapter2
         getDrawerList()
 
-        //开启监听任务
-        future = poolWith(0, 100) {
-            (activity as MainActivity).getRecycleCount(1) { drawerCode, count ->
-                var drawer = adapter2.list[drawerCode]
-                var bean =
-                    DataBean(
-                        "",
-                        adapter.list[adapter.clickPosition],
-                        drawer.deviceCode,
-                        0,
-                        "",
-                        "0",
-                        1,
-                        "",
-                        "",
-                        "",
-                        "",
-                        System.currentTimeMillis(),
-                        MainActivity.userCode
-                    )
-                Bs.instance.getDataDao().insert(bean)
-            }
-        }
 
     }
 
@@ -94,8 +75,41 @@ class RecycleMainFragment : BaseFragment() {
             MainLooper.runOnUiThread {
                 adapter.setData(cabinetData.cabinetSet.toMutableList(), cabinetData)
             }
+            var codeList = mutableListOf<String>()
+            cabinetData.cabinetSet.forEach {
+                codeList.add(cabinetData.cabinetCodeToBean[it]?.deviceCode.toString())
+            }
+            startTask()
         }
     }
+
+
+    private fun startTask() {
+        //开启监听任务
+        future = poolWith(0, 100) {
+            (activity as MainActivity).getRecycleCount(1) { count ->
+                var drawer = adapter2.list[0]
+                var bean =
+                    DataBean(
+                        "",
+                        adapter.list[adapter.clickPosition],
+                        drawer.deviceCode,
+                        0,
+                        "",
+                        "0",
+                        count,
+                        "",
+                        "",
+                        "",
+                        "",
+                        System.currentTimeMillis(),
+                        MainActivity.userCode
+                    )
+                Bs.instance.getDataDao().insert(bean)
+            }
+        }
+    }
+
 
     private fun showDrawerList(list: MutableList<CabinetBean>?) {
         var emptyList = mutableListOf<CabinetBean>()
@@ -105,11 +119,14 @@ class RecycleMainFragment : BaseFragment() {
             }
         }
         var map = mutableMapOf<String, List<DataBean>>()
-        emptyList.forEach {
-            val dataList = Bs.instance.getDataDao().getEmptyDrugByDrawerCode(it.deviceCode)
-            map[it.deviceCode] = dataList
+        MainLooper.runOnUiThread {
+            Bs.instance.getDataDao().getEmptyDrugByDrawerCodeLiveData(emptyList[0].deviceCode)
+                .observe(this) {
+                    map[emptyList[0].deviceCode] = it
+                    adapter2.setData(emptyList, map)
+                }
         }
-        adapter2.setData(emptyList, map)
+
     }
 
     override fun onDestroy() {

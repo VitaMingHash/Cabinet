@@ -5,6 +5,7 @@ import com.cannan.cabinet.add.bean.*
 import com.cannan.cabinet.pick.fragment.PickDrawerFragment
 import com.cannan.cabinet.room.bean.DataBean
 import com.cannan.lib.framework.BasePresenter
+import com.cannan.lib.utils.LogUtil
 import com.cannan.lib.utils.MainLooper
 
 
@@ -62,6 +63,12 @@ class PickDrawerPresenter : BasePresenter() {
                 if (it.put) {
                     list.list.add(it)
                 }
+            }
+            if (list.list.size == 0) {
+                MainLooper.runOnUiThread{
+                    (v as PickDrawerFragment).activity?.onBackPressed()
+                }
+                return@pool
             }
             MainLooper.runOnUiThread {
                 (v as PickDrawerFragment).startVerfy(list)

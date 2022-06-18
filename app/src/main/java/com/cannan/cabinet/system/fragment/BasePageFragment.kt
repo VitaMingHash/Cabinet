@@ -17,7 +17,7 @@ abstract class BasePageFragment : BaseFragment() {
             listener(switch_page_pre)
         }
         switch_page_next.clickSingle{
-            listener(switch_page_pre)
+            listener(switch_page_next)
         }
     }
 

@@ -17,6 +17,8 @@ import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.room.bean.UnAddBillAll
 import com.cannan.cabinet.utils.aop.AlertCheckUtil
 import com.cannan.cabinet.utils.aop.AlertUtil
+import com.cannan.cabinet.utils.aop.toast.ToastType
+import com.cannan.cabinet.utils.aop.toast.ToastUtil
 import com.cannan.lib.clickSingle
 import com.cannan.lib.threadpool.Pool
 import com.cannan.lib.utils.LogUtil
@@ -40,16 +42,16 @@ class StartDirectDrawerGridAdapter(
     lateinit var future2: ScheduledFuture<*>
 
     fun setData(emptyNum: Int, list: MutableList<DrawerBean>) {
-        this.list = list
+        this.list.clear()
+        this.list.addAll(list)
         this.emptyNum = emptyNum
-        removeFutrue()
         notifyDataSetChanged()
     }
 
     override fun onCreateViewHolder(
         parent: ViewGroup,
         viewType: Int
-    ): StartDirectDrawerGridAdapter.Holder {
+    ): Holder {
         return Holder(
             LayoutInflater.from(parent.context)
                 .inflate(R.layout.item_start_drawer_grid, parent, false)
@@ -57,7 +59,7 @@ class StartDirectDrawerGridAdapter(
     }
 
     override fun onBindViewHolder(
-        holder: StartDirectDrawerGridAdapter.Holder,
+        holder: Holder,
         @SuppressLint("RecyclerView") position: Int
     ) {
         holder.drawerName.text = list[position].drawerName
@@ -106,7 +108,7 @@ class StartDirectDrawerGridAdapter(
             }
 
             if (list[position].checked) {
-                itemMove(holder.bg)
+//                itemMove(holder.bg)
                 holder.bg.background =
                     ContextCompat.getDrawable(holder.itemView.context, R.drawable.drawer_load)
             } else {
@@ -129,6 +131,10 @@ class StartDirectDrawerGridAdapter(
                         }
                         .build()
                         .show()
+                    return@clickSingle
+                }
+                if (list[position].emptyNum == 0) {
+                    ToastUtil.create(ToastType.FALSE, "该抽屉药品已满", holder.itemView.context)
                     return@clickSingle
                 }
 

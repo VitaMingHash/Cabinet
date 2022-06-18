@@ -19,7 +19,8 @@ import kotlinx.android.synthetic.main.check_fragment_main_item_layout2.view.*
  * 2022/5/10
  *
  */
-class CheckDrawerGridAdapter(var onItemClick: (Int, Int) -> Unit) : RecyclerView.Adapter<CheckDrawerGridAdapter.Holder>() {
+class CheckDrawerGridAdapter(var onItemClick: (Int, Int) -> Unit) :
+    RecyclerView.Adapter<CheckDrawerGridAdapter.Holder>() {
     var list: MutableList<CheckGridBean> = mutableListOf()
 
 
@@ -28,12 +29,14 @@ class CheckDrawerGridAdapter(var onItemClick: (Int, Int) -> Unit) : RecyclerView
         notifyDataSetChanged()
     }
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): CheckDrawerGridAdapter.Holder {
-        return Holder(LayoutInflater.from(parent.context).inflate(R.layout.check_putgrid_item_layout, parent, false))
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): Holder {
+        return Holder(
+            LayoutInflater.from(parent.context)
+                .inflate(R.layout.check_putgrid_item_layout, parent, false)
+        )
     }
 
-    override fun onBindViewHolder(holder: CheckDrawerGridAdapter.Holder, position: Int) {
-
+    override fun onBindViewHolder(holder: Holder, position: Int) {
 
         if (list[position].code < 10) {
             holder.code.text = "0${list[position].code}"
@@ -50,19 +53,44 @@ class CheckDrawerGridAdapter(var onItemClick: (Int, Int) -> Unit) : RecyclerView
                 holder.detailll.visibility = View.GONE
                 holder.emptytv.visibility = View.VISIBLE
                 holder.err.visibility = View.GONE
-                holder.title_bg.setBackgroundColor(ContextCompat.getColor(holder.itemView.context, R.color.white))
-                holder.gridbg.setBackgroundColor(ContextCompat.getColor(holder.itemView.context, R.color.color_F7F8FA))
+                holder.title_bg.setBackgroundColor(
+                    ContextCompat.getColor(
+                        holder.itemView.context,
+                        R.color.white
+                    )
+                )
+                holder.gridbg.setBackgroundColor(
+                    ContextCompat.getColor(
+                        holder.itemView.context,
+                        R.color.color_F7F8FA
+                    )
+                )
             } else if (!list[position].finish && !list[position].put) {
                 holder.detailll.visibility = View.VISIBLE
                 holder.emptytv.visibility = View.GONE
                 holder.err.visibility = View.GONE
-                holder.title_bg.setBackgroundColor(ContextCompat.getColor(holder.itemView.context, R.color.white))
-                holder.gridbg.setBackgroundColor(ContextCompat.getColor(holder.itemView.context, R.color.white))
+                holder.title_bg.setBackgroundColor(
+                    ContextCompat.getColor(
+                        holder.itemView.context,
+                        R.color.white
+                    )
+                )
+                holder.gridbg.setBackgroundColor(
+                    ContextCompat.getColor(
+                        holder.itemView.context,
+                        R.color.white
+                    )
+                )
             } else {
                 holder.detailll.visibility = View.VISIBLE
                 holder.emptytv.visibility = View.GONE
                 holder.err.visibility = View.GONE
-                holder.title_bg.setBackgroundColor(ContextCompat.getColor(holder.itemView.context, R.color.color_10_27C777))
+                holder.title_bg.setBackgroundColor(
+                    ContextCompat.getColor(
+                        holder.itemView.context,
+                        R.color.color_10_27C777
+                    )
+                )
             }
         } else if (list[position].finish) {
 
@@ -75,20 +103,42 @@ class CheckDrawerGridAdapter(var onItemClick: (Int, Int) -> Unit) : RecyclerView
             if (list[position].result == 1) {
                 holder.detailll.visibility = View.GONE
             } else {
-
+                holder.detailll.visibility = View.VISIBLE
             }
             holder.emptytv.visibility = View.GONE
             holder.err.visibility = View.VISIBLE
-        } else{
+        } else {
 
         }
 
+        //有药品
+        if(list[position].finish && list[position].result == 4){
+            holder.detailll.visibility = View.VISIBLE
+            holder.emptytv.visibility = View.GONE
+            holder.err.visibility = View.GONE
+            holder.errGrid.visibility = View.GONE
+        }
+        //无药品
+        if(list[position].finish && list[position].result == 3){
+            holder.detailll.visibility = View.GONE
+            holder.emptytv.visibility = View.VISIBLE
+            holder.err.visibility = View.GONE
+            holder.errGrid.visibility = View.GONE
+        }
+        //光感异常
+        if(list[position].finish && list[position].result == 5){
+            holder.detailll.visibility = View.GONE
+            holder.emptytv.visibility = View.GONE
+            holder.err.visibility = View.GONE
+            holder.errGrid.visibility = View.VISIBLE
+        }
 
-            holder.itemView.clickSingle {
-                if (!list[position].finish && list[position].result != 0) {
-                    onItemClick.invoke(position, list[position].result)
-                }
+
+        holder.itemView.clickSingle {
+            if (!list[position].finish && list[position].result != 0) {
+                onItemClick.invoke(position, list[position].result)
             }
+        }
     }
 
     override fun getItemCount(): Int {
@@ -107,5 +157,6 @@ class CheckDrawerGridAdapter(var onItemClick: (Int, Int) -> Unit) : RecyclerView
         var detailll = itemView.findViewById<LinearLayout>(R.id.detailll)
         var emptytv = itemView.findViewById<TextView>(R.id.emptytv)
         var err = itemView.findViewById<TextView>(R.id.err)
+        var errGrid = itemView.findViewById<TextView>(R.id.errGrid)
     }
 }
