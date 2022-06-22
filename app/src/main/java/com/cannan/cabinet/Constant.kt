@@ -29,6 +29,7 @@ const val WARNING_TIME_OVER = 7//药品过期
 const val WARNING_SAFESTOCKCOUNT = 8//药品库存
 const val WARNING_VALIDITY = 9//药品效期
 const val LOGINTYPE = "login_type"
+const val BlueToothIntent = 999
 
 /**
  * 红外感应时间间隔
