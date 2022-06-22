@@ -112,9 +112,6 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
                 .addSmartDeviceControlListener(mSmartDeviceControlListener)
         }
 
-        pool(3000) {
-            light()
-        }
         getWarningMsg()
 //        LogData.fetchDocs()
     }
@@ -233,23 +230,6 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
                 }
             }
 
-            VALIDITY.toString() -> {
-                val warningBean =
-                    WarnBillBean("", "", WARNING_VALIDITY, "", 0, System.currentTimeMillis())
-                Bs.instance.getWarningDao().insert(warningBean)
-            }
-
-            SAFESTOCKCOUNT.toString() -> {
-                val warningBean =
-                    WarnBillBean("", "", WARNING_SAFESTOCKCOUNT, "", 0, System.currentTimeMillis())
-                Bs.instance.getWarningDao().insert(warningBean)
-            }
-
-            OVER_TIME.toString() -> {
-                val warningBean =
-                    WarnBillBean("", "", WARNING_TIME_OVER, "", 0, System.currentTimeMillis())
-                Bs.instance.getWarningDao().insert(warningBean)
-            }
         }
     }
 
@@ -605,6 +585,54 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
                 ).build()
             )
         }
+    }
+
+
+    /**
+     * 关闭指定抽屉全部灯
+     *
+     * 抽屉号
+     */
+    fun closeDrawerLight(drawer: Int) {
+        var list = arrayListOf<Int>()
+        for (index in 0..63) {
+            list.add(0)
+        }
+        SmartControlEntrance.getInstance().sendMessage(
+            SmartSendInfo.Builder().multipleLightControl(
+                cabinetList[0],
+                drawer,
+                list
+            ).build()
+        )
+    }
+
+
+    /**
+     * 打开指定格子的灯
+     *
+     * 抽屉号
+     * 格子号
+     * 是否是盒子
+     */
+    fun openDrawerLight(drawer: Int, gridCode: Int, box: Boolean) {
+        var list = arrayListOf<Int>()
+        if (!box) {
+            for (index in 0..63) {
+                if (index == gridCode) {
+                    list.add(1)
+                } else {
+                    list.add(0)
+                }
+            }
+        }
+        SmartControlEntrance.getInstance().sendMessage(
+            SmartSendInfo.Builder().multipleLightControl(
+                cabinetList[0],
+                drawer,
+                list
+            ).build()
+        )
     }
 
     fun startTime() {

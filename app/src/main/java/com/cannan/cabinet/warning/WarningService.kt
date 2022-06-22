@@ -11,6 +11,7 @@ import com.cannan.cabinet.*
 import com.cannan.cabinet.data.CabinetData
 import com.cannan.cabinet.data.DataData
 import com.cannan.cabinet.room.bean.DrugBean
+import com.cannan.cabinet.room.bean.WarnBillBean
 import com.cannan.cabinet.utils.aop.DateUtil
 import com.cannan.lib.fa
 import com.cannan.lib.fc
@@ -96,44 +97,37 @@ class WarningService : Service() {
         Pool.instance.scheduleAtFixedRate(0, TIME.toLong()) {
             var list = Bs.instance.getArgumentDao().getStatus()
             list.forEach {
-                when(it.key){
-//                     WARNING_TEM = "tem"
-//
-//                    const val WARNING_HUM_UP = "humup"
-//                    const val WARNING_HUM_DOWN = "humdown"
-//                    const val WARNING_HUM_TIME = "humtime"
-//                    const val WARNING_HUM = "hum"
-//
-//                    const val TIME_POINT = "time_point"//时间点
-//                    const val TIME_AHEAD = "time_ahead"//效期天数
-//                    const val POINT_AHEAD = "point_ahead"//效期时间点
-//                    const val AHEAD = "ahead"//效期是否开启
-//                    const val TIME_OVER = "over_time"//过期报警时间点
-//                    const val OVER = "over"//过期报警是否开启
-//
-//
-//                    const val COMPANAY = "compny"//公司
-//                    const val AFTER_SALE_CALL = "after_sale_call"//售后电话
-//
-//                    /**
-//                     * 操作超时
-//                     */
-//                    const val WARNING_FUNCTION_TIMEOVER = "function_timeover"
-//                    const val WARNING_FUNCTION = "function"
+                when (it.key) {
+                    WARNING_TEM -> {
+                        if (it.value == "1") {
+                            temTask()
+                        }
+                    }
+                    WARNING_HUM -> {
+                        if (it.value == "1") {
+                            humTask()
+                        }
+                    }
+                    OVER -> {
+                        if (it.value == "1") {
+                            overTime()
+                        }
+                    }
+                    AHEAD -> {
+                        if (it.value == "1") {
+                            validity()
+                        }
+                    }
+                    WARNING_FUNCTION -> {
+                        if (it.value == "1") {
+                            inventory()
+                        }
+                    }
                 }
             }
-            temTask()
-            humTask()
-            overTime()
-
-            validity()
-            inventory()
         }
     }
 
-    private fun getTemDetail() {
-
-    }
 
     /**
      * 温度监控
@@ -248,13 +242,16 @@ class WarningService : Service() {
                 drugList.forEach {
                     val time = DateUtil().diffDays(it.validity)
                     if (it.validity != "" && time < timea.toInt() && time >= 0) {
-                        iAcceptAidlInterface.sendMessage(
-                            VALIDITY.toString(),
-                            it.drugCode,
-                            it.cabinetCode,
-                            it.drawerCode,
-                            it.gridCode.toString(),
-                        )
+//                        iAcceptAidlInterface.sendMessage(
+//                            VALIDITY.toString(),
+//                            it.drugCode,
+//                            it.cabinetCode,
+//                            it.drawerCode,
+//                            it.gridCode.toString(),
+//                        )
+                        val warningBean =
+                            WarnBillBean("", "", WARNING_VALIDITY, "", 0, System.currentTimeMillis())
+                        Bs.instance.getWarningDao().insert(warningBean)
                     }
                 }
             }
@@ -285,13 +282,16 @@ class WarningService : Service() {
             dataMap.forEach {
                 val safeStockCount = drugMap[it.key]?.safeStockCount
                 if (safeStockCount != null && safeStockCount > it.value) {
-                    iAcceptAidlInterface.sendMessage(
-                        SAFESTOCKCOUNT.toString(),
-                        drugMap[it.key]?.drugCode,
-                        drugMap[it.key]?.name,
-                        "",
-                        "",
-                    )
+//                    iAcceptAidlInterface.sendMessage(
+//                        SAFESTOCKCOUNT.toString(),
+//                        drugMap[it.key]?.drugCode,
+//                        drugMap[it.key]?.name,
+//                        "",
+//                        "",
+//                    )
+                    val warningBean =
+                        WarnBillBean("", "", WARNING_SAFESTOCKCOUNT, "", 0, System.currentTimeMillis())
+                    Bs.instance.getWarningDao().insert(warningBean)
                 }
             }
         }
@@ -318,15 +318,25 @@ class WarningService : Service() {
                     var drugList = Bs.instance.getDataDao().getAllDrug()
                     drugList.forEach {
                         val time = DateUtil().diffDays(it.validity)
-                        if (it.validity != "" && time < 0) {
-                            iAcceptAidlInterface.sendMessage(
-                                OVER_TIME.toString(),
-                                it.drugCode,
-                                it.cabinetCode,
-                                it.drawerCode,
-                                it.gridCode.toString(),
+//                        if (it.validity != "" && time < 0) {
+//                            iAcceptAidlInterface.sendMessage(
+//                                OVER_TIME.toString(),
+//                                it.drugCode,
+//                                it.cabinetCode,
+//                                it.drawerCode,
+//                                it.gridCode.toString(),
+//                            )
+//                        }
+                        val warningBean =
+                            WarnBillBean(
+                                "",
+                                "",
+                                WARNING_TIME_OVER,
+                                "",
+                                0,
+                                System.currentTimeMillis()
                             )
-                        }
+                        Bs.instance.getWarningDao().insert(warningBean)
                     }
                 }
             }

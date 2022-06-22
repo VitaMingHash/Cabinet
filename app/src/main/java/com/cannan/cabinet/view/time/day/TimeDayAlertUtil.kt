@@ -10,7 +10,6 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.cannan.cabinet.R
 import com.cannan.cabinet.view.time.hour.SmoothLinearLayoutManager
-import com.cannan.cabinet.view.time.hour.TimeHourAlertUtil.HEIGHT
 import com.cannan.lib.clickSingle
 import com.cannan.lib.threadpool.Pool
 
@@ -28,6 +27,7 @@ object TimeDayAlertUtil {
     lateinit var recyclerview1: RecyclerView
     lateinit var recyclerview2: RecyclerView
     lateinit var recyclerview3: RecyclerView
+    val HEIGHT = 40
 
     fun create(context: Context, onClick: (Array<String>) -> Unit): TimeDayAlertUtil {
         var builder = AlertDialog.Builder(context, R.style.dialog_style)
@@ -139,17 +139,17 @@ object TimeDayAlertUtil {
     fun setTime(year: String, month: String, day: String): TimeDayAlertUtil {
         var adapter1Position = adapter1.list.indexOf(year) + 2
         adapter1.checkedPosition = adapter1Position - 2
-        Pool.instance.scheduleMain(0) {
+        Pool.instance.scheduleMain(50) {
             recyclerview1.scrollToPosition(adapter1Position)
         }
         var adapter1Position2 = adapter2.list.indexOf(month) + 2
         adapter2.checkedPosition = adapter1Position2 - 2
-        Pool.instance.scheduleMain(0) {
+        Pool.instance.scheduleMain(50) {
             recyclerview2.scrollToPosition(adapter1Position2)
         }
         var adapter1Position3 = adapter3.list.indexOf(day) + 2
         adapter3.checkedPosition = adapter1Position3 - 2
-        Pool.instance.scheduleMain(0) {
+        Pool.instance.scheduleMain(50) {
             recyclerview3.scrollToPosition(adapter1Position3)
         }
         return this

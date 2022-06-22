@@ -7,7 +7,6 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.cannan.cabinet.*
-import com.cannan.cabinet.add.activity.VerifyActivity
 import com.cannan.cabinet.add.adapter.*
 import com.cannan.cabinet.add.bean.*
 import com.cannan.cabinet.main.MainActivity
@@ -17,9 +16,9 @@ import com.cannan.cabinet.pick.presenter.PickDrawerPresenter
 import com.cannan.cabinet.room.bean.UnPickBillAll
 import com.cannan.cabinet.room.bean.UnPickBillBean
 import com.cannan.cabinet.utils.aop.CabinetConversion
+import com.cannan.cabinet.utils.aop.DateUtil
 import com.cannan.lib.framework.BaseMVPFragment
 import com.cannan.lib.utils.ActivityStackManager
-import com.cannan.lib.utils.LogUtil
 import com.cannan.lib.utils.MainLooper
 import kotlinx.android.synthetic.main.fragment_drawer_pick.*
 import java.util.concurrent.ScheduledFuture
@@ -121,8 +120,30 @@ class PickDrawerFragment(
                     }
                 }
 
+                //获取效期最近的
+                var dt: String? = null
+                var dtPosition = 0
+                list.forEach {
+                    if (dt == null) {
+                        dt = it.validity
+                        dtPosition = it.code
+                    } else {
+                        if (!DateUtil().compareDate(dt!!, it.validity)) {
+                            dt = it.validity
+                            dtPosition = it.code
+                        }
+                    }
+                }
+
+                (activity as MainActivity).closeDrawerLight(position)
+                if (drawerBean.width == 2) {
+                    (activity as MainActivity).openDrawerLight(position, dtPosition, true)
+                } else {
+                    (activity as MainActivity).openDrawerLight(position, dtPosition, false)
+                }
+
                 MainLooper.runOnUiThread {
-                    if(added_num?.text?.toString()=="null"){
+                    if (added_num?.text?.toString() == "null") {
                         return@runOnUiThread
                     }
                     if (added_num?.text?.toString()?.toInt() != pickNum) {
