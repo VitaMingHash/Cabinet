@@ -162,6 +162,30 @@
         android:layout_weight="1" />
 
     <TextView
+        android:id="@+id/connectBlue"
+        android:layout_width="240px"
+        android:layout_height="40px"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="52px"
+        android:layout_marginBottom="40px"
+        android:background="@drawable/item_radius_5_29"
+        android:gravity="center"
+        android:text="连接打印机"
+        android:textColor="@color/white"
+        android:textSize="18px" />
+    <TextView
+        android:id="@+id/print"
+        android:layout_width="240px"
+        android:layout_height="40px"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="52px"
+        android:layout_marginBottom="40px"
+        android:background="@drawable/item_radius_5_29"
+        android:gravity="center"
+        android:text="打印条形码"
+        android:textColor="@color/white"
+        android:textSize="18px" />
+    <TextView
         android:id="@+id/ok"
         android:layout_width="240px"
         android:layout_height="40px"

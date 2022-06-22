@@ -1,13 +1,18 @@
 package com.cannan.cabinet.add.activity
 
+import android.Manifest
+import android.app.ProgressDialog
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.text.TextUtils
+import android.util.Log
 import android.view.Gravity
+import android.view.View
 import android.view.WindowManager
+import androidx.core.app.ActivityCompat
 import com.cannan.cabinet.*
 import com.cannan.cabinet.Constant.Companion.getPostType
-import com.cannan.cabinet.add.bean.VerifyBean
 import com.cannan.cabinet.room.bean.ParameterBean
-import com.cannan.cabinet.room.dao.ParameterDao
 import com.cannan.cabinet.utils.aop.AlertCheckUtil
 import com.cannan.cabinet.utils.aop.toast.ToastType
 import com.cannan.cabinet.utils.aop.toast.ToastUtil
@@ -15,7 +20,9 @@ import com.cannan.cabinet.view.time.day.TimeDayAlertUtil
 import com.cannan.lib.clickSingle
 import com.cannan.lib.fc
 import com.cannan.lib.framework.BaseActivity
+import cpcl.PrinterHelper
 import kotlinx.android.synthetic.main.activity_drugmsg.*
+
 
 class DrugMsgActivity : BaseActivity() {
     var type: Int = 0
@@ -50,6 +57,11 @@ class DrugMsgActivity : BaseActivity() {
 
         }
 
+        if(!PrinterHelper.IsOpened()){
+            connectBlue.visibility = View.VISIBLE;
+            print.visibility = View.GONE;
+        }
+
         close.clickSingle {
             fail()
         }
@@ -68,6 +80,26 @@ class DrugMsgActivity : BaseActivity() {
                 return@clickSingle
             }
             success()
+        }
+
+        connectBlue.clickSingle {
+            connectBlue();
+        }
+
+        print.clickSingle {
+            /*if (validityEd.text == "请选择日期") {
+                ToastUtil.create(ToastType.FALSE, "请选择日期", this)
+                return@clickSingle
+            }
+            if (batchEd.text.toString() == "") {
+                ToastUtil.create(ToastType.FALSE, "请输入批号", this)
+                return@clickSingle
+            }
+            if (factoryEd.text.toString() == "") {
+                ToastUtil.create(ToastType.FALSE, "请输入生产厂家", this)
+                return@clickSingle
+            }*/
+            printLabel()
         }
 
         choice_factory.setOnClickListener {
@@ -131,6 +163,25 @@ class DrugMsgActivity : BaseActivity() {
         finish()
     }
 
+    private fun connectBlue(){
+        //获取蓝牙动态权限
+
+        if (ActivityCompat.checkSelfPermission(this, Manifest.permission.BLUETOOTH) != PackageManager.PERMISSION_GRANTED || ActivityCompat.checkSelfPermission(this, Manifest.permission.BLUETOOTH_ADMIN) != PackageManager.PERMISSION_GRANTED) {
+            ToastUtil.create(ToastType.FALSE, "蓝牙权限获取失败", this)
+            return@connectBlue
+        }
+        var intent =  Intent(this,BTActivity::class.java)
+        intent.putExtra("TAG", 0);
+        startActivityForResult(intent,0);
+    }
+
+    private fun printLabel(){
+        PrinterHelper.printAreaSize("0", "200","200","500","1");
+        PrinterHelper.Barcode(PrinterHelper.BARCODE, PrinterHelper.code128,"1","1","50", "0","0",true,"7","0","5","12345");
+        PrinterHelper.Form();
+        PrinterHelper.Print();
+    }
+
     override fun initData() {
         getFactory()
         type = intent.getIntExtra("type", 0)
@@ -150,5 +201,46 @@ class DrugMsgActivity : BaseActivity() {
             parameterList =
                 Bs.instance.getParameterDao().getByKeyValue(getPostType().get(FACTORY)!!)
         }
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        var strIsConnected="";
+        if (data==null)
+            return;
+        if(data.getStringExtra("SelectedBDAddress")==null){
+            return;
+        }
+        var selectedBDAddress = data.getStringExtra("SelectedBDAddress").toString();
+        Log.e("error", selectedBDAddress);
+        connectBT(selectedBDAddress);
+        super.onActivityResult(requestCode, resultCode, data);
+
+    }
+
+     fun connectBT(selectedBDAddress: String) {
+        if (TextUtils.isEmpty(selectedBDAddress))
+
+            return
+        val progressDialog = ProgressDialog(this)
+        progressDialog.setMessage("连接")
+        progressDialog.show()
+        object : Thread() {
+            override fun run() {
+                super.run()
+                try {
+                    val result = PrinterHelper.portOpenBT(applicationContext, selectedBDAddress)
+                    Log.e("result", selectedBDAddress)
+                    runOnUiThread {
+                        if (result == 0) {
+                            connectBlue.visibility = View.GONE;
+                            print.visibility = View.VISIBLE;
+                        }
+                    }
+                    progressDialog.dismiss()
+                } catch (e: Exception) {
+                    progressDialog.dismiss()
+                }
+            }
+        }.start()
     }
 }

@@ -47,6 +47,11 @@ android {
         jumboMode = true
     }
 
+    sourceSets {
+        main {
+            jniLibs.srcDirs = ['libs']
+        }
+    }
 
 //    androidExtensions {
 //        experimental = true
@@ -80,4 +85,11 @@ dependencies {
     implementation 'com.github.li-xiaojun:XPopup:2.8.2'
     implementation 'com.hyman:flowlayout-lib:1.1.2'
     implementation 'com.github.bumptech.glide:glide:4.11.0'
+    implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.0.0'
+    implementation 'androidx.recyclerview:recyclerview:1.1.0'
+    implementation 'androidx.print:print:1.0.0'
+    implementation files('libs/CPCL_SDK_V1.12.jar')
+    implementation 'com.tbruyelle.rxpermissions:rxpermissions:0.9.3'
+    implementation 'com.github.CymChad:BaseRecyclerViewAdapterHelper:3.0.4'
+    implementation 'com.blankj:utilcode:1.17.2'
 }
