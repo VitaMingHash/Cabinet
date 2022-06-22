@@ -21,7 +21,7 @@
     <TextView
         andorid:id="@+id/param_item_value"
         style="@style/ParamItemTextSyle"
-        andorid:layout_marginLeft="350px"
+        andorid:layout_marginLeft="200px"
         andorid:maxWidth="590px"
          />
 

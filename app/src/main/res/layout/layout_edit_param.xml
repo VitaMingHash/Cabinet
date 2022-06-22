@@ -180,7 +180,7 @@
                 <TextView
                     android:id="@+id/time_title"
                     style="@style/EditTitleStyle"
-                    android:text="时间间隔" />
+                    android:text="时间间隔(分钟)" />
 
             </LinearLayout>
 
@@ -213,13 +213,12 @@
 
             </LinearLayout>
 
-            <EditText
+            <TextView
                 android:id="@+id/edit_time_point"
                 style="@style/EditInputStyle"
                 android:imeOptions="actionDone"
                 android:gravity="center_vertical"
                 android:hint="请输入" />
-
 
         </LinearLayout>
 

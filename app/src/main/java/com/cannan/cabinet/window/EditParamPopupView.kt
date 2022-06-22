@@ -7,7 +7,10 @@ import android.widget.EditText
 import android.widget.TextView
 import com.cannan.cabinet.*
 import com.cannan.cabinet.room.bean.ArgumentBean
+import com.cannan.cabinet.view.time.hour.TimeHourAlertUtil
+import com.cannan.lib.clickSingle
 import com.cannan.lib.threadpool.Pool
+import com.cannan.lib.utils.LogUtil
 
 class EditParamPopupView(
     context: Context,
@@ -22,7 +25,7 @@ class EditParamPopupView(
     lateinit var mTempUpEdit: EditText
     lateinit var mHumpDownEdit: EditText
     lateinit var mHumpUpEdit: EditText
-    lateinit var mTimePointEdit: EditText
+    lateinit var mTimePointEdit: TextView
     lateinit var mTimeAheadEdit: EditText
     lateinit var mCompanyEdit: EditText
     lateinit var mCallEdit: EditText
@@ -111,13 +114,13 @@ class EditParamPopupView(
         return "编辑参数"
     }
 
-    override fun isSaveEnable(): Boolean {
-
-        if (mCurrentEdit == null) {
-            return false
-        }
-        return !isEmpty(mCurrentEdit!!)
-    }
+//    override fun isSaveEnable(): Boolean {
+//        return true
+////        if (mCurrentEdit == null) {
+////            return false
+////        }
+////        return !isEmpty(mCurrentEdit!!)
+//    }
 
 
     fun isEmpty(edit: EditText): Boolean {
@@ -126,6 +129,7 @@ class EditParamPopupView(
     }
 
     override fun initView() {
+        save_tv?.isEnabled = true
         val paramContainer: View = findViewById(R.id.edit_param_container)
         mParamEdit = findViewById(R.id.edit_param)
         val tempContainer: View = findViewById(R.id.param_temp_container)
@@ -148,6 +152,8 @@ class EditParamPopupView(
         val callContainer: View = findViewById(R.id.param_aftersale_call_container)
         mCallEdit = findViewById(R.id.edit_aftersale_call)
 
+
+
         when (str) {
             "温度监控" -> {
                 tempContainer.visibility = View.VISIBLE
@@ -156,6 +162,7 @@ class EditParamPopupView(
                 time_p.visibility = View.VISIBLE
                 edit_p.setText(argumentMap[WARNING_TEM_TIME]?.value)
             }
+
             "湿度监控" -> {
                 humpContainer.visibility = View.VISIBLE
                 mHumpUpEdit.setText(argumentMap[WARNING_HUM_UP]?.value)
@@ -163,20 +170,43 @@ class EditParamPopupView(
                 time_p.visibility = View.VISIBLE
                 edit_p.setText(argumentMap[WARNING_HUM_TIME]?.value)
             }
+
             "操作超时" -> {
                 time_p.visibility = View.VISIBLE
-                time_title.text = "时间"
+                time_title.text = "时间(分钟)"
                 edit_p.setText(argumentMap[WARNING_FUNCTION_TIMEOVER]?.value)
             }
+
             "药品效期报警" -> {
                 timeAheadCotainer.visibility = View.VISIBLE
                 mTimeAheadEdit.setText(argumentMap[TIME_AHEAD]?.value)
                 timePointCotainer.visibility = View.VISIBLE
                 mTimePointEdit.setText(argumentMap[POINT_AHEAD]?.value)
             }
+
             "药品过期报警" -> {
                 timePointCotainer.visibility = View.VISIBLE
                 mTimePointEdit.setText(argumentMap[TIME_OVER]?.value)
+            }
+        }
+
+        mTimePointEdit.clickSingle {
+            var time = ""
+            when (str) {
+                "药品效期报警" -> {
+                    time = argumentMap[POINT_AHEAD]?.value.toString()
+                }
+                "药品过期报警" -> {
+                    time = argumentMap[TIME_OVER]?.value.toString()
+                }
+            }
+            if (time != "" && time != "null") {
+                var h = time!!.split(":")[0]
+                var m = time!!.split(":")[1]
+                LogUtil.e("1111", 123123)
+                TimeHourAlertUtil.create(context) {
+                    mTimePointEdit.text = "${it[0]}:${it[1]}"
+                }.setTime(h, m).show()
             }
         }
 

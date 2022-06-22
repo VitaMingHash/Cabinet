@@ -13,6 +13,7 @@ import androidx.core.content.ContextCompat
 import com.cannan.cabinet.*
 import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.room.bean.UserBean
+import com.cannan.cabinet.utils.aop.AlertEditUtil
 import com.cannan.cabinet.utils.aop.AlertUtil
 import com.cannan.cabinet.utils.aop.loading.LoadingType
 import com.cannan.cabinet.utils.aop.loading.LoadingUtil
@@ -145,7 +146,6 @@ class LoginFragment(
 
             loginSuccess(null)
 
-//            ToastUtil.create(ToastType.FALSE, "请选择日期", activity as MainActivity)
         }
     }
 

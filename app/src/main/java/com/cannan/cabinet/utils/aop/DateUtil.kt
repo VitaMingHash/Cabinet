@@ -44,4 +44,16 @@ class DateUtil {
 
         return h1 == h2 && m1 == m2
     }
+
+    /**
+     * 比较时间 time1大于time2 true
+     */
+    fun compareDate(time1: String, time2: String): Boolean {
+        val format = SimpleDateFormat("yyyy-MM-dd")
+        val date1 = format.parse(time1)
+        val date2 = format.parse(time2)
+        return date1.time > date2.time
+    }
+
+
 }

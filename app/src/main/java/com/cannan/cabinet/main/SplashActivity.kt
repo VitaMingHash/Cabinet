@@ -326,10 +326,10 @@ class SplashActivity : BaseActivity() {
 
             val ar11 = ArgumentBean(TIME_AHEAD, 1, "3")
             val ar14 = ArgumentBean(AHEAD, 1, "1")
-            val ar16 = ArgumentBean(POINT_AHEAD, 1, "9:30")
+            val ar16 = ArgumentBean(POINT_AHEAD, 1, "09:30")
 
 
-            val ar12 = ArgumentBean(TIME_OVER, 1, "9:30")
+            val ar12 = ArgumentBean(TIME_OVER, 1, "09:30")
             val ar13 = ArgumentBean(OVER, 1, "1")
             argumentList.add(ar1)
             argumentList.add(ar2)

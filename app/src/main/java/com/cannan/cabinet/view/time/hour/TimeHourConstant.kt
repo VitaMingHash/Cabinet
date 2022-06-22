@@ -13,6 +13,10 @@ object TimeHourConstant {
     var list2 = mutableListOf<String>()
 
     init {
+        list1.add("")
+        list1.add("")
+        list2.add("")
+        list2.add("")
         for (index in 1..23) {
             var time = ""
             time = if (index < 10) {
@@ -22,8 +26,6 @@ object TimeHourConstant {
             }
             list1.add(time)
         }
-        list1.add("")
-        list1.add("")
         for (index in 1..59) {
             var time = ""
             time = if (index < 10) {
@@ -33,8 +35,6 @@ object TimeHourConstant {
             }
             list2.add(time)
         }
-        list2.add("")
-        list2.add("")
     }
 
 }

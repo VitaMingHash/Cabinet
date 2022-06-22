@@ -1,5 +1,20 @@
 https://www.yuque.com/docs/share/78cebdcd-782c-4560-81d8-bf1787ff8afd?#
 
+输入框Dailog
+AlertEditUtil.Builder(activity as MainActivity)
+    .setTitle("标题")
+    .setContent("内容内容内容")
+    .setHint("hint")
+    .setCenter("右侧")
+    .setLeftClickListener {
+        LogUtil.e("左侧")
+    }
+    .setRightClickListener {
+        LogUtil.e("右侧")
+    }
+    .build()
+                .show()
+
 
 获取抽屉编号
 deviceCode?.substring(deviceCode.length - 3, deviceCode.length - 2)?.toInt()
@@ -16,7 +31,7 @@ Base64.encodeToString(byte, 0, mergeNum, Base64.NO_WRAP)
 
 
 时间选择器 it[0]小时  it[1]分钟
-TimeAlertUtil.create(this) {
+TimeHourAlertUtil.create(this) {
     LogUtil.e("1111", it[0])
     LogUtil.e("2222", it[1])
 }.setTime("19", "30").show()

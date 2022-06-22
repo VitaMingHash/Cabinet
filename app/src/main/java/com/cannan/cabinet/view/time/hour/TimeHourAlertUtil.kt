@@ -103,12 +103,12 @@ object TimeHourAlertUtil {
     fun setTime(hour: String, minute: String): TimeHourAlertUtil {
         var adapter1Position = adapter1.list.indexOf(hour) + 2
         adapter1.checkedPosition = adapter1Position - 2
-        Pool.instance.scheduleMain(0) {
+        Pool.instance.scheduleMain(50) {
             recyclerview1.scrollToPosition(adapter1Position)
         }
         var adapter1Position2 = adapter2.list.indexOf(minute) + 2
         adapter2.checkedPosition = adapter1Position2 - 2
-        Pool.instance.scheduleMain(0) {
+        Pool.instance.scheduleMain(50) {
             recyclerview2.scrollToPosition(adapter1Position2)
         }
         return this
