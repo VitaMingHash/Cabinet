@@ -13,6 +13,8 @@ import com.cannan.cabinet.window.EditParamPopupView
 import com.cannan.cabinet.window.PopManager
 import com.cannan.lib.clickSingle
 import com.cannan.lib.framework.BaseActivity
+import com.cannan.lib.threadpool.Pool
+import com.cannan.lib.utils.LogUtil
 import com.cannan.lib.utils.MainLooper
 
 /**
@@ -20,12 +22,18 @@ import com.cannan.lib.utils.MainLooper
  * 2022/5/10
  *
  */
-class ParameterFragmentAdapter : RecyclerView.Adapter<ParameterFragmentAdapter.Holder>(),
+class ParameterFragmentAdapter(var argumentMap: MutableMap<String, ArgumentBean>) :
+    RecyclerView.Adapter<ParameterFragmentAdapter.Holder>(),
     BaseEditPopupView.DataUpdateListener {
-    var list: MutableList<ArgumentBean> = mutableListOf()
+    var list: MutableList<String> = mutableListOf()
 
+//    fun setData(list: MutableList<ArgumentBean>) {
+//        this.list.clear()
+//        this.list.addAll(list)
+//        notifyDataSetChanged()
+//    }
 
-    fun setData(list: MutableList<ArgumentBean>) {
+    fun setData(list: MutableList<String>) {
         this.list.clear()
         this.list.addAll(list)
         notifyDataSetChanged()
@@ -40,28 +48,57 @@ class ParameterFragmentAdapter : RecyclerView.Adapter<ParameterFragmentAdapter.H
 
     override fun onBindViewHolder(holder: Holder, position: Int) {
         holder.numTv.setText((position + 1).toString())
+        var argument: ArgumentBean? = null
         val item = list[position]
-        item.let {
-            holder.keyTV.text = Constant.getArgument(it.key)
-            holder.valueTv.text = it.value
-            holder.desTv.text = it.description
-            holder.checkBox.isChecked = it.status == 1
+        when (item) {
+            "温度监控" -> {
+                val tem = argumentMap[WARNING_TEM]
+                argument = argumentMap[WARNING_TEM]
+                holder.checkBox.isChecked = tem?.value == "1"
+            }
+            "湿度监控" -> {
+                val tem = argumentMap[WARNING_HUM]
+                argument = argumentMap[WARNING_HUM]
+                holder.checkBox.isChecked = tem?.value == "1"
+            }
+            "操作超时" -> {
+                val tem = argumentMap[WARNING_FUNCTION]
+                argument = argumentMap[WARNING_FUNCTION]
+                holder.checkBox.isChecked = tem?.value == "1"
+            }
+            "药品效期报警" -> {
+                val tem = argumentMap[AHEAD]
+                argument = argumentMap[AHEAD]
+                holder.checkBox.isChecked = tem?.value == "1"
+            }
+            "药品过期报警" -> {
+                val tem = argumentMap[OVER]
+                argument = argumentMap[OVER]
+                holder.checkBox.isChecked = tem?.value == "1"
+            }
         }
+        holder.keyTV.text = item
         holder.editTv.clickSingle() {
-            PopManager.showEditPop(EditParamPopupView(holder.editTv.context, list[position]).apply {
-                mDataUpdateListener = this@ParameterFragmentAdapter
-            })
+            PopManager.showEditPop(
+                EditParamPopupView(
+                    holder.editTv.context,
+                    list[position],
+                    argumentMap
+                ).apply {
+                    mDataUpdateListener = this@ParameterFragmentAdapter
+                })
         }
         holder.checkBox.setOnCheckedChangeListener { buttonView, isChecked ->
-
-
-            (buttonView.context as BaseActivity).pool {
-                item.status = if (isChecked) 1 else 0
-                Bs.instance.getArgumentDao().update(item)
-                MainLooper.runOnUiThread {
-                    notifyDataSetChanged()
-                }
-
+            if (argument == null) {
+                return@setOnCheckedChangeListener
+            }
+            if (isChecked) {
+                argument?.value = "1"
+            } else {
+                argument?.value = "0"
+            }
+            Pool.instance.schedule {
+                Bs.instance.getArgumentDao().update(argument!!)
             }
 
         }

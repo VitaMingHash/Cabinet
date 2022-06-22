@@ -1,0 +1,128 @@
+package com.cannan.cabinet.search.fragment
+
+import android.content.Context
+import android.os.Bundle
+import android.view.View
+import androidx.core.content.ContextCompat
+import androidx.fragment.app.Fragment
+import com.cannan.cabinet.R
+import com.cannan.cabinet.add.presenter.AddMainPresenter
+import com.cannan.cabinet.main.MainActivity
+import com.cannan.lib.clickSingle
+import com.cannan.lib.framework.BaseMVPFragment
+import com.cannan.lib.lifecycle.EmptyFragment
+import kotlinx.android.synthetic.main.fragment_search_main.*
+
+/**
+ * @author Ming
+ * 2022/5/20
+ *
+ */
+class SearchMainFragment : BaseMVPFragment<AddMainPresenter>() {
+    var position = 0
+
+
+    override fun getLayoutId(): Int {
+        return R.layout.fragment_search_main
+    }
+
+    override fun initView(view: View, savedInstanceState: Bundle?) {
+        back.clickSingle {
+            activity?.onBackPressed()
+        }
+
+        ll1.setOnClickListener {
+            click(0)
+        }
+
+        ll2.setOnClickListener {
+            click(1)
+        }
+
+        ll3.setOnClickListener {
+            click(2)
+        }
+
+        ll4.setOnClickListener {
+            click(3)
+        }
+        showFragment(SearchAddFragment())
+    }
+
+    override fun initData() {
+
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        (activity as MainActivity).stopTime()
+    }
+
+    private fun click(position: Int) {
+        if (this.position == position) {
+            return
+        }
+        this.position = position
+        ll1.background = null
+        ll2.background = null
+        ll3.background = null
+        ll4.background = null
+        tv1.setTextColor(ContextCompat.getColor(activity as MainActivity, R.color.color_262A30))
+        tv2.setTextColor(ContextCompat.getColor(activity as MainActivity, R.color.color_262A30))
+        tv3.setTextColor(ContextCompat.getColor(activity as MainActivity, R.color.color_262A30))
+        tv4.setTextColor(ContextCompat.getColor(activity as MainActivity, R.color.color_262A30))
+        when (position) {
+            0 -> {
+                ll1.background =
+                    ContextCompat.getDrawable(activity as Context, R.drawable.menu_btn_bg)
+                tv1.setTextColor(
+                    ContextCompat.getColor(
+                        activity as MainActivity,
+                        R.color.color_297FF9
+                    )
+                )
+                showFragment(SearchAddFragment())
+            }
+            1 -> {
+                ll2.background =
+                    ContextCompat.getDrawable(activity as Context, R.drawable.menu_btn_bg)
+                showFragment(SearchPickFragment())
+                tv2.setTextColor(
+                    ContextCompat.getColor(
+                        activity as MainActivity,
+                        R.color.color_297FF9
+                    )
+                )
+            }
+            2 -> {
+                ll3.background =
+                    ContextCompat.getDrawable(activity as Context, R.drawable.menu_btn_bg)
+                showFragment(SearchBackFragment())
+                tv3.setTextColor(
+                    ContextCompat.getColor(
+                        activity as MainActivity,
+                        R.color.color_297FF9
+                    )
+                )
+            }
+            3 -> {
+                ll4.background =
+                    ContextCompat.getDrawable(activity as Context, R.drawable.menu_btn_bg)
+                showFragment(SearchCheckFragment())
+                tv4.setTextColor(
+                    ContextCompat.getColor(
+                        activity as MainActivity,
+                        R.color.color_297FF9
+                    )
+                )
+            }
+        }
+    }
+
+
+    private fun showFragment(fragment: Fragment) {
+        activity?.supportFragmentManager?.beginTransaction()?.replace(R.id.search_content, fragment)
+            ?.commit()
+    }
+
+}

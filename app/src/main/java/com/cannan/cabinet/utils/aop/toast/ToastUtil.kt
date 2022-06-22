@@ -11,6 +11,7 @@ import android.widget.*
 import androidx.core.content.ContextCompat
 import com.cannan.cabinet.R
 import com.cannan.lib.threadpool.Pool
+import java.util.concurrent.ScheduledFuture
 
 /**
  * @author Ming
@@ -20,14 +21,21 @@ import com.cannan.lib.threadpool.Pool
 object ToastUtil {
     lateinit var dialog: AlertDialog
     lateinit var dialog_ll: LinearLayout
+    lateinit var dismissFuture: ScheduledFuture<*>
+    var time: Long = 0
+
 
     fun create(type: ToastType, content: String, context: Context) {
         if (::dialog.isInitialized && dialog.isShowing) {
+            if (::dismissFuture.isInitialized) {
+                dismissFuture.cancel(false)
+            }
             dialog.dismiss()
             Pool.instance.scheduleMain(800) {
                 createInner(type, content, context)
             }
         } else {
+            time = System.currentTimeMillis()
             createInner(type, content, context)
         }
     }
@@ -41,7 +49,13 @@ object ToastUtil {
         val toast_tv = view.findViewById<TextView>(R.id.toast_tv)
         when (type) {
             ToastType.COMMON -> {
-                toast_img.visibility = View.GONE
+                toast_img.visibility = View.VISIBLE
+                toast_img.setImageDrawable(
+                    ContextCompat.getDrawable(
+                        context,
+                        R.mipmap.toast_common
+                    )
+                )
             }
             ToastType.TRUE -> {
                 toast_img.visibility = View.VISIBLE
@@ -57,10 +71,6 @@ object ToastUtil {
                 toast_img.setImageDrawable(ContextCompat.getDrawable(context, R.mipmap.err_icon))
             }
         }
-//        var lp = dialog_ll.layoutParams as LinearLayout.LayoutParams
-//        lp.height = 80
-//        lp.width = 377
-//        dialog_ll.layoutParams = lp
         toast_tv.text = content
         dialog.setView(view)
         show()
@@ -78,8 +88,10 @@ object ToastUtil {
         attr.flags = WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL
         window.setAttributes(attr)
         dialog.show()
-        Pool.instance.scheduleMain(3800) {
-            dialog.dismiss()
+        dismissFuture = Pool.instance.scheduleMain(2800) {
+            if (dialog != null && dialog.isShowing) {
+                dialog.dismiss()
+            }
         }
     }
 

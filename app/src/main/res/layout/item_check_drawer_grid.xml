@@ -196,6 +196,18 @@
                     android:visibility="gone" />
 
                 <TextView
+                    android:id="@+id/fixed"
+                    android:layout_width="66px"
+                    android:layout_height="24px"
+                    android:layout_alignParentRight="true"
+                    android:background="@drawable/cabinet_toprigth"
+                    android:gravity="center"
+                    android:text="已修复"
+                    android:textColor="@color/white"
+                    android:textSize="12px"
+                    android:visibility="gone" />
+
+                <TextView
                     android:id="@+id/err"
                     android:layout_width="44px"
                     android:layout_height="24px"

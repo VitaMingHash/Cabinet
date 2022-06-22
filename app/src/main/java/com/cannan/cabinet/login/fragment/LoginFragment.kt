@@ -14,6 +14,8 @@ import com.cannan.cabinet.*
 import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.room.bean.UserBean
 import com.cannan.cabinet.utils.aop.AlertUtil
+import com.cannan.cabinet.utils.aop.loading.LoadingType
+import com.cannan.cabinet.utils.aop.loading.LoadingUtil
 import com.cannan.cabinet.utils.aop.toast.ToastType
 import com.cannan.cabinet.utils.aop.toast.ToastUtil
 import com.cannan.lib.aop.monitor.Monitor
@@ -142,6 +144,8 @@ class LoginFragment(
 //            }
 
             loginSuccess(null)
+
+//            ToastUtil.create(ToastType.FALSE, "请选择日期", activity as MainActivity)
         }
     }
 

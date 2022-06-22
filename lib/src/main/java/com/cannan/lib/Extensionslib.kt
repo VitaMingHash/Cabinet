@@ -27,16 +27,16 @@ import java.util.*
 
 val Float.px
     get() = TypedValue.applyDimension(
-            TypedValue.COMPLEX_UNIT_DIP,
-            this,
-            Resources.getSystem().displayMetrics
+        TypedValue.COMPLEX_UNIT_DIP,
+        this,
+        Resources.getSystem().displayMetrics
     )
 
 val Int.px
     get() = TypedValue.applyDimension(
-            TypedValue.COMPLEX_UNIT_DIP,
-            this.toFloat(),
-            Resources.getSystem().displayMetrics
+        TypedValue.COMPLEX_UNIT_DIP,
+        this.toFloat(),
+        Resources.getSystem().displayMetrics
     ).toInt()
 
 fun Long.dt(): String {
@@ -142,7 +142,10 @@ fun <T> MutableList<T>.fc(condition: (t: T) -> Boolean, doA: (t: T) -> Unit): Mu
 /**
  * 遍历List 满足条件执行A
  */
-fun <T> MutableList<T>.fd(condition: (t: T) -> Boolean, doA: (list: MutableList<T>) -> Unit): MutableList<T> {
+fun <T> MutableList<T>.fd(
+    condition: (t: T) -> Boolean,
+    doA: (list: MutableList<T>) -> Unit
+): MutableList<T> {
     var list = mutableListOf<T>()
     this.forEach {
         if (condition.invoke(it)) {
@@ -157,7 +160,11 @@ fun <T> MutableList<T>.fd(condition: (t: T) -> Boolean, doA: (list: MutableList<
 /**
  * 遍历List 满足条件执行A并退出 不满足执行B
  */
-fun <T> MutableList<T>.fc(condition: (t: T) -> Boolean, doA: (t: T) -> Unit, doB: (list: MutableList<T>) -> Unit): MutableList<T> {
+fun <T> MutableList<T>.fc(
+    condition: (t: T) -> Boolean,
+    doA: (t: T) -> Unit,
+    doB: (list: MutableList<T>) -> Unit
+): MutableList<T> {
     var done = false
     var t: T? = null
     this.forEach {
@@ -178,7 +185,11 @@ fun <T> MutableList<T>.fc(condition: (t: T) -> Boolean, doA: (t: T) -> Unit, doB
 /**
  * 遍历List 判断每个单位 满足执行A 不满足执行B
  */
-fun <T> MutableList<T>.fa(condition: (t: T) -> Boolean, doA: (t: T) -> Unit, doB: (t: T) -> Unit): MutableList<T> {
+fun <T> MutableList<T>.fa(
+    condition: (t: T) -> Boolean,
+    doA: (t: T) -> Unit,
+    doB: (t: T) -> Unit
+): MutableList<T> {
     this.forEach {
         if (condition.invoke(it)) {
             doA.invoke(it)
@@ -198,7 +209,7 @@ fun <T> MutableList<T>.fc(condition: (t: T) -> Boolean) {
     }
 }
 
-fun View.clickSingle(onClickListener: AntiShakeUtil.OnClickListener):View {
+fun View.clickSingle(onClickListener: AntiShakeUtil.OnClickListener): View {
     AntiShakeUtil.setAntiShake(this, onClickListener)
     return this
 }

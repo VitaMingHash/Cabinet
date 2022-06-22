@@ -7,29 +7,25 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.cannan.cabinet.*
-import com.cannan.cabinet.add.activity.DrugMsgActivity
-import com.cannan.cabinet.add.activity.VerifyActivity
 import com.cannan.cabinet.add.adapter.*
 import com.cannan.cabinet.add.bean.*
-import com.cannan.cabinet.add.presenter.DrawerPresenter
-import com.cannan.cabinet.check.activity.CheckVerifyActivity
-import com.cannan.cabinet.check.activity.ERR
-import com.cannan.cabinet.check.activity.HAS
-import com.cannan.cabinet.check.activity.WITHOUT
+import com.cannan.cabinet.add.fragments.StartAddFragment
+import com.cannan.cabinet.check.activity.*
 import com.cannan.cabinet.check.adapter.CheckDrawerGridAdapter
-import com.cannan.cabinet.check.bean.CheckDrawerBean
+import com.cannan.cabinet.check.bean.ChangeGridBean
+import com.cannan.cabinet.check.bean.CheckBean
 import com.cannan.cabinet.check.bean.CheckGridBean
+import com.cannan.cabinet.check.bean.CheckResultBean
 import com.cannan.cabinet.check.presenter.CheckDrawerPresenter
 import com.cannan.cabinet.main.MainActivity
-import com.cannan.cabinet.room.bean.UnAddBillBean
+import com.cannan.cabinet.room.bean.DataBean
+import com.cannan.cabinet.utils.aop.AlertUtil
 import com.cannan.cabinet.utils.aop.CabinetConversion
-import com.cannan.lib.clickSingle
 import com.cannan.lib.framework.BaseMVPFragment
-import com.cannan.lib.utils.ActivityStackManager
 import com.cannan.lib.utils.LogUtil
 import com.cannan.lib.utils.MainLooper
 import kotlinx.android.synthetic.main.fragment_drawer_check.*
-import java.lang.StringBuilder
+import org.greenrobot.eventbus.EventBus
 
 /**
  * @author Ming
@@ -39,12 +35,16 @@ import java.lang.StringBuilder
 class CheckDrawerFragment(
     var cabinetName: String,
     var position: Int,
-    var drawerBean: CheckDrawerBean
+    var drawerBean: CheckBean
 ) : BaseMVPFragment<CheckDrawerPresenter>() {
     lateinit var adapter: DrawerFragmentCabinetListAdapter
     lateinit var adapter2: CheckDrawerGridAdapter
     var gridList = arrayListOf<Boolean>()
     var lock = true
+    var success = true
+    var statusList = mutableListOf<Boolean>()
+    var backNum = 0
+    var lockNum = 0
 
     override fun getLayoutId(): Int {
         return R.layout.fragment_drawer_check
@@ -52,18 +52,24 @@ class CheckDrawerFragment(
 
     override fun initView(view: View, savedInstanceState: Bundle?) {
         all.text = drawerBean.allNum.toString()
-        err.text = drawerBean.errdatamap?.size.toString()
+        var errNum = 0
+        drawerBean.dataList.forEach {
+            if(it.result != 0){
+                errNum++
+            }
+        }
+        err.text = errNum.toString()
     }
 
 
     override fun initData() {
         val manager = LinearLayoutManager(activity)
-//        getGridStatus()
+        getGridStatus()
         manager.orientation = LinearLayoutManager.HORIZONTAL
         recycler.layoutManager = manager
         adapter = DrawerFragmentCabinetListAdapter()
         recycler.adapter = adapter
-        p?.getCabinetList(cabinetName, position, drawerBean)
+//        p?.getCabinetList(cabinetName, position, drawerBean)
 
         drawerlist.layoutManager = GridLayoutManager(activity, drawerBean.width)
         drawerlist.addItemDecoration(GridAdapterItemDecoration())
@@ -98,6 +104,41 @@ class CheckDrawerFragment(
                     adapter2.list[data2].finish = true
                     adapter2.list[data2].result = 5
                     adapter2.notifyDataSetChanged()
+                } else if (data == ERR_MOVE && data2 != null) {
+                    adapter2.list[data2].finish = true
+                    adapter2.list[data2].result = 6
+                    val position = result.data?.getIntExtra(DATA3, 0)
+                    if (position != 0) {
+                        adapter2.list[position!!].batch = adapter2.list[data2].batch
+                        adapter2.list[position].validity = adapter2.list[data2].validity
+                        adapter2.list[position].factory = adapter2.list[data2].factory
+                        adapter2.list[position].finish = true
+                        adapter2.list[position].result = 6
+
+                        val oldData = adapter2.list[data2].dataBean
+                        if (oldData != null) {
+                            var dataBean = DataBean(
+                                oldData.billCode,
+                                oldData.cabinetCode,
+                                oldData.drawerCode,
+                                position + 1,
+                                oldData.drugCode,
+                                oldData.type,
+                                oldData.num,
+                                oldData.qrcode,
+                                oldData.batch,
+                                oldData.validity,
+                                oldData.factory,
+                                oldData.createTime,
+                                oldData.createPerson
+                            )
+                            adapter2.list[position].dataBean = dataBean
+                        }
+                        adapter2.list[data2].batch = ""
+                        adapter2.list[data2].validity = ""
+                        adapter2.list[data2].factory = ""
+                    }
+                    adapter2.notifyDataSetChanged()
                 }
             }
         }
@@ -110,80 +151,101 @@ class CheckDrawerFragment(
         adapter2.setData(list)
     }
 
-//    fun getGridStatus() {
-//        poolAt(0, 1000) {
-//            (activity as MainActivity).getGridStatus(position + 1) {
-//                var butten = StringBuilder()
-//                it.forEachIndexed { index, b ->
-//                    if (!b) {
-//                        butten.append(index.toString() + ",")
-//                    }
-//                }
+    fun getGridStatus() {
+        poolAt(0, 100) {
+            (activity as MainActivity).getGridStatus(position + 1) {
+                var calculateList: MutableList<Boolean>
+                if (drawerBean.width == 2 && drawerBean.height == 9) {
+                    calculateList = CabinetConversion(CabinetConversion.Type.A).calculate(it)
+                } else {
+                    calculateList = it
+                }
+
+                if (statusList == calculateList) {
+                    return@getGridStatus
+                }
+                if (statusList.isEmpty()) {
+                    statusList = calculateList
+                    return@getGridStatus
+                }
+                calculateList.forEachIndexed { index, b ->
+                    if (!statusList[index] && b) {
+                        EventBus.getDefault().post(ChangeGridBean(index + 1))
+                    }
+                }
+                statusList = calculateList
+            }
+
+            var open = true
+            (activity as MainActivity).getDrawerStatus {
+                if (it[position] && !lock) {
+                    if (success) {
+                        if (lockNum >= 3) {
+                            lock = it[position]
+                            success = false
+                            MainLooper.runOnUiThread {
+                                AlertUtil.Builder(activity as MainActivity)
+                                    .setTitle("提示")
+                                    .setContent("是否结束修复")
+                                    .setLeft("取消")
+                                    .setRight("确认")
+                                    .setLeftClickListener {
+                                        it.dismiss()
+                                        (activity as MainActivity).openDrawer(position)
+                                        success = true
+                                    }
+                                    .setRightClickListener {
+                                        pool {
+                                            ver()
+                                        }
+                                        it.dismiss()
+                                    }
+                                    .build()
+                                    .show()
+                            }
+                        }
+                        lockNum++
+                    } else {
+                        lockNum = 0
+                    }
+
+                    if (open) {
+                        if (backNum >= 4) {
+                            adapter2.list.forEach {
+                                if (it.result != 0 && !it.finish) {
+//                                    if (!alert.dialog.isShowing) {
+//                                        alert.show()
+//                                    }
+
+                                }
+                            }
+                        }
+                        backNum++
+                        return@getDrawerStatus
+                    }
+                    backNum = 0
+
+//                    if (!ActivityStackManager.instance.containActivity(DrugMsgActivity::class.java) && !ActivityStackManager.instance.containActivity(
+//                            VerifyActivity::class.java
+//                        )
+//                    ) {
+//                        if (lockNum >= 3) {
+//                            lock = it[position]
+//                            // TODO: 提交
 //
-//                var calculateList: MutableList<Boolean>
-//                if (drawerBean.width == 2 && drawerBean.height == 9) {
-//                    calculateList = CabinetConversion(CabinetConversion.Type.A).calculate(it)
-//                } else {
-//                    calculateList = it
-//                }
-//
-//                if (adapter2.list.size == 0) {
-//                    return@getGridStatus
-//                }
-//                if (gridList.size > 0 && calculateList.size > 0 && (gridList.toString() == calculateList.toString())) {
-//                    return@getGridStatus
-//                }
-//                gridList = calculateList
-//
-//                var addNum = 0
-//                adapter2.list.forEach {
-//                    if (it.put || it.finish) {
-//                        addNum++
-//                    }
-//                }
-//
-//
-//                var list = adapter2.list
-//                calculateList.forEachIndexed { index, b ->
-//                    if (index <= list.size) {
-//                        val bean = list[index]
-//                        if (!bean.put && !bean.finish && bean.batch != "" && bean.validity != "" && bean.factory != "") {
-//
-//                        } else if (bean.finish && !b) {
-//                            bean.batch = ""
-//                            bean.validity = ""
-//                            bean.factory = ""
-//                            bean.put = false
-//                            bean.finish = false
-//                        } else if (bean.put && !b) {
-//                            bean.batch = ""
-//                            bean.validity = ""
-//                            bean.factory = ""
-//                            bean.put = false
-//                            bean.finish = false
-//                        } else {
-//                            bean.put = b
 //                        }
+//                        lockNum++
+//                    } else {
+//                        lockNum = 0
 //                    }
-//                    MainLooper.runOnUiThread {
-//                        adapter2.setData(list)
-//                    }
-//                }
-//            }
-//
-//
-//            (activity as MainActivity).getDrawerStatus {
-//                if (!ActivityStackManager.instance.containActivity(VerifyActivity::class.java)) {
-//                    if (it[position] && !lock) {
-//                        p?.verify()
-//                    }
-//                }
-//                lock = it[position]
-//            }
-//        }
-//    }
-//
-//
+                } else if (!it[position] && lock) {
+                    lock = it[position]
+                }
+            }
+        }
+    }
+
+
 //    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
 //        super.onActivityResult(requestCode, resultCode, data)
 //        if (requestCode == 1) {
@@ -191,8 +253,22 @@ class CheckDrawerFragment(
 //                val batch = data?.getStringExtra("batch")
 //                val validity = data?.getStringExtra("validity")
 //                val factory = data?.getStringExtra("factory")
+//                val code = data?.getIntExtra("code", 0)
 //                adapter2.list.forEach {
-//                    if (it.put || it.clicked) {
+//                    if (code != 0 && it.code == code) {
+//                        it.batch = batch.toString()
+//                        it.validity = validity.toString()
+//                        it.factory = factory.toString()
+//                        it.put = false
+//                        it.finish = true
+//                    }
+//                    if (code != 0 && it.put) {
+//                        it.batch = ""
+//                        it.validity = ""
+//                        it.factory = ""
+//                        it.put = false
+//                        it.finish = true
+//                    } else if (it.put) {
 //                        it.batch = batch.toString()
 //                        it.validity = validity.toString()
 //                        it.factory = factory.toString()
@@ -204,6 +280,54 @@ class CheckDrawerFragment(
 //            }
 //        }
 //    }
+
+
+    private fun ver() {
+        var updataList = mutableListOf<DataBean>()
+        var addList = mutableListOf<DataBean>()
+        adapter2.list.forEach {
+            var data = it.dataBean
+            if (data == null) {
+                return@forEach
+            }
+            if (it.finish) {
+                if (it.result == 3) {
+                    data.type = "0"
+                    updataList.add(data)
+                }
+                if (it.result == 4) {
+                    data.batch = it.batch
+                    data.validity = it.validity
+                    data.factory = it.factory
+                    data.type = "1"
+                    updataList.add(data)
+                }
+                if (it.result == 6) {
+                    if (it.batch != "" && it.validity != "" && it.factory != "") {
+                        data.batch = it.batch
+                        data.validity = it.validity
+                        data.factory = it.factory
+                        data.type = "1"
+                        addList.add(data)
+                    } else {
+                        data.batch = ""
+                        data.validity = ""
+                        data.factory = ""
+                        data.type = "0"
+                        updataList.add(data)
+                    }
+                }
+            }
+        }
+        Bs.instance.getDataDao().updateList(updataList)
+        Bs.instance.getDataDao().insertList(addList)
+        MainLooper.runOnUiThread {
+            EventBus.getDefault().post(CheckResultBean(position))
+            activity?.onBackPressed()
+        }
+    }
+
+
 //
 //    override fun onResume() {
 //        super.onResume()

@@ -1,0 +1,47 @@
+package com.cannan.cabinet.utils.aop
+
+import java.text.SimpleDateFormat
+import java.util.*
+
+/**
+ * @author Ming
+ * 2022/6/21
+ *
+ */
+class DateUtil {
+
+    /**
+     * 获取间隔天数
+     */
+    fun diffDays(time: String): Long {
+        val format = SimpleDateFormat("yyyy-MM-dd")
+        val date = format.parse(time)
+        val cal = Calendar.getInstance()
+        val calTime = Calendar.getInstance()
+        calTime.time = date
+        return (cal.timeInMillis - calTime.timeInMillis) / (1000 * 60 * 60 * 24)
+    }
+
+    fun timeIs00(): Boolean {
+        var cal = Calendar.getInstance()
+        val h = cal.get(Calendar.HOUR_OF_DAY)
+        val m = cal.get(Calendar.MINUTE)
+        return h == 0 && m == 0
+    }
+
+    fun timeIs(time: String): Boolean {
+        val format = SimpleDateFormat("HH:mm")
+        val date = format.parse(time)
+        val cal2 = Calendar.getInstance()
+        cal2.time = date
+
+        var cal = Calendar.getInstance()
+        val h1 = cal.get(Calendar.HOUR_OF_DAY)
+        val m1 = cal.get(Calendar.MINUTE)
+
+        val h2 = cal2.get(Calendar.HOUR_OF_DAY)
+        val m2 = cal2.get(Calendar.MINUTE)
+
+        return h1 == h2 && m1 == m2
+    }
+}

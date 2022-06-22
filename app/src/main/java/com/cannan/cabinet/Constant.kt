@@ -6,6 +6,7 @@ const val DATA2 = "data2"
 const val DATA3 = "data3"
 const val DATA4 = "data4"
 const val DATA5 = "data5"
+const val DATA6 = "data6"
 const val FINGER_CODE = 102
 const val OPEN_DRAWER = 101
 const val RES = 106
@@ -20,10 +21,13 @@ const val LAYOUT = "布局"
 const val FACTORY = "厂家"
 const val WARNING_MOVE = 0
 const val WARNING_LIGHT = 1
-const val WARNING_TEM_OVER = 2
-const val WARNING_TEM_LOW = 3
-const val WARNING_HUM_OVER = 4
-const val WARNING_HUM_LOW = 5
+const val WARNING_TEM_OVER = 2//温度过高
+const val WARNING_TEM_LOW = 3//温度过低
+const val WARNING_HUM_OVER = 4//湿度过高
+const val WARNING_HUM_LOW = 6//湿度过低
+const val WARNING_TIME_OVER = 7//药品过期
+const val WARNING_SAFESTOCKCOUNT = 8//药品库存
+const val WARNING_VALIDITY = 9//药品效期
 const val LOGINTYPE = "login_type"
 
 /**
@@ -37,10 +41,22 @@ const val WARNING_INTERVAL = 300L
  */
 const val WARNING_TEM_UP = "temup"
 const val WARNING_TEM_DOWN = "temdown"
+const val WARNING_TEM_TIME = "temtime"
+const val WARNING_TEM = "tem"
+
 const val WARNING_HUM_UP = "humup"
 const val WARNING_HUM_DOWN = "humdown"
+const val WARNING_HUM_TIME = "humtime"
+const val WARNING_HUM = "hum"
+
 const val TIME_POINT = "time_point"//时间点
-const val TIME_AHEAD = "time_ahead"//提前时间(天)
+const val TIME_AHEAD = "time_ahead"//效期天数
+const val POINT_AHEAD = "point_ahead"//效期时间点
+const val AHEAD = "ahead"//效期是否开启
+const val TIME_OVER = "over_time"//过期报警时间点
+const val OVER = "over"//过期报警是否开启
+
+
 const val COMPANAY = "compny"//公司
 const val AFTER_SALE_CALL = "after_sale_call"//售后电话
 
@@ -48,6 +64,7 @@ const val AFTER_SALE_CALL = "after_sale_call"//售后电话
  * 操作超时
  */
 const val WARNING_FUNCTION_TIMEOVER = "function_timeover"
+const val WARNING_FUNCTION = "function"
 
 
 class Constant {
@@ -74,33 +91,46 @@ class Constant {
             }
         }
 
-        fun getArgument(argument: String) :String{
-            when(argument){
-                WARNING_TEM_UP->{
+        fun getArgument(argument: String): String {
+            when (argument) {
+                WARNING_TEM_UP -> {
                     return "温度上限"
                 }
-                WARNING_TEM_DOWN->{
-                    return "温度上限"
+                WARNING_TEM_DOWN -> {
+                    return "温度下限"
                 }
-                WARNING_HUM_UP->{
+                WARNING_TEM_TIME -> {
+                    return "温度检测间隔"
+                }
+                WARNING_TEM -> {
+                    return "温度检测开关"
+                }
+
+                WARNING_HUM_UP -> {
                     return "湿度上限"
                 }
-                WARNING_HUM_DOWN->{
-                    return "湿度上限"
+                WARNING_HUM_DOWN -> {
+                    return "湿度下限"
                 }
-                TIME_POINT->{
+                WARNING_HUM_TIME -> {
+                    return "湿度检测间隔"
+                }
+                WARNING_HUM -> {
+                    return "湿度检测开关"
+                }
+                TIME_POINT -> {
                     return "报警时间点"
                 }
-                TIME_AHEAD->{
+                TIME_AHEAD -> {
                     return "效期提前天数"
                 }
-                COMPANAY->{
+                COMPANAY -> {
                     return "公司名称"
                 }
-                AFTER_SALE_CALL->{
+                AFTER_SALE_CALL -> {
                     return "联系电话"
                 }
-                WARNING_FUNCTION_TIMEOVER->{
+                WARNING_FUNCTION_TIMEOVER -> {
                     return "操作超时"
                 }
             }

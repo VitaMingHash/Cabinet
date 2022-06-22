@@ -21,4 +21,8 @@ interface CheckDrugDao {
     @Query("SELECT * FROM checkDrug where personCode = :personCode order by id desc")
     fun getCheckedBill(personCode: String): LiveData<List<CheckDrugBean>>
 
+
+    @Transaction
+    @Query("SELECT * FROM checkDrug where personCode = :personCode order by id desc")
+    fun getCheckedBillList(personCode: String): List<CheckDrugBean>
 }

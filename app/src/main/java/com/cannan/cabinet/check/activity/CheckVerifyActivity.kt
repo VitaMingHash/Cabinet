@@ -6,10 +6,15 @@ import android.view.View
 import android.view.WindowManager
 import androidx.core.content.ContextCompat
 import com.cannan.cabinet.*
+import com.cannan.cabinet.check.bean.ChangeGridBean
 import com.cannan.lib.clickSingle
 import com.cannan.lib.framework.BaseActivity
+import com.cannan.lib.framework.BaseFragment
 import com.cannan.lib.utils.LogUtil
 import kotlinx.android.synthetic.main.activity_check_verify.*
+import org.greenrobot.eventbus.EventBus
+import org.greenrobot.eventbus.Subscribe
+import org.greenrobot.eventbus.ThreadMode
 
 
 /**
@@ -23,6 +28,11 @@ const val WITHOUT = 0
 const val ERR = 2
 
 /**
+ * 光感异常 转移
+ */
+const val ERR_MOVE = 3
+
+/**
  * 有药
  */
 const val HAS = 1
@@ -32,6 +42,7 @@ class CheckVerifyActivity : BaseActivity() {
     var clickPosition = 0
     var position: Int = 0
     var result: Int? = 0
+    var code = 0
 
     override fun getLayoutId(): Int {
         return R.layout.activity_check_verify
@@ -86,8 +97,11 @@ class CheckVerifyActivity : BaseActivity() {
                 intent.putExtra(DATA4, validityEd.text.toString())
                 intent.putExtra(DATA5, factoryEd.text.toString())
             } else if (clickPosition == 1 && result == 2) {
-                intent.putExtra(DATA, ERR)
+                intent.putExtra(DATA, ERR_MOVE)
                 intent.putExtra(DATA2, position)
+                if (code != 0) {
+                    intent.putExtra(DATA3, code-1 )
+                }
             } else if (clickPosition == 1 && result == 1) {
                 intent.putExtra(DATA, ERR)
                 intent.putExtra(DATA2, position)
@@ -103,6 +117,7 @@ class CheckVerifyActivity : BaseActivity() {
 
     override fun initData() {
         changeWindow()
+        EventBus.getDefault().register(this)
         position = intent.getIntExtra(DATA, 0)
         result = intent.getIntExtra(DATA2, 0)
         if (result == 2) {
@@ -124,5 +139,18 @@ class CheckVerifyActivity : BaseActivity() {
         win.setAttributes(lp)
     }
 
+
+    override fun onDestroy() {
+        super.onDestroy()
+        if (EventBus.getDefault().isRegistered(this)) {
+            EventBus.getDefault().unregister(this);
+        }
+    }
+
+    @Subscribe(threadMode = ThreadMode.MAIN)
+    fun Event(bean: ChangeGridBean) {
+        code = bean.code
+        altv.text = "已转移至${bean.code}号格子"
+    }
 
 }

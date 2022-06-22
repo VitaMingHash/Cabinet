@@ -12,7 +12,9 @@ import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.pick.fragment.PickMainFragment
 import com.cannan.cabinet.reback.fragment.RebackMainFragment
 import com.cannan.cabinet.recycle.fragment.RecycleMainFragment
+import com.cannan.cabinet.search.fragment.SearchMainFragment
 import com.cannan.lib.framework.BaseFragment
+import com.cannan.lib.utils.LogUtil
 import kotlinx.android.synthetic.main.home_fragment.*
 
 /**
@@ -21,6 +23,8 @@ import kotlinx.android.synthetic.main.home_fragment.*
  *
  */
 class HomeFragment : BaseFragment() {
+    var isVisibles = true
+
     override fun getLayoutId(): Int {
         return R.layout.home_fragment
     }
@@ -75,7 +79,7 @@ class HomeFragment : BaseFragment() {
 //        search.clickSingle {
 //            activity.showFragment(MainFragment {
 //                activity.openCabinet()
-//                activity.showFragment(RecycleMainFragment())
+//                activity.showFragment(SearchMainFragment())
 //                activity.startTime()
 //                activity.openCabinetLight()
 //            })
@@ -118,7 +122,7 @@ class HomeFragment : BaseFragment() {
 
         search.clickSingle {
             activity.openCabinet()
-            activity.showFragment(RecycleMainFragment())
+            activity.showFragment(SearchMainFragment())
             activity.startTime()
             activity.openCabinetLight(true)
         }
@@ -130,9 +134,17 @@ class HomeFragment : BaseFragment() {
 //        }
     }
 
+
+
+    override fun onResume() {
+        super.onResume()
+        LogUtil.e("1231231")
+    }
+
+
     override fun initData() {
         (activity as MainActivity).loginSuccess()
-
-
     }
+
+
 }

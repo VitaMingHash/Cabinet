@@ -1,7 +1,12 @@
 https://www.yuque.com/docs/share/78cebdcd-782c-4560-81d8-bf1787ff8afd?#
 
+
+获取抽屉编号
+deviceCode?.substring(deviceCode.length - 3, deviceCode.length - 2)?.toInt()
+
+
 Loading提示
-LoadingUtil().create(activity as MainActivity).show()
+LoadingUtil.create(LoadingType.LOADING, activity).show()
 
 ToastUtil提示
 ToastUtil.create(ToastType.FALSE, "请选择日期", this)

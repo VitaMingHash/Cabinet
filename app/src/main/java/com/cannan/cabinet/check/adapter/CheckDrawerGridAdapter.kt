@@ -12,6 +12,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.cannan.cabinet.R
 import com.cannan.cabinet.check.bean.CheckGridBean
 import com.cannan.lib.clickSingle
+import com.cannan.lib.utils.LogUtil
 import kotlinx.android.synthetic.main.check_fragment_main_item_layout2.view.*
 
 /**
@@ -98,7 +99,6 @@ class CheckDrawerGridAdapter(var onItemClick: (Int, Int) -> Unit) :
 
         }
 
-
         if (list[position].result != 0 && !list[position].finish) {
             if (list[position].result == 1) {
                 holder.detailll.visibility = View.GONE
@@ -107,30 +107,43 @@ class CheckDrawerGridAdapter(var onItemClick: (Int, Int) -> Unit) :
             }
             holder.emptytv.visibility = View.GONE
             holder.err.visibility = View.VISIBLE
-        } else {
-
         }
 
         //有药品
-        if(list[position].finish && list[position].result == 4){
+        if (list[position].finish && list[position].result == 4) {
             holder.detailll.visibility = View.VISIBLE
             holder.emptytv.visibility = View.GONE
             holder.err.visibility = View.GONE
             holder.errGrid.visibility = View.GONE
         }
         //无药品
-        if(list[position].finish && list[position].result == 3){
+        if (list[position].finish && list[position].result == 3) {
             holder.detailll.visibility = View.GONE
             holder.emptytv.visibility = View.VISIBLE
             holder.err.visibility = View.GONE
             holder.errGrid.visibility = View.GONE
         }
         //光感异常
-        if(list[position].finish && list[position].result == 5){
+        if (list[position].finish && list[position].result == 5) {
             holder.detailll.visibility = View.GONE
             holder.emptytv.visibility = View.GONE
             holder.err.visibility = View.GONE
             holder.errGrid.visibility = View.VISIBLE
+        }
+
+        //光感异常
+        if (list[position].finish && list[position].result == 6) {
+            if (list[position].batch != "" && list[position].validity != "" && list[position].factory != "") {
+                holder.detailll.visibility = View.VISIBLE
+                holder.emptytv.visibility = View.GONE
+                holder.err.visibility = View.GONE
+                holder.errGrid.visibility = View.GONE
+            } else {
+                holder.detailll.visibility = View.GONE
+                holder.emptytv.visibility = View.GONE
+                holder.err.visibility = View.GONE
+                holder.errGrid.visibility = View.VISIBLE
+            }
         }
 
 

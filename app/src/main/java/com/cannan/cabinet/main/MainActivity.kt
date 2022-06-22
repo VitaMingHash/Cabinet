@@ -1,10 +1,8 @@
 package com.cannan.cabinet.main
 
-import android.content.BroadcastReceiver
-import android.content.Context
-import android.content.Intent
-import android.content.IntentFilter
+import android.content.*
 import android.os.Environment
+import android.os.IBinder
 import android.view.View
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
@@ -16,9 +14,11 @@ import com.cannan.cabinet.main.fragment.HomeFragment
 import com.cannan.cabinet.main.presneter.MainPresenter
 import com.cannan.cabinet.main.view.MainAlert
 import com.cannan.cabinet.room.bean.UserBean
+import com.cannan.cabinet.room.bean.WarnBillBean
 import com.cannan.cabinet.system.fragment.SystemManagerFragment
 import com.cannan.cabinet.utils.aop.loading.LoadingType
 import com.cannan.cabinet.utils.aop.loading.LoadingUtil
+import com.cannan.cabinet.warning.*
 import com.cannan.lib.clickSingle
 import com.cannan.lib.framework.BaseFragment
 import com.cannan.lib.framework.BaseMVPActivity
@@ -30,7 +30,6 @@ import com.wbliot.smart.bean.SmartSendInfo
 import com.wbliot.smart.callback.SmartDeviceControlListener
 import com.wbliot.smart.callback.SmartDeviceInfoListener
 import kotlinx.android.synthetic.main.activity_main.*
-import kotlinx.android.synthetic.main.activity_main.warning
 import org.greenrobot.eventbus.EventBus
 import org.greenrobot.eventbus.Subscribe
 import org.greenrobot.eventbus.ThreadMode
@@ -46,10 +45,15 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
     var timeChangeReceiver = TimeChangeReceiver()
     var cabinetList = mutableListOf<String>()
     lateinit var gridListener: (ArrayList<Boolean>) -> Unit?
+    lateinit var gridListenerDrawerCode: (Int, ArrayList<Boolean>) -> Unit?
     lateinit var drawerListener: (ArrayList<Boolean>) -> Unit?
     lateinit var currentFragment: Fragment
     lateinit var onRecycler: (Int) -> Unit
 
+    var temup = 0.0f
+    var temdown = 0.0f
+    var humup = 0.0f
+    var humdown = 0.0f
     var putNum = 0
     var timeout = 200
     var taskTimeout = 200
@@ -68,12 +72,9 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
 
 
     override fun initView() {
+        LoadingUtil.create(LoadingType.LOADING, this, "正在初始化").show()
         system.clickSingle {
             showFragment(SystemManagerFragment())
-//            TimeAlertUtil.create(this) {
-//                LogUtil.e("1111", it[0])
-//                LogUtil.e("2222", it[1])
-//            }.setTime("19", "30").show()
         }
 
         head_RL.clickSingle {
@@ -87,9 +88,8 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
     }
 
     override fun initData() {
-        LogUtil.e("重新登录")
+        startWarningService()
         p?.getFunctionTimeOut()
-        p?.getTemHum()
         EventBus.getDefault().register(this)
         var intentFilter = IntentFilter()
         intentFilter.addAction(Intent.ACTION_TIME_TICK)
@@ -145,6 +145,7 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
 
     fun showFragment(fragment: Fragment) {
         currentFragment = fragment
+//        supportFragmentManager.beginTransaction().addToBackStack(null).add(R.id.main_fl, fragment)
         supportFragmentManager.beginTransaction().addToBackStack(null).add(R.id.main_fl, fragment)
             .commit()
 //        if (fragment is MainFragment) {
@@ -152,6 +153,14 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
 //        } else {
         showContentBg()
 //        }
+    }
+
+    fun showSystemIcon() {
+        system.visibility = View.VISIBLE
+    }
+
+    fun hintSystemIcon() {
+        system.visibility = View.INVISIBLE
     }
 
     fun removeFragment(fragment: Fragment) {
@@ -205,6 +214,46 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
         }
     }
 
+    @Subscribe(threadMode = ThreadMode.MAIN)
+    fun Event3(warningBean: WarningBean) {
+        when (warningBean.type) {
+            TEM.toString() -> {
+                if (warningBean.s1!!.toFloat() != 0.0f && warningBean.s2!!.toFloat() != 0.0f) {
+                    temup = warningBean.s1!!.toFloat()
+                    temdown = warningBean.s2!!.toFloat()
+                    getTem()
+                }
+            }
+
+            HUM.toString() -> {
+                if (warningBean.s1!!.toFloat() != 0.0f && warningBean.s2!!.toFloat() != 0.0f) {
+                    humup = warningBean.s1!!.toFloat()
+                    humdown = warningBean.s2!!.toFloat()
+                    getTem()
+                }
+            }
+
+            VALIDITY.toString() -> {
+                val warningBean =
+                    WarnBillBean("", "", WARNING_VALIDITY, "", 0, System.currentTimeMillis())
+                Bs.instance.getWarningDao().insert(warningBean)
+            }
+
+            SAFESTOCKCOUNT.toString() -> {
+                val warningBean =
+                    WarnBillBean("", "", WARNING_SAFESTOCKCOUNT, "", 0, System.currentTimeMillis())
+                Bs.instance.getWarningDao().insert(warningBean)
+            }
+
+            OVER_TIME.toString() -> {
+                val warningBean =
+                    WarnBillBean("", "", WARNING_TIME_OVER, "", 0, System.currentTimeMillis())
+                Bs.instance.getWarningDao().insert(warningBean)
+            }
+        }
+    }
+
+
     private val mSmartDeviceInfoListener = object : SmartDeviceInfoListener {
 
         /**
@@ -215,6 +264,12 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
             deviceVersionNumber: String?,
             deviceRemoteAddress: String?
         ) {
+            MainLooper.runOnUiThread {
+                LogUtil.e("成功")
+                unonline.visibility = View.GONE
+                online.visibility = View.VISIBLE
+                LoadingUtil.dismiss()
+            }
             if (!cabinetList.contains(deviceId)) {
                 cabinetList.add(deviceId)
             }
@@ -231,7 +286,8 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
          * 设备掉线
          */
         override fun onRemoved(deviceId: String?) {
-
+            unonline.visibility = View.VISIBLE
+            online.visibility = View.GONE
         }
 
         /**
@@ -295,6 +351,9 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
             if (::gridListener.isInitialized) {
                 gridListener.invoke(storeStateList)
             }
+            if (::gridListenerDrawerCode.isInitialized) {
+                gridListenerDrawerCode.invoke(boxNumber, storeStateList)
+            }
         }
 
         /**
@@ -342,7 +401,7 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
         }
 
         /**
-         * 获取温湿度
+         * 温湿度回调
          */
         override fun onGetTemperatureHumidity(
             deviceId: String?,
@@ -350,7 +409,27 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
             temperature: Float,
             humidity: Float
         ) {
-            p?.createTemHumWarning(temperature, humidity)
+            LogUtil.e("温度检测")
+            if (temdown != 0.0f && temperature < temdown) {
+                val warningBean =
+                    WarnBillBean("", "", WARNING_TEM_LOW, "", 0, System.currentTimeMillis())
+                Bs.instance.getWarningDao().insert(warningBean)
+            }
+            if (temup != 0.0f && temperature > temup) {
+                val warningBean =
+                    WarnBillBean("", "", WARNING_TEM_OVER, "", 0, System.currentTimeMillis())
+                Bs.instance.getWarningDao().insert(warningBean)
+            }
+            if (humdown != 0.0f && humidity < humdown) {
+                val warningBean =
+                    WarnBillBean("", "", WARNING_HUM_LOW, "", 0, System.currentTimeMillis())
+                Bs.instance.getWarningDao().insert(warningBean)
+            }
+            if (humup != 0.0f && humidity > humup) {
+                val warningBean =
+                    WarnBillBean("", "", WARNING_HUM_OVER, "", 0, System.currentTimeMillis())
+                Bs.instance.getWarningDao().insert(warningBean)
+            }
         }
 
         /**
@@ -477,7 +556,7 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
         }
     }
 
-    fun getRecycleCount(drawer: Int, onRecycler: ( Int) -> Unit) {
+    fun getRecycleCount(drawer: Int, onRecycler: (Int) -> Unit) {
         this.onRecycler = onRecycler
         SmartControlEntrance.getInstance()
             .sendMessage(SmartSendInfo.Builder().getRecycleCount(cabinetList[0], drawer).build())
@@ -485,6 +564,18 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
 
     fun getGridStatus(position: Int, gridListener: (ArrayList<Boolean>) -> Unit) {
         this.gridListener = gridListener
+        if (cabinetList.size > 0) {
+            SmartControlEntrance.getInstance().sendMessage(
+                SmartSendInfo.Builder().getStoreState(cabinetList[0], position).build()
+            )
+        }
+    }
+
+    fun getGridStatusDrawerCode(
+        position: Int,
+        gridListenerDrawerCode: (Int, ArrayList<Boolean>) -> Unit
+    ) {
+        this.gridListenerDrawerCode = gridListenerDrawerCode
         if (cabinetList.size > 0) {
             SmartControlEntrance.getInstance().sendMessage(
                 SmartSendInfo.Builder().getStoreState(cabinetList[0], position).build()
@@ -572,4 +663,22 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
     fun stopLoading() {
         LoadingUtil.dismiss()
     }
+
+    private var serviceConnection: ServiceConnection = object : ServiceConnection {
+        override fun onServiceConnected(name: ComponentName, service: IBinder) {
+            var iWarningAidlInterface = IWarningAidlInterface.Stub.asInterface(service)
+            poolMain(100) {
+                iWarningAidlInterface.sendMessage("1", "2", "3", "4", "5")
+            }
+        }
+
+        override fun onServiceDisconnected(name: ComponentName) {
+        }
+    }
+
+    private fun startWarningService() {
+        val intentService = Intent(this, WarningService::class.java)
+        bindService(intentService, serviceConnection, BIND_AUTO_CREATE)
+    }
+
 }

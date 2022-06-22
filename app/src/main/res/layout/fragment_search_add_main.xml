@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.cannan.cabinet.view.InterceptLinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    android:orientation="vertical">
+
+    <RelativeLayout
+        android:id="@+id/title"
+        android:layout_width="match_parent"
+        android:layout_height="30px"
+        android:layout_marginLeft="5px"
+        android:layout_marginTop="5px"
+        android:layout_marginRight="5px"
+        android:background="@drawable/item_radius_5_e8"
+        android:gravity="center_vertical"
+        android:visibility="gone">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="20px"
+            android:text="序号"
+            android:textColor="@color/color_959BA3"
+            android:textSize="14px" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="100px"
+            android:text="开单日期"
+            android:textColor="@color/color_959BA3"
+            android:textSize="14px" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="250px"
+            android:text="单号"
+            android:textColor="@color/color_959BA3"
+            android:textSize="14px" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="450px"
+            android:text="品名"
+            android:textColor="@color/color_959BA3"
+            android:textSize="14px" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="600px"
+            android:text="发单人"
+            android:textColor="@color/color_959BA3"
+            android:textSize="14px" />
+    </RelativeLayout>
+
+
+    <RelativeLayout
+        android:id="@+id/add_record_unempty"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recycler_record_add"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:paddingLeft="5px"
+            android:paddingRight="5px" />
+    </RelativeLayout>
+
+    <RelativeLayout
+        android:id="@+id/add_record_empty"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:orientation="vertical">
+
+            <ImageView
+                android:layout_width="200px"
+                android:layout_height="200px"
+                android:src="@mipmap/add_empty" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="40px"
+                android:gravity="center_horizontal"
+                android:text="暂无加药记录"
+                android:textColor="@color/color_262A30"
+                android:textSize="18px"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </RelativeLayout>
+</com.cannan.cabinet.view.InterceptLinearLayout>

@@ -119,14 +119,15 @@ class RecycleMainFragment : BaseFragment() {
             }
         }
         var map = mutableMapOf<String, List<DataBean>>()
-        MainLooper.runOnUiThread {
-            Bs.instance.getDataDao().getEmptyDrugByDrawerCodeLiveData(emptyList[0].deviceCode)
-                .observe(this) {
-                    map[emptyList[0].deviceCode] = it
-                    adapter2.setData(emptyList, map)
-                }
+        if (emptyList.size > 0) {
+            MainLooper.runOnUiThread {
+                Bs.instance.getDataDao().getEmptyDrugByDrawerCodeLiveData(emptyList[0].deviceCode)
+                    .observe(this) {
+                        map[emptyList[0].deviceCode] = it
+                        adapter2.setData(emptyList, map)
+                    }
+            }
         }
-
     }
 
     override fun onDestroy() {

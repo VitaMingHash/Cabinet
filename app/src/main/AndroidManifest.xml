@@ -21,8 +21,7 @@
         <activity
             android:name=".print.PrintActivity"
             android:configChanges="keyboard|keyboardHidden|navigation"
-            android:exported="true"
-            android:screenOrientation="landscape">
+            android:exported="true">
             <!--            <intent-filter>-->
             <!--                <action android:name="android.intent.action.MAIN" />-->
 
@@ -34,7 +33,6 @@
             android:name=".main.SplashActivity"
             android:configChanges="keyboard|keyboardHidden|navigation"
             android:exported="true"
-            android:screenOrientation="landscape"
             android:theme="@style/AppTheme.SplashTheme">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -44,54 +42,54 @@
         </activity>
         <activity
             android:name=".add.activity.ChoiceActivity"
-            android:exported="false"
-            android:screenOrientation="landscape" />
+            android:configChanges="keyboard|keyboardHidden|navigation"
+            android:exported="false" />
         <activity
             android:name=".main.HomeActivity"
-            android:exported="true"
-            android:screenOrientation="landscape" />
+            android:configChanges="keyboard|keyboardHidden|navigation"
+            android:exported="true" />
         <activity
             android:name=".pick.activity.CreatePickActivity"
-            android:exported="false"
-            android:screenOrientation="landscape" />
+            android:configChanges="keyboard|keyboardHidden|navigation"
+            android:exported="false" />
         <activity
             android:name=".pick.activity.PickMainActivity"
-            android:exported="false"
-            android:screenOrientation="landscape" />
+            android:configChanges="keyboard|keyboardHidden|navigation"
+            android:exported="false" />
         <activity
             android:name=".inventory.InventoryActivity"
-            android:exported="false"
-            android:screenOrientation="landscape" />
+            android:configChanges="keyboard|keyboardHidden|navigation"
+            android:exported="false" />
         <activity
             android:name=".add.activity.PutDetailActivity"
-            android:exported="false"
-            android:screenOrientation="landscape" />
+            android:configChanges="keyboard|keyboardHidden|navigation"
+            android:exported="false" />
         <activity
             android:name=".add.activity.DrawerActivity"
-            android:exported="false"
-            android:screenOrientation="landscape" />
+            android:configChanges="keyboard|keyboardHidden|navigation"
+            android:exported="false" />
         <activity
             android:name=".add.activity.AddActivity"
-            android:exported="false"
-            android:screenOrientation="landscape" />
+            android:configChanges="keyboard|keyboardHidden|navigation"
+            android:exported="false" />
         <activity
             android:name=".add.activity.CreateAddBillActivity"
-            android:exported="true"
-            android:screenOrientation="landscape" />
+            android:configChanges="keyboard|keyboardHidden|navigation"
+            android:exported="true" />
         <activity
             android:name=".add.activity.AddBillRecordDetailActivity"
+            android:configChanges="keyboard|keyboardHidden|navigation"
             android:exported="false"
-            android:screenOrientation="landscape"
             android:theme="@style/dialog_style" />
         <activity
             android:name=".add.activity.AddBillActivity"
+            android:configChanges="keyboard|keyboardHidden|navigation"
             android:exported="true"
-            android:screenOrientation="landscape"
             android:theme="@style/dialog_style" />
         <activity
             android:name=".MainActivity2"
-            android:exported="true"
-            android:screenOrientation="landscape">
+            android:configChanges="keyboard|keyboardHidden|navigation"
+            android:exported="true">
 
             <!-- <intent-filter> -->
             <!-- <action android:name="android.intent.action.MAIN" /> -->
@@ -106,30 +104,39 @@
             android:exported="true" />
         <activity
             android:name=".pick.activity.PickActivity"
+            android:configChanges="keyboard|keyboardHidden|navigation"
             android:exported="false" />
         <activity
             android:name=".system.activity.SystemMainActivity"
+            android:configChanges="keyboard|keyboardHidden|navigation"
             android:exported="false" />
         <activity
             android:name=".add.activity.VerifyActivity"
+            android:configChanges="keyboard|keyboardHidden|navigation"
             android:theme="@style/dialog_style_outside" />
         <activity
             android:name=".add.activity.AddBillDetailActivity"
+            android:configChanges="keyboard|keyboardHidden|navigation"
             android:theme="@style/dialog_style" />
         <activity
             android:name=".add.activity.DrugMsgActivity"
+            android:configChanges="keyboard|keyboardHidden|navigation"
             android:theme="@style/dialog_style_outside" />
         <activity
             android:name=".pick.activity.PickBillActivity"
+            android:configChanges="keyboard|keyboardHidden|navigation"
             android:theme="@style/dialog_style" />
         <activity
             android:name=".pick.activity.PickBillDetailActivity"
+            android:configChanges="keyboard|keyboardHidden|navigation"
             android:theme="@style/dialog_style" />
         <activity
             android:name=".pick.activity.VerifyPickActivity"
+            android:configChanges="keyboard|keyboardHidden|navigation"
             android:theme="@style/dialog_style_outside" />
         <activity
             android:name=".main.Camera2Activity"
+            android:configChanges="keyboard|keyboardHidden|navigation"
             android:exported="true">
 
             <!-- <intent-filter> -->
@@ -141,29 +148,47 @@
         </activity>
         <activity
             android:name=".pick.activity.PickBillRecordDetailActivity"
+            android:configChanges="keyboard|keyboardHidden|navigation"
             android:theme="@style/dialog_style" />
         <activity
             android:name=".login.activity.FingerRegisterActivity"
+            android:configChanges="keyboard|keyboardHidden|navigation"
             android:theme="@style/dialog_style" />
         <activity
             android:name=".main.WarnActivity"
+            android:configChanges="keyboard|keyboardHidden|navigation"
             android:theme="@style/dialog_style" />
         <activity
             android:name=".reback.activity.VerifyRebackActivity"
+            android:configChanges="keyboard|keyboardHidden|navigation"
             android:theme="@style/dialog_style_outside" />
         <activity
             android:name=".login.activity.FaceRegisterActivity"
+            android:configChanges="keyboard|keyboardHidden|navigation"
             android:theme="@style/dialog_style" />
         <activity
             android:name=".check.activity.CheckVerifyActivity"
+            android:configChanges="keyboard|keyboardHidden|navigation"
             android:theme="@style/dialog_style_outside" />
         <activity
             android:name=".main.activity.ChangePwdActivity"
+            android:configChanges="keyboard|keyboardHidden|navigation"
+            android:theme="@style/dialog_style" />
+        <activity
+            android:name=".reback.activity.RebackBillRecordDetailActivity"
+            android:configChanges="keyboard|keyboardHidden|navigation"
+            android:exported="false"
             android:theme="@style/dialog_style" />
 
         <service
             android:name=".monitor.MonitorService"
             android:process=":monitor" />
+        <service
+            android:name=".warning.WarningService"
+            android:process=":warning" />
+        <service android:name=".warning.AcceptWarningService" />
+
+
     </application>
 
 </manifest>

@@ -83,7 +83,6 @@ class PersonFragment : BasePageFragment() {
     }
 
     override fun showPage(pageNum: Int) {
-        LogUtil.e("展示页数", pageNum)
         if (mMaxPageNum >= pageNum) {
             pool {
                 val currentPageUsers = Bs.instance.getUserDao().getAllUserByPage(pageNum)

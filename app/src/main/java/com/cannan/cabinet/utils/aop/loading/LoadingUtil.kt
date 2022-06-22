@@ -6,6 +6,7 @@ import android.view.View
 import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.TextView
 import com.bumptech.glide.Glide
 import com.cannan.cabinet.R
 
@@ -27,9 +28,29 @@ object LoadingUtil {
         var view = View.inflate(context, R.layout.loading_util_layout, null)
         dialog_ll = view.findViewById(R.id.dialog_ll)
         val gif_img = view.findViewById<ImageView>(R.id.gif_img)
-        if(type == LoadingType.LOADING){
+        if (type == LoadingType.LOADING) {
             Glide.with(context).load(R.mipmap.loading).into(gif_img)
-        }else if(type == LoadingType.COMMON){
+        } else if (type == LoadingType.COMMON) {
+            Glide.with(context).load(R.mipmap.loading_img).into(gif_img)
+        }
+        dialog.setView(view)
+        return this
+    }
+
+    fun create(type: LoadingType, context: Context, contentStr: String): LoadingUtil {
+        if (LoadingUtil::dialog.isInitialized && dialog.isShowing) {
+            dismiss()
+        }
+        var builder = AlertDialog.Builder(context, R.style.dialog_style)
+        dialog = builder.create()
+        var view = View.inflate(context, R.layout.loading_util_layout, null)
+        dialog_ll = view.findViewById(R.id.dialog_ll)
+        val gif_img = view.findViewById<ImageView>(R.id.gif_img)
+        val content = view.findViewById<TextView>(R.id.content)
+        content.text = contentStr
+        if (type == LoadingType.LOADING) {
+            Glide.with(context).load(R.mipmap.loading).into(gif_img)
+        } else if (type == LoadingType.COMMON) {
             Glide.with(context).load(R.mipmap.loading_img).into(gif_img)
         }
         dialog.setView(view)

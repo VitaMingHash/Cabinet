@@ -1,11 +1,10 @@
 package com.cannan.cabinet
 
-import com.cannan.cabinet.data.LogData
-import com.cannan.cabinet.utils.aop.CabinetConversion
+import com.cannan.cabinet.utils.aop.DateUtil
+import com.cannan.lib.utils.LogUtil
 import org.junit.Test
 
-import org.junit.Assert.*
-import java.math.BigDecimal
+import java.text.SimpleDateFormat
 
 /**
  * Example local unit test, which will execute on the development machine (host).
@@ -15,6 +14,9 @@ import java.math.BigDecimal
 class ExampleUnitTest {
     @Test
     fun addition_isCorrect() {
-
+        var l = DateUtil().timeIs("18:10")
+        println("时间" + l)
     }
+
+
 }

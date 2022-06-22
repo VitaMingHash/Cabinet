@@ -124,7 +124,7 @@
         <entry key="app/src/main/res/layout/activity_finger_register.xml" value="0.419194030761719" />
         <entry key="app/src/main/res/layout/activity_home.xml" value="0.2528852681602172" />
         <entry key="app/src/main/res/layout/activity_inventory.xml" value="0.45316301703163014" />
-        <entry key="app/src/main/res/layout/activity_main.xml" value="0.625" />
+        <entry key="app/src/main/res/layout/activity_main.xml" value="0.5546875" />
         <entry key="app/src/main/res/layout/activity_main2.xml" value="0.483819460974175" />
         <entry key="app/src/main/res/layout/activity_main3.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/activity_main3_test.xml" value="0.45316301703163014" />
@@ -135,6 +135,7 @@
         <entry key="app/src/main/res/layout/activity_pick_main.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/activity_print.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/activity_put_detail.xml" value="0.45316301703163014" />
+        <entry key="app/src/main/res/layout/activity_reback_bill_record_detail.xml" value="0.3916015625" />
         <entry key="app/src/main/res/layout/activity_splash.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/activity_system_main.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/activity_verify.xml" value="0.45316301703163014" />
@@ -181,6 +182,11 @@
         <entry key="app/src/main/res/layout/fragment_pick_direct.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/fragment_pick_main.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/fragment_reback_main.xml" value="0.45316301703163014" />
+        <entry key="app/src/main/res/layout/fragment_search_add_main.xml" value="0.45316301703163014" />
+        <entry key="app/src/main/res/layout/fragment_search_back_main.xml" value="0.45316301703163014" />
+        <entry key="app/src/main/res/layout/fragment_search_check_main.xml" value="0.45316301703163014" />
+        <entry key="app/src/main/res/layout/fragment_search_main.xml" value="0.45316301703163014" />
+        <entry key="app/src/main/res/layout/fragment_search_pick_main.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/fragment_start_add.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/fragment_start_direct.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/fragment_start_pick.xml" value="0.45316301703163014" />
@@ -209,6 +215,9 @@
         <entry key="app/src/main/res/layout/layout_dictionary_extend_title.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/layout_edit_cabinet.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/layout_edit_drawer.xml" value="0.45316301703163014" />
+        <entry key="app/src/main/res/layout/layout_edit_drug.xml" value="0.45316301703163014" />
+        <entry key="app/src/main/res/layout/layout_edit_param.xml" value="0.45316301703163014" />
+        <entry key="app/src/main/res/layout/layout_edit_title.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/layout_handle_warn.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/layout_item_system_log.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/layout_page_switch.xml" value="0.45316301703163014" />

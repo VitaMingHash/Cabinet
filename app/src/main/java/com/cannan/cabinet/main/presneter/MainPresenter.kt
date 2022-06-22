@@ -45,52 +45,26 @@ class MainPresenter : BasePresenter() {
         }
     }
 
-    fun getTemHum() {
-        Bs.instance.getArgumentDao().getTemHum().observe(v as MainActivity) {
-            it.forEach {
-                when (it.key) {
-                    WARNING_TEM_UP -> {
-                        temup = it.value.toFloat()
-                    }
-                    WARNING_TEM_DOWN -> {
-                        temdown = it.value.toFloat()
-                    }
-                    WARNING_HUM_UP -> {
-                        humup = it.value.toFloat()
-                    }
-                    WARNING_HUM_DOWN -> {
-                        humdown = it.value.toFloat()
-                    }
-                }
-            }
-        }
-    }
-
-    /**
-     * 生成温度异常报警
-     */
-    fun createTemHumWarning(temperature: Float, humidity: Float) {
-        if (temperature < temdown) {
-            val warningBean =
-                WarnBillBean("", "", WARNING_TEM_LOW, "", 0, System.currentTimeMillis())
-            Bs.instance.getWarningDao().insert(warningBean)
-        }
-        if (temperature > temup) {
-            val warningBean =
-                WarnBillBean("", "", WARNING_TEM_OVER, "", 0, System.currentTimeMillis())
-            Bs.instance.getWarningDao().insert(warningBean)
-        }
-        if (humidity < humdown) {
-            val warningBean =
-                WarnBillBean("", "", WARNING_HUM_LOW, "", 0, System.currentTimeMillis())
-            Bs.instance.getWarningDao().insert(warningBean)
-        }
-        if (humidity > humup) {
-            val warningBean =
-                WarnBillBean("", "", WARNING_HUM_OVER, "", 0, System.currentTimeMillis())
-            Bs.instance.getWarningDao().insert(warningBean)
-        }
-    }
+//    fun getTemHum() {
+//        Bs.instance.getArgumentDao().getTemHum().observe(v as MainActivity) {
+//            it.forEach {
+//                when (it.key) {
+//                    WARNING_TEM_UP -> {
+//                        temup = it.value.toFloat()
+//                    }
+//                    WARNING_TEM_DOWN -> {
+//                        temdown = it.value.toFloat()
+//                    }
+//                    WARNING_HUM_UP -> {
+//                        humup = it.value.toFloat()
+//                    }
+//                    WARNING_HUM_DOWN -> {
+//                        humdown = it.value.toFloat()
+//                    }
+//                }
+//            }
+//        }
+//    }
 
 
 }

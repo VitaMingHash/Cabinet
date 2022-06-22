@@ -15,6 +15,7 @@ import com.cannan.cabinet.add.activity.AddBillActivity
 import com.cannan.cabinet.add.activity.AddBillDetailActivity
 import com.cannan.cabinet.add.activity.AddBillRecordDetailActivity
 import com.cannan.cabinet.main.MainActivity
+import com.cannan.cabinet.reback.activity.RebackBillRecordDetailActivity
 import com.cannan.cabinet.reback.adapter.RebackFragmentMainRecordListAdapter
 import com.cannan.cabinet.reback.presenter.RebackMainPresenter
 import com.cannan.cabinet.room.bean.AddBillAll
@@ -53,7 +54,7 @@ class RebackMainFragment : BaseMVPFragment<RebackMainPresenter>() {
 
         recycler_record_add.layoutManager = LinearLayoutManager(activity)
         adapter2 = RebackFragmentMainRecordListAdapter {
-            var intent = Intent(activity, AddBillRecordDetailActivity::class.java)
+            var intent = Intent(activity, RebackBillRecordDetailActivity::class.java)
             intent.putExtra(DATA, it)
             activity?.startActivity(intent)
         }
