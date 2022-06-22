@@ -145,7 +145,6 @@ class LoginFragment(
 //            }
 
             loginSuccess(null)
-
         }
     }
 

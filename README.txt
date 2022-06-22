@@ -6,14 +6,14 @@ AlertEditUtil.Builder(activity as MainActivity)
     .setContent("内容内容内容")
     .setHint("hint")
     .setCenter("右侧")
-    .setLeftClickListener {
+    .setLeftClickListener {alert,str->
         LogUtil.e("左侧")
     }
-    .setRightClickListener {
+    .setRightClickListener {alert,str->
         LogUtil.e("右侧")
     }
     .build()
-                .show()
+    .show()
 
 
 获取抽屉编号
