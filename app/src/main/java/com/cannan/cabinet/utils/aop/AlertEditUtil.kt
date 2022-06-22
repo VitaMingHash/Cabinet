@@ -31,9 +31,9 @@ class AlertEditUtil(var context: Context) {
     var right_tvStr = "确认"
     var width = 480
     var height = 280
-    lateinit var leftLick: (AlertDialog) -> Unit
-    lateinit var rightLick: (AlertDialog) -> Unit
-    lateinit var centerLick: (AlertDialog) -> Unit
+    lateinit var leftLick: (AlertDialog, String) -> Unit
+    lateinit var rightLick: (AlertDialog, String) -> Unit
+    lateinit var centerLick: (AlertDialog, String) -> Unit
     lateinit var dialog: AlertDialog
     lateinit var dialog_ll: LinearLayout
 
@@ -70,17 +70,17 @@ class AlertEditUtil(var context: Context) {
             return this
         }
 
-        fun setLeftClickListener(leftLick: (AlertDialog) -> Unit): Builder {
+        fun setLeftClickListener(leftLick: (AlertDialog, String) -> Unit): Builder {
             alertUtil.leftLick = leftLick
             return this
         }
 
-        fun setRightClickListener(rightLick: (AlertDialog) -> Unit): Builder {
+        fun setRightClickListener(rightLick: (AlertDialog, String) -> Unit): Builder {
             alertUtil.rightLick = rightLick
             return this
         }
 
-        fun setCenterClickListener(centerLick: (AlertDialog) -> Unit): Builder {
+        fun setCenterClickListener(centerLick: (AlertDialog, String) -> Unit): Builder {
             alertUtil.centerLick = centerLick
             return this
         }
@@ -118,17 +118,17 @@ class AlertEditUtil(var context: Context) {
         center_tv.text = center_tvStr
         left_tv.clickSingle() {
             if (::leftLick.isInitialized) {
-                leftLick.invoke(dialog)
+                leftLick.invoke(dialog, content.text.toString())
             }
         }
         right_tv.clickSingle {
             if (::rightLick.isInitialized) {
-                rightLick.invoke(dialog)
+                rightLick.invoke(dialog, content.text.toString())
             }
         }
         center_tv.clickSingle {
             if (::centerLick.isInitialized) {
-                centerLick.invoke(dialog)
+                centerLick.invoke(dialog, content.text.toString())
             }
         }
         if (center_tvStr == "") {
