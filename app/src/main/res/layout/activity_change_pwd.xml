@@ -127,6 +127,7 @@
         android:layout_width="match_parent"
         android:layout_height="48px"
         android:layout_marginTop="10px"
+        android:imeOptions="actionDone"
         android:background="@drawable/item_stoke_2_f7f8fa"
         android:hint="请再次输入新密码"
         android:paddingLeft="14px"

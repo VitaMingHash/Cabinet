@@ -8,6 +8,7 @@ import com.cannan.cabinet.event.AppLOG
 import com.cannan.cabinet.event.UpdateCabinetEvent
 import com.cannan.cabinet.pool
 import com.cannan.cabinet.room.bean.CabinetBean
+import com.cannan.lib.clickSingle
 import com.cannan.lib.framework.BaseActivity
 import com.lxj.xpopup.core.AttachPopupView
 import org.greenrobot.eventbus.EventBus
@@ -33,7 +34,7 @@ class EditCabineMangerPop(context: Context, cabinetBean: CabinetBean, selectItem
         super.onCreate()
         val edit_img: ImageView = findViewById(R.id.pop_item_edit)
         val delete_img: ImageView = findViewById(R.id.pop_item_delete)
-        edit_img.setOnClickListener {
+        edit_img.clickSingle() {
             dialog.dismiss()
             PopManager.showEditPop(EditCabinetPopupView(context).apply {
                 cabinetBean = mCabinetBean
@@ -41,7 +42,7 @@ class EditCabineMangerPop(context: Context, cabinetBean: CabinetBean, selectItem
 
 
         }
-        delete_img.setOnClickListener {
+        delete_img.clickSingle {
             (context as BaseActivity).pool {
                 dialog.dismiss()
                 val dao = Bs.instance.getCabinetDao()

@@ -44,6 +44,7 @@
                     android:id="@+id/edit_temp_down"
                     style="@style/EditInputStyle"
                     android:layout_width="0dp"
+                    android:imeOptions="actionDone"
                     android:layout_weight="0.45"
                     android:layout_gravity="left"
                     android:maxLines="1"
@@ -66,6 +67,66 @@
                     android:id="@+id/edit_temp_up"
                     style="@style/EditInputStyle"
                     android:maxLines="1"
+                    android:imeOptions="actionDone"
+                    android:inputType="number"
+                    android:layout_width="0px"
+                    android:layout_weight="0.45"
+                    android:layout_gravity="right"
+                    android:gravity="center_vertical"
+                    android:hint="请输入" />
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/param_hum_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            android:orientation="vertical">
+
+
+            <LinearLayout style="@style/EditTitleContainerStyle">
+
+                <TextView
+                    style="@style/EditTitleStyle"
+                    android:text="湿度上下限" />
+
+            </LinearLayout>
+
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="10px">
+
+                <EditText
+                    android:id="@+id/edit_hum_down"
+                    style="@style/EditInputStyle"
+                    android:layout_width="0dp"
+                    android:imeOptions="actionDone"
+                    android:layout_weight="0.45"
+                    android:layout_gravity="left"
+                    android:maxLines="1"
+                    android:inputType="number"
+                    android:gravity="center_vertical"
+                    android:hint="请输入" />
+
+                <TextView
+                    android:layout_width="0px"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:layout_gravity="center"
+                    android:layout_weight="0.1"
+                    android:text="～"
+                    android:textColor="@color/color_262A30"
+                    android:textSize="18px" />
+
+
+                <EditText
+                    android:id="@+id/edit_hum_up"
+                    style="@style/EditInputStyle"
+                    android:maxLines="1"
+                    android:imeOptions="actionDone"
                     android:inputType="number"
                     android:layout_width="0px"
                     android:layout_weight="0.45"
@@ -96,7 +157,37 @@
 
             <EditText
                 android:id="@+id/edit_param"
+                android:imeOptions="actionDone"
                 style="@style/EditInputStyle"
+                android:gravity="center_vertical"
+                android:hint="请输入" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/param_time_p_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            android:orientation="vertical">
+
+            <LinearLayout style="@style/EditTitleContainerStyle">
+
+                <ImageView
+                    style="@style/EditTitleIconStyle"
+                    android:src="@mipmap/ic_time_point" />
+
+                <TextView
+                    android:id="@+id/time_title"
+                    style="@style/EditTitleStyle"
+                    android:text="时间间隔" />
+
+            </LinearLayout>
+
+            <EditText
+                android:id="@+id/edit_p_point"
+                style="@style/EditInputStyle"
+                android:imeOptions="actionDone"
                 android:gravity="center_vertical"
                 android:hint="请输入" />
 
@@ -125,6 +216,7 @@
             <EditText
                 android:id="@+id/edit_time_point"
                 style="@style/EditInputStyle"
+                android:imeOptions="actionDone"
                 android:gravity="center_vertical"
                 android:hint="请输入" />
 
@@ -153,6 +245,7 @@
             <EditText
                 android:id="@+id/edit_time_ahead"
                 style="@style/EditInputStyle"
+                android:imeOptions="actionDone"
                 android:gravity="center_vertical"
                 android:hint="请输入" />
 
@@ -183,6 +276,7 @@
                 style="@style/EditInputStyle"
                 android:layout_height="100px"
                 android:gravity="top"
+                android:imeOptions="actionDone"
                 android:hint="请输入"
                 android:paddingTop="14px" />
 
@@ -211,6 +305,7 @@
             <EditText
                 android:id="@+id/edit_aftersale_call"
                 style="@style/EditInputStyle"
+                android:imeOptions="actionDone"
                 android:gravity="center_vertical"
                 android:hint="请输入" />
 

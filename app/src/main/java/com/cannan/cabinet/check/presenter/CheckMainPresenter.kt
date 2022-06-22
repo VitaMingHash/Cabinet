@@ -20,10 +20,6 @@ class CheckMainPresenter : BasePresenter() {
     fun addBill() {
         pool {
             val drugList = Bs.instance.getDrugDao().getDrugAll()
-            drugList.forEach {
-                LogUtil.e("11111", it)
-            }
-
             val addBillBean = AddBillBean(TimeUtil.getCurrentTime(), MainActivity.userCode, MainActivity.userName, MainActivity.userCode, 0, 0, 0, 1, 0)
             Bs.instance.getAddBillDao().insert(addBillBean)
 
@@ -33,7 +29,6 @@ class CheckMainPresenter : BasePresenter() {
                 unList.add(unBillBean)
             }
             Bs.instance.getUnAddBillDao().insert(unList)
-
         }
     }
 
@@ -41,8 +36,6 @@ class CheckMainPresenter : BasePresenter() {
         Bs.instance.getCabinetDao().getAllCabinet().observe(v as CheckMainFragment) {
             (v as CheckMainFragment).showCabinet(it)
         }
-
-
 
         Bs.instance.getCheckDrugDao().getCheckedBill(MainActivity.userCode).observe(v as CheckMainFragment) {
             (v as CheckMainFragment).showCheckedList(it)

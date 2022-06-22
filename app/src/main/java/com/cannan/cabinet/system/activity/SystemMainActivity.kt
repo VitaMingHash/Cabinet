@@ -2,6 +2,7 @@ package com.cannan.cabinet.system.activity
 
 import com.cannan.cabinet.R
 import com.cannan.cabinet.system.fragment.*
+import com.cannan.lib.clickSingle
 import com.cannan.lib.framework.BaseActivity
 import kotlinx.android.synthetic.main.activity_system_main.*
 
@@ -16,19 +17,19 @@ class SystemMainActivity : BaseActivity() {
     }
 
     override fun initView() {
-        person.setOnClickListener {
+        person.clickSingle {
             supportFragmentManager.beginTransaction().replace(R.id.fragmentRL, PersonFragment()).commit()
         }
-        drug.setOnClickListener {
+        drug.clickSingle {
             supportFragmentManager.beginTransaction().replace(R.id.fragmentRL, DrugFragment()).commit()
         }
-        cabinet.setOnClickListener {
+        cabinet.clickSingle {
             supportFragmentManager.beginTransaction().replace(R.id.fragmentRL, CabinetFragment()).commit()
         }
-        parameter.setOnClickListener {
+        parameter.clickSingle {
             supportFragmentManager.beginTransaction().replace(R.id.fragmentRL, ParameterFragment()).commit()
         }
-        system.setOnClickListener {
+        system.clickSingle() {
             supportFragmentManager.beginTransaction().replace(R.id.fragmentRL, SystemFragment()).commit()
         }
 

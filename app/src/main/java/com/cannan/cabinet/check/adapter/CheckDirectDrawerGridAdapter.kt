@@ -12,6 +12,7 @@ import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.cannan.cabinet.*
 import com.cannan.cabinet.add.bean.DrawerBean
+import com.cannan.cabinet.check.bean.CheckBean
 import com.cannan.cabinet.check.bean.CheckDrawerBean
 import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.room.bean.UnAddBillAll
@@ -31,55 +32,54 @@ import java.util.concurrent.ScheduledFuture
  */
 class CheckDirectDrawerGridAdapter(
     var activity: MainActivity,
-    var clickItem: (CheckDrawerBean, Int) -> Unit
+    var clickItem: (CheckBean, Int) -> Unit
 ) : RecyclerView.Adapter<CheckDirectDrawerGridAdapter.Holder>() {
     var emptyNum = 0
-    var list: MutableList<CheckDrawerBean> = mutableListOf()
+    var list: MutableList<CheckBean> = mutableListOf()
     lateinit var future: ScheduledFuture<*>
     lateinit var future2: ScheduledFuture<*>
 
-    fun setData(emptyNum: Int, list: MutableList<CheckDrawerBean>) {
+    fun setData(emptyNum: Int, list: MutableList<CheckBean>) {
         this.list = list
         this.emptyNum = emptyNum
         notifyDataSetChanged()
     }
 
-    fun setData(list: MutableList<CheckDrawerBean>) {
+    fun setData(list: MutableList<CheckBean>) {
         this.list = list
         notifyDataSetChanged()
     }
 
-    override fun onCreateViewHolder(
-        parent: ViewGroup,
-        viewType: Int
-    ): CheckDirectDrawerGridAdapter.Holder {
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): Holder {
         return Holder(
             LayoutInflater.from(parent.context)
                 .inflate(R.layout.item_check_drawer_grid, parent, false)
         )
     }
 
-    override fun onBindViewHolder(
-        holder: CheckDirectDrawerGridAdapter.Holder,
-        @SuppressLint("RecyclerView") position: Int
-    ) {
+    override fun onBindViewHolder(holder: Holder, @SuppressLint("RecyclerView") position: Int) {
         holder.drawerName.text = list[position].drawerName
-
-
         holder.clear_empty.clickSingle {
             if (list[position].type == 4) {
                 activity.openDrawer(position)
             }
         }
-        val map = list[position].errdatamap
-        if (map == null || map.isEmpty()) {
-            holder.normal.visibility = View.VISIBLE
+
+        if (list[position].finish) {
+            holder.fixed.visibility = View.VISIBLE
+            holder.normal.visibility = View.GONE
             holder.err.visibility = View.GONE
         } else {
-            holder.normal.visibility = View.GONE
-            holder.err.visibility = View.VISIBLE
+            if (list[position].err) {
+                holder.fixed.visibility = View.GONE
+                holder.normal.visibility = View.GONE
+                holder.err.visibility = View.VISIBLE
+            } else {
+                holder.fixed.visibility = View.GONE
+                holder.normal.visibility = View.VISIBLE
+                holder.err.visibility = View.GONE
+            }
         }
-
 
         if (list[position].type == 4) {
             holder.drawerEmpty.visibility = View.VISIBLE
@@ -118,16 +118,18 @@ class CheckDirectDrawerGridAdapter(
             }
 
             holder.itemView.clickSingle {
-                if (map == null || map.isEmpty()) {
+                if (!list[position].err) {
                     ToastUtil.create(ToastType.FALSE, "该抽屉数据正常", holder.itemView.context)
+                    return@clickSingle
+                }
+                if (list[position].finish) {
+                    ToastUtil.create(ToastType.FALSE, "该抽屉数据已修复", holder.itemView.context)
                     return@clickSingle
                 }
                 activity.openDrawer(position)
                 clickItem.invoke(list[position], position)
             }
         }
-
-
     }
 
     override fun getItemCount(): Int {
@@ -152,6 +154,7 @@ class CheckDirectDrawerGridAdapter(
         var num = itemView.findViewById<TextView>(R.id.num)
         var normal = itemView.findViewById<TextView>(R.id.normal)
         var err = itemView.findViewById<TextView>(R.id.err)
+        var fixed = itemView.findViewById<TextView>(R.id.fixed)
     }
 
 }

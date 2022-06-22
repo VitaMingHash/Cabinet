@@ -3,6 +3,7 @@ package com.cannan.cabinet.check.presenter
 import com.cannan.cabinet.pool
 import com.cannan.cabinet.add.bean.*
 import com.cannan.cabinet.add.fragments.DrawerFragment
+import com.cannan.cabinet.check.bean.CheckBean
 import com.cannan.cabinet.check.bean.CheckDrawerBean
 import com.cannan.cabinet.check.bean.CheckGridBean
 import com.cannan.cabinet.check.fragment.CheckDrawerFragment
@@ -28,13 +29,15 @@ class CheckDrawerPresenter : BasePresenter() {
         (v as CheckDrawerFragment).showCabinetList(list)
     }
 
-    fun getGridList(drawerBean: CheckDrawerBean) {
+    fun getGridList(drawerBean: CheckBean) {
         pool {
             var gridCodeToBeanMap = mutableMapOf<Int, DataBean>()
             drawerBean.dataList.forEach {
-                gridCodeToBeanMap[it.gridCode] = it
+                var dataBean = it.dataBean
+                if (dataBean != null) {
+                    gridCodeToBeanMap[dataBean.gridCode] = dataBean
+                }
             }
-            var map = drawerBean.errdatamap
             var list = mutableListOf<CheckGridBean>()
             (1..drawerBean.allNum).forEach {
                 var gridBean = CheckGridBean()
@@ -44,11 +47,9 @@ class CheckDrawerPresenter : BasePresenter() {
                     gridBean.batch = dataBean.batch
                     gridBean.validity = dataBean.validity
                     gridBean.factory = dataBean.factory
+                    gridBean.dataBean = dataBean
                 }
-                var result = map?.get(it)
-                if (result != null) {
-                    gridBean.result = result
-                }
+                gridBean.result = drawerBean.dataList[it - 1].result
                 list.add(gridBean)
             }
 

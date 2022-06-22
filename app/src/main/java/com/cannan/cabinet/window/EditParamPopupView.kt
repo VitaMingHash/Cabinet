@@ -4,20 +4,24 @@ import android.content.Context
 import android.text.TextUtils
 import android.view.View
 import android.widget.EditText
+import android.widget.TextView
 import com.cannan.cabinet.*
 import com.cannan.cabinet.room.bean.ArgumentBean
+import com.cannan.lib.threadpool.Pool
 
-class EditParamPopupView(context: Context, param: ArgumentBean?) : BaseEditPopupView(context) {
+class EditParamPopupView(
+    context: Context,
+    var str: String,
+    var argumentMap: MutableMap<String, ArgumentBean>
+) : BaseEditPopupView(context) {
     var isTemp = false
-    val mParam: ArgumentBean?
     var mDataUpdateListener: DataUpdateListener? = null
 
-    init {
-        mParam = param
-    }
-
     lateinit var mTempDownEdit: EditText
+    lateinit var edit_p: EditText
     lateinit var mTempUpEdit: EditText
+    lateinit var mHumpDownEdit: EditText
+    lateinit var mHumpUpEdit: EditText
     lateinit var mTimePointEdit: EditText
     lateinit var mTimeAheadEdit: EditText
     lateinit var mCompanyEdit: EditText
@@ -33,40 +37,72 @@ class EditParamPopupView(context: Context, param: ArgumentBean?) : BaseEditPopup
 
     override fun saveEditInfo() {
         dialog.dismiss()
-        mParam?.let {
-            if (mCurrentEdit != null) {
-                it.value = mCurrentEdit?.text.toString()
+        var updataList = mutableListOf<ArgumentBean>()
+        when (str) {
+            "温度监控" -> {
+                var temup = argumentMap[WARNING_TEM_UP]
+                temup?.value = mTempUpEdit.text.toString()
+                var temdown = argumentMap[WARNING_TEM_DOWN]
+                temdown?.value = mTempDownEdit.text.toString()
+                var temtime = argumentMap[WARNING_TEM_TIME]
+                temtime?.value = edit_p.text.toString()
+                if (temup != null) {
+                    updataList.add(temup)
+                }
+                if (temdown != null) {
+                    updataList.add(temdown)
+                }
+                if (temtime != null) {
+                    updataList.add(temtime)
+                }
             }
-            submit {
-//                if (isTemp) {
-//                    val tmpList = Bs.instance.getArgumentDao().getTemList()
-//                    var tmpUpBean: ArgumentBean? = null
-//                    var tmpDownBean: ArgumentBean? = null
-//                    for (tmp in tmpList) {
-//                        if (WARNING_TEM_UP.equals(tmp.key)) {
-//                            tmpUpBean = tmp
-//                        } else if (WARNING_TEM_DOWN.equals(tmp.key)) {
-//                            tmpDownBean = tmp
-//                        }
-//
-//                    }
-//                    if (tmpUpBean != null) {
-//                        if (!TextUtils.isEmpty(mTempUpEdit.text)) {
-//                            tmpUpBean.value = mTempUpEdit.text.toString()
-//                            Bs.instance.getArgumentDao().update(tmpUpBean)
-//                        }
-//
-//                    }
-//                    if (tmpDownBean != null) {
-//                        if (!TextUtils.isEmpty(mTempDownEdit.text)) {
-//                            tmpDownBean.value = mTempDownEdit.text.toString()
-//                            Bs.instance.getArgumentDao().update(tmpDownBean)
-//                        }
-//
-//                    }
-//                }
-                Bs.instance.getArgumentDao().update(mParam)
-                mDataUpdateListener?.update()
+            "湿度监控" -> {
+                var humup = argumentMap[WARNING_HUM_UP]
+                humup?.value = mTempUpEdit.text.toString()
+                var humdown = argumentMap[WARNING_HUM_DOWN]
+                humdown?.value = mTempDownEdit.text.toString()
+                var humtime = argumentMap[WARNING_HUM_TIME]
+                humtime?.value = edit_p.text.toString()
+                if (humup != null) {
+                    updataList.add(humup)
+                }
+                if (humdown != null) {
+                    updataList.add(humdown)
+                }
+                if (humtime != null) {
+                    updataList.add(humtime)
+                }
+            }
+            "操作超时" -> {
+                var funciton_time = argumentMap[WARNING_FUNCTION_TIMEOVER]
+                funciton_time?.value = edit_p.text.toString()
+                if (funciton_time != null) {
+                    updataList.add(funciton_time)
+                }
+            }
+            "药品效期报警" -> {
+                var time_ahead = argumentMap[TIME_AHEAD]
+                time_ahead?.value = mTimeAheadEdit.text.toString()
+                var point_ahead = argumentMap[POINT_AHEAD]
+                point_ahead?.value = mTimePointEdit.text.toString()
+                if (time_ahead != null) {
+                    updataList.add(time_ahead)
+                }
+                if (point_ahead != null) {
+                    updataList.add(point_ahead)
+                }
+            }
+            "药品过期报警" -> {
+                var funciton_time = argumentMap[TIME_OVER]
+                funciton_time?.value = mTimePointEdit.text.toString()
+                if (funciton_time != null) {
+                    updataList.add(funciton_time)
+                }
+            }
+        }
+        if (updataList.isNotEmpty()) {
+            Pool.instance.schedule {
+                Bs.instance.getArgumentDao().update(updataList)
             }
         }
     }
@@ -95,6 +131,14 @@ class EditParamPopupView(context: Context, param: ArgumentBean?) : BaseEditPopup
         val tempContainer: View = findViewById(R.id.param_temp_container)
         mTempUpEdit = findViewById(R.id.edit_temp_up)
         mTempDownEdit = findViewById(R.id.edit_temp_down)
+        val humpContainer: View = findViewById(R.id.param_hum_container)
+        val time_p: View = findViewById(R.id.param_time_p_container)
+        edit_p = findViewById<EditText>(R.id.edit_p_point)
+        val time_title = findViewById<TextView>(R.id.time_title)
+        mHumpUpEdit = findViewById(R.id.edit_hum_up)
+        mHumpDownEdit = findViewById(R.id.edit_hum_down)
+
+
         val timePointCotainer: View = findViewById(R.id.param_time_point_container)
         mTimePointEdit = findViewById(R.id.edit_time_point)
         val timeAheadCotainer: View = findViewById(R.id.param_time_adhead_container)
@@ -103,46 +147,80 @@ class EditParamPopupView(context: Context, param: ArgumentBean?) : BaseEditPopup
         mCompanyEdit = findViewById(R.id.edit_company)
         val callContainer: View = findViewById(R.id.param_aftersale_call_container)
         mCallEdit = findViewById(R.id.edit_aftersale_call)
-        mParam?.let {
-            when (it.key) {
-                WARNING_TEM_UP, WARNING_TEM_DOWN
-                -> {
-                    isTemp = true
-                    if (it.key == WARNING_TEM_UP) {
-                        mCurrentEdit = mTempUpEdit
-//                        mTempUpEdit.isEnabled = true
-//                        mTempDownEdit.isEnabled = false
-                    } else {
-                        mCurrentEdit = mTempDownEdit
-//                        mTempDownEdit.isEnabled = true
-//                        mTempUpEdit.isEnabled = false
-                    }
-                    tempContainer.visibility = View.VISIBLE
-                }
-                TIME_POINT -> {
-                    mCurrentEdit = mTimePointEdit
-                    timePointCotainer.visibility = View.VISIBLE
-                }
 
-                TIME_AHEAD -> {
-                    mCurrentEdit = mTimeAheadEdit
-                    timeAheadCotainer.visibility = View.VISIBLE
-                }
-                COMPANAY -> {
-                    mCurrentEdit = mCompanyEdit
-                    companyContainer.visibility = View.VISIBLE
-                }
-                AFTER_SALE_CALL -> {
-                    mCurrentEdit = mCallEdit
-                    callContainer.visibility = View.VISIBLE
-                }
-                else -> {
-                    mCurrentEdit = mParamEdit
-                    paramContainer.visibility = View.VISIBLE
-                }
+        when (str) {
+            "温度监控" -> {
+                tempContainer.visibility = View.VISIBLE
+                mTempUpEdit.setText(argumentMap[WARNING_TEM_UP]?.value)
+                mTempDownEdit.setText(argumentMap[WARNING_TEM_DOWN]?.value)
+                time_p.visibility = View.VISIBLE
+                edit_p.setText(argumentMap[WARNING_TEM_TIME]?.value)
+            }
+            "湿度监控" -> {
+                humpContainer.visibility = View.VISIBLE
+                mHumpUpEdit.setText(argumentMap[WARNING_HUM_UP]?.value)
+                mHumpDownEdit.setText(argumentMap[WARNING_HUM_DOWN]?.value)
+                time_p.visibility = View.VISIBLE
+                edit_p.setText(argumentMap[WARNING_HUM_TIME]?.value)
+            }
+            "操作超时" -> {
+                time_p.visibility = View.VISIBLE
+                time_title.text = "时间"
+                edit_p.setText(argumentMap[WARNING_FUNCTION_TIMEOVER]?.value)
+            }
+            "药品效期报警" -> {
+                timeAheadCotainer.visibility = View.VISIBLE
+                mTimeAheadEdit.setText(argumentMap[TIME_AHEAD]?.value)
+                timePointCotainer.visibility = View.VISIBLE
+                mTimePointEdit.setText(argumentMap[POINT_AHEAD]?.value)
+            }
+            "药品过期报警" -> {
+                timePointCotainer.visibility = View.VISIBLE
+                mTimePointEdit.setText(argumentMap[TIME_OVER]?.value)
             }
         }
-        mCurrentEdit?.setText(mParam?.value ?: "")
-        mCurrentEdit?.addTextChangedListener(this)
+
+
+//        mParam?.let {
+//            when (it.key) {
+//                WARNING_TEM_UP, WARNING_TEM_DOWN
+//                -> {
+//                    isTemp = true
+//                    if (it.key == WARNING_TEM_UP) {
+//                        mCurrentEdit = mTempUpEdit
+////                        mTempUpEdit.isEnabled = true
+////                        mTempDownEdit.isEnabled = false
+//                    } else {
+//                        mCurrentEdit = mTempDownEdit
+////                        mTempDownEdit.isEnabled = true
+////                        mTempUpEdit.isEnabled = false
+//                    }
+//                    tempContainer.visibility = View.VISIBLE
+//                }
+//                TIME_POINT -> {
+//                    mCurrentEdit = mTimePointEdit
+//                    timePointCotainer.visibility = View.VISIBLE
+//                }
+//
+//                TIME_AHEAD -> {
+//                    mCurrentEdit = mTimeAheadEdit
+//                    timeAheadCotainer.visibility = View.VISIBLE
+//                }
+//                COMPANAY -> {
+//                    mCurrentEdit = mCompanyEdit
+//                    companyContainer.visibility = View.VISIBLE
+//                }
+//                AFTER_SALE_CALL -> {
+//                    mCurrentEdit = mCallEdit
+//                    callContainer.visibility = View.VISIBLE
+//                }
+//                else -> {
+//                    mCurrentEdit = mParamEdit
+//                    paramContainer.visibility = View.VISIBLE
+//                }
+//            }
+//        }
+//        mCurrentEdit?.setText(mParam?.value ?: "")
+//        mCurrentEdit?.addTextChangedListener(this)
     }
 }

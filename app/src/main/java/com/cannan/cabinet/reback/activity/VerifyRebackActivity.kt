@@ -8,16 +8,23 @@ import com.cannan.cabinet.*
 import com.cannan.cabinet.add.adapter.VerifyAdapter
 import com.cannan.cabinet.add.bean.*
 import com.cannan.cabinet.main.MainActivity
-import com.cannan.cabinet.room.bean.AddBillBean
-import com.cannan.cabinet.room.bean.AddDetailBean
-import com.cannan.cabinet.room.bean.DataBean
-import com.cannan.cabinet.room.bean.UnAddBillBean
+import com.cannan.cabinet.room.bean.*
 import com.cannan.lib.clickSingle
 import com.cannan.lib.fc
 import com.cannan.lib.framework.BaseActivity
 import com.cannan.lib.utils.MainLooper
 import com.cannan.lib.utils.TimeUtil
+import kotlinx.android.synthetic.main.activity_verify.*
 import kotlinx.android.synthetic.main.activity_verify_reback.*
+import kotlinx.android.synthetic.main.activity_verify_reback.added_num
+import kotlinx.android.synthetic.main.activity_verify_reback.close
+import kotlinx.android.synthetic.main.activity_verify_reback.code
+import kotlinx.android.synthetic.main.activity_verify_reback.err
+import kotlinx.android.synthetic.main.activity_verify_reback.kind
+import kotlinx.android.synthetic.main.activity_verify_reback.need_add_num
+import kotlinx.android.synthetic.main.activity_verify_reback.recyclerview
+import kotlinx.android.synthetic.main.activity_verify_reback.success
+import kotlinx.android.synthetic.main.activity_verify_reback.unit
 import org.greenrobot.eventbus.EventBus
 
 class VerifyRebackActivity : BaseActivity() {
@@ -26,9 +33,10 @@ class VerifyRebackActivity : BaseActivity() {
     lateinit var drawerBean: DrawerBean
     var position: Int = -1
     var unAddBillBean: UnAddBillBean? = null
+    var unAddBillAll: UnAddBillAll? = null
 
     override fun getLayoutId(): Int {
-        return R.layout.activity_verify_reback
+        return R.layout.activity_verify
     }
 
     override fun initView() {
@@ -50,6 +58,7 @@ class VerifyRebackActivity : BaseActivity() {
         drawerBean = intent.getSerializableExtra(DATA2) as DrawerBean
         unAddBillBean = intent.getSerializableExtra(DATA3) as UnAddBillBean?
         position = intent.getIntExtra(DATA4, -1)
+        unAddBillAll = intent.getSerializableExtra(DATA5) as UnAddBillAll?
 
         code.text = drawerBean.drugCode
         kind.text = drawerBean.kindName
@@ -93,6 +102,11 @@ class VerifyRebackActivity : BaseActivity() {
         win.setAttributes(lp)
     }
 
+    private fun fail() {
+        var intent = Intent()
+        setResult(OPEN_DRAWER, intent)
+        finish()
+    }
 
     private fun success() {
         pool {
@@ -136,6 +150,58 @@ class VerifyRebackActivity : BaseActivity() {
                 }
                 Bs.instance.getDataDao().insertList(dataList)
                 Bs.instance.getAddDetailDao().insertList(addDetailList)
+            } else if (unAddBillAll != null) {
+                var addNum = 0
+                gridBeanList.list.forEach {
+                    var dataBean = DataBean(
+                        unAddBillAll?.billBean!!.addBillCode,
+                        drawerBean.cabinetCode,
+                        drawerBean.drawerCode,
+                        it.code,
+                        drawerBean.drugCode,
+                        "1",
+                        1,
+                        "",
+                        it.batch,
+                        it.validity,
+                        it.factory,
+                        System.currentTimeMillis(),
+                        MainActivity.userCode
+                    )
+                    dataList.add(dataBean)
+                    addNum++
+                    var addDetail = AddDetailBean()
+                    addDetail.addBillCode = unAddBillAll?.billBean!!.addBillCode
+                    addDetail.cabinetCode = drawerBean.cabinetCode
+                    addDetail.cabinetName = drawerBean.cabinetName
+                    addDetail.drawerCode = drawerBean.drawerCode
+                    addDetail.drawerName = drawerBean.drawerName
+                    addDetail.gridCode = it.code.toString()
+                    addDetail.gridName = it.code.toString()
+                    addDetail.drugCode = drawerBean.drugCode
+                    addDetail.createTime = System.currentTimeMillis()
+                    addDetail.num = 1
+                    addDetail.batch = it.batch
+                    addDetail.validity = it.validity
+                    addDetail.factory = it.factory
+                    addDetailList.add(addDetail)
+                }
+                Bs.instance.getDataDao().insertList(dataList)
+                var unAddBillBean = UnAddBillBean(
+                    unAddBillAll?.billBean!!.addBillCode,
+                    MainActivity.userCode,
+                    drawerBean.drugCode,
+                    drawerBean.drugName,
+                    drawerBean.kind,
+                    drawerBean.unit,
+                    addNum,
+                    addNum,
+                    1
+                )
+
+                Bs.instance.getAddDetailDao().insertList(addDetailList)
+                Bs.instance.getUnAddBillDao().insert(unAddBillBean)
+                EventBus.getDefault().post(unAddBillAll?.billBean)
             } else {
                 var addBillBean = AddBillBean(
                     TimeUtil.getCurrentTime(),
@@ -211,11 +277,5 @@ class VerifyRebackActivity : BaseActivity() {
                 EventBus.getDefault().post(removeBean)
             }
         }
-    }
-
-    private fun fail() {
-        var intent = Intent()
-        setResult(OPEN_DRAWER, intent)
-        finish()
     }
 }

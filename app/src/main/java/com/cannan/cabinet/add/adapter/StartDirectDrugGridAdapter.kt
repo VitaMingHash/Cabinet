@@ -11,6 +11,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.cannan.cabinet.KIND
 import com.cannan.cabinet.R
 import com.cannan.cabinet.UNIT
+import com.cannan.cabinet.pick.bean.DirectBean
 import com.cannan.cabinet.room.bean.DrugBean
 import com.cannan.cabinet.room.bean.ParameterBean
 import com.cannan.cabinet.room.bean.UnAddBillBean
@@ -20,12 +21,12 @@ import com.cannan.cabinet.room.bean.UnAddBillBean
  * 2022/5/10
  *
  */
-class StartDirectDrugGridAdapter(var click: (UnAddBillBean) -> Unit) : RecyclerView.Adapter<StartDirectDrugGridAdapter.Holder>() {
-    var list: MutableList<UnAddBillBean> = mutableListOf()
+class StartDirectDrugGridAdapter : RecyclerView.Adapter<StartDirectDrugGridAdapter.Holder>() {
+    var list: MutableList<DirectBean> = mutableListOf()
     var map = mutableMapOf<String, DrugBean>()
     var parMap = mutableMapOf<String, MutableMap<Int, ParameterBean>>()
 
-    fun setData(list: MutableList<UnAddBillBean>, map: MutableMap<String, DrugBean>, parMap: MutableMap<String, MutableMap<Int, ParameterBean>>) {
+    fun setData(list: MutableList<DirectBean>, map: MutableMap<String, DrugBean>, parMap: MutableMap<String, MutableMap<Int, ParameterBean>>) {
         this.list = list
         this.map = map
         this.parMap = parMap
@@ -41,7 +42,7 @@ class StartDirectDrugGridAdapter(var click: (UnAddBillBean) -> Unit) : RecyclerV
         holder.code.text = list[position].drugCode
         holder.name.text = list[position].name
         holder.kind.text = "${parMap[KIND]?.get(map[list[position].drugCode]?.kind)?.key} (${parMap[UNIT]?.get(map[list[position].drugCode]?.unit)?.key})"
-        holder.num.text = list[position].addedNum.toString()
+        holder.num.text = list[position].pickedNum.toString()
 
 
         holder.parrl.background = ContextCompat.getDrawable(holder.itemView.context, R.mipmap.addbill2)

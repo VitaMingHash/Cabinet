@@ -11,6 +11,7 @@ import com.cannan.cabinet.Constant
 import com.cannan.cabinet.R
 import com.cannan.cabinet.event.UpdateDictionEvent
 import com.cannan.cabinet.room.bean.ParameterBean
+import com.cannan.lib.clickSingle
 import kotlinx.android.synthetic.main.activity_warn.view.*
 import org.greenrobot.eventbus.EventBus
 
@@ -50,8 +51,8 @@ class EditDictionaryPopupView(context: Context) : BaseEditPopupView(context) {
         }
 
 
-        configWrapEdit.setOnClickListener {
-            PopManager.showOption(it,
+        configWrapEdit.clickSingle {
+            PopManager.showOption(configWrapEdit,
                 mConfigType, object : PopManager.OnItemSelectListener {
                     override fun onItemSelected(position: Int, content: String) {
                         configTypeEdit.setText(content)

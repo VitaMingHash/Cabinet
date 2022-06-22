@@ -18,6 +18,7 @@ import com.cannan.cabinet.system.fragment.DrugFragment
 import com.cannan.cabinet.utils.aop.AlertUtil
 import com.cannan.cabinet.window.EditDrugPopupView
 import com.cannan.cabinet.window.PopManager
+import com.cannan.lib.clickSingle
 import com.cannan.lib.framework.BaseActivity
 import com.cannan.lib.utils.MainLooper
 import org.greenrobot.eventbus.EventBus
@@ -83,7 +84,7 @@ class DrugFragmentAdapter : RecyclerView.Adapter<DrugFragmentAdapter.Holder>() {
                 }
             }
 
-            holder.edit_img.setOnClickListener { v ->
+            holder.edit_img.clickSingle() {
                 PopManager.showEditPop(EditDrugPopupView(context, it))
             }
             holder.status_cb.setTag(list[position])
@@ -95,9 +96,9 @@ class DrugFragmentAdapter : RecyclerView.Adapter<DrugFragmentAdapter.Holder>() {
                 }
             }
 
-            holder.delete_img.setOnClickListener {
+            holder.delete_img.clickSingle {
 
-                AlertUtil.Builder(it.context)
+                AlertUtil.Builder(holder.delete_img.context)
                     .setContent("药品代码：[" + list[position].drugCode + "] 确认要删除改药品吗?")
                     .setLeft("取消")
                     .setLeftClickListener {

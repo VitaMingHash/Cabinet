@@ -138,7 +138,17 @@
         android:id="@+id/err"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@color/color_10_DC5C1C"
+        android:background="@color/color_30_DC5C1C"
+        android:gravity="center"
+        android:textSize="12px"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/errGrid"
+        android:text="光感异常"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/color_30_DC5C1C"
         android:gravity="center"
         android:textSize="12px"
         android:visibility="gone" />

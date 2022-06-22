@@ -33,6 +33,22 @@ class DataData {
         return map
     }
 
+    fun getDrawerToDataMap(): MutableMap<String, MutableMap<Int, DataBean>> {
+        var map = mutableMapOf<String, MutableMap<Int, DataBean>>()
+        var drugList = initData()
+
+        drugList.fa({
+            map[it.drawerCode] == null
+        }, {
+            var m = mutableMapOf<Int, DataBean>()
+            m[it.gridCode] = it
+            map[it.drawerCode] = m
+        }, {
+            map[it.drawerCode]?.set(it.gridCode, it)
+        })
+        return map
+    }
+
     fun getEmptyNum(): Int {
         var empty = Bs.instance.getDataDao().getEmptyDrug()
         return empty.size

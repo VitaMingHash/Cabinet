@@ -10,6 +10,7 @@ import com.cannan.cabinet.event.AppLOG
 import com.cannan.cabinet.event.UpdateUserListEvent
 import com.cannan.cabinet.pool
 import com.cannan.cabinet.system.adapter.PersonFragmentAdapter
+import com.cannan.lib.utils.LogUtil
 import com.cannan.lib.utils.MainLooper
 import kotlinx.android.synthetic.main.fragment_person.*
 import org.greenrobot.eventbus.EventBus

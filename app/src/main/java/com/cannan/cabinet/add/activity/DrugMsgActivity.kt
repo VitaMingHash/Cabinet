@@ -40,7 +40,7 @@ class DrugMsgActivity : BaseActivity() {
 
     override fun initView() {
         validityEd.text = "请选择日期"
-        validityEd.setOnClickListener {
+        validityEd.clickSingle {
             if (year == "" && month == "" && day == "") {
                 TimeDayAlertUtil.create(this) {
                     year = it[0]

@@ -16,6 +16,7 @@ import com.cannan.cabinet.system.adapter.DictionaryAdapter
 import com.cannan.cabinet.view.LineItemDecoration
 import com.cannan.cabinet.window.EditDictionaryPopupView
 import com.cannan.cabinet.window.PopManager
+import com.cannan.lib.clickSingle
 import com.cannan.lib.framework.BaseFragment
 import com.cannan.lib.utils.MainLooper
 import org.greenrobot.eventbus.EventBus
@@ -49,7 +50,7 @@ class DictionaryFragment : BaseFragment() {
         addBtn = view.findViewById(R.id.add_param_tv)
         addBtn.visibility = View.VISIBLE
         addBtn.setText("新增字典")
-        addBtn.setOnClickListener {
+        addBtn.clickSingle {
             context?.let {
                 PopManager.showEditPop(EditDictionaryPopupView(it))
 

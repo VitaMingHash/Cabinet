@@ -16,7 +16,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_centerVertical="true"
-            android:layout_marginLeft="25px"
+            android:layout_marginLeft="20px"
             android:textColor="@color/color_262A30"
             android:textSize="16px"
             android:textStyle="bold" />
@@ -26,7 +26,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_centerVertical="true"
-            android:layout_marginLeft="88px"
+            android:layout_marginLeft="100px"
             android:textColor="@color/color_262A30"
             android:textSize="16px"
             android:textStyle="bold" />
@@ -36,7 +36,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_centerVertical="true"
-            android:layout_marginLeft="243px"
+            android:layout_marginLeft="250px"
             android:textColor="@color/color_262A30"
             android:textSize="16px"
             android:textStyle="bold" />
@@ -46,7 +46,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_centerVertical="true"
-            android:layout_marginLeft="372px"
+            android:layout_marginLeft="450px"
             android:textColor="@color/color_262A30"
             android:textSize="16px"
             android:textStyle="bold" />
@@ -56,22 +56,8 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_centerVertical="true"
-            android:layout_marginLeft="540px"
+            android:layout_marginLeft="600px"
             android:textColor="@color/color_262A30"
-            android:textSize="16px"
-            android:textStyle="bold" />
-
-        <TextView
-            android:id="@+id/click"
-            android:layout_width="wrap_content"
-            android:layout_height="48px"
-            android:layout_centerVertical="true"
-            android:layout_marginLeft="662px"
-            android:gravity="center"
-            android:paddingLeft="20px"
-            android:paddingRight="20px"
-            android:text="查看"
-            android:textColor="@color/color_297FF9"
             android:textSize="16px"
             android:textStyle="bold" />
 

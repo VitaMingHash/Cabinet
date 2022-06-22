@@ -20,6 +20,7 @@ import com.cannan.cabinet.login.activity.FingerRegisterActivity
 import com.cannan.cabinet.window.EditDrugPopupView
 import com.cannan.cabinet.window.EditPersonPopupView
 import com.cannan.cabinet.window.PopManager
+import com.cannan.lib.clickSingle
 import com.cannan.lib.framework.BaseActivity
 import com.cannan.lib.framework.BaseFragment
 import com.cannan.lib.utils.LogUtil
@@ -27,7 +28,7 @@ import kotlinx.android.synthetic.main.fragment_system_manager.*
 import org.greenrobot.eventbus.EventBus
 import org.greenrobot.eventbus.Subscribe
 
-class SystemManagerFragment : BaseFragment(), View.OnClickListener {
+class SystemManagerFragment : BaseFragment() {
 
     companion object {
         val MENU_ITEMS = arrayOf(
@@ -83,10 +84,10 @@ class SystemManagerFragment : BaseFragment(), View.OnClickListener {
     }
 
     private fun initToolBar() {
-        back_img.setOnClickListener {
+        back_img.clickSingle() {
             parentFragmentManager.popBackStack()
         }
-        add_param_tv.setOnClickListener {
+        add_param_tv.clickSingle {
 
             context?.let {
                 when (mPageIndex) {
@@ -140,7 +141,15 @@ class SystemManagerFragment : BaseFragment(), View.OnClickListener {
                 null
             )
             menuView.tag = item.index
-            menuView.setOnClickListener(this)
+            menuView.clickSingle{
+                menuView?.tag?.let {
+                    it as Int
+                    mPageIndex = it
+                    setMenuSelect(menuView)
+                    showChildFragment(mFragmentList[it])
+
+                }
+            }
             menuView.gravity = Gravity.CENTER_VERTICAL
             menuView.setPadding(
                 15,
@@ -162,18 +171,6 @@ class SystemManagerFragment : BaseFragment(), View.OnClickListener {
 
     override fun initData() {
         initParamKey(null)
-    }
-
-    override fun onClick(v: View?) {
-        v?.tag?.let {
-            it as Int
-            mPageIndex = it
-            setMenuSelect(v)
-            showChildFragment(mFragmentList[it])
-
-        }
-
-
     }
 
     private fun showChildFragment(childFragment: Fragment) {

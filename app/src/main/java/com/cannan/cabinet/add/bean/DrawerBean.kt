@@ -33,7 +33,7 @@ class DrawerBean : Serializable {
     var checked = false
     var dataList = mutableListOf<DataBean>()
     override fun toString(): String {
-        return "DrawerBean(drawerCode='$drawerCode', drawerName='$drawerName', drugCode='$drugCode', drugName='$drugName', paramCode='$paramCode', kind=$kind, kindName='$kindName', unit=$unit, unitName='$unitName', allNum=$allNum, converNum=$converNum, emptyNum=$emptyNum, checked=$checked)"
+        return "DrawerBean(drawerCode='$drawerCode', allNum=$allNum, converNum=$converNum)"
     }
 
 

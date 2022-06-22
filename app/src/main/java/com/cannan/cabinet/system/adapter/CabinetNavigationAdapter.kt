@@ -12,6 +12,7 @@ import com.cannan.cabinet.event.AppLOG
 import com.cannan.cabinet.room.bean.CabinetBean
 import com.cannan.cabinet.view.multisteList.ViewHolder
 import com.cannan.cabinet.window.EditCabineMangerPop
+import com.cannan.lib.clickSingle
 import com.lxj.xpopup.XPopup
 import com.lxj.xpopup.enums.PopupPosition
 
@@ -58,22 +59,22 @@ class CabinetNavigationAdapter(items: List<List<CabinetBean>>) :
                         showCabinetManagerPop(item.value, v)
                         true
                     }
-                    nav_item_view.setOnClickListener { itemView ->
-                        if (itemView.isSelected) {
-                            return@setOnClickListener
+                    nav_item_view.clickSingle {
+                        if (nav_item_view.isSelected) {
+                            return@clickSingle
                         }
-                        val itemIndex = itemView.getTag(R.id.item_index) as Int
+                        val itemIndex = nav_item_view.getTag(R.id.item_index) as Int
                         AppLOG.printMessage("itemIndex___" + itemIndex + "___selectedItemPostion__" + selectedItemPostion)
                         if (selectedPagePostion == position && selectedItemPostion != itemIndex) {
                             val lastItemView =
-                                (itemView.parent as ViewGroup).getChildAt(selectedItemPostion)
+                                (nav_item_view.parent as ViewGroup).getChildAt(selectedItemPostion)
                             if (lastItemView != null) {
                                 setItemSelected(false, lastItemView)
                             }
                         }
                         selectedPagePostion = position
                         selectedItemPostion = itemIndex
-                        setItemSelected(true, itemView)
+                        setItemSelected(true, nav_item_view)
                     }
                     addView(nav_item_view)
                     if (selectedPagePostion == position && selectedItemPostion == item.index) {

@@ -176,7 +176,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginLeft="20px"
+                    android:layout_marginLeft="25px"
                     android:text="序号"
                     android:textColor="@color/color_959BA3"
                     android:textSize="14px" />
@@ -184,7 +184,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginLeft="100px"
+                    android:layout_marginLeft="88px"
                     android:text="盘点日期"
                     android:textColor="@color/color_959BA3"
                     android:textSize="14px" />
@@ -192,7 +192,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginLeft="250px"
+                    android:layout_marginLeft="255px"
                     android:text="盘点人"
                     android:textColor="@color/color_959BA3"
                     android:textSize="14px" />
@@ -200,7 +200,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginLeft="450px"
+                    android:layout_marginLeft="426px"
                     android:text="盘点柜子"
                     android:textColor="@color/color_959BA3"
                     android:textSize="14px" />
@@ -208,7 +208,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginLeft="600px"
+                    android:layout_marginLeft="646px"
                     android:text="结果"
                     android:textColor="@color/color_959BA3"
                     android:textSize="14px" />
@@ -237,7 +237,8 @@
                     android:layout_alignParentBottom="true"
                     android:layout_marginTop="10px"
                     android:orientation="horizontal"
-                    android:paddingBottom="6px">
+                    android:paddingBottom="6px"
+                    android:visibility="gone">
 
 
                     <TextView

@@ -28,7 +28,18 @@ fun BasePresenter.pool(runnable: Runnable) {
     } else if (this.v is Fragment) {
         Pool.instance.schedule(this.v as Fragment, runnable)
     }
+}
 
+
+/**
+ * 单次定时执行
+ */
+fun BasePresenter.pool(delay: Long, runnable: Runnable) {
+    if (this.v is Activity) {
+        Pool.instance.schedule(this.v as FragmentActivity, delay, runnable)
+    } else if (this.v is Fragment) {
+        Pool.instance.schedule(this.v as Fragment, delay, runnable)
+    }
 }
 
 /**
@@ -106,7 +117,11 @@ fun BaseFragment.poolWith(initialDelay: Long, delay: Long, runnable: Runnable): 
 /**
  * 重复任务 主线程 任务之间没有关联
  */
-fun BaseActivity.poolMainAt(initialDelay: Long, delay: Long, runnable: Runnable): ScheduledFuture<*> {
+fun BaseActivity.poolMainAt(
+    initialDelay: Long,
+    delay: Long,
+    runnable: Runnable
+): ScheduledFuture<*> {
     return Pool.instance.scheduleMainAtFixedRate(this, initialDelay, delay, runnable)
 }
 
@@ -118,7 +133,11 @@ fun BaseActivity.poolMainWith(initialDelay: Long, delay: Long, runnable: Runnabl
 }
 
 
-fun BaseFragment.poolMainWith(initialDelay: Long, delay: Long, runnable: Runnable): ScheduledFuture<*> {
+fun BaseFragment.poolMainWith(
+    initialDelay: Long,
+    delay: Long,
+    runnable: Runnable
+): ScheduledFuture<*> {
     return Pool.instance.scheduleMainWithFixedDelay(this, initialDelay, delay, runnable)
 }
 

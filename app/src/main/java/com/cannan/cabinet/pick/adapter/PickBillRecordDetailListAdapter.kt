@@ -9,6 +9,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.cannan.cabinet.KIND
 import com.cannan.cabinet.R
 import com.cannan.cabinet.UNIT
+import com.cannan.cabinet.add.bean.AddRecordBean
 import com.cannan.cabinet.room.bean.DrugBean
 import com.cannan.cabinet.room.bean.ParameterBean
 import com.cannan.cabinet.room.bean.UnPickBillBean
@@ -19,11 +20,11 @@ import com.cannan.cabinet.room.bean.UnPickBillBean
  *
  */
 class PickBillRecordDetailListAdapter : RecyclerView.Adapter<PickBillRecordDetailListAdapter.Holder>() {
-    var list: MutableList<UnPickBillBean> = mutableListOf()
+    var list: MutableList<AddRecordBean> = mutableListOf()
     var map = mutableMapOf<String, DrugBean>()
     var parMap = mutableMapOf<String, MutableMap<Int, ParameterBean>>()
 
-    fun setData(list: MutableList<UnPickBillBean>, map: MutableMap<String, DrugBean>, parMap: MutableMap<String, MutableMap<Int, ParameterBean>>) {
+    fun setData(list: MutableList<AddRecordBean>, map: MutableMap<String, DrugBean>, parMap: MutableMap<String, MutableMap<Int, ParameterBean>>) {
         this.list = list
         this.map = map
         this.parMap = parMap
@@ -39,7 +40,7 @@ class PickBillRecordDetailListAdapter : RecyclerView.Adapter<PickBillRecordDetai
         holder.code.text = list[position].drugCode
         holder.name.text = list[position].name
         holder.kind.text = "${parMap[KIND]?.get(map[list[position].drugCode]?.kind)?.key} (${parMap[UNIT]?.get(map[list[position].drugCode]?.unit)?.key})"
-        holder.num.text = list[position].num.toString()
+        holder.num.text = list[position].realNum.toString()
     }
 
     override fun getItemCount(): Int {

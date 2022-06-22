@@ -54,16 +54,16 @@ class AddBillGridAdapter(var refresh: () -> Unit) : RecyclerView.Adapter<AddBill
             refresh.invoke()
         }
 
-        holder.sub.setOnClickListener {
+        holder.sub.clickSingle {
             if (list[position].num == 0) {
-                return@setOnClickListener
+                return@clickSingle
             }
             list[position].num -= 1
             notifyDataSetChanged()
             refresh.invoke()
         }
 
-        holder.add.setOnClickListener {
+        holder.add.clickSingle {
             list[position].num += 1
             notifyDataSetChanged()
             refresh.invoke()

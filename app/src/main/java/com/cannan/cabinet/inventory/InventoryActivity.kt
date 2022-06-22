@@ -5,6 +5,7 @@ import com.cannan.cabinet.R
 import com.cannan.cabinet.pool
 import com.cannan.cabinet.room.bean.CabinetBean
 import com.cannan.cabinet.room.bean.DataBean
+import com.cannan.lib.clickSingle
 import com.cannan.lib.fa
 import com.cannan.lib.framework.BaseActivity
 import kotlinx.android.synthetic.main.activity_inventory.*
@@ -16,7 +17,7 @@ class InventoryActivity : BaseActivity() {
     }
 
     override fun initView() {
-        btn.setOnClickListener {
+        btn.clickSingle {
             pool {
                 inventory()
             }

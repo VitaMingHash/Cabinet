@@ -8,6 +8,7 @@ import android.widget.FrameLayout
 import android.widget.LinearLayout
 import com.cannan.cabinet.R
 import com.cannan.cabinet.add.activity.VerifyActivity
+import com.cannan.lib.clickSingle
 import com.cannan.lib.framework.BaseActivity
 import kotlinx.android.synthetic.main.activity_home.*
 
@@ -22,7 +23,7 @@ class HomeActivity : BaseActivity() {
     }
 
     override fun initData() {
-        btn.setOnClickListener {
+        btn.clickSingle {
             startActivity(Intent(this, VerifyActivity::class.java))
         }
     }

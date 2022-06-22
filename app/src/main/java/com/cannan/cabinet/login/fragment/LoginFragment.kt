@@ -7,22 +7,22 @@ import android.os.Bundle
 import android.text.InputType
 import android.util.Base64
 import android.view.View
-import android.view.ViewTreeObserver.OnGlobalLayoutListener
+import android.view.ViewTreeObserver
 import android.widget.LinearLayout
 import androidx.core.content.ContextCompat
 import com.cannan.cabinet.*
 import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.room.bean.UserBean
 import com.cannan.cabinet.utils.aop.AlertUtil
+import com.cannan.cabinet.utils.aop.loading.LoadingType
+import com.cannan.cabinet.utils.aop.loading.LoadingUtil
 import com.cannan.cabinet.utils.aop.toast.ToastType
 import com.cannan.cabinet.utils.aop.toast.ToastUtil
-import com.cannan.cabinet.view.time.day.TimeDayAlertUtil
 import com.cannan.lib.aop.monitor.Monitor
 import com.cannan.lib.clickSingle
 import com.cannan.lib.framework.BaseFragment
 import com.cannan.lib.utils.LogUtil
 import com.cannan.lib.utils.MainLooper
-import com.tencent.mmkv.MMKV
 import com.wbliot.arcface.activity.FaceActiveActivity
 import com.wbliot.arcface.callback.OnRecognizeCallback
 import com.wbliot.arcface.configuration.*
@@ -31,7 +31,6 @@ import com.wbliot.arcface.face.FaceServerManager
 import com.wbliot.arcface.model.RecognizeInfo
 import com.wbliot.finger.ZKFingerEntrance
 import com.zkteco.android.biometric.module.fingerprintreader.ZKFingerService
-import kotlinx.android.synthetic.main.activity_face_register.*
 import kotlinx.android.synthetic.main.login_fragment.*
 import kotlinx.android.synthetic.main.login_fragment.faceCameraView
 import kotlinx.android.synthetic.main.login_fragment.trl
@@ -65,13 +64,11 @@ class LoginFragment(
 
     override fun onAttach(activity: Activity) {
         super.onAttach(activity)
-
     }
 
     override fun onResume() {
         super.onResume()
     }
-
 
 
     override fun initView(view: View, savedInstanceState: Bundle?) {
@@ -162,7 +159,7 @@ class LoginFragment(
             ZKFingerEntrance.getInstance().startCapture()
             //指纹解锁
             saveFingerMsg()
-            if (!list.contains(2)) {
+            if (list.contains(1)) {
                 ZKFingerEntrance.getInstance().setOnFingerPrintInputListener {
                     if (fingerClick) {
                         fingerClick = false
@@ -203,7 +200,8 @@ class LoginFragment(
                 activity?.startActivity(Intent(activity, FaceActiveActivity::class.java))
             }
             faceCameraView.stop()
-            val faceConfiguration = FaceServerManager.getInstance().createFaceConfiguration(activity, true, this)
+            val faceConfiguration =
+                FaceServerManager.getInstance().createFaceConfiguration(activity, true, this)
             faceCameraView.setConfiguration(faceConfiguration, true, true)
             faceCameraView.start()
         }
@@ -339,11 +337,12 @@ class LoginFragment(
     }
 
     override fun initData() {
-        var vto = back.viewTreeObserver
-        vto.addOnGlobalLayoutListener(object : OnGlobalLayoutListener {
+        initFace()
+        var vto = faceCameraView.viewTreeObserver
+        vto.addOnGlobalLayoutListener(object : ViewTreeObserver.OnGlobalLayoutListener {
             override fun onGlobalLayout() {
+                (activity as MainActivity).stopLoading()
                 initFinger()
-                initFace()
                 vto.removeOnGlobalLayoutListener(this)
             }
         })
@@ -399,10 +398,10 @@ class LoginFragment(
         face_err.visibility = View.GONE
         face_loading.visibility = View.VISIBLE
         face_success.visibility = View.GONE
-        future = poolMainWith(0, 4000) {
-            face_fl.animate().translationY(170f).setDuration(1000).start()
+        future = poolMainWith(0, 2000) {
+            face_fl?.animate()?.translationY(170f)?.setDuration(1000)?.start()
             future2 = poolMain(1000) {
-                face_fl.animate().translationY(0f).setDuration(1000).start()
+                face_fl?.animate()?.translationY(0f)?.setDuration(1000)?.start()
             }
         }
     }

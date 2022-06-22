@@ -26,8 +26,31 @@ interface ArgumentDao {
     @Update
     fun update(bean: ArgumentBean)
 
+    @Update
+    fun update(bean: List<ArgumentBean>)
+
     @Transaction
-    @Query("select * from argument where `key`= 'temup' or  `key`= 'temdown'  or  `key`= 'humup'  or  `key`= 'humdown'  ")
+    @Query("select * from argument where `key`= 'temup' or  `key`= 'temdown' or `key`= 'temtime' ")
+    fun getTem(): List<ArgumentBean>
+
+    @Transaction
+    @Query("select * from argument where `key`= 'tem' or  `key`= 'hum' or `key`= 'ahead' or `key`= 'over' or `key`= 'function' ")
+    fun getStatus(): List<ArgumentBean>
+
+    @Transaction
+    @Query("select * from argument where `key`= 'humup' or `key`= 'humdown' or `key`= 'humtime' ")
+    fun getHum(): List<ArgumentBean>
+
+    @Transaction
+    @Query("select * from argument where `key`= 'time_ahead' or `key`= 'point_ahead' ")
+    fun getTimeAhead(): List<ArgumentBean>
+
+    @Transaction
+    @Query("select * from argument where `key`= 'over_time' or `key`= 'over_point' ")
+    fun getOverTime(): List<ArgumentBean>
+
+    @Transaction
+    @Query("select * from argument where `key`= 'temup' or  `key`= 'temdown' or `key`= 'temtime' or  `key`= 'humup'  or  `key`= 'humdown'  or `key`= 'humtime' ")
     fun getTemHum(): LiveData<List<ArgumentBean>>
 
     @Transaction

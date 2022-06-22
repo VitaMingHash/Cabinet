@@ -4,10 +4,12 @@ import android.os.Bundle
 import android.view.View
 import com.cannan.cabinet.*
 import com.cannan.cabinet.event.AppLOG
+import com.cannan.cabinet.room.bean.ArgumentBean
 import com.cannan.cabinet.system.adapter.ParameterFragmentAdapter
 import com.cannan.cabinet.system.adapter.WarnFragmentAdapter
 import com.cannan.cabinet.view.LineItemDecoration
 import com.cannan.cabinet.window.ParamQueryPopupView
+import com.cannan.lib.clickSingle
 import com.cannan.lib.utils.MainLooper
 import com.lxj.xpopup.XPopup
 import com.lxj.xpopup.enums.PopupPosition
@@ -20,6 +22,7 @@ import kotlinx.android.synthetic.main.layout_system_param_nav.*
  *
  */
 class ParameterFragment : BasePageFragment() {
+    var adapterList = mutableListOf<String>()
     var mParamAdapter: ParameterFragmentAdapter? = null
     var clicked = ""
     var queryPopupView: ParamQueryPopupView? = null
@@ -30,17 +33,16 @@ class ParameterFragment : BasePageFragment() {
 
     override fun initView(view: View, savedInstanceState: Bundle?) {
         parameter_nav_container.visibility = View.VISIBLE
-        params_query_edit.setOnClickListener {
+        params_query_edit.clickSingle {
             if (queryPopupView == null) {
-                queryPopupView = ParamQueryPopupView(it.context)
-                XPopup.Builder(it.context).atView(it)
+                queryPopupView = ParamQueryPopupView(params_query_edit.context)
+                XPopup.Builder(params_query_edit.context).atView(params_query_edit)
                     .popupPosition(PopupPosition.Bottom)
                     .asCustom(queryPopupView)
                     .show()
             } else {
                 queryPopupView?.show()
             }
-
         }
     }
 
@@ -64,14 +66,23 @@ class ParameterFragment : BasePageFragment() {
     override fun showPage(pageNum: Int) {
         if (mMaxPageNum >= pageNum) {
             pool {
-                val currentPageUsers = Bs.instance.getArgumentDao().getAllParamByPage(pageNum)
+                adapterList.add("温度监控")
+                adapterList.add("湿度监控")
+                adapterList.add("操作超时")
+                adapterList.add("药品效期报警")
+                adapterList.add("药品过期报警")
+                var list = Bs.instance.getArgumentDao().getAll()
+                var map = mutableMapOf<String, ArgumentBean>()
+                list.forEach {
+                    map[it.key] = it
+                }
                 MainLooper.runOnUiThread {
                     if (mParamAdapter == null) {
                         params_rlv.addItemDecoration(LineItemDecoration())
-                        mParamAdapter = ParameterFragmentAdapter()
+                        mParamAdapter = ParameterFragmentAdapter(map)
                         params_rlv.adapter = mParamAdapter
                     }
-                    mParamAdapter?.setData(currentPageUsers.toMutableList())
+                    mParamAdapter?.setData(adapterList)
                 }
             }
 
@@ -100,5 +111,4 @@ class ParameterFragment : BasePageFragment() {
 
         }
     }
-
 }

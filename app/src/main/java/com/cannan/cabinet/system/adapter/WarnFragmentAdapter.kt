@@ -6,6 +6,7 @@ import com.cannan.cabinet.room.bean.WarnBillBean
 import com.cannan.cabinet.view.multisteList.ViewHolder
 import com.cannan.cabinet.window.HandleWarnPopupView
 import com.cannan.cabinet.window.PopManager
+import com.cannan.lib.clickSingle
 import com.cannan.lib.utils.TimeUtil
 
 class WarnFragmentAdapter(items: List<WarnBillBean>) : BaseRecyclerAdapter<WarnBillBean>(items) {
@@ -34,7 +35,7 @@ class WarnFragmentAdapter(items: List<WarnBillBean>) : BaseRecyclerAdapter<WarnB
             holder.setTextColor(R.id.warn_status_tv, getColor("#959BA3"))
             holder.setText(R.id.warn_status_tv, "未处理")
         }
-        holder.itemView.setOnClickListener {
+        holder.itemView.clickSingle {
             PopManager.showEditPop(HandleWarnPopupView(mContext, numberStr, item).apply {
                 isHandled = item.status == 1
             })

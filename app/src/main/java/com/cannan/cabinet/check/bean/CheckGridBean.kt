@@ -24,7 +24,7 @@ class CheckGridBean : Serializable {
     var finish = false
 
     /**
-     * 1 为光感有药 data无药  2 为光感无药 data有药  3 修改为无药 4修改为有药 5修改为光感异常
+     * 1 为光感有药 data无药  2 为光感无药 data有药  3 修改为无药 4修改为有药 5修改为光感异常 6修改为光感异常且转移
      */
     var result = 0
 
@@ -35,7 +35,7 @@ class CheckGridBean : Serializable {
     }
 
     override fun toString(): String {
-        return "CheckGridBean(factory='$factory', code=$code, put=$put, finish=$finish, result=$result)"
+        return "CheckGridBean(code=$code, finish=$finish, result=$result, dataBean=$dataBean)"
     }
 
 

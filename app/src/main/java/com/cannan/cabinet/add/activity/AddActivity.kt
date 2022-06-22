@@ -9,6 +9,7 @@ import com.cannan.cabinet.add.bean.AddBillMainBean
 import com.cannan.cabinet.add.bean.PutAddBean
 import com.cannan.cabinet.add.presenter.AddPresenter
 import com.cannan.cabinet.room.bean.UnAddBillBean
+import com.cannan.lib.clickSingle
 import com.cannan.lib.framework.BaseMVPActivity
 import com.cannan.lib.utils.MainLooper
 import com.cannan.lib.view.dialog.ClickBean
@@ -26,7 +27,7 @@ class AddActivity : BaseMVPActivity<AddPresenter>() {
 
     override fun initView() {
         var bean: PutAddBean? = null
-        add_check.setOnClickListener {
+        add_check.clickSingle {
             adapter.list.forEach {
                 if (it.checked) {
                     bean = it
@@ -52,7 +53,7 @@ class AddActivity : BaseMVPActivity<AddPresenter>() {
             }
         }
 
-        add_finish.setOnClickListener {
+        add_finish.clickSingle {
             finish()
         }
     }

@@ -122,8 +122,9 @@ class Pool {
     /**
      * 重复任务 子线程 上一个任务执行后再定时执行
      */
-    fun scheduleWithFixedDelay(initialDelay: Long, delay: Long, runnable: Runnable) {
-        initScheduledPool().scheduleWithFixedDelay(runnable, initialDelay, delay, TimeUnit.MILLISECONDS)
+    fun scheduleWithFixedDelay(initialDelay: Long, delay: Long, runnable: Runnable): ScheduledFuture<*> {
+        val future = initScheduledPool().scheduleWithFixedDelay(runnable, initialDelay, delay, TimeUnit.MILLISECONDS)
+        return future
     }
 
 

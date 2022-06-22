@@ -35,6 +35,10 @@ interface AddBillDao {
     fun getUnAddedByCode(addBillCode: String): UnAddBillAll
 
     @Transaction
+    @Query("SELECT * FROM addBill where addBillCode = :addBillCode order by id desc")
+    fun getUnAddedByCodeAll(addBillCode: String): UnAddBillAll
+
+    @Transaction
     @Query("SELECT * FROM addBill where addBillCode = :addBillCode and status = 1 and type = 1 order by id desc")
     fun getAddedByCode(addBillCode: String): UnAddBillAll
 

@@ -52,6 +52,7 @@
                 <EditText
                     android:id="@+id/key"
                     android:layout_width="match_parent"
+                    android:imeOptions="actionDone"
                     android:layout_height="wrap_content"
                     android:layout_marginLeft="15dp"
                     android:background="@drawable/item_stroke_1_666666"
@@ -73,6 +74,7 @@
 
                 <EditText
                     android:id="@+id/value"
+                    android:imeOptions="actionDone"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginLeft="15dp"
@@ -117,6 +119,7 @@
 
                 <EditText
                     android:id="@+id/order"
+                    android:imeOptions="actionDone"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginLeft="15dp"
@@ -169,6 +172,7 @@
 
                 <EditText
                     android:id="@+id/remark"
+                    android:imeOptions="actionDone"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginLeft="15dp"

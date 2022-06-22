@@ -14,6 +14,9 @@ import com.cannan.cabinet.*
 import com.cannan.cabinet.add.bean.DrawerBean
 import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.room.bean.UnAddBillAll
+import com.cannan.cabinet.utils.aop.AlertUtil
+import com.cannan.cabinet.utils.aop.toast.ToastType
+import com.cannan.cabinet.utils.aop.toast.ToastUtil
 import com.cannan.lib.clickSingle
 import com.cannan.lib.threadpool.Pool
 import com.cannan.lib.utils.LogUtil
@@ -26,7 +29,11 @@ import java.util.concurrent.ScheduledFuture
  * 2022/5/10
  *
  */
-class StartDrawerGridAdapter(var bean: UnAddBillAll?, var activity: MainActivity, var clickItem: (DrawerBean, Int) -> Unit) : RecyclerView.Adapter<StartDrawerGridAdapter.Holder>() {
+class StartDrawerGridAdapter(
+    var bean: UnAddBillAll?,
+    var activity: MainActivity,
+    var clickItem: (DrawerBean, Int) -> Unit
+) : RecyclerView.Adapter<StartDrawerGridAdapter.Holder>() {
     var emptyNum = 0
     var list: MutableList<DrawerBean> = mutableListOf()
     lateinit var future: ScheduledFuture<*>
@@ -39,11 +46,20 @@ class StartDrawerGridAdapter(var bean: UnAddBillAll?, var activity: MainActivity
         notifyDataSetChanged()
     }
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): StartDrawerGridAdapter.Holder {
-        return Holder(LayoutInflater.from(parent.context).inflate(R.layout.item_start_drawer_grid, parent, false))
+    override fun onCreateViewHolder(
+        parent: ViewGroup,
+        viewType: Int
+    ): StartDrawerGridAdapter.Holder {
+        return Holder(
+            LayoutInflater.from(parent.context)
+                .inflate(R.layout.item_start_drawer_grid, parent, false)
+        )
     }
 
-    override fun onBindViewHolder(holder: StartDrawerGridAdapter.Holder, @SuppressLint("RecyclerView") position: Int) {
+    override fun onBindViewHolder(
+        holder: StartDrawerGridAdapter.Holder,
+        @SuppressLint("RecyclerView") position: Int
+    ) {
         holder.drawerName.text = list[position].drawerName
 
 
@@ -91,15 +107,37 @@ class StartDrawerGridAdapter(var bean: UnAddBillAll?, var activity: MainActivity
 
             if (list[position].checked) {
                 itemMove(holder.bg)
-                holder.bg.background = ContextCompat.getDrawable(holder.itemView.context, R.drawable.drawer_load)
+                holder.bg.background =
+                    ContextCompat.getDrawable(holder.itemView.context, R.drawable.drawer_load)
             } else {
-                holder.bg.setBackgroundColor(ContextCompat.getColor(holder.itemView.context, R.color.color_E9ECF0))
+                holder.bg.setBackgroundColor(
+                    ContextCompat.getColor(
+                        holder.itemView.context,
+                        R.color.color_E9ECF0
+                    )
+                )
             }
             holder.itemView.clickSingle {
+                if (list[position].drugName == "") {
+                    AlertUtil.Builder(activity)
+                        .setTitle("提示")
+                        .setContent("请在系统管理中配置抽屉信息")
+                        .setCenter("确认")
+                        .setCenterClickListener {
+                            it.dismiss()
+                        }
+                        .build()
+                        .show()
+                    return@clickSingle
+                }
+                if (list[position].emptyNum == 0) {
+                    ToastUtil.create(ToastType.FALSE, "该抽屉药品已满", holder.itemView.context)
+                    return@clickSingle
+                }
                 if (list[position].checked || bean == null) {
                     activity.openDrawer(position)
 //                    activity.openDrawer(6)
-                    activity.getDrawerStatus{
+                    activity.getDrawerStatus {
                     }
                     clickItem.invoke(list[position], position)
                 }

@@ -6,10 +6,7 @@ import android.content.Context
 import android.view.View
 import android.view.ViewGroup
 import android.widget.*
-import com.cannan.lib.R
-import com.cannan.lib.dp
-import com.cannan.lib.log
-import com.cannan.lib.px
+import com.cannan.lib.*
 import com.cannan.lib.utils.LogUtil
 
 /**
@@ -113,13 +110,13 @@ class DialogTool {
 
                     var dialog_first_btn = view?.findViewById<TextView>(R.id.dialog_first_btn)
                     dialog_first_btn?.text = leftBtn?.content
-                    dialog_first_btn?.setOnClickListener {
+                    dialog_first_btn?.clickSingle {
                         leftBtn?.dialogClick?.invoke(DialogTool@ this)
                     }
 
                     var dialog_second_btn = view?.findViewById<TextView>(R.id.dialog_second_btn)
                     dialog_second_btn?.text = rightBtn?.content
-                    dialog_second_btn?.setOnClickListener {
+                    dialog_second_btn?.clickSingle {
                         rightBtn?.dialogClick?.invoke(DialogTool@ this)
                     }
                 } else {
@@ -128,7 +125,7 @@ class DialogTool {
 
                     var dialog_single_btn = view?.findViewById<TextView>(R.id.dialog_single_btn)
                     dialog_single_btn?.text = centerBtn?.content
-                    dialog_single_btn?.setOnClickListener {
+                    dialog_single_btn?.clickSingle {
                         centerBtn?.dialogClick?.invoke(DialogTool@ this)
                     }
                 }

@@ -67,6 +67,5 @@ class AddFragmentMainRecordListAdapter(var onClick: (UnAddBillAll) -> Unit) : Re
         var code = itemView.findViewById<TextView>(R.id.code)
         var name = itemView.findViewById<TextView>(R.id.name)
         var person = itemView.findViewById<TextView>(R.id.person)
-        var click = itemView.findViewById<TextView>(R.id.click)
     }
 }

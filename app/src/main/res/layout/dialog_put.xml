@@ -55,6 +55,7 @@
 
                 <EditText
                     android:id="@+id/batch_input"
+                    android:imeOptions="actionDone"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center"
@@ -84,6 +85,7 @@
 
                 <EditText
                     android:id="@+id/validity_input"
+                    android:imeOptions="actionDone"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center"
@@ -114,6 +116,7 @@
                 <EditText
                     android:id="@+id/factory_input"
                     android:layout_width="match_parent"
+                    android:imeOptions="actionDone"
                     android:layout_height="wrap_content"
                     android:gravity="center"
                     android:hint="请输入生产厂家"

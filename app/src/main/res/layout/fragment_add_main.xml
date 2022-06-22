@@ -221,7 +221,8 @@
                     android:layout_alignParentBottom="true"
                     android:layout_marginTop="10px"
                     android:orientation="horizontal"
-                    android:paddingBottom="6px">
+                    android:paddingBottom="6px"
+                    android:visibility="gone">
 
 
                     <TextView
@@ -361,7 +362,8 @@
                     android:layout_alignParentBottom="true"
                     android:layout_marginTop="10px"
                     android:orientation="horizontal"
-                    android:paddingBottom="6px">
+                    android:paddingBottom="6px"
+                    android:visibility="gone">
 
 
                     <TextView

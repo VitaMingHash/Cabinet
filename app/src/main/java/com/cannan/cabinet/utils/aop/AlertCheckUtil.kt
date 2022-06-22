@@ -10,6 +10,7 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import com.cannan.cabinet.R
+import com.cannan.lib.clickSingle
 
 /**
  * @author Ming
@@ -98,7 +99,7 @@ class AlertCheckUtil(var context: Context) {
                 img.visibility = View.VISIBLE
             }
             textView.text = s
-            itemView.setOnClickListener {
+            itemView.clickSingle {
                 if (::onClick.isInitialized) {
                     onClick.invoke(s, index, dialog)
                 }

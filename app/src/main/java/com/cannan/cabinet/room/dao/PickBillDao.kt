@@ -34,6 +34,10 @@ interface PickBillDao {
     fun getUnPickedByCode(pickBillCode: String): UnPickBillAll
 
     @Transaction
+    @Query("SELECT * FROM pickBill where pickBillCode = :pickBillCode order by id desc")
+    fun getUnPickedByCodeAll(pickBillCode: String): UnPickBillAll
+
+    @Transaction
     @Query("SELECT * FROM pickBill where personCode = :personCode and status = 0 order by id desc")
     fun getUnPickBill(personCode: String): List<UnPickBillAll>
 

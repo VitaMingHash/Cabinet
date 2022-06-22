@@ -1,6 +1,5 @@
 package com.cannan.cabinet.login.fragment
 
-import android.app.Activity
 import android.content.Context
 import android.os.Bundle
 import android.view.View
@@ -8,10 +7,10 @@ import androidx.core.content.ContextCompat
 import com.cannan.cabinet.LOGINTYPE
 import com.cannan.cabinet.R
 import com.cannan.cabinet.main.MainActivity
+import com.cannan.cabinet.poolMain
 import com.cannan.cabinet.room.bean.UserBean
 import com.cannan.lib.clickSingle
 import com.cannan.lib.framework.BaseFragment
-import com.cannan.lib.utils.LogUtil
 import com.tencent.mmkv.MMKV
 import kotlinx.android.synthetic.main.login_fragment_main.*
 
@@ -38,7 +37,7 @@ class MainFragment(var loginSuccess: (UserBean?) -> Unit) : BaseFragment() {
         val mmkv = MMKV.defaultMMKV()
         var i = mmkv?.decodeInt(LOGINTYPE)
         if (i != null) {
-            val list = mutableListOf<Int>(0,1,2)
+            val list = mutableListOf<Int>(0, 1, 2)
             list.remove(i)
             list.forEach {
                 getClickNum(it)
@@ -68,13 +67,16 @@ class MainFragment(var loginSuccess: (UserBean?) -> Unit) : BaseFragment() {
                 }
             }
             mmkv?.encode(LOGINTYPE, i)
-            (activity as MainActivity).showFragment(
-                LoginFragment(
-                    this@MainFragment,
-                    logSet.toList().toMutableList(),
-                    loginSuccess
+            (activity as MainActivity).startCommonLoading()
+            poolMain(100) {
+                (activity as MainActivity).showFragment(
+                    LoginFragment(
+                        this@MainFragment,
+                        logSet.toList().toMutableList(),
+                        loginSuccess
+                    )
                 )
-            )
+            }
         }
     }
 

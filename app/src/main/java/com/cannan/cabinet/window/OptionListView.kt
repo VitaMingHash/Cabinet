@@ -12,6 +12,7 @@ import android.view.ViewGroup
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.cannan.cabinet.R
+import com.cannan.lib.clickSingle
 import com.lxj.xpopup.core.AttachPopupView
 import com.lxj.xpopup.interfaces.OnSelectListener
 
@@ -86,7 +87,7 @@ class OptionListView(context: Context, optionList: Array<String>, onSelectListen
 
         override fun onBindViewHolder(holder: OptionListHolder, position: Int) {
             (holder.itemView as TextView).setText(mOptionList[position])
-            holder.itemView.setOnClickListener {
+            holder.itemView.clickSingle {
                 mOnSelectListener?.onSelect(position, mOptionList[position])
                 dialog.dismiss()
             }
