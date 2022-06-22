@@ -60,6 +60,12 @@ class DrawerFragment(
             requestDataLauncher2.launch(intent)
         }
 
+        scanInputTV.clickSingle {
+            var intent = Intent(activity, DrugMsgActivity::class.java)
+            intent.putExtra("type", 0)
+            requestDataLauncher2.launch(intent)
+        }
+
         name.text = drawerBean.drugName
         kind.text = "${drawerBean.kindName}(${drawerBean.unitName})"
     }

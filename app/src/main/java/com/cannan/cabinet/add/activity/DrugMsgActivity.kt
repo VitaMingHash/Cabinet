@@ -20,8 +20,10 @@ import com.cannan.cabinet.view.time.day.TimeDayAlertUtil
 import com.cannan.lib.clickSingle
 import com.cannan.lib.fc
 import com.cannan.lib.framework.BaseActivity
+import com.google.gson.JsonObject
 import cpcl.PrinterHelper
 import kotlinx.android.synthetic.main.activity_drugmsg.*
+import org.json.JSONObject
 
 
 class DrugMsgActivity : BaseActivity() {
@@ -87,7 +89,7 @@ class DrugMsgActivity : BaseActivity() {
         }
 
         print.clickSingle {
-            /*if (validityEd.text == "请选择日期") {
+            if (validityEd.text == "请选择日期") {
                 ToastUtil.create(ToastType.FALSE, "请选择日期", this)
                 return@clickSingle
             }
@@ -98,8 +100,8 @@ class DrugMsgActivity : BaseActivity() {
             if (factoryEd.text.toString() == "") {
                 ToastUtil.create(ToastType.FALSE, "请输入生产厂家", this)
                 return@clickSingle
-            }*/
-            printLabel()
+            }
+            printLabel(validityEd.text.toString()+","+batchEd.text.toString()+","+factoryEd.text.toString())
         }
 
         choice_factory.setOnClickListener {
@@ -175,9 +177,11 @@ class DrugMsgActivity : BaseActivity() {
         startActivityForResult(intent,0);
     }
 
-    private fun printLabel(){
-        PrinterHelper.printAreaSize("0", "200","200","500","1");
-        PrinterHelper.Barcode(PrinterHelper.BARCODE, PrinterHelper.code128,"1","1","50", "0","0",true,"7","0","5","12345");
+    private fun printLabel(rootstring: String){
+        Log.e("code",rootstring);
+        PrinterHelper.printAreaSize("0", "200","200","100","1");
+        PrinterHelper.PageWidth("384");
+        PrinterHelper.Barcode(PrinterHelper.BARCODE, PrinterHelper.code128,"1","1","50", "0","0",false,"7","0","5",rootstring);
         PrinterHelper.Form();
         PrinterHelper.Print();
     }
