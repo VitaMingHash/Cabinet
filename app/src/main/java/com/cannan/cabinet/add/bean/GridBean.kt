@@ -17,6 +17,8 @@ class GridBean : Serializable {
 
     var factory: String = ""
 
+    var qrcode: String = ""
+
     var code = 0
 
     var input = false

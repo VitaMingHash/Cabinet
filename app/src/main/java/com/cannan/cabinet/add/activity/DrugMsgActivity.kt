@@ -32,6 +32,8 @@ class DrugMsgActivity : BaseActivity() {
     var year = ""
     var month = ""
     var day = ""
+    var qrcode = "";
+    var qrcodeNum = 1;
     lateinit var parameterList: List<ParameterBean>
 
     override fun getLayoutId(): Int? {
@@ -62,6 +64,9 @@ class DrugMsgActivity : BaseActivity() {
         if(!PrinterHelper.IsOpened()){
             connectBlue.visibility = View.VISIBLE;
             print.visibility = View.GONE;
+        }else{
+            connectBlue.visibility = View.GONE;
+            print.visibility = View.VISIBLE;
         }
 
         close.clickSingle {
@@ -89,6 +94,10 @@ class DrugMsgActivity : BaseActivity() {
         }
 
         print.clickSingle {
+            var str1 = validityEd.text.toString();
+            var str2 = batchEd.text.toString();
+            var str3 = factoryEd.text.toString();
+            var str4 = printNumEd.text.toString();
             if (validityEd.text == "请选择日期") {
                 ToastUtil.create(ToastType.FALSE, "请选择日期", this)
                 return@clickSingle
@@ -101,7 +110,16 @@ class DrugMsgActivity : BaseActivity() {
                 ToastUtil.create(ToastType.FALSE, "请输入生产厂家", this)
                 return@clickSingle
             }
-            printLabel(validityEd.text.toString()+","+batchEd.text.toString()+","+factoryEd.text.toString())
+            str1 = str1.substring(str1.length-2);
+            if(str2.length>2){
+                str2 = str2.substring(str2.length-2);
+            }
+            if(str3.length>2){
+                str3 = str3.substring(str3.length-2);
+            }
+            qrcode = str1+str2+str3;
+
+            printLabel(qrcode);
         }
 
         choice_factory.setOnClickListener {
@@ -158,6 +176,7 @@ class DrugMsgActivity : BaseActivity() {
         intent.putExtra("batch", batchEd.text.toString())
         intent.putExtra("validity", validityEd.text.toString())
         intent.putExtra("factory", factoryEd.text.toString())
+        intent.putExtra("qrcode", qrcode)
         if (type == 1) {
             intent.putExtra("type", type)
         }
@@ -179,9 +198,9 @@ class DrugMsgActivity : BaseActivity() {
 
     private fun printLabel(rootstring: String){
         Log.e("code",rootstring);
-        PrinterHelper.printAreaSize("0", "200","200","100","1");
-        PrinterHelper.PageWidth("384");
-        PrinterHelper.Barcode(PrinterHelper.BARCODE, PrinterHelper.code128,"1","1","50", "0","0",false,"7","0","5",rootstring);
+        PrinterHelper.printAreaSize("0", "200","200","300","1");
+        PrinterHelper.PageWidth("450");
+        PrinterHelper.Barcode(PrinterHelper.BARCODE, PrinterHelper.code128,"1","0","50", "0","0",true,"7","0","5",rootstring);
         PrinterHelper.Form();
         PrinterHelper.Print();
     }
