@@ -19,6 +19,7 @@ import com.cannan.cabinet.utils.aop.CabinetConversion
 import com.cannan.cabinet.utils.aop.DateUtil
 import com.cannan.lib.framework.BaseMVPFragment
 import com.cannan.lib.utils.ActivityStackManager
+import com.cannan.lib.utils.LogUtil
 import com.cannan.lib.utils.MainLooper
 import kotlinx.android.synthetic.main.fragment_drawer_pick.*
 import java.util.concurrent.ScheduledFuture
@@ -114,6 +115,7 @@ class PickDrawerFragment(
                         }
                     }
                 }
+
                 list.forEach {
                     if (it.put) {
                         pickNum++
@@ -124,16 +126,22 @@ class PickDrawerFragment(
                 var dt: String? = null
                 var dtPosition = 0
                 list.forEach {
+                    if (it.batch == "" || it.validity == "" || it.factory == "") {
+
+                    }
                     if (dt == null) {
+                        LogUtil.e("空空空", it)
                         dt = it.validity
                         dtPosition = it.code
                     } else {
                         if (!DateUtil().compareDate(dt!!, it.validity)) {
+                            LogUtil.e("小小小")
                             dt = it.validity
                             dtPosition = it.code
                         }
                     }
                 }
+                LogUtil.e("时间", dtPosition)
 
                 (activity as MainActivity).closeDrawerLight(position)
                 if (drawerBean.width == 2) {

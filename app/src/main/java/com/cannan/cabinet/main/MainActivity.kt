@@ -50,6 +50,7 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
     lateinit var currentFragment: Fragment
     lateinit var onRecycler: (Int) -> Unit
 
+    var remove = false
     var temup = 0.0f
     var temdown = 0.0f
     var humup = 0.0f
@@ -245,13 +246,15 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
             deviceRemoteAddress: String?
         ) {
             MainLooper.runOnUiThread {
-                LogUtil.e("成功")
                 unonline.visibility = View.GONE
                 online.visibility = View.VISIBLE
                 LoadingUtil.dismiss()
             }
             if (!cabinetList.contains(deviceId)) {
                 cabinetList.add(deviceId)
+            }
+            if (remove) {
+                LoadingUtil.dismiss()
             }
         }
 
@@ -268,6 +271,8 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
         override fun onRemoved(deviceId: String?) {
             unonline.visibility = View.VISIBLE
             online.visibility = View.GONE
+            remove = true
+            LoadingUtil.create(LoadingType.LOADING, this as Context, "正在重新连接").show()
         }
 
         /**
