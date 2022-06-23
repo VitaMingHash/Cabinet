@@ -114,6 +114,10 @@
             android:configChanges="keyboard|keyboardHidden|navigation"
             android:theme="@style/dialog_style_outside" />
         <activity
+            android:name=".add.activity.DrugMsgByScanActivity"
+            android:configChanges="keyboard|keyboardHidden|navigation"
+            android:theme="@style/dialog_style_outside" />
+        <activity
             android:name=".pick.activity.PickBillActivity"
             android:configChanges="keyboard|keyboardHidden|navigation"
             android:theme="@style/dialog_style" />

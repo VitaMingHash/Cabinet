@@ -29,6 +29,7 @@ class DrugMsgByScanActivity : BaseActivity() {
     var year = ""
     var month = ""
     var day = ""
+    var qrcode = ""
     lateinit var parameterList: List<ParameterBean>
 
     override fun getLayoutId(): Int? {
@@ -137,13 +138,16 @@ class DrugMsgByScanActivity : BaseActivity() {
         if (type == 1) {
             intent.putExtra("type", type)
         }
-        setResult(PUT, intent)
+        setResult(PUTSCAN, intent)
         finish()
     }
 
     override fun initData() {
         getFactory()
         type = intent.getIntExtra("type", 0)
+        qrcode = intent.getStringExtra("qrcode").toString()
+        //扫码数据查询
+
         var win = this.window
         win.setDimAmount(0f)
         win.getDecorView().setPadding(0, 0, 0, 0);

@@ -18,6 +18,7 @@ import com.cannan.cabinet.add.presenter.DrawerPresenter
 import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.room.bean.UnAddBillAll
 import com.cannan.cabinet.room.bean.UnAddBillBean
+import com.cannan.cabinet.utils.aop.AlertEditUtil
 import com.cannan.cabinet.utils.aop.AlertUtil
 import com.cannan.cabinet.utils.aop.CabinetConversion
 import com.cannan.lib.clickSingle
@@ -80,19 +81,19 @@ class DrawerFragment(
         scanInputTV.clickSingle {
             var inputCode = EditText(activity);
 
-            AlertUtil.Builder(activity as MainActivity)
+            AlertEditUtil.Builder(activity as MainActivity)
                 .setTitle("请确认条形码")
-                .setContent("内容内容内容")
+                .setHint("请扫码")
                 .setCenter("确认")
-                .setCenterClickListener {
-                    it.dismiss()
-
+                .setCenterClickListener { alertDialog, s ->
+                    alertDialog.dismiss()
+                    var intent = Intent(activity, DrugMsgByScanActivity::class.java)
+                    intent.putExtra("type", 0)
+                    intent.putExtra("qrcode", s)
+                    requestDataLauncher2.launch(intent)
                 }
                 .build()
                 .show()
-            /*var intent = Intent(activity, DrugMsgByScanActivity::class.java)
-            intent.putExtra("type", 0)
-            requestDataLauncher2.launch(intent)*/
         }
 
         name.text = drawerBean.drugName
@@ -288,17 +289,20 @@ class DrawerFragment(
                 val batch = result.data?.getStringExtra("batch")
                 val validity = result.data?.getStringExtra("validity")
                 val factory = result.data?.getStringExtra("factory")
-                var qrcode = result.data?.getStringExtra("qrcode")
+                val qrcode = result.data?.getStringExtra("qrcode")
+                val qrcodeNum = result.data?.getIntExtra("qrcodeNum", 1)
                 val type = result.data?.getIntExtra("type", 0)
+                var position = 0;
                 adapter2.list.forEach {
                     if ((it.put && !it.finish) || (it.clicked && it.finish)) {
                         it.batch = batch.toString()
                         it.validity = validity.toString()
                         it.factory = factory.toString()
-                        it.qrcode = qrcode.toString()
+                        it.qrcode = qrcode.toString()+position
                         it.input = true
                         it.put = false
                         it.finish = true
+                        position++
                     }
                 }
                 adapter2.notifyDataSetChanged()
