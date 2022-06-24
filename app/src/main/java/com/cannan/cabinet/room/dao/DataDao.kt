@@ -48,4 +48,6 @@ interface DataDao {
 
     @Query("select * from data where drawerCode in (:list) and type = 1")
     fun getDataByDrawerList(list: List<String>): List<DataBean>
+    @Query("select * from data where qrcode = :qrcode")
+    fun getDataByQrcode(qrcode: String): DataBean
 }

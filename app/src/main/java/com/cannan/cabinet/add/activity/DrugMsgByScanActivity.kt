@@ -12,6 +12,7 @@ import android.view.WindowManager
 import androidx.core.app.ActivityCompat
 import com.cannan.cabinet.*
 import com.cannan.cabinet.Constant.Companion.getPostType
+import com.cannan.cabinet.room.bean.DataBean
 import com.cannan.cabinet.room.bean.ParameterBean
 import com.cannan.cabinet.utils.aop.AlertCheckUtil
 import com.cannan.cabinet.utils.aop.toast.ToastType
@@ -31,6 +32,7 @@ class DrugMsgByScanActivity : BaseActivity() {
     var day = ""
     var qrcode = ""
     lateinit var parameterList: List<ParameterBean>
+    lateinit var scandata: DataBean
 
     override fun getLayoutId(): Int? {
         return R.layout.activity_drugmsgbyscan
@@ -147,7 +149,10 @@ class DrugMsgByScanActivity : BaseActivity() {
         type = intent.getIntExtra("type", 0)
         qrcode = intent.getStringExtra("qrcode").toString()
         //扫码数据查询
-
+        scandata = Bs.instance.getDataDao().getDataByQrcode(qrcode)
+        validityEdbyscan.setText(scandata.validity)
+        batchEdbyscan.setText(scandata.batch)
+        factoryEdbyscan.setText(scandata.factory)
         var win = this.window
         win.setDimAmount(0f)
         win.getDecorView().setPadding(0, 0, 0, 0);

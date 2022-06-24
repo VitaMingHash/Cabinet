@@ -31,6 +31,8 @@ class SearchMainFragment : BaseMVPFragment<AddMainPresenter>() {
             activity?.onBackPressed()
         }
 
+
+
         ll1.setOnClickListener {
             click(0)
         }

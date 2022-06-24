@@ -403,21 +403,33 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
                 val warningBean =
                     WarnBillBean("", "", WARNING_TEM_LOW, "", 0, System.currentTimeMillis())
                 Bs.instance.getWarningDao().insert(warningBean)
+                TextToSpeechUtil.getsInstance().init(this as Context);
+                TextToSpeechUtil.getsInstance().onInit(0)
+                TextToSpeechUtil.getsInstance().speak("温度超限，请处理");
             }
             if (temup != 0.0f && temperature > temup) {
                 val warningBean =
                     WarnBillBean("", "", WARNING_TEM_OVER, "", 0, System.currentTimeMillis())
                 Bs.instance.getWarningDao().insert(warningBean)
+                TextToSpeechUtil.getsInstance().init(this as Context);
+                TextToSpeechUtil.getsInstance().onInit(0)
+                TextToSpeechUtil.getsInstance().speak("温度超限，请处理");
             }
             if (humdown != 0.0f && humidity < humdown) {
                 val warningBean =
                     WarnBillBean("", "", WARNING_HUM_LOW, "", 0, System.currentTimeMillis())
                 Bs.instance.getWarningDao().insert(warningBean)
+                TextToSpeechUtil.getsInstance().init(this as Context);
+                TextToSpeechUtil.getsInstance().onInit(0)
+                TextToSpeechUtil.getsInstance().speak("湿度超限，请处理");
             }
             if (humup != 0.0f && humidity > humup) {
                 val warningBean =
                     WarnBillBean("", "", WARNING_HUM_OVER, "", 0, System.currentTimeMillis())
                 Bs.instance.getWarningDao().insert(warningBean)
+                TextToSpeechUtil.getsInstance().init(this as Context);
+                TextToSpeechUtil.getsInstance().onInit(0)
+                TextToSpeechUtil.getsInstance().speak("湿度超限，请处理");
             }
         }
 

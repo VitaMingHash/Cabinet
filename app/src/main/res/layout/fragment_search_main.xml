@@ -41,6 +41,21 @@
             android:textSize="20px"
             android:textStyle="bold" />
 
+        <View
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <TextView
+            android:id="@+id/printByUsb"
+            android:layout_width="160px"
+            android:layout_height="40px"
+            android:layout_marginRight="10px"
+            android:background="@drawable/item_radius_5_29"
+            android:gravity="center"
+            android:text="打印"
+            android:textColor="@color/white"
+            android:textSize="20px" />
     </LinearLayout>
 
 
