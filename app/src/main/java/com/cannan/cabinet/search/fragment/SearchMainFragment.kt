@@ -8,6 +8,7 @@ import androidx.fragment.app.Fragment
 import com.cannan.cabinet.R
 import com.cannan.cabinet.add.presenter.AddMainPresenter
 import com.cannan.cabinet.main.MainActivity
+import com.cannan.cabinet.print.USBPrinter
 import com.cannan.lib.clickSingle
 import com.cannan.lib.framework.BaseMVPFragment
 import com.cannan.lib.lifecycle.EmptyFragment
@@ -27,11 +28,26 @@ class SearchMainFragment : BaseMVPFragment<AddMainPresenter>() {
     }
 
     override fun initView(view: View, savedInstanceState: Bundle?) {
+        var usbPrinter = USBPrinter.getInstance();
+        usbPrinter.initPrinter(activity as MainActivity);
+
         back.clickSingle {
             activity?.onBackPressed()
         }
 
-
+        printByUsb.clickSingle{
+            usbPrinter.bold(true);
+            usbPrinter.setTextSize(3);
+            usbPrinter.setAlign(1);
+            usbPrinter.printTextNewLine("11111");
+            usbPrinter.printLine(1);
+            usbPrinter.bold(false);
+            usbPrinter.printTextNewLine("出品单号：");
+            usbPrinter.printTextNewLine("出品员：");
+            usbPrinter.printBarCode("6936983800013");
+            usbPrinter.printLine(5);
+            usbPrinter.cutPager();
+        }
 
         ll1.setOnClickListener {
             click(0)
@@ -57,6 +73,7 @@ class SearchMainFragment : BaseMVPFragment<AddMainPresenter>() {
 
     override fun onDestroy() {
         super.onDestroy()
+        USBPrinter.getInstance().close()
         (activity as MainActivity).stopTime()
     }
 

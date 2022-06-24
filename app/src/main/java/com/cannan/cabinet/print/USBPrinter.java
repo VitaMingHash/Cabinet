@@ -60,7 +60,7 @@ public class USBPrinter {
      *
      * @param context 上下文
      */
-    public static void initPrinter(Context context) {
+    public void initPrinter(Context context) {
         getInstance().init(context);
     }
 

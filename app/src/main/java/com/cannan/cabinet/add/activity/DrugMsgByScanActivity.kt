@@ -137,6 +137,7 @@ class DrugMsgByScanActivity : BaseActivity() {
         intent.putExtra("batchbyscan", batchEdbyscan.text.toString())
         intent.putExtra("validitybyscan", validityEdbyscan.text.toString())
         intent.putExtra("factorybyscan", factoryEdbyscan.text.toString())
+        intent.putExtra("qrcode",qrcode)
         if (type == 1) {
             intent.putExtra("type", type)
         }
@@ -145,14 +146,9 @@ class DrugMsgByScanActivity : BaseActivity() {
     }
 
     override fun initData() {
-        getFactory()
         type = intent.getIntExtra("type", 0)
         qrcode = intent.getStringExtra("qrcode").toString()
-        //扫码数据查询
-        scandata = Bs.instance.getDataDao().getDataByQrcode(qrcode)
-        validityEdbyscan.setText(scandata.validity)
-        batchEdbyscan.setText(scandata.batch)
-        factoryEdbyscan.setText(scandata.factory)
+        getFactory()
         var win = this.window
         win.setDimAmount(0f)
         win.getDecorView().setPadding(0, 0, 0, 0);
@@ -168,6 +164,11 @@ class DrugMsgByScanActivity : BaseActivity() {
         pool {
             parameterList =
                 Bs.instance.getParameterDao().getByKeyValue(getPostType().get(FACTORY)!!)
+            //扫码数据查询
+            scandata = Bs.instance.getDataDao().getDataByQrcode(qrcode)
+            validityEdbyscan.setText(scandata.validity)
+            batchEdbyscan.setText(scandata.batch)
+            factoryEdbyscan.setText(scandata.factory)
         }
     }
 }

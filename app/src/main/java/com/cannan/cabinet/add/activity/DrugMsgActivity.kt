@@ -178,7 +178,6 @@ class DrugMsgActivity : BaseActivity() {
         intent.putExtra("validity", validityEd.text.toString())
         intent.putExtra("factory", factoryEd.text.toString())
         intent.putExtra("qrcode", qrcode)
-        intent.putExtra("qrcodeNum", qrcodeNum)
         if (type == 1) {
             intent.putExtra("type", type)
         }

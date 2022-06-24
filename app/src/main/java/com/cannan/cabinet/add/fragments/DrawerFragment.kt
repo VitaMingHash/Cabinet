@@ -290,7 +290,6 @@ class DrawerFragment(
                 val validity = result.data?.getStringExtra("validity")
                 val factory = result.data?.getStringExtra("factory")
                 val qrcode = result.data?.getStringExtra("qrcode")
-                val qrcodeNum = result.data?.getIntExtra("qrcodeNum", 1)
                 val type = result.data?.getIntExtra("type", 0)
                 var position = 0;
                 adapter2.list.forEach {
@@ -303,6 +302,27 @@ class DrawerFragment(
                         it.put = false
                         it.finish = true
                         position++
+                    }
+                }
+                adapter2.notifyDataSetChanged()
+                if (type == 1) {
+                    p?.verify()
+                }
+            }else if (result.resultCode == PUTSCAN){
+                val batch = result.data?.getStringExtra("batch")
+                val validity = result.data?.getStringExtra("validity")
+                val factory = result.data?.getStringExtra("factory")
+                val qrcode = result.data?.getStringExtra("qrcode")
+                val type = result.data?.getIntExtra("type", 0)
+                adapter2.list.forEach {
+                    if ((it.put && !it.finish) || (it.clicked && it.finish)) {
+                        it.batch = batch.toString()
+                        it.validity = validity.toString()
+                        it.factory = factory.toString()
+                        it.qrcode = qrcode.toString()
+                        it.input = true
+                        it.put = false
+                        it.finish = true
                     }
                 }
                 adapter2.notifyDataSetChanged()
