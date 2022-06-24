@@ -10,6 +10,7 @@ import com.cannan.cabinet.system.adapter.WarnFragmentAdapter
 import com.cannan.cabinet.view.LineItemDecoration
 import com.cannan.cabinet.window.ParamQueryPopupView
 import com.cannan.lib.clickSingle
+import com.cannan.lib.utils.LogUtil
 import com.cannan.lib.utils.MainLooper
 import com.lxj.xpopup.XPopup
 import com.lxj.xpopup.enums.PopupPosition
@@ -65,15 +66,17 @@ class ParameterFragment : BasePageFragment() {
 
     override fun showPage(pageNum: Int) {
         if (mMaxPageNum >= pageNum) {
-            pool {
-                adapterList.add("温度监控")
-                adapterList.add("湿度监控")
-                adapterList.add("操作超时")
-                adapterList.add("药品效期报警")
-                adapterList.add("药品过期报警")
-                var list = Bs.instance.getArgumentDao().getAll()
+            adapterList.add("温度监控")
+            adapterList.add("湿度监控")
+            adapterList.add("操作超时")
+            adapterList.add("药品效期报警")
+            adapterList.add("药品过期报警")
+            adapterList.add("公司名称")
+            adapterList.add("售后电话")
+            adapterList.add("测试测试")
+            Bs.instance.getArgumentDao().getAllLive().observe(this) {
                 var map = mutableMapOf<String, ArgumentBean>()
-                list.forEach {
+                it.forEach {
                     map[it.key] = it
                 }
                 MainLooper.runOnUiThread {
@@ -85,10 +88,7 @@ class ParameterFragment : BasePageFragment() {
                     mParamAdapter?.setData(adapterList)
                 }
             }
-
         }
-
-
     }
 
     override fun initData() {

@@ -67,7 +67,7 @@ class StartDirectDrawerGridAdapter(
 
         holder.clear_empty.clickSingle {
             if (list[position].type == 4) {
-                //清空抽屉
+                activity.openDrawer(position)
             }
         }
 

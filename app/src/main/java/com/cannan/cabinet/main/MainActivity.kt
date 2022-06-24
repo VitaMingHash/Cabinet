@@ -18,7 +18,10 @@ import com.cannan.cabinet.room.bean.WarnBillBean
 import com.cannan.cabinet.system.fragment.SystemManagerFragment
 import com.cannan.cabinet.utils.aop.loading.LoadingType
 import com.cannan.cabinet.utils.aop.loading.LoadingUtil
-import com.cannan.cabinet.warning.*
+import com.cannan.cabinet.warning.HUM
+import com.cannan.cabinet.warning.TEM
+import com.cannan.cabinet.warning.WarningBean
+import com.cannan.cabinet.warning.WarningService
 import com.cannan.lib.clickSingle
 import com.cannan.lib.framework.BaseFragment
 import com.cannan.lib.framework.BaseMVPActivity
@@ -50,6 +53,8 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
     lateinit var currentFragment: Fragment
     lateinit var onRecycler: (Int) -> Unit
 
+
+    var login = true
     var remove = false
     var temup = 0.0f
     var temdown = 0.0f
@@ -89,7 +94,6 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
     }
 
     override fun initData() {
-        startWarningService()
         p?.getFunctionTimeOut()
         EventBus.getDefault().register(this)
         var intentFilter = IntentFilter()
@@ -138,6 +142,11 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
             }
 
             showFragment(HomeFragment())
+            if (userBean?.role == 1) {
+                system.visibility = View.VISIBLE
+            } else {
+                system.visibility = View.INVISIBLE
+            }
         })
     }
 
@@ -214,6 +223,7 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
 
     @Subscribe(threadMode = ThreadMode.MAIN)
     fun Event3(warningBean: WarningBean) {
+        LogUtil.e("接收广播", warningBean)
         when (warningBean.type) {
             TEM.toString() -> {
                 if (warningBean.s1!!.toFloat() != 0.0f && warningBean.s2!!.toFloat() != 0.0f) {
@@ -230,7 +240,6 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
                     getTem()
                 }
             }
-
         }
     }
 
@@ -245,6 +254,7 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
             deviceVersionNumber: String?,
             deviceRemoteAddress: String?
         ) {
+            cabinetList.clear()
             MainLooper.runOnUiThread {
                 unonline.visibility = View.GONE
                 online.visibility = View.VISIBLE
@@ -256,6 +266,7 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
             if (remove) {
                 LoadingUtil.dismiss()
             }
+//            startWarningService()
         }
 
         /**
@@ -621,20 +632,21 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
      * 是否是盒子
      */
     fun openDrawerLight(drawer: Int, gridCode: Int, box: Boolean) {
+        LogUtil.e("控制灯", drawer)
         var list = arrayListOf<Int>()
-        if (!box) {
+        if (box) {
             for (index in 0..63) {
                 if (index == gridCode) {
-                    list.add(1)
+                    list.add(0x03)
                 } else {
-                    list.add(0)
+                    list.add(0x00)
                 }
             }
         }
         SmartControlEntrance.getInstance().sendMessage(
             SmartSendInfo.Builder().multipleLightControl(
                 cabinetList[0],
-                drawer,
+                drawer + 1,
                 list
             ).build()
         )
@@ -643,6 +655,9 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
     fun startTime() {
         time_tv.visibility = View.VISIBLE
         taskTimeout = timeout
+        if (::timeFuture.isInitialized) {
+            timeFuture.cancel(false)
+        }
         timeFuture = poolMainAt(0, 1000) {
             if (taskTimeout <= 0) {
                 // TODO: 重新登录
@@ -710,8 +725,11 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
     }
 
     private fun startWarningService() {
-        val intentService = Intent(this, WarningService::class.java)
-        bindService(intentService, serviceConnection, BIND_AUTO_CREATE)
+        if (login) {
+            login = false
+            val intentService = Intent(this, WarningService::class.java)
+            bindService(intentService, serviceConnection, BIND_AUTO_CREATE)
+        }
     }
 
 }

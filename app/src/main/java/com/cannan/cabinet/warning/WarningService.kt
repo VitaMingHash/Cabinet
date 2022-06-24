@@ -98,11 +98,11 @@ class WarningService : Service() {
             var list = Bs.instance.getArgumentDao().getStatus()
             list.forEach {
                 when (it.key) {
-                    WARNING_TEM -> {
-                        if (it.value == "1") {
-                            temTask()
-                        }
-                    }
+//                    WARNING_TEM -> {
+//                        if (it.value == "1") {
+//                            temTask()
+//                        }
+//                    }
                     WARNING_HUM -> {
                         if (it.value == "1") {
                             humTask()
@@ -135,6 +135,10 @@ class WarningService : Service() {
     private fun temTask() {
         Pool.instance.schedule {
             var list = Bs.instance.getArgumentDao().getTem()
+            LogUtil.e("温度检测", list)
+            if (list.isEmpty()) {
+                return@schedule
+            }
             var temup = 0.0f
             var temdown = 0.0f
             var temtime = 0
@@ -159,7 +163,7 @@ class WarningService : Service() {
                 this.temup = temup
                 this.temdown = temdown
                 this.temtime = temtime
-                temFuture = Pool.instance.scheduleWithFixedDelay(0, temtime.toLong()) {
+                temFuture = Pool.instance.scheduleWithFixedDelay(0, temtime.toLong() * 1000) {
                     iAcceptAidlInterface.sendMessage(
                         TEM.toString(),
                         temup.toString(),
@@ -178,6 +182,10 @@ class WarningService : Service() {
     private fun humTask() {
         Pool.instance.schedule {
             var list = Bs.instance.getArgumentDao().getHum()
+            LogUtil.e("湿度检测", list)
+            if (list.isEmpty()) {
+                return@schedule
+            }
             var humup = 0.0f
             var humdown = 0.0f
             var humtime = 0
@@ -202,7 +210,7 @@ class WarningService : Service() {
                 this.humup = humup
                 this.humdown = humdown
                 this.humtime = humtime
-                humFuture = Pool.instance.scheduleWithFixedDelay(0, humtime.toLong()) {
+                humFuture = Pool.instance.scheduleWithFixedDelay(0, humtime.toLong() * 1000) {
                     iAcceptAidlInterface.sendMessage(
                         HUM.toString(),
                         humup.toString(),
@@ -222,6 +230,7 @@ class WarningService : Service() {
     private fun validity() {
         Pool.instance.schedule {
             var list = Bs.instance.getArgumentDao().getTimeAhead()
+            LogUtil.e("效期检测", list)
             if (list.isEmpty()) {
                 return@schedule
             }
@@ -250,7 +259,14 @@ class WarningService : Service() {
 //                            it.gridCode.toString(),
 //                        )
                         val warningBean =
-                            WarnBillBean("", "", WARNING_VALIDITY, "", 0, System.currentTimeMillis())
+                            WarnBillBean(
+                                "",
+                                "",
+                                WARNING_VALIDITY,
+                                "",
+                                0,
+                                System.currentTimeMillis()
+                            )
                         Bs.instance.getWarningDao().insert(warningBean)
                     }
                 }
@@ -265,6 +281,10 @@ class WarningService : Service() {
     private fun inventory() {
         Pool.instance.schedule {
             var drugList = Bs.instance.getDrugDao().getAllDrugs()
+            LogUtil.e("库存检测", drugList)
+            if (drugList.isEmpty()) {
+                return@schedule
+            }
             var drugMap = mutableMapOf<String, DrugBean>()
             drugList.forEach {
                 drugMap[it.drugCode] = it
@@ -290,7 +310,14 @@ class WarningService : Service() {
 //                        "",
 //                    )
                     val warningBean =
-                        WarnBillBean("", "", WARNING_SAFESTOCKCOUNT, "", 0, System.currentTimeMillis())
+                        WarnBillBean(
+                            "",
+                            "",
+                            WARNING_SAFESTOCKCOUNT,
+                            "",
+                            0,
+                            System.currentTimeMillis()
+                        )
                     Bs.instance.getWarningDao().insert(warningBean)
                 }
             }
@@ -304,6 +331,7 @@ class WarningService : Service() {
     private fun overTime() {
         Pool.instance.schedule {
             var list = Bs.instance.getArgumentDao().getOverTime()
+            LogUtil.e("过期报警", list)
             if (list.isEmpty()) {
                 return@schedule
             }

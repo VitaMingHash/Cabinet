@@ -52,39 +52,58 @@ class ParameterFragmentAdapter(var argumentMap: MutableMap<String, ArgumentBean>
         val item = list[position]
         when (item) {
             "温度监控" -> {
+                holder.checkBox.visibility = View.VISIBLE
                 val tem = argumentMap[WARNING_TEM]
                 argument = argumentMap[WARNING_TEM]
                 holder.checkBox.isChecked = tem?.value == "1"
                 holder.valueTv.text =
                     "温度上限:${argumentMap[WARNING_TEM_UP]?.value},温度下限:${argumentMap[WARNING_TEM_DOWN]?.value}"
             }
+
             "湿度监控" -> {
+                holder.checkBox.visibility = View.VISIBLE
                 val tem = argumentMap[WARNING_HUM]
                 argument = argumentMap[WARNING_HUM]
                 holder.checkBox.isChecked = tem?.value == "1"
                 holder.valueTv.text =
                     "湿度上限:${argumentMap[WARNING_HUM_UP]?.value},湿度下限:${argumentMap[WARNING_HUM_DOWN]?.value}"
             }
+
             "操作超时" -> {
+                holder.checkBox.visibility = View.VISIBLE
                 val tem = argumentMap[WARNING_FUNCTION]
                 argument = argumentMap[WARNING_FUNCTION]
                 holder.checkBox.isChecked = tem?.value == "1"
                 holder.valueTv.text =
                     "时间:${argumentMap[WARNING_FUNCTION_TIMEOVER]?.value}秒"
             }
+
             "药品效期报警" -> {
+                holder.checkBox.visibility = View.VISIBLE
                 val tem = argumentMap[AHEAD]
                 argument = argumentMap[AHEAD]
                 holder.checkBox.isChecked = tem?.value == "1"
                 holder.valueTv.text =
                     "提前报警天数:${argumentMap[TIME_AHEAD]?.value}天,报警时间点:${argumentMap[POINT_AHEAD]?.value}"
             }
+
             "药品过期报警" -> {
+                holder.checkBox.visibility = View.VISIBLE
                 val tem = argumentMap[OVER]
                 argument = argumentMap[OVER]
                 holder.checkBox.isChecked = tem?.value == "1"
                 holder.valueTv.text =
                     "报警时间点:${argumentMap[TIME_OVER]?.value}"
+            }
+
+            "公司名称" -> {
+                holder.checkBox.visibility = View.GONE
+                holder.valueTv.text = argumentMap[COMPANAY]?.value
+            }
+
+            "售后电话" -> {
+                holder.checkBox.visibility = View.GONE
+                holder.valueTv.text = argumentMap[AFTER_SALE_CALL]?.value
             }
         }
         holder.keyTV.text = item

@@ -16,6 +16,10 @@ interface ArgumentDao {
     @Query("select * from argument order by id desc")
     fun getAll(): List<ArgumentBean>
 
+    @Transaction
+    @Query("select * from argument order by id desc")
+    fun getAllLive(): LiveData<List<ArgumentBean>>
+
     @Insert
     fun insert(bean: List<ArgumentBean>)
 
@@ -28,6 +32,10 @@ interface ArgumentDao {
 
     @Update
     fun update(bean: List<ArgumentBean>)
+
+    @Transaction
+    @Query("select * from argument where `key`= 'compny' or  `key`= 'after_sale_call' ")
+    fun getFactory(): LiveData<List<ArgumentBean>>
 
     @Transaction
     @Query("select * from argument where `key`= 'temup' or  `key`= 'temdown' or `key`= 'temtime' ")

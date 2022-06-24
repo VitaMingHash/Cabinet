@@ -17,6 +17,8 @@ import com.cannan.cabinet.room.bean.UnPickBillAll
 import com.cannan.cabinet.room.bean.UnPickBillBean
 import com.cannan.cabinet.utils.aop.CabinetConversion
 import com.cannan.cabinet.utils.aop.DateUtil
+import com.cannan.cabinet.utils.aop.loading.LoadingType
+import com.cannan.cabinet.utils.aop.loading.LoadingUtil
 import com.cannan.lib.framework.BaseMVPFragment
 import com.cannan.lib.utils.ActivityStackManager
 import com.cannan.lib.utils.LogUtil
@@ -44,6 +46,7 @@ class PickDrawerFragment(
     var lock = true
     var lockNum = 0
     var backNum = 0
+    var minList = mutableListOf<GridBean>()
 
     override fun getLayoutId(): Int {
         return R.layout.fragment_drawer_pick
@@ -76,6 +79,7 @@ class PickDrawerFragment(
         adapter2 = DrawerPickGridAdapter()
         drawerlist.adapter = adapter2
         p?.getGridList(drawerBean)
+        LoadingUtil.create(LoadingType.LOADING, activity as MainActivity, "加载中").show()
     }
 
 
@@ -85,6 +89,7 @@ class PickDrawerFragment(
 
     fun showGridList(list: MutableList<GridBean>) {
         adapter2.setData(list)
+        initList()
     }
 
     fun getGridStatus() {
@@ -123,32 +128,32 @@ class PickDrawerFragment(
                 }
 
                 //获取效期最近的
-                var dt: String? = null
-                var dtPosition = 0
-                list.forEach {
-                    if (it.batch == "" || it.validity == "" || it.factory == "") {
-
-                    }
-                    if (dt == null) {
-                        LogUtil.e("空空空", it)
-                        dt = it.validity
-                        dtPosition = it.code
-                    } else {
-                        if (!DateUtil().compareDate(dt!!, it.validity)) {
-                            LogUtil.e("小小小")
-                            dt = it.validity
-                            dtPosition = it.code
-                        }
-                    }
-                }
-                LogUtil.e("时间", dtPosition)
-
-                (activity as MainActivity).closeDrawerLight(position)
-                if (drawerBean.width == 2) {
-                    (activity as MainActivity).openDrawerLight(position, dtPosition, true)
-                } else {
-                    (activity as MainActivity).openDrawerLight(position, dtPosition, false)
-                }
+//                var dt: String? = null
+//                var dtPosition = 0
+//                list.forEach {
+//                    if (it.batch == "" || it.validity == "" || it.factory == "") {
+//                        return@forEach
+//                    }
+//                    if (dt == null) {
+//                        LogUtil.e("空空空", it)
+//                        dt = it.validity
+//                        dtPosition = it.code
+//                    } else {
+//                        if (!DateUtil().compareDate(dt!!, it.validity)) {
+//                            LogUtil.e("小小小")
+//                            dt = it.validity
+//                            dtPosition = it.code
+//                        }
+//                    }
+//                }
+//                LogUtil.e("时间", dtPosition)
+//
+//                (activity as MainActivity).closeDrawerLight(position)
+//                if (drawerBean.width == 2) {
+//                    (activity as MainActivity).openDrawerLight(position, dtPosition, true)
+//                } else {
+//                    (activity as MainActivity).openDrawerLight(position, dtPosition, false)
+//                }
 
                 MainLooper.runOnUiThread {
                     if (added_num?.text?.toString() == "null") {
@@ -175,6 +180,10 @@ class PickDrawerFragment(
                 lock = it[position]
             }
         }
+    }
+
+    private fun showLight() {
+
     }
 
     override fun onResume() {
@@ -225,4 +234,42 @@ class PickDrawerFragment(
                 adapter2.notifyDataSetChanged()
             }
         }
+
+
+    private fun initList() {
+        minList.addAll(adapter2.list)
+        var gridBean: GridBean
+        for (i in 0 until minList.size) {
+            for (j in 0 until minList.size - i - 1) {
+                if (!DateUtil().compareDate(minList[j].validity, minList[j + 1].validity)) {
+                    gridBean = minList[j + 1]
+                    minList[j + 1] = minList[j]
+                    minList[j] = gridBean
+                }
+            }
+        }
+        showMin()
+    }
+
+
+    private fun showMin() {
+        var putList = mutableListOf<GridBean>()
+        adapter2.list.forEach {
+            if (it.put) {
+                putList.add(it)
+            }
+            minList.forEach { min ->
+                putList.forEachIndexed { index, it ->
+                    if (min.code == it.code) {
+                        return@forEach
+                    }
+                    if (index == putList.size - 1) {
+                        LogUtil.e("1111", it)
+                        (activity as MainActivity).openDrawerLight(position, min.code, true)
+                    }
+                }
+            }
+        }
+        LoadingUtil.dismiss()
+    }
 }

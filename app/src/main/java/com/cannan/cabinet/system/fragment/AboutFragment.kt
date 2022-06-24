@@ -3,11 +3,10 @@ package com.cannan.cabinet.system.fragment
 import android.os.Bundle
 import android.view.View
 import android.widget.TextView
-import com.cannan.cabinet.Bs
-import com.cannan.cabinet.R
-import com.cannan.cabinet.pool
+import com.cannan.cabinet.*
 import com.cannan.lib.framework.BaseActivity
 import com.cannan.lib.framework.BaseFragment
+import kotlinx.android.synthetic.main.fragment_about.*
 
 class AboutFragment : BaseFragment() {
     override fun getLayoutId(): Int {
@@ -22,7 +21,16 @@ class AboutFragment : BaseFragment() {
             val dao = Bs.instance.getArgumentDao()
         }
 
-
+        Bs.instance.getArgumentDao().getFactory().observe(this) {
+            it.forEach {
+                if (it.key == COMPANAY) {
+                    about_version_company_tv.text = it.value
+                }
+                if (it.key == AFTER_SALE_CALL) {
+                    about_version_aftersafe_tv.text = it.value
+                }
+            }
+        }
     }
 
     override fun initData() {

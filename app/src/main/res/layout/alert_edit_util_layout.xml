@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/dialog_ll"
+    android:layout_width="480px"
+    android:layout_height="280px"
+    android:background="@drawable/item_radius_40_white"
+    android:orientation="vertical">
+
+
+    <TextView
+        android:id="@+id/title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="40px"
+        android:text="提示"
+        android:textColor="@color/color_262A30"
+        android:textSize="38px" />
+
+    <EditText
+        android:id="@+id/content"
+        android:layout_width="match_parent"
+        android:layout_height="48px"
+        android:layout_marginLeft="40px"
+        android:layout_marginTop="19px"
+        android:layout_marginRight="40px"
+        android:background="@drawable/item_stoke_2_f7f8fa"
+        android:imeOptions="actionDone"
+        android:paddingLeft="14px"
+        android:textColor="@color/color_262A30"
+        android:textColorHint="@color/color_ADB0B8"
+        android:textSize="18px" />
+
+    <View
+        android:layout_width="0px"
+        android:layout_height="0px"
+        android:layout_weight="1" />
+
+
+    <LinearLayout
+        android:id="@+id/right_ll"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="20px"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/left_tv"
+            android:layout_width="120px"
+            android:layout_height="40px"
+            android:background="@drawable/item_radius_5_white_sl_1_e9"
+            android:gravity="center"
+            android:text="取 消"
+            android:textColor="@color/color_297FF9"
+            android:textSize="18px" />
+
+        <TextView
+            android:id="@+id/right_tv"
+            android:layout_width="120px"
+            android:layout_height="40px"
+            android:layout_marginLeft="10px"
+            android:background="@drawable/item_radius_5_29"
+            android:gravity="center"
+            android:text="确 认"
+            android:textColor="@color/white"
+            android:textSize="18px" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/center_ll"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="20px"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/center_tv"
+            android:layout_width="200px"
+            android:layout_height="40px"
+            android:background="@drawable/item_radius_5_29"
+            android:gravity="center"
+            android:text="确 认"
+            android:textColor="@color/white"
+            android:textSize="18px" />
+    </LinearLayout>
+</LinearLayout>

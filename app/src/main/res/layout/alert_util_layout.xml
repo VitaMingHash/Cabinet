@@ -19,19 +19,17 @@
         android:textColor="@color/color_262A30"
         android:textSize="38px" />
 
-    <EditText
+    <TextView
         android:id="@+id/content"
         android:layout_width="match_parent"
-        android:layout_height="48px"
+        android:layout_height="wrap_content"
         android:layout_marginLeft="40px"
         android:layout_marginTop="19px"
         android:layout_marginRight="40px"
-        android:background="@drawable/item_stoke_2_f7f8fa"
-        android:imeOptions="actionDone"
-        android:paddingLeft="14px"
-        android:textColor="@color/color_262A30"
-        android:textColorHint="@color/color_ADB0B8"
-        android:textSize="18px" />
+        android:gravity="center_horizontal"
+        android:text="退出系统后将需要重新验证登录，是否确定退出？"
+        android:textColor="@color/color_5C626B"
+        android:textSize="22px" />
 
     <View
         android:layout_width="0px"

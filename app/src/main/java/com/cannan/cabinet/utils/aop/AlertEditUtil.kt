@@ -101,7 +101,7 @@ class AlertEditUtil(var context: Context) {
     private fun showInner() {
         var builder = AlertDialog.Builder(context, R.style.dialog_style)
         dialog = builder.create()
-        var view = View.inflate(context, R.layout.alert_util_layout, null)
+        var view = View.inflate(context, R.layout.alert_edit_util_layout, null)
         dialog_ll = view.findViewById<LinearLayout>(R.id.dialog_ll)
         var title = view.findViewById<TextView>(R.id.title)
         var content = view.findViewById<EditText>(R.id.content)

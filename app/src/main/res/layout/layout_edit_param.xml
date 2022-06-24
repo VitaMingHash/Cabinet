@@ -195,6 +195,36 @@
         </LinearLayout>
 
         <LinearLayout
+            android:id="@+id/param_time_content"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            android:orientation="vertical">
+
+            <LinearLayout style="@style/EditTitleContainerStyle">
+
+                <ImageView
+                    style="@style/EditTitleIconStyle"
+                    android:src="@mipmap/ic_time_point" />
+
+                <TextView
+                    android:id="@+id/time_content"
+                    style="@style/EditTitleStyle"
+                    android:text="公司名称" />
+
+            </LinearLayout>
+
+            <EditText
+                android:id="@+id/edit_p_point_content"
+                style="@style/EditInputStyle"
+                android:imeOptions="actionDone"
+                android:gravity="center_vertical"
+                android:hint="请输入" />
+
+
+        </LinearLayout>
+
+        <LinearLayout
             android:id="@+id/param_time_point_container"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
