@@ -2,6 +2,7 @@ package com.cannan.cabinet.login.fragment
 
 import android.app.Activity
 import android.content.BroadcastReceiver
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.text.InputType
@@ -15,6 +16,7 @@ import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.room.bean.UserBean
 import com.cannan.cabinet.utils.aop.AlertEditUtil
 import com.cannan.cabinet.utils.aop.AlertUtil
+import com.cannan.cabinet.utils.aop.TextToSpeechUtil
 import com.cannan.cabinet.utils.aop.loading.LoadingType
 import com.cannan.cabinet.utils.aop.loading.LoadingUtil
 import com.cannan.cabinet.utils.aop.toast.ToastType
@@ -140,6 +142,9 @@ class LoginFragment(
 //                        pwd_success.visibility = View.VISIBLE
 //                        pwd_err.visibility = View.GONE
 //                    }
+//                    TextToSpeechUtil.getsInstance().init(activity as MainActivity);
+//                    TextToSpeechUtil.getsInstance().onInit(0)
+//                    TextToSpeechUtil.getsInstance().speak("密码通过");
 //                    login()
 //                }
 //            }
@@ -175,6 +180,9 @@ class LoginFragment(
                                 if (!pwdLogin && username_edit.text.toString() == "") {
                                     username_edit.setText(fingerUserBean?.userName)
                                 }
+                                TextToSpeechUtil.getsInstance().init(activity as MainActivity);
+                                TextToSpeechUtil.getsInstance().onInit(0)
+                                TextToSpeechUtil.getsInstance().speak("指纹通过");
                                 login()
                             }
                         } else {
@@ -226,6 +234,9 @@ class LoginFragment(
                     if (!pwdLogin && username_edit.text.toString() == "") {
                         username_edit.setText(faceUserBean?.userName)
                     }
+                    TextToSpeechUtil.getsInstance().init(activity as MainActivity);
+                    TextToSpeechUtil.getsInstance().onInit(0)
+                    TextToSpeechUtil.getsInstance().speak("刷脸通过");
                     login()
                 }
             }
@@ -309,6 +320,9 @@ class LoginFragment(
             }
             .build()
             .show()
+        TextToSpeechUtil.getsInstance().init(this as Context);
+        TextToSpeechUtil.getsInstance().onInit(0)
+        TextToSpeechUtil.getsInstance().speak("权限无效");
     }
 
 

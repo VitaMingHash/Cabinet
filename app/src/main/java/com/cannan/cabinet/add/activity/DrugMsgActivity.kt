@@ -14,14 +14,17 @@ import com.cannan.cabinet.*
 import com.cannan.cabinet.Constant.Companion.getPostType
 import com.cannan.cabinet.room.bean.ParameterBean
 import com.cannan.cabinet.utils.aop.AlertCheckUtil
+import com.cannan.cabinet.utils.aop.TextToSpeechUtil
 import com.cannan.cabinet.utils.aop.toast.ToastType
 import com.cannan.cabinet.utils.aop.toast.ToastUtil
 import com.cannan.cabinet.view.time.day.TimeDayAlertUtil
 import com.cannan.lib.clickSingle
 import com.cannan.lib.fc
 import com.cannan.lib.framework.BaseActivity
+import com.google.gson.JsonObject
 import cpcl.PrinterHelper
 import kotlinx.android.synthetic.main.activity_drugmsg.*
+import org.json.JSONObject
 
 
 class DrugMsgActivity : BaseActivity() {
@@ -30,6 +33,8 @@ class DrugMsgActivity : BaseActivity() {
     var year = ""
     var month = ""
     var day = ""
+    var qrcode = "";
+    var qrcodeNum = 1;
     lateinit var parameterList: List<ParameterBean>
 
     override fun getLayoutId(): Int? {
@@ -60,6 +65,9 @@ class DrugMsgActivity : BaseActivity() {
         if(!PrinterHelper.IsOpened()){
             connectBlue.visibility = View.VISIBLE;
             print.visibility = View.GONE;
+        }else{
+            connectBlue.visibility = View.GONE;
+            print.visibility = View.VISIBLE;
         }
 
         close.clickSingle {
@@ -87,7 +95,10 @@ class DrugMsgActivity : BaseActivity() {
         }
 
         print.clickSingle {
-            /*if (validityEd.text == "请选择日期") {
+            var str1 = validityEd.text.toString();
+            var str2 = batchEd.text.toString();
+            var str4 = printNumEd.text.toString();
+            if (validityEd.text == "请选择日期") {
                 ToastUtil.create(ToastType.FALSE, "请选择日期", this)
                 return@clickSingle
             }
@@ -98,8 +109,18 @@ class DrugMsgActivity : BaseActivity() {
             if (factoryEd.text.toString() == "") {
                 ToastUtil.create(ToastType.FALSE, "请输入生产厂家", this)
                 return@clickSingle
-            }*/
-            printLabel()
+            }
+            str1 = str1.substring(str1.length-2);
+            if(str2.length>2){
+                str2 = str2.substring(str2.length-2);
+            }
+            qrcode = str1+str2;
+
+            qrcodeNum = str4.toInt();
+            for(index in 1..qrcodeNum){
+                printLabel(qrcode+(index-1));
+            }
+
         }
 
         choice_factory.setOnClickListener {
@@ -156,6 +177,8 @@ class DrugMsgActivity : BaseActivity() {
         intent.putExtra("batch", batchEd.text.toString())
         intent.putExtra("validity", validityEd.text.toString())
         intent.putExtra("factory", factoryEd.text.toString())
+        intent.putExtra("qrcode", qrcode)
+        intent.putExtra("qrcodeNum", qrcodeNum)
         if (type == 1) {
             intent.putExtra("type", type)
         }
@@ -175,14 +198,19 @@ class DrugMsgActivity : BaseActivity() {
         startActivityForResult(intent,0);
     }
 
-    private fun printLabel(){
-        PrinterHelper.printAreaSize("0", "200","200","500","1");
-        PrinterHelper.Barcode(PrinterHelper.BARCODE, PrinterHelper.code128,"1","1","50", "0","0",true,"7","0","5","12345");
+    private fun printLabel(rootstring: String){
+        Log.e("code",rootstring);
+        PrinterHelper.printAreaSize("0", "100","100","150","1");
+        PrinterHelper.PageWidth("400");
+        PrinterHelper.Barcode(PrinterHelper.BARCODE, PrinterHelper.code128,"1","0","50", "0","0",false,"7","0","5",rootstring);
         PrinterHelper.Form();
         PrinterHelper.Print();
     }
 
     override fun initData() {
+        TextToSpeechUtil.getsInstance().init(this);
+        TextToSpeechUtil.getsInstance().onInit(0)
+        TextToSpeechUtil.getsInstance().speak("请输入药品信息");
         getFactory()
         type = intent.getIntExtra("type", 0)
         var win = this.window

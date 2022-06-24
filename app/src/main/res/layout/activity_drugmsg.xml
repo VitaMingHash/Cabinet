@@ -157,6 +157,39 @@
         android:textColorHint="@color/color_ADB0B8"
         android:textSize="18px" />
 
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="30px">
+
+        <ImageView
+            android:layout_width="24px"
+            android:layout_height="24px"
+            android:src="@mipmap/batch" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:layout_marginLeft="8px"
+            android:gravity="center_vertical"
+            android:text="打印数量"
+            android:textSize="16px" />
+    </LinearLayout>
+
+    <EditText
+        android:id="@+id/printNumEd"
+        android:imeOptions="actionDone"
+        android:layout_width="match_parent"
+        android:layout_height="48px"
+        android:layout_marginTop="10px"
+        android:background="@drawable/item_stoke_2_f7f8fa"
+        android:hint="请输入数量"
+        android:paddingLeft="14px"
+        android:textColor="@color/color_262A30"
+        android:textColorHint="@color/color_ADB0B8"
+        android:textSize="18px"
+        android:text="1"/>
 
     <View
         android:layout_width="0px"
@@ -168,8 +201,8 @@
         android:layout_width="240px"
         android:layout_height="40px"
         android:layout_gravity="center_horizontal"
-        android:layout_marginTop="52px"
-        android:layout_marginBottom="40px"
+        android:layout_marginTop="20px"
+        android:layout_marginBottom="20px"
         android:background="@drawable/item_radius_5_29"
         android:gravity="center"
         android:text="连接打印机"
@@ -180,8 +213,8 @@
         android:layout_width="240px"
         android:layout_height="40px"
         android:layout_gravity="center_horizontal"
-        android:layout_marginTop="52px"
-        android:layout_marginBottom="40px"
+        android:layout_marginTop="20px"
+        android:layout_marginBottom="20px"
         android:background="@drawable/item_radius_5_29"
         android:gravity="center"
         android:text="打印条形码"
@@ -192,8 +225,8 @@
         android:layout_width="240px"
         android:layout_height="40px"
         android:layout_gravity="center_horizontal"
-        android:layout_marginTop="52px"
-        android:layout_marginBottom="40px"
+        android:layout_marginTop="20px"
+        android:layout_marginBottom="20px"
         android:background="@drawable/item_radius_5_29"
         android:gravity="center"
         android:text="录入信息"

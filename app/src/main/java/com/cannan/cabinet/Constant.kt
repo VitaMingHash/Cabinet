@@ -11,6 +11,7 @@ const val FINGER_CODE = 102
 const val OPEN_DRAWER = 101
 const val RES = 106
 const val PUT = 104
+const val PUTSCAN = 1040
 const val FACE_CODE = 103
 const val CHECK_CODE = 105
 const val KIND = "规格"

@@ -16,6 +16,7 @@ import com.cannan.cabinet.main.view.MainAlert
 import com.cannan.cabinet.room.bean.UserBean
 import com.cannan.cabinet.room.bean.WarnBillBean
 import com.cannan.cabinet.system.fragment.SystemManagerFragment
+import com.cannan.cabinet.utils.aop.TextToSpeechUtil
 import com.cannan.cabinet.utils.aop.loading.LoadingType
 import com.cannan.cabinet.utils.aop.loading.LoadingUtil
 import com.cannan.cabinet.warning.HUM
@@ -342,7 +343,10 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
             storeStateList: ArrayList<Boolean>
         ) {
             if (storeStateList[7]) {
-//                LogUtil.e("关闭大门")
+                TextToSpeechUtil.getsInstance().init(this as Context);
+                TextToSpeechUtil.getsInstance().onInit(0)
+                TextToSpeechUtil.getsInstance().speak("门已关闭");
+                TextToSpeechUtil.getsInstance().stop();
             }
             if (::gridListener.isInitialized) {
                 gridListener.invoke(storeStateList)
@@ -493,6 +497,9 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
             SmartControlEntrance.getInstance()
                 .sendMessage(SmartSendInfo.Builder().lockControl(cabinetList[0], 7, 1).build())
         }
+        TextToSpeechUtil.getsInstance().init(this);
+        TextToSpeechUtil.getsInstance().onInit(0)
+        TextToSpeechUtil.getsInstance().speak("门已打开");
     }
 
     /**

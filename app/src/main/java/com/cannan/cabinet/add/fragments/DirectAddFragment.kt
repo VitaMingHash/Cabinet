@@ -1,5 +1,6 @@
 package com.cannan.cabinet.add.fragments
 
+import android.content.Context
 import android.os.Bundle
 import android.view.View
 import androidx.recyclerview.widget.GridLayoutManager
@@ -16,6 +17,7 @@ import com.cannan.cabinet.pick.fragment.DirectPickFragment
 import com.cannan.cabinet.pool
 import com.cannan.cabinet.room.bean.*
 import com.cannan.cabinet.utils.aop.AlertUtil
+import com.cannan.cabinet.utils.aop.TextToSpeechUtil
 import com.cannan.lib.framework.BaseMVPFragment
 import com.cannan.lib.utils.LogUtil
 import kotlinx.android.synthetic.main.fragment_pick_direct.*
@@ -110,7 +112,10 @@ class DirectAddFragment() : BaseMVPFragment<DirectAddPresenter>() {
                         list
                     )
                 )
-
+                var tmp = position + 1;
+                TextToSpeechUtil.getsInstance().init(activity);
+                TextToSpeechUtil.getsInstance().onInit(0)
+                TextToSpeechUtil.getsInstance().speak(tmp.toString() + "号抽屉打开");
             }
         recyclerview2.adapter = adapterDrawer
         p?.getList(addBillCode)

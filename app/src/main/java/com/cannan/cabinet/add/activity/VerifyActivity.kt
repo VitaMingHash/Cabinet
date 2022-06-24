@@ -113,7 +113,7 @@ class VerifyActivity : BaseActivity() {
                         drawerBean.drugCode,
                         "1",
                         1,
-                        "",
+                        it.qrcode,
                         it.batch,
                         it.validity,
                         it.factory,
