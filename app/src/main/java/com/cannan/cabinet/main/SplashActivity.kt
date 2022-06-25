@@ -1,16 +1,25 @@
 package com.cannan.cabinet.main
 
 import android.content.Intent
+import android.util.Log
 import com.cannan.cabinet.*
 import com.cannan.cabinet.data.DatatFactory
-import com.cannan.cabinet.event.AppLOG
 import com.cannan.cabinet.room.bean.*
+import com.cannan.cabinet.utils.aop.TextToSpeechUtil
 import com.cannan.lib.framework.BaseActivity
 import com.cannan.lib.utils.ActivityStackManager
+import com.iflytek.cloud.*
+import com.iflytek.cloud.util.ResourceUtil
+import com.iflytek.cloud.util.ResourceUtil.RESOURCE_TYPE
 import com.wbliot.arcface.face.FaceServerManager
-import com.zkteco.android.biometric.module.fingerprintreader.ZKFingerService
 
-class SplashActivity : BaseActivity() {
+public class SplashActivity : BaseActivity() {
+    var mInit = false
+
+    companion object {
+        var mTts: SpeechSynthesizer? = null
+    }
+
     override fun getLayoutId(): Int? {
         return null
     }
@@ -30,6 +39,24 @@ class SplashActivity : BaseActivity() {
             initDatabase()
         }
         FaceServerManager.getInstance().initFaceServer(this)
+        SpeechUtility.createUtility(this, SpeechConstant.APPID +"=880dd501");
+        // 初始化合成对象
+        mTts = SpeechSynthesizer.createSynthesizer(this, mTtsInitListener);
+        // 清空参数
+        mTts?.setParameter(SpeechConstant.PARAMS, null)
+        //设置使用本地引擎
+        mTts?.setParameter(SpeechConstant.ENGINE_TYPE, SpeechConstant.TYPE_LOCAL)
+        //设置发音人资源路径
+        mTts?.setParameter(ResourceUtil.TTS_RES_PATH, getResourcePath())
+        //设置发音人
+        mTts?.setParameter(SpeechConstant.VOICE_NAME, "xiaoyan")
+        //设置合成语速
+        mTts?.setParameter(SpeechConstant.SPEED, "50")
+        //设置合成音调
+        mTts?.setParameter(SpeechConstant.PITCH, "50");
+        //设置合成音量
+        mTts?.setParameter(SpeechConstant.VOLUME, "100");
+
     }
 
 
@@ -388,5 +415,41 @@ class SplashActivity : BaseActivity() {
             "张三",
             "张三"
         )
+    }
+
+    /**
+     * 初始化监听。
+     */
+    private val mTtsInitListener = InitListener { code ->
+        if (code != ErrorCode.SUCCESS) {
+            mInit = false
+            Log.e("codeE",code.toString())
+        } else {
+            mInit = true
+        }
+    }
+
+
+    //获取发音人资源路径
+    private fun getResourcePath(): String? {
+        val tempBuffer = StringBuffer()
+        var type = "tts"
+        //合成通用资源
+        tempBuffer.append(
+            ResourceUtil.generateResourcePath(
+                this, RESOURCE_TYPE.assets,
+                "$type/common.jet"
+            )
+        )
+        tempBuffer.append(";")
+        //发音人资源
+        tempBuffer.append(
+            ResourceUtil.generateResourcePath(
+                this,
+                RESOURCE_TYPE.assets,
+                type + "/" + "xiaoyan" + ".jet"
+            )
+        )
+        return tempBuffer.toString()
     }
 }

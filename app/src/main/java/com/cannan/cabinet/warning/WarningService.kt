@@ -89,7 +89,7 @@ class WarningService : Service() {
             s3: String?,
             s4: String?
         ) {
-            startTasks()
+            //startTasks()
         }
     }
 

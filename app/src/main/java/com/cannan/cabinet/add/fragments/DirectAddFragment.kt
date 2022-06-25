@@ -12,6 +12,7 @@ import com.cannan.cabinet.add.bean.AddCabinetBean
 import com.cannan.cabinet.add.presenter.DirectAddPresenter
 import com.cannan.lib.clickSingle
 import com.cannan.cabinet.main.MainActivity
+import com.cannan.cabinet.main.SplashActivity
 import com.cannan.cabinet.pick.bean.DirectBean
 import com.cannan.cabinet.pick.fragment.DirectPickFragment
 import com.cannan.cabinet.pool
@@ -113,9 +114,7 @@ class DirectAddFragment() : BaseMVPFragment<DirectAddPresenter>() {
                     )
                 )
                 var tmp = position + 1;
-                TextToSpeechUtil.getsInstance().init(activity);
-                TextToSpeechUtil.getsInstance().onInit(0)
-                TextToSpeechUtil.getsInstance().speak(tmp.toString() + "号抽屉打开");
+                SplashActivity.mTts?.startSpeaking(tmp.toString() + "号抽屉打开",null)
             }
         recyclerview2.adapter = adapterDrawer
         p?.getList(addBillCode)

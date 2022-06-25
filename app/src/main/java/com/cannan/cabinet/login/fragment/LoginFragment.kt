@@ -13,6 +13,7 @@ import android.widget.LinearLayout
 import androidx.core.content.ContextCompat
 import com.cannan.cabinet.*
 import com.cannan.cabinet.main.MainActivity
+import com.cannan.cabinet.main.SplashActivity
 import com.cannan.cabinet.room.bean.UserBean
 import com.cannan.cabinet.utils.aop.AlertEditUtil
 import com.cannan.cabinet.utils.aop.AlertUtil
@@ -131,25 +132,23 @@ class LoginFragment(
         }
 
         login_btn.clickSingle {
-//            pool {
-//                passwordUserBean = Bs.instance.getUserDao()
-//                    .getUser(username_edit.text.toString(), pwd_edit.text.toString())
-//                MainLooper.runOnUiThread {
-//                    if (passwordUserBean == null) {
-//                        pwd_success.visibility = View.GONE
-//                        pwd_err.visibility = View.VISIBLE
-//                    } else {
-//                        pwd_success.visibility = View.VISIBLE
-//                        pwd_err.visibility = View.GONE
-//                    }
-//                    TextToSpeechUtil.getsInstance().init(activity as MainActivity);
-//                    TextToSpeechUtil.getsInstance().onInit(0)
-//                    TextToSpeechUtil.getsInstance().speak("密码通过");
-//                    login()
-//                }
-//            }
+            pool {
+                passwordUserBean = Bs.instance.getUserDao()
+                    .getUser(username_edit.text.toString(), pwd_edit.text.toString())
+                MainLooper.runOnUiThread {
+                    if (passwordUserBean == null) {
+                        pwd_success.visibility = View.GONE
+                        pwd_err.visibility = View.VISIBLE
+                    } else {
+                        pwd_success.visibility = View.VISIBLE
+                        pwd_err.visibility = View.GONE
+                    }
 
-            loginSuccess(null)
+                    login()
+                }
+            }
+
+            //loginSuccess(null)
         }
     }
 
@@ -180,9 +179,7 @@ class LoginFragment(
                                 if (!pwdLogin && username_edit.text.toString() == "") {
                                     username_edit.setText(fingerUserBean?.userName)
                                 }
-                                TextToSpeechUtil.getsInstance().init(activity as MainActivity);
-                                TextToSpeechUtil.getsInstance().onInit(0)
-                                TextToSpeechUtil.getsInstance().speak("指纹通过");
+                                SplashActivity.mTts?.startSpeaking("指纹通过",null)
                                 login()
                             }
                         } else {
@@ -234,9 +231,7 @@ class LoginFragment(
                     if (!pwdLogin && username_edit.text.toString() == "") {
                         username_edit.setText(faceUserBean?.userName)
                     }
-                    TextToSpeechUtil.getsInstance().init(activity as MainActivity);
-                    TextToSpeechUtil.getsInstance().onInit(0)
-                    TextToSpeechUtil.getsInstance().speak("刷脸通过");
+                    SplashActivity.mTts?.startSpeaking("刷脸通过",null)
                     login()
                 }
             }
@@ -287,6 +282,7 @@ class LoginFragment(
                 ZKFingerEntrance.getInstance().close()
             }
             if (passwordUserBean.toString() == faceUserBean.toString()) {
+                SplashActivity.mTts?.startSpeaking("密码通过",null)
                 loginSuccess(passwordUserBean)
             } else {
                 loginFailed()
@@ -301,6 +297,7 @@ class LoginFragment(
      * 登录成功
      */
     fun loginSuccess(userBean: UserBean?) {
+        SplashActivity.mTts?.startSpeaking(userBean?.name+"登录成功",null)
         loginSuccess.invoke(userBean)
         (activity as MainActivity).removeFragment(fragment)
         (activity as MainActivity).removeFragment(this)
@@ -311,6 +308,7 @@ class LoginFragment(
      * 登录失败
      */
     fun loginFailed() {
+        SplashActivity.mTts?.startSpeaking("权限无效",null)
         AlertUtil.Builder(activity as MainActivity)
             .setTitle("提示")
             .setContent("登录失败")
@@ -320,9 +318,6 @@ class LoginFragment(
             }
             .build()
             .show()
-        TextToSpeechUtil.getsInstance().init(this as Context);
-        TextToSpeechUtil.getsInstance().onInit(0)
-        TextToSpeechUtil.getsInstance().speak("权限无效");
     }
 
 
