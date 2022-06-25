@@ -120,4 +120,5 @@ class PrintActivity : AppCompatActivity() {
     fun printUsb() {
 
     }
+
 }

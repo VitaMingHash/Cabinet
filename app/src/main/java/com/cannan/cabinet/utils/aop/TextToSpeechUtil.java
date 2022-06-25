@@ -58,7 +58,6 @@ public class TextToSpeechUtil implements TextToSpeech.OnInitListener{
     /*** 文字转语音 ** @param text 文本 */
     public void speak(String text) {
         if (mTextToSpeech == null) return;
-//        Log.e("yuyin","hahah");
         mTextToSpeech.speak(text, TextToSpeech.QUEUE_FLUSH, null);
     }
 

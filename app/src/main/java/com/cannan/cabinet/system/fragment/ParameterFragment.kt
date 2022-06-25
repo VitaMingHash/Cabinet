@@ -1,6 +1,7 @@
 package com.cannan.cabinet.system.fragment
 
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 import com.cannan.cabinet.*
 import com.cannan.cabinet.event.AppLOG
@@ -107,8 +108,7 @@ class ParameterFragment : BasePageFragment() {
                 }
 
             }
-
-
         }
     }
+
 }

@@ -2,6 +2,7 @@ package com.cannan.cabinet.window
 
 import android.content.Context
 import android.text.TextUtils
+import android.util.Log
 import android.view.View
 import android.widget.EditText
 import android.widget.LinearLayout
@@ -12,6 +13,7 @@ import com.cannan.cabinet.view.time.hour.TimeHourAlertUtil
 import com.cannan.lib.clickSingle
 import com.cannan.lib.threadpool.Pool
 import com.cannan.lib.utils.LogUtil
+import kotlinx.android.synthetic.main.layout_edit_param.view.*
 
 class EditParamPopupView(
     context: Context,
@@ -22,7 +24,9 @@ class EditParamPopupView(
     var mDataUpdateListener: DataUpdateListener? = null
 
     lateinit var mTempDownEdit: EditText
-    lateinit var edit_p: EditText
+    lateinit var edit_p_tem: EditText
+    lateinit var edit_p_hum: EditText
+    lateinit var edit_p_otime: EditText
     lateinit var mTempUpEdit: EditText
     lateinit var mHumpDownEdit: EditText
     lateinit var mHumpUpEdit: EditText
@@ -51,7 +55,7 @@ class EditParamPopupView(
                 var temdown = argumentMap[WARNING_TEM_DOWN]
                 temdown?.value = mTempDownEdit.text.toString()
                 var temtime = argumentMap[WARNING_TEM_TIME]
-                temtime?.value = edit_p.text.toString()
+                temtime?.value = edit_p_tem.text.toString()
                 if (temup != null) {
                     updataList.add(temup)
                 }
@@ -64,11 +68,11 @@ class EditParamPopupView(
             }
             "湿度监控" -> {
                 var humup = argumentMap[WARNING_HUM_UP]
-                humup?.value = mTempUpEdit.text.toString()
+                humup?.value = mHumpUpEdit.text.toString()
                 var humdown = argumentMap[WARNING_HUM_DOWN]
-                humdown?.value = mTempDownEdit.text.toString()
+                humdown?.value = mHumpDownEdit.text.toString()
                 var humtime = argumentMap[WARNING_HUM_TIME]
-                humtime?.value = edit_p.text.toString()
+                humtime?.value = edit_p_hum.text.toString()
                 if (humup != null) {
                     updataList.add(humup)
                 }
@@ -81,7 +85,7 @@ class EditParamPopupView(
             }
             "操作超时" -> {
                 var funciton_time = argumentMap[WARNING_FUNCTION_TIMEOVER]
-                funciton_time?.value = edit_p.text.toString()
+                funciton_time?.value = edit_p_otime.text.toString()
                 if (funciton_time != null) {
                     updataList.add(funciton_time)
                 }
@@ -157,7 +161,9 @@ class EditParamPopupView(
         mTempDownEdit = findViewById(R.id.edit_temp_down)
         val humpContainer: View = findViewById(R.id.param_hum_container)
         val time_p: View = findViewById(R.id.param_time_p_container)
-        edit_p = findViewById<EditText>(R.id.edit_p_point)
+        edit_p_tem = findViewById<EditText>(R.id.edit_p_point_tem)
+        edit_p_hum = findViewById<EditText>(R.id.edit_p_point_hum)
+        edit_p_otime = findViewById<EditText>(R.id.edit_p_point_otime)
         val time_title = findViewById<TextView>(R.id.time_title)
         mHumpUpEdit = findViewById(R.id.edit_hum_up)
         mHumpDownEdit = findViewById(R.id.edit_hum_down)
@@ -182,7 +188,10 @@ class EditParamPopupView(
                 mTempUpEdit.setText(argumentMap[WARNING_TEM_UP]?.value)
                 mTempDownEdit.setText(argumentMap[WARNING_TEM_DOWN]?.value)
                 time_p.visibility = View.VISIBLE
-                edit_p.setText(argumentMap[WARNING_TEM_TIME]?.value)
+                edit_p_tem.visibility = View.VISIBLE
+                edit_p_hum.visibility = View.GONE
+                edit_p_otime.visibility = View.GONE
+                edit_p_tem.setText(argumentMap[WARNING_TEM_TIME]?.value)
             }
 
             "湿度监控" -> {
@@ -190,13 +199,19 @@ class EditParamPopupView(
                 mHumpUpEdit.setText(argumentMap[WARNING_HUM_UP]?.value)
                 mHumpDownEdit.setText(argumentMap[WARNING_HUM_DOWN]?.value)
                 time_p.visibility = View.VISIBLE
-                edit_p.setText(argumentMap[WARNING_HUM_TIME]?.value)
+                edit_p_tem.visibility = View.GONE
+                edit_p_hum.visibility = View.VISIBLE
+                edit_p_otime.visibility = View.GONE
+                edit_p_hum.setText(argumentMap[WARNING_HUM_TIME]?.value)
             }
 
             "操作超时" -> {
                 time_p.visibility = View.VISIBLE
-                time_title.text = "时间(分钟)"
-                edit_p.setText(argumentMap[WARNING_FUNCTION_TIMEOVER]?.value)
+                time_title.text = "时间(秒)"
+                edit_p_tem.visibility = View.GONE
+                edit_p_hum.visibility = View.GONE
+                edit_p_otime.visibility = View.VISIBLE
+                edit_p_otime.setText(argumentMap[WARNING_FUNCTION_TIMEOVER]?.value)
             }
 
             "药品效期报警" -> {

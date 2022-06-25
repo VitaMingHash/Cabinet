@@ -4,11 +4,14 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.TextView
+import android.widget.EditText
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.GridLayoutManager
 import com.cannan.cabinet.*
 import com.cannan.cabinet.add.activity.DrugMsgActivity
+import com.cannan.cabinet.add.activity.DrugMsgByScanActivity
+import com.cannan.cabinet.add.activity.VerifyActivity
 import com.cannan.cabinet.add.adapter.*
 import com.cannan.cabinet.add.bean.*
 import com.cannan.cabinet.main.MainActivity
@@ -16,6 +19,7 @@ import com.cannan.cabinet.reback.activity.VerifyRebackActivity
 import com.cannan.cabinet.reback.presenter.DrawerRebackPresenter
 import com.cannan.cabinet.room.bean.UnAddBillAll
 import com.cannan.cabinet.room.bean.UnAddBillBean
+import com.cannan.cabinet.utils.aop.AlertEditUtil
 import com.cannan.cabinet.utils.aop.CabinetConversion
 import com.cannan.lib.clickSingle
 import com.cannan.lib.framework.BaseMVPFragment
@@ -65,6 +69,7 @@ class DrawerRebackFragment(
     }
 
     override fun initView(view: View, savedInstanceState: Bundle?) {
+        LogUtil.e("接收bean", bean?.billBean.toString())
         if (unAddBillBean != null) {
             needAddNum = unAddBillBean?.num!! - unAddBillBean?.addedNum!!
         }
@@ -76,6 +81,24 @@ class DrawerRebackFragment(
             var intent = Intent(activity, DrugMsgActivity::class.java)
             intent.putExtra("type", 0)
             requestDataLauncher2.launch(intent)
+        }
+
+        scanInputTV.clickSingle {
+            var inputCode = EditText(activity);
+
+            AlertEditUtil.Builder(activity as MainActivity)
+                .setTitle("请确认条形码")
+                .setHint("请扫码")
+                .setCenter("确认")
+                .setCenterClickListener { alertDialog, s ->
+                    alertDialog.dismiss()
+                    var intent = Intent(activity, DrugMsgByScanActivity::class.java)
+                    intent.putExtra("type", 0)
+                    intent.putExtra("qrcode", s)
+                    requestDataLauncher2.launch(intent)
+                }
+                .build()
+                .show()
         }
 
         name.text = drawerBean.drugName
@@ -273,12 +296,37 @@ class DrawerRebackFragment(
                 val batch = result.data?.getStringExtra("batch")
                 val validity = result.data?.getStringExtra("validity")
                 val factory = result.data?.getStringExtra("factory")
+                val qrcode = result.data?.getStringExtra("qrcode")
+                val type = result.data?.getIntExtra("type", 0)
+                var position = 0
+                adapter2.list.forEach {
+                    if ((it.put && !it.finish) || (it.clicked && it.finish)) {
+                        it.batch = batch.toString()
+                        it.validity = validity.toString()
+                        it.factory = factory.toString()
+                        it.qrcode = qrcode.toString()+position
+                        it.input = true
+                        it.put = false
+                        it.finish = true
+                        position++
+                    }
+                }
+                adapter2.notifyDataSetChanged()
+                if (type == 1) {
+                    p?.verify()
+                }
+            }else if (result.resultCode == PUTSCAN){
+                val batch = result.data?.getStringExtra("batch")
+                val validity = result.data?.getStringExtra("validity")
+                val factory = result.data?.getStringExtra("factory")
+                val qrcode = result.data?.getStringExtra("qrcode")
                 val type = result.data?.getIntExtra("type", 0)
                 adapter2.list.forEach {
                     if ((it.put && !it.finish) || (it.clicked && it.finish)) {
                         it.batch = batch.toString()
                         it.validity = validity.toString()
                         it.factory = factory.toString()
+                        it.qrcode = qrcode.toString()
                         it.input = true
                         it.put = false
                         it.finish = true

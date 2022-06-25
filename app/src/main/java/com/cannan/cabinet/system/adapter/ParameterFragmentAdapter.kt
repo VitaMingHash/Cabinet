@@ -57,7 +57,7 @@ class ParameterFragmentAdapter(var argumentMap: MutableMap<String, ArgumentBean>
                 argument = argumentMap[WARNING_TEM]
                 holder.checkBox.isChecked = tem?.value == "1"
                 holder.valueTv.text =
-                    "温度上限:${argumentMap[WARNING_TEM_UP]?.value},温度下限:${argumentMap[WARNING_TEM_DOWN]?.value}"
+                    "温度下限:${argumentMap[WARNING_TEM_DOWN]?.value},温度上限:${argumentMap[WARNING_TEM_UP]?.value}"
             }
 
             "湿度监控" -> {
@@ -66,7 +66,7 @@ class ParameterFragmentAdapter(var argumentMap: MutableMap<String, ArgumentBean>
                 argument = argumentMap[WARNING_HUM]
                 holder.checkBox.isChecked = tem?.value == "1"
                 holder.valueTv.text =
-                    "湿度上限:${argumentMap[WARNING_HUM_UP]?.value},湿度下限:${argumentMap[WARNING_HUM_DOWN]?.value}"
+                    "湿度下限:${argumentMap[WARNING_HUM_DOWN]?.value},湿度上限:${argumentMap[WARNING_HUM_UP]?.value}"
             }
 
             "操作超时" -> {
