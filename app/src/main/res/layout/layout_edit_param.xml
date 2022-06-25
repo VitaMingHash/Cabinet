@@ -185,10 +185,24 @@
             </LinearLayout>
 
             <EditText
-                android:id="@+id/edit_p_point"
+                android:id="@+id/edit_p_point_tem"
                 style="@style/EditInputStyle"
                 android:imeOptions="actionDone"
                 android:gravity="center_vertical"
+                android:hint="请输入" />
+            <EditText
+                android:id="@+id/edit_p_point_hum"
+                style="@style/EditInputStyle"
+                android:imeOptions="actionDone"
+                android:gravity="center_vertical"
+                android:visibility="gone"
+                android:hint="请输入" />
+            <EditText
+                android:id="@+id/edit_p_point_otime"
+                style="@style/EditInputStyle"
+                android:imeOptions="actionDone"
+                android:gravity="center_vertical"
+                android:visibility="gone"
                 android:hint="请输入" />
 
 
