@@ -52,7 +52,7 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
     lateinit var gridListenerDrawerCode: (Int, ArrayList<Boolean>) -> Unit?
     lateinit var drawerListener: (ArrayList<Boolean>) -> Unit?
     lateinit var currentFragment: Fragment
-    lateinit var onRecycler: (Int) -> Unit
+    lateinit var onRecycler: () -> Unit
 
 
     var login = true
@@ -120,6 +120,21 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
 
         getWarningMsg()
 //        LogData.fetchDocs()
+
+        Bs.instance.getArgumentDao().getFactory().observe(this) {
+            var factory = ""
+            var tel = ""
+            it.forEach {
+                if (it.key == COMPANAY) {
+                    factory = it.value
+                }
+
+                if (it.key == AFTER_SALE_CALL) {
+                    tel = it.value
+                }
+            }
+            main_content.text = "$factory 服务热线 $tel"
+        }
     }
 
     /**
@@ -143,11 +158,11 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
             }
 
             showFragment(HomeFragment())
-            if (userBean?.role == 1) {
-                system.visibility = View.VISIBLE
-            } else {
-                system.visibility = View.INVISIBLE
-            }
+//            if (userBean?.role == 1) {
+//                system.visibility = View.VISIBLE
+//            } else {
+//                system.visibility = View.INVISIBLE
+//            }
         })
     }
 
@@ -255,6 +270,7 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
             deviceVersionNumber: String?,
             deviceRemoteAddress: String?
         ) {
+            LogUtil.e("重新连接重新连接重新连接")
             cabinetList.clear()
             MainLooper.runOnUiThread {
                 unonline.visibility = View.GONE
@@ -281,10 +297,13 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
          * 设备掉线
          */
         override fun onRemoved(deviceId: String?) {
-            unonline.visibility = View.VISIBLE
-            online.visibility = View.GONE
-            remove = true
-            LoadingUtil.create(LoadingType.LOADING, this as Context, "正在重新连接").show()
+            MainLooper.runOnUiThread {
+                unonline.visibility = View.VISIBLE
+                online.visibility = View.GONE
+                remove = true
+                LogUtil.e("掉线掉线掉线掉线掉线掉线")
+                LoadingUtil.create(LoadingType.LOADING, this@MainActivity, "正在重新连接").show()
+            }
         }
 
         /**
@@ -343,7 +362,7 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
             storeStateList: ArrayList<Boolean>
         ) {
             if (storeStateList[7]) {
-                TextToSpeechUtil.getsInstance().init(this as Context);
+                TextToSpeechUtil.getsInstance().init(this@MainActivity);
                 TextToSpeechUtil.getsInstance().onInit(0)
                 TextToSpeechUtil.getsInstance().speak("门已关闭");
                 TextToSpeechUtil.getsInstance().stop();
@@ -387,10 +406,15 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
          */
         override fun onGetRecycleCount(deviceId: String?, count: Int, i: Int) {
             if (::onRecycler.isInitialized && putNum != i) {
-                var put = i - putNum
-                putNum = i
-                onRecycler.invoke(put)
+//                LogUtil.e("结束", i)
+//                var put = i - putNum
+//                putNum = i
+                onRecycler.invoke()
             }
+        }
+
+        override fun onSetRecycleCount(p0: String?, p1: Boolean) {
+
         }
 
         /**
@@ -559,7 +583,7 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
         }
     }
 
-    fun getRecycleCount(drawer: Int, onRecycler: (Int) -> Unit) {
+    fun getRecycleCount(drawer: Int, onRecycler: () -> Unit) {
         this.onRecycler = onRecycler
         SmartControlEntrance.getInstance()
             .sendMessage(SmartSendInfo.Builder().getRecycleCount(cabinetList[0], drawer).build())
@@ -626,6 +650,19 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
                 cabinetList[0],
                 drawer,
                 list
+            ).build()
+        )
+    }
+
+    /**
+     * 清空回收抽屉
+     */
+    fun clearDrawer() {
+        SmartControlEntrance.getInstance().sendMessage(
+            SmartSendInfo.Builder().setRecycleCount(
+                cabinetList[0],
+                1,
+                0
             ).build()
         )
     }

@@ -3,7 +3,9 @@ package com.cannan.cabinet.pick.fragment
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
+import android.widget.TextView
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.cannan.cabinet.*
@@ -38,7 +40,6 @@ class PickDrawerFragment(
     var unPickBillBean: UnPickBillBean?,
     var cabinetList: MutableList<AddCabinetBean>
 ) : BaseMVPFragment<PickDrawerPresenter>() {
-    lateinit var adapter: DrawerFragmentCabinetListAdapter
     lateinit var adapter2: DrawerPickGridAdapter
     lateinit var future: ScheduledFuture<*>
     var gridList = arrayListOf<Boolean>()
@@ -46,6 +47,7 @@ class PickDrawerFragment(
     var lock = true
     var lockNum = 0
     var backNum = 0
+    lateinit var lightGridBean: GridBean
     var minList = mutableListOf<GridBean>()
 
     override fun getLayoutId(): Int {
@@ -69,10 +71,6 @@ class PickDrawerFragment(
         val manager = LinearLayoutManager(activity)
         getGridStatus()
         manager.orientation = LinearLayoutManager.HORIZONTAL
-        recycler.layoutManager = manager
-        adapter = DrawerFragmentCabinetListAdapter()
-        recycler.adapter = adapter
-        p?.getCabinetList(drawerBean, cabinetList)
 
         drawerlist.layoutManager = GridLayoutManager(activity, drawerBean.width)
         drawerlist.addItemDecoration(GridAdapterItemDecoration())
@@ -80,11 +78,8 @@ class PickDrawerFragment(
         drawerlist.adapter = adapter2
         p?.getGridList(drawerBean)
         LoadingUtil.create(LoadingType.LOADING, activity as MainActivity, "加载中").show()
-    }
-
-
-    fun showCabinetList(list: MutableList<DrawerFragmentCabinetBean>) {
-        adapter.setData(list)
+        showDrawer()
+        cabinet_name.text = drawerBean.cabinetName
     }
 
     fun showGridList(list: MutableList<GridBean>) {
@@ -93,7 +88,7 @@ class PickDrawerFragment(
     }
 
     fun getGridStatus() {
-        future = poolAt(0, 100) {
+        future = poolAt(0, 200) {
             var pickNum = 0
             (activity as MainActivity).getGridStatus(position + 1) {
                 var calculateList: MutableList<Boolean>
@@ -126,6 +121,9 @@ class PickDrawerFragment(
                         pickNum++
                     }
                 }
+
+//                LogUtil.e("计算最近效期")
+                showMin()
 
                 //获取效期最近的
 //                var dt: String? = null
@@ -255,15 +253,18 @@ class PickDrawerFragment(
     private fun showMin() {
         var putList = mutableListOf<GridBean>()
         adapter2.list.forEach {
-            if (it.put) {
+            if (!it.put && it.factory != "" && it.validity != "" && it.batch != "") {
                 putList.add(it)
             }
-            minList.forEach { min ->
-                putList.forEachIndexed { index, it ->
-                    if (min.code == it.code) {
-                        return@forEach
-                    }
-                    if (index == putList.size - 1) {
+        }
+        LogUtil.e("暂未取出的列表", putList.size)
+        minList.forEach { min ->
+            putList.forEachIndexed { index, it ->
+                if (min.code == it.code) {
+                    return@forEach
+                }
+                if (index == putList.size - 1) {
+                    if (::lightGridBean.isInitialized && lightGridBean != it) {
                         LogUtil.e("1111", it)
                         (activity as MainActivity).openDrawerLight(position, min.code, true)
                     }
@@ -271,5 +272,40 @@ class PickDrawerFragment(
             }
         }
         LoadingUtil.dismiss()
+    }
+
+    private fun showDrawer() {
+        when (position) {
+            0 -> {
+                changeColor(tv1)
+            }
+
+            1 -> {
+                changeColor(tv2)
+            }
+
+            2 -> {
+                changeColor(tv3)
+            }
+
+            3 -> {
+                changeColor(tv4)
+            }
+
+            4 -> {
+                changeColor(tv5)
+            }
+
+            5 -> {
+                changeColor(tv6)
+            }
+        }
+    }
+
+    private fun changeColor(tv: TextView) {
+        tv.setTextColor(ContextCompat.getColor(activity as MainActivity, R.color.white))
+        tv.background =
+            ContextCompat.getDrawable(activity as MainActivity, R.drawable.item_radius_2_297ff9)
+
     }
 }

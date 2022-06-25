@@ -12,6 +12,7 @@ import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.pick.fragment.PickMainFragment
 import com.cannan.cabinet.reback.fragment.RebackMainFragment
 import com.cannan.cabinet.recycle.fragment.RecycleMainFragment
+import com.cannan.cabinet.room.bean.LogBean
 import com.cannan.cabinet.search.fragment.SearchMainFragment
 import com.cannan.lib.framework.BaseFragment
 import com.cannan.lib.utils.LogUtil
@@ -135,7 +136,6 @@ class HomeFragment : BaseFragment() {
     }
 
 
-
     override fun onResume() {
         super.onResume()
         LogUtil.e("1231231")
@@ -145,6 +145,7 @@ class HomeFragment : BaseFragment() {
     override fun initData() {
         (activity as MainActivity).loginSuccess()
     }
+
 
 
 }

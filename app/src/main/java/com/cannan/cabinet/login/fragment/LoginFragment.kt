@@ -13,7 +13,9 @@ import android.widget.LinearLayout
 import androidx.core.content.ContextCompat
 import com.cannan.cabinet.*
 import com.cannan.cabinet.main.MainActivity
+import com.cannan.cabinet.room.bean.LogBean
 import com.cannan.cabinet.room.bean.UserBean
+import com.cannan.cabinet.room.bean.WarnBillBean
 import com.cannan.cabinet.utils.aop.AlertEditUtil
 import com.cannan.cabinet.utils.aop.AlertUtil
 import com.cannan.cabinet.utils.aop.TextToSpeechUtil
@@ -21,6 +23,7 @@ import com.cannan.cabinet.utils.aop.loading.LoadingType
 import com.cannan.cabinet.utils.aop.loading.LoadingUtil
 import com.cannan.cabinet.utils.aop.toast.ToastType
 import com.cannan.cabinet.utils.aop.toast.ToastUtil
+import com.cannan.cabinet.warning.WarningBean
 import com.cannan.lib.aop.monitor.Monitor
 import com.cannan.lib.clickSingle
 import com.cannan.lib.framework.BaseFragment
@@ -45,6 +48,7 @@ import java.util.concurrent.ScheduledFuture
  *
  */
 class LoginFragment(
+    var type: String,
     var fragment: MainFragment,
     var list: MutableList<Int>,
     var loginSuccess: (UserBean?) -> Unit
@@ -75,12 +79,16 @@ class LoginFragment(
 
 
     override fun initView(view: View, savedInstanceState: Bundle?) {
-//        alertUtil = AlertUtil.Builder(activity as MainActivity)
-//            .setTitle("标题")
-//            .setContent("内容内容内容")
-//            .setCenter("右侧")
-//            .build()
-//        alertUtil.show()
+        pool {
+            var logBean = LogBean(
+                MainActivity.userBean?.codeName.toString(),
+                MainActivity.userBean?.userName.toString(),
+                type,
+                System.currentTimeMillis(),
+            )
+            Bs.instance.getLogDao().insert(logBean)
+        }
+
 
         back = view.findViewById(R.id.back)
         back.clickSingle {
@@ -131,25 +139,25 @@ class LoginFragment(
         }
 
         login_btn.clickSingle {
-//            pool {
-//                passwordUserBean = Bs.instance.getUserDao()
-//                    .getUser(username_edit.text.toString(), pwd_edit.text.toString())
-//                MainLooper.runOnUiThread {
-//                    if (passwordUserBean == null) {
-//                        pwd_success.visibility = View.GONE
-//                        pwd_err.visibility = View.VISIBLE
-//                    } else {
-//                        pwd_success.visibility = View.VISIBLE
-//                        pwd_err.visibility = View.GONE
-//                    }
-//                    TextToSpeechUtil.getsInstance().init(activity as MainActivity);
-//                    TextToSpeechUtil.getsInstance().onInit(0)
-//                    TextToSpeechUtil.getsInstance().speak("密码通过");
-//                    login()
-//                }
-//            }
+            pool {
+                passwordUserBean = Bs.instance.getUserDao()
+                    .getUser(username_edit.text.toString(), pwd_edit.text.toString())
+                MainLooper.runOnUiThread {
+                    if (passwordUserBean == null) {
+                        pwd_success.visibility = View.GONE
+                        pwd_err.visibility = View.VISIBLE
+                    } else {
+                        pwd_success.visibility = View.VISIBLE
+                        pwd_err.visibility = View.GONE
+                    }
+                    TextToSpeechUtil.getsInstance().init(activity as MainActivity);
+                    TextToSpeechUtil.getsInstance().onInit(0)
+                    TextToSpeechUtil.getsInstance().speak("密码通过");
+                    login()
+                }
+            }
 
-            loginSuccess(null)
+//            loginSuccess(null)
         }
     }
 

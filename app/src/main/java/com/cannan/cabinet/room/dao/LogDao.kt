@@ -17,7 +17,7 @@ interface LogDao {
     @Query("select * from log  limit 7 offset :pageNum*7-7")
     fun getAllLogByPage(pageNum: Int): List<LogBean>
 
-    @Query("select count(*) from log")
+    @Query("select count(*) from log order by id desc")
     fun getLogCount(): Int
 
 

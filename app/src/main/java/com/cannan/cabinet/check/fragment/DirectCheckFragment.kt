@@ -48,6 +48,8 @@ class DirectCheckFragment(var cabinetName: String, var cabinetBean: CabinetBean)
     }
 
     override fun initView(view: View, savedInstanceState: Bundle?) {
+        LogUtil.e("初始化布局")
+        LoadingUtil.create(LoadingType.LOADING, activity as MainActivity, "盘点中").show()
         back.clickSingle {
             if (err_num.text == "") {
                 activity?.onBackPressed()
@@ -93,7 +95,6 @@ class DirectCheckFragment(var cabinetName: String, var cabinetBean: CabinetBean)
 
             }
         recyclerview2.adapter = adapterDrawer
-        LoadingUtil.create(LoadingType.LOADING, activity as MainActivity).show()
         pool {
             p?.check(cabinetBean)
         }
@@ -163,12 +164,31 @@ class DirectCheckFragment(var cabinetName: String, var cabinetBean: CabinetBean)
     fun Event(checkResultBean: CheckResultBean) {
         adapterDrawer.list[checkResultBean.position].finish = true
         adapterDrawer.notifyDataSetChanged()
+        var errnum = 0
+        var normal = 0
+        adapterDrawer.list.forEach {
+            if (!it.err || it.finish) {
+                normal++
+            } else {
+                errnum++
+            }
+        }
+
+        normal_num.text = normal.toString()
+        if (errnum == 0) {
+            err_ll.visibility = View.GONE
+            notmal_img.visibility = View.VISIBLE
+        } else {
+            notmal_img.visibility = View.GONE
+            err_ll.visibility = View.VISIBLE
+            err_num.text = errnum.toString()
+        }
     }
 
     override fun onDestroy() {
         super.onDestroy()
         if (EventBus.getDefault().isRegistered(this)) {
-            EventBus.getDefault().unregister(this);
+            EventBus.getDefault().unregister(this)
         }
     }
 }

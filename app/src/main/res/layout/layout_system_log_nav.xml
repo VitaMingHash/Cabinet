@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout android:id="@+id/log_nav_container"
-    android:background="@drawable/bg_dictionary_nav"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/log_nav_container"
     android:layout_width="match_parent"
     android:layout_height="30px"
-    android:visibility="gone"
-    xmlns:android="http://schemas.android.com/apk/res/android">
+    android:background="@drawable/bg_dictionary_nav"
+    android:visibility="gone">
 
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_gravity="center_vertical"
         android:layout_marginLeft="20px"
         android:text="序号"
-        android:layout_gravity="center_vertical"
         android:textColor="@color/color_959BA3"
         android:textSize="14px" />
 
@@ -20,55 +20,29 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_gravity="center_vertical"
+        android:layout_marginLeft="100px"
         android:text="操作时间"
         android:textColor="@color/color_959BA3"
-        android:textSize="14px"
-        android:layout_marginLeft="61px"
-        android:layout_gravity="center_vertical"
-        />
+        android:textSize="14px" />
+
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_gravity="center_vertical"
+        android:layout_marginLeft="350px"
         android:text="操作用户"
         android:textColor="@color/color_959BA3"
-        android:textSize="14px"
-        android:layout_marginLeft="230px"
-        android:layout_gravity="center_vertical"
-        />
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="内容"
-        android:textColor="@color/color_959BA3"
-        android:textSize="14px"
-        android:layout_marginLeft="320px"
-        android:layout_gravity="center_vertical"
-        />
-
+        android:textSize="14px" />
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_gravity="center_vertical"
+        android:layout_marginLeft="500px"
         android:text="执行结果"
         android:textColor="@color/color_959BA3"
-        android:textSize="14px"
-        android:layout_marginLeft="616px"
-        android:layout_gravity="center_vertical"
-        />
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="操作"
-        android:textColor="@color/color_959BA3"
-        android:textSize="14px"
-        android:layout_marginLeft="703px"
-        android:layout_gravity="center_vertical"
-        android:visibility="gone"
-        />
-
-
-
+        android:textSize="14px" />
 
 
 </FrameLayout>

@@ -6,6 +6,7 @@ import android.widget.TextView
 import com.cannan.cabinet.*
 import com.cannan.lib.framework.BaseActivity
 import com.cannan.lib.framework.BaseFragment
+import com.cannan.lib.utils.LogUtil
 import kotlinx.android.synthetic.main.fragment_about.*
 
 class AboutFragment : BaseFragment() {

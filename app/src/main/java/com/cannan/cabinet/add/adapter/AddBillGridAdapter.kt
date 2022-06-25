@@ -12,13 +12,15 @@ import androidx.recyclerview.widget.RecyclerView
 import com.cannan.cabinet.R
 import com.cannan.cabinet.add.bean.AddBillListBean
 import com.cannan.lib.clickSingle
+import com.cannan.lib.utils.LogUtil
 
 /**
  * @author Ming
  * 2022/5/10
  *
  */
-class AddBillGridAdapter(var refresh: () -> Unit) : RecyclerView.Adapter<AddBillGridAdapter.Holder>() {
+class AddBillGridAdapter(var refresh: () -> Unit) :
+    RecyclerView.Adapter<AddBillGridAdapter.Holder>() {
     var list: MutableList<AddBillListBean> = mutableListOf()
 
 
@@ -29,21 +31,37 @@ class AddBillGridAdapter(var refresh: () -> Unit) : RecyclerView.Adapter<AddBill
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): AddBillGridAdapter.Holder {
-        return Holder(LayoutInflater.from(parent.context).inflate(R.layout.item_addbill_grid, parent, false))
+        return Holder(
+            LayoutInflater.from(parent.context).inflate(R.layout.item_addbill_grid, parent, false)
+        )
     }
 
-    override fun onBindViewHolder(holder: AddBillGridAdapter.Holder, @SuppressLint("RecyclerView") position: Int) {
+    override fun onBindViewHolder(
+        holder: AddBillGridAdapter.Holder,
+        @SuppressLint("RecyclerView") position: Int
+    ) {
         holder.position.text = "00${position + 1}"
         holder.code.text = list[position].drugCode
         holder.name.text = list[position].name
         holder.kind.text = "${list[position].kindName} (${list[position].unitName})"
         holder.edit.setText(list[position].num.toString())
         if (list[position].clicked) {
-            holder.check_img.setImageDrawable(ContextCompat.getDrawable(holder.itemView.context, R.mipmap.add_bill_check))
+            holder.check_img.setImageDrawable(
+                ContextCompat.getDrawable(
+                    holder.itemView.context,
+                    R.mipmap.add_bill_check
+                )
+            )
             holder.bottom_ll.visibility = View.VISIBLE
-            holder.over_img.background = ContextCompat.getDrawable(holder.itemView.context, R.mipmap.addbill_over)
+            holder.over_img.background =
+                ContextCompat.getDrawable(holder.itemView.context, R.mipmap.addbill_over)
         } else {
-            holder.check_img.setImageDrawable(ContextCompat.getDrawable(holder.itemView.context, R.mipmap.add_bill_unchecked))
+            holder.check_img.setImageDrawable(
+                ContextCompat.getDrawable(
+                    holder.itemView.context,
+                    R.mipmap.add_bill_unchecked
+                )
+            )
             holder.bottom_ll.visibility = View.GONE
             holder.over_img.background = null
         }
@@ -64,6 +82,7 @@ class AddBillGridAdapter(var refresh: () -> Unit) : RecyclerView.Adapter<AddBill
         }
 
         holder.add.clickSingle {
+            LogUtil.e("list列表", list)
             list[position].num += 1
             notifyDataSetChanged()
             refresh.invoke()

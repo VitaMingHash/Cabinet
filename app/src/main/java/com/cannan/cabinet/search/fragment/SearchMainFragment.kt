@@ -5,9 +5,10 @@ import android.os.Bundle
 import android.view.View
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
-import com.cannan.cabinet.R
+import com.cannan.cabinet.*
 import com.cannan.cabinet.add.presenter.AddMainPresenter
 import com.cannan.cabinet.main.MainActivity
+import com.cannan.cabinet.room.bean.LogBean
 import com.cannan.lib.clickSingle
 import com.cannan.lib.framework.BaseMVPFragment
 import com.cannan.lib.lifecycle.EmptyFragment
@@ -47,6 +48,7 @@ class SearchMainFragment : BaseMVPFragment<AddMainPresenter>() {
             click(3)
         }
         showFragment(SearchAddFragment())
+        createLog()
     }
 
     override fun initData() {
@@ -123,6 +125,19 @@ class SearchMainFragment : BaseMVPFragment<AddMainPresenter>() {
     private fun showFragment(fragment: Fragment) {
         activity?.supportFragmentManager?.beginTransaction()?.replace(R.id.search_content, fragment)
             ?.commit()
+    }
+
+
+    private fun createLog() {
+        pool {
+            var logBean = LogBean(
+                MainActivity.userBean?.codeName.toString(),
+                MainActivity.userBean?.userName.toString(),
+                SEARCH,
+                System.currentTimeMillis(),
+            )
+            Bs.instance.getLogDao().insert(logBean)
+        }
     }
 
 }

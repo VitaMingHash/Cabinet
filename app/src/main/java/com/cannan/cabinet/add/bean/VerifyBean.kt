@@ -12,8 +12,9 @@ class VerifyBean {
     var batch = ""
     var validity = ""
     var factory = ""
+    var qrcode = ""
     var num = 1
     fun check(): String {
-        return batch + validity + factory
+        return batch + validity + factory + qrcode
     }
 }

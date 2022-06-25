@@ -9,6 +9,8 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import com.bumptech.glide.Glide
 import com.cannan.cabinet.R
+import com.cannan.lib.threadpool.Pool
+import java.util.concurrent.ScheduledFuture
 
 /**
  * @author Ming
@@ -18,8 +20,10 @@ import com.cannan.cabinet.R
 object LoadingUtil {
     lateinit var dialog: AlertDialog
     lateinit var dialog_ll: LinearLayout
+    lateinit var disTask: ScheduledFuture<*>
 
     fun create(type: LoadingType, context: Context): LoadingUtil {
+//        dismissTask()
         if (LoadingUtil::dialog.isInitialized && dialog.isShowing) {
             dismiss()
         }
@@ -38,6 +42,7 @@ object LoadingUtil {
     }
 
     fun create(type: LoadingType, context: Context, contentStr: String): LoadingUtil {
+//        dismissTask()
         if (LoadingUtil::dialog.isInitialized && dialog.isShowing) {
             dismiss()
         }
@@ -69,6 +74,12 @@ object LoadingUtil {
 
     fun dismiss() {
         if (LoadingUtil::dialog.isInitialized) {
+            dialog.dismiss()
+        }
+    }
+
+    private fun dismissTask() {
+        disTask = Pool.instance.scheduleMain(10000) {
             dialog.dismiss()
         }
     }

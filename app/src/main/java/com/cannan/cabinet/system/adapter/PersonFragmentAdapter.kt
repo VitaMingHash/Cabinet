@@ -100,12 +100,16 @@ class PersonFragmentAdapter : RecyclerView.Adapter<PersonFragmentAdapter.Holder>
 
             }
             holder.switch_cb.setOnCheckedChangeListener { _, isChecked ->
-
                 updateStatus(it, isChecked)
-
-
             }
-            holder.delete_img.clickSingle{
+
+            if (it.role == 1) {
+                holder.delete_img.visibility = View.INVISIBLE
+            } else {
+                holder.delete_img.visibility = View.VISIBLE
+            }
+
+            holder.delete_img.clickSingle {
                 val user = list[position]
                 if (user.role == 1) {
                     AlertToastUtil().shortToast(

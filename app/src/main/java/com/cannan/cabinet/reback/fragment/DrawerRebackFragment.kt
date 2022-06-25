@@ -3,12 +3,12 @@ package com.cannan.cabinet.reback.fragment
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
+import android.widget.TextView
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.GridLayoutManager
-import androidx.recyclerview.widget.LinearLayoutManager
 import com.cannan.cabinet.*
 import com.cannan.cabinet.add.activity.DrugMsgActivity
-import com.cannan.cabinet.add.activity.VerifyActivity
 import com.cannan.cabinet.add.adapter.*
 import com.cannan.cabinet.add.bean.*
 import com.cannan.cabinet.main.MainActivity
@@ -22,7 +22,20 @@ import com.cannan.lib.framework.BaseMVPFragment
 import com.cannan.lib.utils.ActivityStackManager
 import com.cannan.lib.utils.LogUtil
 import com.cannan.lib.utils.MainLooper
-import kotlinx.android.synthetic.main.fragment_drawer_reback.*
+import kotlinx.android.synthetic.main.fragment_drawer_reback.added_num
+import kotlinx.android.synthetic.main.fragment_drawer_reback.all
+import kotlinx.android.synthetic.main.fragment_drawer_reback.drawerlist
+import kotlinx.android.synthetic.main.fragment_drawer_reback.empty
+import kotlinx.android.synthetic.main.fragment_drawer_reback.inputTV
+import kotlinx.android.synthetic.main.fragment_drawer_reback.kind
+import kotlinx.android.synthetic.main.fragment_drawer_reback.name
+import kotlinx.android.synthetic.main.fragment_drawer_reback.need_add_num
+import kotlinx.android.synthetic.main.fragment_drawer_reback.tv1
+import kotlinx.android.synthetic.main.fragment_drawer_reback.tv2
+import kotlinx.android.synthetic.main.fragment_drawer_reback.tv3
+import kotlinx.android.synthetic.main.fragment_drawer_reback.tv4
+import kotlinx.android.synthetic.main.fragment_drawer_reback.tv5
+import kotlinx.android.synthetic.main.fragment_drawer_reback.tv6
 import java.lang.StringBuilder
 import java.util.concurrent.ScheduledFuture
 
@@ -52,7 +65,6 @@ class DrawerRebackFragment(
     }
 
     override fun initView(view: View, savedInstanceState: Bundle?) {
-        LogUtil.e("接收bean", bean?.billBean.toString())
         if (unAddBillBean != null) {
             needAddNum = unAddBillBean?.num!! - unAddBillBean?.addedNum!!
         }
@@ -72,32 +84,22 @@ class DrawerRebackFragment(
 
 
     override fun initData() {
-        val manager = LinearLayoutManager(activity)
         getGridStatus()
-        manager.orientation = LinearLayoutManager.HORIZONTAL
-        recycler.layoutManager = manager
-        adapter = DrawerFragmentCabinetListAdapter()
-        recycler.adapter = adapter
-        p?.getCabinetList(drawerBean, cabinetList)
-
         drawerlist.layoutManager = GridLayoutManager(activity, drawerBean.width)
         drawerlist.addItemDecoration(GridAdapterItemDecoration())
         adapter2 = DrawerGridAdapter()
         drawerlist.adapter = adapter2
         p?.getGridList(drawerBean)
+        showDrawer()
     }
 
-
-    fun showCabinetList(list: MutableList<DrawerFragmentCabinetBean>) {
-        adapter.setData(list)
-    }
 
     fun showGridList(list: MutableList<GridBean>) {
         adapter2.setData(list)
     }
 
     fun getGridStatus() {
-        future = poolWith(0, 100) {
+        future = poolWith(0, 200) {
             var pickNum = 0
             (activity as MainActivity).getGridStatus(position + 1) {
                 var butten = StringBuilder()
@@ -288,4 +290,40 @@ class DrawerRebackFragment(
                 }
             }
         }
+
+
+    private fun showDrawer() {
+        when (position) {
+            0 -> {
+                changeColor(tv1)
+            }
+
+            1 -> {
+                changeColor(tv2)
+            }
+
+            2 -> {
+                changeColor(tv3)
+            }
+
+            3 -> {
+                changeColor(tv4)
+            }
+
+            4 -> {
+                changeColor(tv5)
+            }
+
+            5 -> {
+                changeColor(tv6)
+            }
+        }
+    }
+
+    private fun changeColor(tv: TextView) {
+        tv.setTextColor(ContextCompat.getColor(activity as MainActivity, R.color.white))
+        tv.background =
+            ContextCompat.getDrawable(activity as MainActivity, R.drawable.item_radius_2_297ff9)
+
+    }
 }

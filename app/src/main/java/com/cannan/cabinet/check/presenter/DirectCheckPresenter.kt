@@ -94,6 +94,7 @@ class DirectCheckPresenter : BasePresenter() {
         dataMap: MutableMap<String, MutableList<DataBean>>,
         checkBeanList: MutableList<CheckBean>
     ) {
+        LogUtil.e("Bean类型", cabinetBean)
         var resultList = mutableListOf<CheckGridBean>()
         var checkBean = CheckBean()
         checkBean.cabinetCode = cabinetBean.paramCode
@@ -108,57 +109,7 @@ class DirectCheckPresenter : BasePresenter() {
             )
                 ?.toInt()
         var merge = MergeCheckResult()
-        getGridStatus(merge, activity, deviceNum, cabinetBean) {
-            it.forEachIndexed { index, b ->
-                var checkGridBean = CheckGridBean()
-                val dataBean = map[cabinetBean.deviceCode]?.get(index + 1)
-                if (dataBean != null && b) {
-                    checkGridBean.result = 0
-                } else if (dataBean == null && b) {
-                    checkGridBean.result = 1
-                    checkBean.err = true
-                } else if (dataBean != null && !b) {
-                    checkGridBean.result = 2
-                    checkBean.err = true
-                } else if (dataBean == null && !b) {
-                    checkGridBean.result = 0
-                }
-                if (dataBean != null) {
-                    checkGridBean.factory = dataBean.factory
-                    checkGridBean.validity = dataBean.validity
-                    checkGridBean.batch = dataBean.batch
-                    checkGridBean.code = index + 1
-                    checkGridBean.dataBean = dataBean
-                }
-                resultList.add(checkGridBean)
-            }
-
-            if (cabinetBean.type == 2 || cabinetBean.type == 3) {
-                checkBean.drugCode = cabinetBean.drugCode
-                var drugBean = drugMap[cabinetBean.drugCode]
-                if (drugBean != null) {
-                    checkBean.drugName = drugBean.name
-                    checkBean.kind = drugBean.kind
-                    checkBean.unit = drugBean.unit
-                    checkBean.kindName = parMap.get(KIND)?.get(drugBean.kind)?.key.toString()
-                    checkBean.unitName = parMap.get(UNIT)?.get(drugBean.unit)?.key.toString()
-                }
-                checkBean.paramCode = cabinetBean.paramCode
-                checkBean.allNum = cabinetBean.width * cabinetBean.height
-                checkBean.width = cabinetBean.width
-                checkBean.height = cabinetBean.height
-                if (resultList.isNotEmpty()) {
-                    checkBean.dataList = resultList
-                }
-                val num = dataMap[cabinetBean.deviceCode]?.size
-                if (num != null) {
-                    checkBean.converNum = num.toInt()
-                } else {
-                    checkBean.converNum = 0
-                }
-                checkBean.emptyNum = checkBean.allNum - checkBean.converNum
-            }
-            checkBeanList.add(checkBean)
+        if (cabinetBean.type == 4) {
             queueMutableList.execute {
                 createBean(
                     queueMutableList,
@@ -172,8 +123,72 @@ class DirectCheckPresenter : BasePresenter() {
                     checkBeanList
                 )
             }
-//            }
+        } else {
+            getGridStatus(merge, activity, deviceNum, cabinetBean) {
+                it.forEachIndexed { index, b ->
+                    var checkGridBean = CheckGridBean()
+                    val dataBean = map[cabinetBean.deviceCode]?.get(index + 1)
+                    if (dataBean != null && b) {
+                        checkGridBean.result = 0
+                    } else if (dataBean == null && b) {
+                        checkGridBean.result = 1
+                        checkBean.err = true
+                    } else if (dataBean != null && !b) {
+                        checkGridBean.result = 2
+                        checkBean.err = true
+                    } else if (dataBean == null && !b) {
+                        checkGridBean.result = 0
+                    }
+                    if (dataBean != null) {
+                        checkGridBean.factory = dataBean.factory
+                        checkGridBean.validity = dataBean.validity
+                        checkGridBean.batch = dataBean.batch
+                        checkGridBean.code = index + 1
+                        checkGridBean.dataBean = dataBean
+                    }
+                    resultList.add(checkGridBean)
+                }
 
+                if (cabinetBean.type == 2 || cabinetBean.type == 3) {
+                    checkBean.drugCode = cabinetBean.drugCode
+                    var drugBean = drugMap[cabinetBean.drugCode]
+                    if (drugBean != null) {
+                        checkBean.drugName = drugBean.name
+                        checkBean.kind = drugBean.kind
+                        checkBean.unit = drugBean.unit
+                        checkBean.kindName = parMap.get(KIND)?.get(drugBean.kind)?.key.toString()
+                        checkBean.unitName = parMap.get(UNIT)?.get(drugBean.unit)?.key.toString()
+                    }
+                    checkBean.paramCode = cabinetBean.paramCode
+                    checkBean.allNum = cabinetBean.width * cabinetBean.height
+                    checkBean.width = cabinetBean.width
+                    checkBean.height = cabinetBean.height
+                    if (resultList.isNotEmpty()) {
+                        checkBean.dataList = resultList
+                    }
+                    val num = dataMap[cabinetBean.deviceCode]?.size
+                    if (num != null) {
+                        checkBean.converNum = num.toInt()
+                    } else {
+                        checkBean.converNum = 0
+                    }
+                    checkBean.emptyNum = checkBean.allNum - checkBean.converNum
+                }
+                checkBeanList.add(checkBean)
+                queueMutableList.execute {
+                    createBean(
+                        queueMutableList,
+                        it,
+                        cabinetmap,
+                        activity,
+                        map,
+                        drugMap,
+                        parMap,
+                        dataMap,
+                        checkBeanList
+                    )
+                }
+            }
         }
     }
 

@@ -66,6 +66,7 @@ class StartDrawerGridAdapter(
         holder.clear_empty.clickSingle {
             if (list[position].type == 4) {
                 activity.openDrawer(position)
+                activity.clearDrawer()
             }
         }
 

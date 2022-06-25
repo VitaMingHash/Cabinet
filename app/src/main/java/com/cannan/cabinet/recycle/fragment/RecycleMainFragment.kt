@@ -4,16 +4,14 @@ import android.os.Bundle
 import android.view.View
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.cannan.cabinet.Bs
-import com.cannan.cabinet.R
+import com.cannan.cabinet.*
 import com.cannan.cabinet.data.CabinetData
 import com.cannan.cabinet.main.MainActivity
-import com.cannan.cabinet.pool
-import com.cannan.cabinet.poolWith
 import com.cannan.cabinet.recycle.adapter.RecycleMainFragmentAdapter
 import com.cannan.cabinet.recycle.adapter.RecycleMainFragmentAdapter2
 import com.cannan.cabinet.room.bean.CabinetBean
 import com.cannan.cabinet.room.bean.DataBean
+import com.cannan.cabinet.room.bean.LogBean
 import com.cannan.lib.clickSingle
 import com.cannan.lib.framework.BaseFragment
 import com.cannan.lib.utils.LogUtil
@@ -29,7 +27,6 @@ import java.util.concurrent.ScheduledFuture
 class RecycleMainFragment : BaseFragment() {
     lateinit var adapter: RecycleMainFragmentAdapter
     lateinit var adapter2: RecycleMainFragmentAdapter2
-    lateinit var future: ScheduledFuture<*>
 
     override fun getLayoutId(): Int? {
         return R.layout.recycler_fragment
@@ -39,6 +36,7 @@ class RecycleMainFragment : BaseFragment() {
         back.clickSingle {
             activity?.onBackPressed()
         }
+        createLog()
     }
 
     override fun initData() {
@@ -61,11 +59,17 @@ class RecycleMainFragment : BaseFragment() {
             if (num != null) {
                 (activity as MainActivity).openDrawer(num - 1)
             }
+            (activity as MainActivity).clearDrawer()
+            pool {
+                var list = Bs.instance.getDataDao().getEmptyDrugByDrawerCode(deviceCode.toString())
+                list.forEach {
+                    it.type = "2"
+                }
+                Bs.instance.getDataDao().updateList(list)
+            }
         })
         recyclerview2.adapter = adapter2
         getDrawerList()
-
-
     }
 
     private fun getDrawerList() {
@@ -86,27 +90,25 @@ class RecycleMainFragment : BaseFragment() {
 
     private fun startTask() {
         //开启监听任务
-        future = poolWith(0, 100) {
-            (activity as MainActivity).getRecycleCount(1) { count ->
-                var drawer = adapter2.list[0]
-                var bean =
-                    DataBean(
-                        "",
-                        adapter.list[adapter.clickPosition],
-                        drawer.deviceCode,
-                        0,
-                        "",
-                        "0",
-                        count,
-                        "",
-                        "",
-                        "",
-                        "",
-                        System.currentTimeMillis(),
-                        MainActivity.userCode
-                    )
-                Bs.instance.getDataDao().insert(bean)
-            }
+        (activity as MainActivity).getRecycleCount(1) {
+            var drawer = adapter2.list[0]
+            var bean =
+                DataBean(
+                    "",
+                    adapter.list[adapter.clickPosition],
+                    drawer.deviceCode,
+                    0,
+                    "",
+                    "0",
+                    1,
+                    "",
+                    "",
+                    "",
+                    "",
+                    System.currentTimeMillis(),
+                    MainActivity.userCode
+                )
+            Bs.instance.getDataDao().insert(bean)
         }
     }
 
@@ -123,6 +125,7 @@ class RecycleMainFragment : BaseFragment() {
             MainLooper.runOnUiThread {
                 Bs.instance.getDataDao().getEmptyDrugByDrawerCodeLiveData(emptyList[0].deviceCode)
                     .observe(this) {
+                        LogUtil.e("添加回收")
                         map[emptyList[0].deviceCode] = it
                         adapter2.setData(emptyList, map)
                     }
@@ -133,6 +136,18 @@ class RecycleMainFragment : BaseFragment() {
     override fun onDestroy() {
         super.onDestroy()
         (activity as MainActivity).stopTime()
-        future.cancel(false)
+    }
+
+
+    private fun createLog() {
+        pool {
+            var logBean = LogBean(
+                MainActivity.userBean?.codeName.toString(),
+                MainActivity.userBean?.userName.toString(),
+                RECYCLEDRUG,
+                System.currentTimeMillis(),
+            )
+            Bs.instance.getLogDao().insert(logBean)
+        }
     }
 }

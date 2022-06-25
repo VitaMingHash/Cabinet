@@ -75,6 +75,7 @@ class VerifyActivity : BaseActivity() {
                 verifyBean.batch = gridbean.batch
                 verifyBean.validity = gridbean.validity
                 verifyBean.factory = gridbean.factory
+                verifyBean.qrcode = gridbean.qrcode
                 it.add(verifyBean)
             })
         }
@@ -151,7 +152,7 @@ class VerifyActivity : BaseActivity() {
                         drawerBean.drugCode,
                         "1",
                         1,
-                        "",
+                        it.qrcode,
                         it.batch,
                         it.validity,
                         it.factory,
@@ -215,7 +216,7 @@ class VerifyActivity : BaseActivity() {
                         drawerBean.drugCode,
                         "1",
                         1,
-                        "",
+                        it.qrcode,
                         it.batch,
                         it.validity,
                         it.factory,

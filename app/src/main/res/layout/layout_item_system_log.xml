@@ -14,19 +14,19 @@
     <TextView
         android:id="@+id/log_time_tv"
         style="@style/ParamItemTextSyle"
-        android:layout_marginLeft="61px"
+        android:layout_marginLeft="100px"
         />
 
     <TextView
         android:id="@+id/log_name_tv"
         style="@style/ParamItemTextSyle"
-        android:layout_marginLeft="230px"
+        android:layout_marginLeft="350px"
          />
 
     <TextView
         android:id="@+id/log_content_tv"
         style="@style/ParamItemTextSyle"
-        android:layout_marginLeft="320px"
+        android:layout_marginLeft="500px"
         android:maxWidth="280px" />
 
     <LinearLayout
@@ -34,6 +34,7 @@
         android:layout_height="wrap_content"
         android:layout_gravity="center_vertical"
         android:layout_marginLeft="614px"
+        android:visibility="gone"
         android:gravity="center_vertical">
 
         <View

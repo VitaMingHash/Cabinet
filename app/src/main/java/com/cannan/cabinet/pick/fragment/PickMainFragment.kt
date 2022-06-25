@@ -9,8 +9,7 @@ import android.view.ViewGroup
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.cannan.cabinet.DATA
-import com.cannan.cabinet.R
+import com.cannan.cabinet.*
 import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.pick.activity.PickBillActivity
 import com.cannan.cabinet.pick.activity.PickBillDetailActivity
@@ -18,10 +17,7 @@ import com.cannan.cabinet.pick.activity.PickBillRecordDetailActivity
 import com.cannan.cabinet.pick.adapter.PickFragmentMainListAdapter
 import com.cannan.cabinet.pick.adapter.PickFragmentMainRecordListAdapter
 import com.cannan.cabinet.pick.presenter.PickMainPresenter
-import com.cannan.cabinet.room.bean.AddBillAll
-import com.cannan.cabinet.room.bean.DrugBean
-import com.cannan.cabinet.room.bean.UnAddBillAll
-import com.cannan.cabinet.room.bean.UnPickBillAll
+import com.cannan.cabinet.room.bean.*
 import com.cannan.lib.clickSingle
 import com.cannan.lib.framework.BaseMVPFragment
 import kotlinx.android.synthetic.main.fragment_pick_main.*
@@ -74,6 +70,7 @@ class PickMainFragment : BaseMVPFragment<PickMainPresenter>() {
         back.clickSingle {
             activity?.onBackPressed()
         }
+        createLog()
     }
 
     override fun initData() {
@@ -124,6 +121,18 @@ class PickMainFragment : BaseMVPFragment<PickMainPresenter>() {
     override fun onDestroy() {
         super.onDestroy()
         (activity as MainActivity).stopTime()
+    }
+
+    private fun createLog() {
+        pool {
+            var logBean = LogBean(
+                MainActivity.userBean?.codeName.toString(),
+                MainActivity.userBean?.userName.toString(),
+                PICKDRUG,
+                System.currentTimeMillis(),
+            )
+            Bs.instance.getLogDao().insert(logBean)
+        }
     }
 
 }
