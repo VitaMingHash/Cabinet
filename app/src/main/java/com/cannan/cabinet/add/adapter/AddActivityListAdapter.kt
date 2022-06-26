@@ -27,11 +27,11 @@ class AddActivityListAdapter : RecyclerView.Adapter<AddActivityListAdapter.Holde
         notifyDataSetChanged()
     }
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): AddActivityListAdapter.Holder {
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): Holder {
         return Holder(LayoutInflater.from(parent.context).inflate(R.layout.addactivity_item_layout, parent, false))
     }
 
-    override fun onBindViewHolder(holder: AddActivityListAdapter.Holder, position: Int) {
+    override fun onBindViewHolder(holder: Holder, position: Int) {
         holder.position.text = (position + 1).toString()
         holder.drugCode.text = list[position].drugCode
         holder.name.text = list[position].name

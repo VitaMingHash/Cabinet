@@ -47,11 +47,11 @@ class CreateAddBillListAdapter(var drugList: MutableList<DrugBean>) : RecyclerVi
         notifyDataSetChanged()
     }
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): CreateAddBillListAdapter.Holder {
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): Holder {
         return Holder(LayoutInflater.from(parent.context).inflate(R.layout.createbillrecord_layout, parent, false))
     }
 
-    override fun onBindViewHolder(holder: CreateAddBillListAdapter.Holder, @SuppressLint("RecyclerView") position: Int) {
+    override fun onBindViewHolder(holder: Holder, @SuppressLint("RecyclerView") position: Int) {
         val context = holder.itemView.context as Activity
         holder.unit.clickSingle {
             BubbleWindow.Builder(context)

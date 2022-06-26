@@ -37,11 +37,11 @@ class PickFragmentMainListAdapter(var onClick: (UnPickBillAll) -> Unit) : Recycl
         notifyDataSetChanged()
     }
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): PickFragmentMainListAdapter.Holder {
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): Holder {
         return Holder(LayoutInflater.from(parent.context).inflate(R.layout.addfragment_main_item_layout, parent, false))
     }
 
-    override fun onBindViewHolder(holder: PickFragmentMainListAdapter.Holder, position: Int) {
+    override fun onBindViewHolder(holder: Holder, position: Int) {
         holder.position.text = (position + 1).toString()
         holder.time.text = TimeUtil.getYMD(list[position].billBean.billCreateTime)
         holder.code.text = list[position].billBean.pickBillCode

@@ -23,11 +23,11 @@ class PutMsgAdapter(var onClickItem: (putmsg: PutMsgBean) -> Unit) : RecyclerVie
         notifyDataSetChanged()
     }
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): PutMsgAdapter.Holder {
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): Holder {
         return Holder(LayoutInflater.from(parent.context).inflate(R.layout.putmsg_item_layout, parent, false))
     }
 
-    override fun onBindViewHolder(holder: PutMsgAdapter.Holder, position: Int) {
+    override fun onBindViewHolder(holder: Holder, position: Int) {
         holder.batch.text = list[position].batch
         holder.validity.text = list[position].validity
         holder.factory.text = list[position].factory

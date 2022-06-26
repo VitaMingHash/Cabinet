@@ -33,11 +33,11 @@ class StartPickDrugGridAdapter(var click: (UnPickBillBean) -> Unit) : RecyclerVi
         notifyDataSetChanged()
     }
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): StartPickDrugGridAdapter.Holder {
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): Holder {
         return Holder(LayoutInflater.from(parent.context).inflate(R.layout.item_start_pick_drug_grid, parent, false))
     }
 
-    override fun onBindViewHolder(holder: StartPickDrugGridAdapter.Holder, @SuppressLint("RecyclerView") position: Int) {
+    override fun onBindViewHolder(holder: Holder, @SuppressLint("RecyclerView") position: Int) {
         holder.position.text = "00${position + 1}"
         holder.code.text = list[position].drugCode
         holder.name.text = list[position].name

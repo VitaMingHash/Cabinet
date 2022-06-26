@@ -21,6 +21,7 @@ import com.cannan.cabinet.utils.aop.toast.ToastUtil
 import com.cannan.lib.clickSingle
 import com.cannan.lib.threadpool.Pool
 import com.cannan.lib.utils.LogUtil
+import com.cannan.lib.utils.MainLooper
 import kotlinx.android.synthetic.main.login_fragment.*
 import java.math.BigDecimal
 import java.util.concurrent.ScheduledFuture
@@ -33,7 +34,8 @@ import java.util.concurrent.ScheduledFuture
 class StartPickDrawerGridAdapter(
     var bean: UnPickBillAll?,
     var activity: MainActivity,
-    var clickItem: (DrawerBean, Int) -> Unit
+    var clickItem: (DrawerBean, Int) -> Unit,
+    var clear: (Int) -> Unit
 ) : RecyclerView.Adapter<StartPickDrawerGridAdapter.Holder>() {
     var emptyNum = 0
     var list: MutableList<DrawerBean> = mutableListOf()
@@ -50,7 +52,7 @@ class StartPickDrawerGridAdapter(
     override fun onCreateViewHolder(
         parent: ViewGroup,
         viewType: Int
-    ): StartPickDrawerGridAdapter.Holder {
+    ): Holder {
         return Holder(
             LayoutInflater.from(parent.context)
                 .inflate(R.layout.item_start_drawer_grid, parent, false)
@@ -58,15 +60,14 @@ class StartPickDrawerGridAdapter(
     }
 
     override fun onBindViewHolder(
-        holder: StartPickDrawerGridAdapter.Holder,
+        holder: Holder,
         @SuppressLint("RecyclerView") position: Int
     ) {
         holder.drawerName.text = list[position].drawerName
 
-
-        holder.clear_empty.clickSingle() {
+        holder.clear_empty.clickSingle {
             if (list[position].type == 4) {
-                activity.openDrawer(position)
+                clear.invoke(position)
             }
         }
 

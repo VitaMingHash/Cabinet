@@ -22,6 +22,7 @@ import com.cannan.cabinet.utils.aop.toast.ToastUtil
 import com.cannan.lib.clickSingle
 import com.cannan.lib.threadpool.Pool
 import com.cannan.lib.utils.LogUtil
+import com.cannan.lib.utils.MainLooper
 import kotlinx.android.synthetic.main.login_fragment.*
 import java.math.BigDecimal
 import java.util.concurrent.ScheduledFuture
@@ -51,7 +52,7 @@ class PickDirectDrawerGridAdapter(
     override fun onCreateViewHolder(
         parent: ViewGroup,
         viewType: Int
-    ): PickDirectDrawerGridAdapter.Holder {
+    ): Holder {
         return Holder(
             LayoutInflater.from(parent.context)
                 .inflate(R.layout.item_start_drawer_grid, parent, false)
@@ -59,7 +60,7 @@ class PickDirectDrawerGridAdapter(
     }
 
     override fun onBindViewHolder(
-        holder: PickDirectDrawerGridAdapter.Holder,
+        holder: Holder,
         @SuppressLint("RecyclerView") position: Int
     ) {
         holder.drawerName.text = list[position].drawerName
@@ -68,6 +69,18 @@ class PickDirectDrawerGridAdapter(
             if (list[position].type == 4) {
                 activity.openDrawer(position)
                 activity.clearDrawer()
+                Pool.instance.schedule {
+                    var list =
+                        Bs.instance.getDataDao()
+                            .getEmptyDrugByDrawerCode(list[position].drawerCode)
+                    list.forEach {
+                        it.type = "2"
+                    }
+                    Bs.instance.getDataDao().updateList(list)
+                    MainLooper.runOnUiThread {
+                        emptyNum = 0
+                    }
+                }
             }
         }
 

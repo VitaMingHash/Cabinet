@@ -27,11 +27,11 @@ class VerifyAdapter() : RecyclerView.Adapter<VerifyAdapter.Holder>() {
         notifyDataSetChanged()
     }
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): VerifyAdapter.Holder {
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): Holder {
         return Holder(LayoutInflater.from(parent.context).inflate(R.layout.item_verifty, parent, false))
     }
 
-    override fun onBindViewHolder(holder: VerifyAdapter.Holder, @SuppressLint("RecyclerView") position: Int) {
+    override fun onBindViewHolder(holder: Holder, @SuppressLint("RecyclerView") position: Int) {
         holder.batch.text = list[position].batch
         holder.validity.text = list[position].validity
         holder.factory.text = "\t${list[position].factory}"

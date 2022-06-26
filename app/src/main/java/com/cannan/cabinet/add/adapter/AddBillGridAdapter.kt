@@ -30,14 +30,14 @@ class AddBillGridAdapter(var refresh: () -> Unit) :
         refresh.invoke()
     }
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): AddBillGridAdapter.Holder {
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): Holder {
         return Holder(
             LayoutInflater.from(parent.context).inflate(R.layout.item_addbill_grid, parent, false)
         )
     }
 
     override fun onBindViewHolder(
-        holder: AddBillGridAdapter.Holder,
+        holder: Holder,
         @SuppressLint("RecyclerView") position: Int
     ) {
         holder.position.text = "00${position + 1}"

@@ -30,11 +30,11 @@ class PickBillGridAdapter(var refresh: () -> Unit) : RecyclerView.Adapter<PickBi
         refresh.invoke()
     }
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): PickBillGridAdapter.Holder {
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): Holder {
         return Holder(LayoutInflater.from(parent.context).inflate(R.layout.item_pickbill_grid, parent, false))
     }
 
-    override fun onBindViewHolder(holder: PickBillGridAdapter.Holder, @SuppressLint("RecyclerView") position: Int) {
+    override fun onBindViewHolder(holder: Holder, @SuppressLint("RecyclerView") position: Int) {
         holder.allnum.text = list[position].allNum.toString()
         holder.code.text = list[position].drugCode
         holder.name.text = list[position].name

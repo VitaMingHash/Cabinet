@@ -34,11 +34,11 @@ class DrawerFragmentCabinetListAdapter() : RecyclerView.Adapter<DrawerFragmentCa
         notifyDataSetChanged()
     }
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): DrawerFragmentCabinetListAdapter.Holder {
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): Holder {
         return Holder(LayoutInflater.from(parent.context).inflate(R.layout.cabinet_fragment_item_layout, parent, false))
     }
 
-    override fun onBindViewHolder(holder: DrawerFragmentCabinetListAdapter.Holder, position: Int) {
+    override fun onBindViewHolder(holder: Holder, position: Int) {
         holder.name.text = list[position].name
         if (list[position].num != 0) {
             when (list[position].num) {

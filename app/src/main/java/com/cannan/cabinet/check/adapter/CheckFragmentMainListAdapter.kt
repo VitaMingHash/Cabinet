@@ -24,11 +24,11 @@ class CheckFragmentMainListAdapter(var onClick: (String, CabinetBean) -> Unit) :
         notifyDataSetChanged()
     }
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): CheckFragmentMainListAdapter.Holder {
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): Holder {
         return Holder(LayoutInflater.from(parent.context).inflate(R.layout.checkfragment_main_item_layout, parent, false))
     }
 
-    override fun onBindViewHolder(holder: CheckFragmentMainListAdapter.Holder, position: Int) {
+    override fun onBindViewHolder(holder: Holder, position: Int) {
         holder.cabinet_name.text = list[position].deviceName
         holder.itemView.clickSingle {
             onClick.invoke(list[position].deviceName, list[position])
