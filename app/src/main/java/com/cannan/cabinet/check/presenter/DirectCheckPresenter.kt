@@ -19,6 +19,7 @@ import com.cannan.cabinet.utils.aop.loading.LoadingUtil
 import com.cannan.lib.framework.BasePresenter
 import com.cannan.lib.utils.LogUtil
 import com.cannan.lib.utils.MainLooper
+import java.util.concurrent.ScheduledFuture
 
 /**
  * @author Ming
@@ -26,6 +27,9 @@ import com.cannan.lib.utils.MainLooper
  *
  */
 class DirectCheckPresenter : BasePresenter() {
+    var gridTask: ScheduledFuture<*>? = null
+    var isGetingStatus = true
+
     var timeMap = mutableMapOf<Int, Int>().apply {
         this[1] = 1
         this[2] = 1
@@ -63,6 +67,8 @@ class DirectCheckPresenter : BasePresenter() {
             return
         }
         var queueMutableList = QueueMutableList(drawerRoomList) {
+            isGetingStatus = false
+            gridTask?.cancel(false)
             MainLooper.runOnUiThread {
                 LoadingUtil.dismiss()
                 (v as DirectCheckFragment).showCabinet(0, checkBeanList)
@@ -94,7 +100,6 @@ class DirectCheckPresenter : BasePresenter() {
         dataMap: MutableMap<String, MutableList<DataBean>>,
         checkBeanList: MutableList<CheckBean>
     ) {
-        LogUtil.e("Bean类型", cabinetBean)
         var resultList = mutableListOf<CheckGridBean>()
         var checkBean = CheckBean()
         checkBean.cabinetCode = cabinetBean.paramCode
@@ -109,7 +114,56 @@ class DirectCheckPresenter : BasePresenter() {
             )
                 ?.toInt()
         var merge = MergeCheckResult()
-        if (cabinetBean.type == 4) {
+        getGridStatus(merge, activity, deviceNum, cabinetBean) {
+            it.forEachIndexed { index, b ->
+                var checkGridBean = CheckGridBean()
+                val dataBean = map[cabinetBean.deviceCode]?.get(index + 1)
+                if (dataBean != null && b) {
+                    checkGridBean.result = 0
+                } else if (dataBean == null && b) {
+                    checkGridBean.result = 1
+                    checkBean.err = true
+                } else if (dataBean != null && !b) {
+                    checkGridBean.result = 2
+                    checkBean.err = true
+                } else if (dataBean == null && !b) {
+                    checkGridBean.result = 0
+                }
+                if (dataBean != null) {
+                    checkGridBean.factory = dataBean.factory
+                    checkGridBean.validity = dataBean.validity
+                    checkGridBean.batch = dataBean.batch
+                    checkGridBean.code = index + 1
+                    checkGridBean.dataBean = dataBean
+                }
+                resultList.add(checkGridBean)
+            }
+            if (cabinetBean.type == 2 || cabinetBean.type == 3) {
+                checkBean.drugCode = cabinetBean.drugCode
+                var drugBean = drugMap[cabinetBean.drugCode]
+                if (drugBean != null) {
+                    checkBean.drugName = drugBean.name
+                    checkBean.kind = drugBean.kind
+                    checkBean.unit = drugBean.unit
+                    checkBean.kindName = parMap.get(KIND)?.get(drugBean.kind)?.key.toString()
+                    checkBean.unitName = parMap.get(UNIT)?.get(drugBean.unit)?.key.toString()
+                }
+                checkBean.paramCode = cabinetBean.paramCode
+                checkBean.allNum = cabinetBean.width * cabinetBean.height
+                checkBean.width = cabinetBean.width
+                checkBean.height = cabinetBean.height
+                if (resultList.isNotEmpty()) {
+                    checkBean.dataList = resultList
+                }
+                val num = dataMap[cabinetBean.deviceCode]?.size
+                if (num != null) {
+                    checkBean.converNum = num.toInt()
+                } else {
+                    checkBean.converNum = 0
+                }
+                checkBean.emptyNum = checkBean.allNum - checkBean.converNum
+            }
+            checkBeanList.add(checkBean)
             queueMutableList.execute {
                 createBean(
                     queueMutableList,
@@ -123,72 +177,8 @@ class DirectCheckPresenter : BasePresenter() {
                     checkBeanList
                 )
             }
-        } else {
-            getGridStatus(merge, activity, deviceNum, cabinetBean) {
-                it.forEachIndexed { index, b ->
-                    var checkGridBean = CheckGridBean()
-                    val dataBean = map[cabinetBean.deviceCode]?.get(index + 1)
-                    if (dataBean != null && b) {
-                        checkGridBean.result = 0
-                    } else if (dataBean == null && b) {
-                        checkGridBean.result = 1
-                        checkBean.err = true
-                    } else if (dataBean != null && !b) {
-                        checkGridBean.result = 2
-                        checkBean.err = true
-                    } else if (dataBean == null && !b) {
-                        checkGridBean.result = 0
-                    }
-                    if (dataBean != null) {
-                        checkGridBean.factory = dataBean.factory
-                        checkGridBean.validity = dataBean.validity
-                        checkGridBean.batch = dataBean.batch
-                        checkGridBean.code = index + 1
-                        checkGridBean.dataBean = dataBean
-                    }
-                    resultList.add(checkGridBean)
-                }
+//            }
 
-                if (cabinetBean.type == 2 || cabinetBean.type == 3) {
-                    checkBean.drugCode = cabinetBean.drugCode
-                    var drugBean = drugMap[cabinetBean.drugCode]
-                    if (drugBean != null) {
-                        checkBean.drugName = drugBean.name
-                        checkBean.kind = drugBean.kind
-                        checkBean.unit = drugBean.unit
-                        checkBean.kindName = parMap.get(KIND)?.get(drugBean.kind)?.key.toString()
-                        checkBean.unitName = parMap.get(UNIT)?.get(drugBean.unit)?.key.toString()
-                    }
-                    checkBean.paramCode = cabinetBean.paramCode
-                    checkBean.allNum = cabinetBean.width * cabinetBean.height
-                    checkBean.width = cabinetBean.width
-                    checkBean.height = cabinetBean.height
-                    if (resultList.isNotEmpty()) {
-                        checkBean.dataList = resultList
-                    }
-                    val num = dataMap[cabinetBean.deviceCode]?.size
-                    if (num != null) {
-                        checkBean.converNum = num.toInt()
-                    } else {
-                        checkBean.converNum = 0
-                    }
-                    checkBean.emptyNum = checkBean.allNum - checkBean.converNum
-                }
-                checkBeanList.add(checkBean)
-                queueMutableList.execute {
-                    createBean(
-                        queueMutableList,
-                        it,
-                        cabinetmap,
-                        activity,
-                        map,
-                        drugMap,
-                        parMap,
-                        dataMap,
-                        checkBeanList
-                    )
-                }
-            }
         }
     }
 
@@ -200,6 +190,9 @@ class DirectCheckPresenter : BasePresenter() {
         resultUnit: (ArrayList<Boolean>) -> Unit
     ) {
         activity.getGridStatusDrawerCode(deviceNum) { code, it ->
+            if (!isGetingStatus) {
+                return@getGridStatusDrawerCode
+            }
             var calculateList: MutableList<Boolean>
             if (cabinetBean.width == 2 && cabinetBean.height == 9) {
                 calculateList = CabinetConversion(CabinetConversion.Type.A).calculate(it)
@@ -214,11 +207,16 @@ class DirectCheckPresenter : BasePresenter() {
                 } else {
                     timeMap[deviceNum] = num + 1
                     merge.merge(calculateList)
-                    pool(100) {
+                    gridTask = pool(100) {
                         getGridStatus(merge, activity, deviceNum, cabinetBean, resultUnit)
                     }
                 }
             }
+//            else {
+//                gridTask = pool(100) {
+//                    getGridStatus(merge, activity, deviceNum, cabinetBean, resultUnit)
+//                }
+//            }
         }
     }
 

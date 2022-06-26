@@ -115,11 +115,14 @@ class DirectCheckFragment(var cabinetName: String, var cabinetBean: CabinetBean)
 
         var errnum = 0
         var normal = 0
+
         list.forEach {
-            if (!it.err) {
-                normal++
-            } else {
-                errnum++
+            if (it.type != 4) {
+                if (!it.err) {
+                    normal++
+                } else {
+                    errnum++
+                }
             }
         }
         normal_num.text = normal.toString()
@@ -164,25 +167,25 @@ class DirectCheckFragment(var cabinetName: String, var cabinetBean: CabinetBean)
     fun Event(checkResultBean: CheckResultBean) {
         adapterDrawer.list[checkResultBean.position].finish = true
         adapterDrawer.notifyDataSetChanged()
-        var errnum = 0
-        var normal = 0
-        adapterDrawer.list.forEach {
-            if (!it.err || it.finish) {
-                normal++
-            } else {
-                errnum++
-            }
-        }
+//        var errnum = 0
+//        var normal = 0
+//        adapterDrawer.list.forEach {
+//            if (!it.err || it.finish) {
+//                normal++
+//            } else {
+//                errnum++
+//            }
+//        }
 
-        normal_num.text = normal.toString()
-        if (errnum == 0) {
-            err_ll.visibility = View.GONE
-            notmal_img.visibility = View.VISIBLE
-        } else {
-            notmal_img.visibility = View.GONE
-            err_ll.visibility = View.VISIBLE
-            err_num.text = errnum.toString()
-        }
+//        normal_num.text = normal.toString()
+//        if (errnum == 0) {
+//            err_ll.visibility = View.GONE
+//            notmal_img.visibility = View.VISIBLE
+//        } else {
+//            notmal_img.visibility = View.GONE
+//            err_ll.visibility = View.VISIBLE
+//            err_num.text = errnum.toString()
+//        }
     }
 
     override fun onDestroy() {

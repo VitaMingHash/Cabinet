@@ -53,7 +53,7 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
     lateinit var drawerListener: (ArrayList<Boolean>) -> Unit?
     lateinit var currentFragment: Fragment
     lateinit var onRecycler: () -> Unit
-
+    var lightOpen = false
 
     var login = true
     var remove = false
@@ -371,6 +371,7 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
                 gridListener.invoke(storeStateList)
             }
             if (::gridListenerDrawerCode.isInitialized) {
+                LogUtil.e("获取抽屉position", boxNumber)
                 gridListenerDrawerCode.invoke(boxNumber, storeStateList)
             }
         }
@@ -556,6 +557,7 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
      * 柜子灯控制
      */
     fun openCabinetLight(open: Boolean) {
+        lightOpen = open
         if (cabinetList.size > 0) {
             SmartControlEntrance.getInstance().sendMessage(
                 SmartSendInfo.Builder()
@@ -614,6 +616,7 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
         position: Int,
         gridListenerDrawerCode: (Int, ArrayList<Boolean>) -> Unit
     ) {
+        LogUtil.e("获取抽屉position", position)
         this.gridListenerDrawerCode = gridListenerDrawerCode
         if (cabinetList.size > 0) {
             SmartControlEntrance.getInstance().sendMessage(
@@ -785,6 +788,46 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
             login = false
             val intentService = Intent(this, WarningService::class.java)
             bindService(intentService, serviceConnection, BIND_AUTO_CREATE)
+        }
+    }
+
+
+    lateinit var warningLightTask: ScheduledFuture<*>
+
+    /**
+     * 前置闪光灯
+     */
+    fun fontWarningLightStart() {
+        if (::warningLightTask.isInitialized) {
+            warningLightTask.cancel(false)
+        }
+        if (cabinetList.size > 0) {
+            var time = 0
+            warningLightTask = poolWith(0, 100) {
+                if (time > 10) {
+                    SmartControlEntrance.getInstance().sendMessage(
+                        SmartSendInfo.Builder()
+                            .warningOutput(cabinetList[0], lightOpen, false, false, false, false)
+                            .build()
+                    )
+                    warningLightTask.cancel(false)
+                    return@poolWith
+                }
+                SmartControlEntrance.getInstance().sendMessage(
+                    SmartSendInfo.Builder()
+                        .warningOutput(cabinetList[0], lightOpen, true, false, false, false).build()
+                )
+                pool(50) {
+                    SmartControlEntrance.getInstance().sendMessage(
+                        SmartSendInfo.Builder()
+                            .warningOutput(cabinetList[0], lightOpen, false, true, false, false)
+                            .build()
+                    )
+                }
+                time++
+            }
+
+
         }
     }
 

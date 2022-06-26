@@ -117,19 +117,19 @@ class ParameterFragmentAdapter(var argumentMap: MutableMap<String, ArgumentBean>
                     mDataUpdateListener = this@ParameterFragmentAdapter
                 })
         }
-        holder.checkBox.setOnCheckedChangeListener { buttonView, isChecked ->
-            if (argument == null) {
-                return@setOnCheckedChangeListener
-            }
-            if (isChecked) {
-                argument?.value = "1"
-            } else {
-                argument?.value = "0"
-            }
-            Pool.instance.schedule {
-                Bs.instance.getArgumentDao().update(argument!!)
-            }
 
+        holder.checkBox.clickSingle {
+            Pool.instance.schedule {
+                if (holder.checkBox.isChecked) {
+                    argument?.value = "1"
+                } else {
+                    argument?.value = "0"
+                }
+                if (argument != null) {
+                    LogUtil.e("刷新", argument)
+                    Bs.instance.getArgumentDao().update(argument!!)
+                }
+            }
         }
 
     }

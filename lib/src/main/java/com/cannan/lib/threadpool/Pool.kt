@@ -56,17 +56,19 @@ class Pool {
     /**
      * 单次定时执行
      */
-    fun schedule(fragment: Fragment, delay: Long, runnable: Runnable) {
+    fun schedule(fragment: Fragment, delay: Long, runnable: Runnable): ScheduledFuture<*> {
         val future = initScheduledPool().schedule(runnable, delay, TimeUnit.MILLISECONDS)
         removeFuture(fragment, future)
+        return future
     }
 
     /**
      * 单次定时执行
      */
-    fun schedule(activity: FragmentActivity, delay: Long, runnable: Runnable) {
+    fun schedule(activity: FragmentActivity, delay: Long, runnable: Runnable): ScheduledFuture<*> {
         val future = initScheduledPool().schedule(runnable, delay, TimeUnit.MILLISECONDS)
         removeFuture(activity, future)
+        return future
     }
 
 
@@ -74,14 +76,22 @@ class Pool {
      * 单次主线程定时执行
      */
     fun scheduleMain(delay: Long, runnable: Runnable): ScheduledFuture<*> {
-        return initScheduledPool().schedule(Runnable { MainLooper.runOnUiThread(runnable) }, delay, TimeUnit.MILLISECONDS)
+        return initScheduledPool().schedule(
+            Runnable { MainLooper.runOnUiThread(runnable) },
+            delay,
+            TimeUnit.MILLISECONDS
+        )
     }
 
     /**
      * 单次主线程定时执行
      */
     fun scheduleMain(fragment: Fragment, delay: Long, runnable: Runnable): ScheduledFuture<*> {
-        val future = initScheduledPool().schedule(Runnable { MainLooper.runOnUiThread(runnable) }, delay, TimeUnit.MILLISECONDS)
+        val future = initScheduledPool().schedule(
+            Runnable { MainLooper.runOnUiThread(runnable) },
+            delay,
+            TimeUnit.MILLISECONDS
+        )
         removeFuture(fragment, future)
         return future
     }
@@ -90,7 +100,11 @@ class Pool {
      * 单次主线程定时执行
      */
     fun scheduleMain(activity: FragmentActivity, delay: Long, runnable: Runnable) {
-        val future = initScheduledPool().schedule(Runnable { MainLooper.runOnUiThread(runnable) }, delay, TimeUnit.MILLISECONDS)
+        val future = initScheduledPool().schedule(
+            Runnable { MainLooper.runOnUiThread(runnable) },
+            delay,
+            TimeUnit.MILLISECONDS
+        )
         removeFuture(activity, future)
     }
 
@@ -98,14 +112,29 @@ class Pool {
      * 重复任务 子线程 任务之间没有关联
      */
     fun scheduleAtFixedRate(initialDelay: Long, delay: Long, runnable: Runnable) {
-        initScheduledPool().scheduleAtFixedRate(runnable, initialDelay, delay, TimeUnit.MILLISECONDS)
+        initScheduledPool().scheduleAtFixedRate(
+            runnable,
+            initialDelay,
+            delay,
+            TimeUnit.MILLISECONDS
+        )
     }
 
     /**
      * 重复任务 子线程 任务之间没有关联
      */
-    fun scheduleAtFixedRate(fragment: Fragment, initialDelay: Long, delay: Long, runnable: Runnable): ScheduledFuture<*> {
-        val future = initScheduledPool().scheduleAtFixedRate(runnable, initialDelay, delay, TimeUnit.MILLISECONDS)
+    fun scheduleAtFixedRate(
+        fragment: Fragment,
+        initialDelay: Long,
+        delay: Long,
+        runnable: Runnable
+    ): ScheduledFuture<*> {
+        val future = initScheduledPool().scheduleAtFixedRate(
+            runnable,
+            initialDelay,
+            delay,
+            TimeUnit.MILLISECONDS
+        )
         removeFuture(fragment, future)
         return future
     }
@@ -113,8 +142,18 @@ class Pool {
     /**
      * 重复任务 子线程 任务之间没有关联
      */
-    fun scheduleAtFixedRate(activity: FragmentActivity, initialDelay: Long, delay: Long, runnable: Runnable): ScheduledFuture<*> {
-        val future = initScheduledPool().scheduleAtFixedRate(runnable, initialDelay, delay, TimeUnit.MILLISECONDS)
+    fun scheduleAtFixedRate(
+        activity: FragmentActivity,
+        initialDelay: Long,
+        delay: Long,
+        runnable: Runnable
+    ): ScheduledFuture<*> {
+        val future = initScheduledPool().scheduleAtFixedRate(
+            runnable,
+            initialDelay,
+            delay,
+            TimeUnit.MILLISECONDS
+        )
         removeFuture(activity, future)
         return future
     }
@@ -122,8 +161,17 @@ class Pool {
     /**
      * 重复任务 子线程 上一个任务执行后再定时执行
      */
-    fun scheduleWithFixedDelay(initialDelay: Long, delay: Long, runnable: Runnable): ScheduledFuture<*> {
-        val future = initScheduledPool().scheduleWithFixedDelay(runnable, initialDelay, delay, TimeUnit.MILLISECONDS)
+    fun scheduleWithFixedDelay(
+        initialDelay: Long,
+        delay: Long,
+        runnable: Runnable
+    ): ScheduledFuture<*> {
+        val future = initScheduledPool().scheduleWithFixedDelay(
+            runnable,
+            initialDelay,
+            delay,
+            TimeUnit.MILLISECONDS
+        )
         return future
     }
 
@@ -131,8 +179,18 @@ class Pool {
     /**
      * 重复任务 子线程 上一个任务执行后再定时执行
      */
-    fun scheduleWithFixedDelay(fragment: Fragment, initialDelay: Long, delay: Long, runnable: Runnable): ScheduledFuture<*>  {
-        val future = initScheduledPool().scheduleWithFixedDelay(runnable, initialDelay, delay, TimeUnit.MILLISECONDS)
+    fun scheduleWithFixedDelay(
+        fragment: Fragment,
+        initialDelay: Long,
+        delay: Long,
+        runnable: Runnable
+    ): ScheduledFuture<*> {
+        val future = initScheduledPool().scheduleWithFixedDelay(
+            runnable,
+            initialDelay,
+            delay,
+            TimeUnit.MILLISECONDS
+        )
         removeFuture(fragment, future)
         return future
     }
@@ -140,8 +198,18 @@ class Pool {
     /**
      * 重复任务 子线程 上一个任务执行后再定时执行
      */
-    fun scheduleWithFixedDelay(activity: FragmentActivity, initialDelay: Long, delay: Long, runnable: Runnable): ScheduledFuture<*> {
-        val future = initScheduledPool().scheduleWithFixedDelay(runnable, initialDelay, delay, TimeUnit.MILLISECONDS)
+    fun scheduleWithFixedDelay(
+        activity: FragmentActivity,
+        initialDelay: Long,
+        delay: Long,
+        runnable: Runnable
+    ): ScheduledFuture<*> {
+        val future = initScheduledPool().scheduleWithFixedDelay(
+            runnable,
+            initialDelay,
+            delay,
+            TimeUnit.MILLISECONDS
+        )
         removeFuture(activity, future)
         return future
     }
@@ -150,22 +218,47 @@ class Pool {
      * 重复任务 主线程 任务之间没有关联
      */
     fun scheduleMainAtFixedRate(initialDelay: Long, delay: Long, runnable: Runnable) {
-        initScheduledPool().scheduleAtFixedRate(Runnable { MainLooper.runOnUiThread(runnable) }, initialDelay, delay, TimeUnit.MILLISECONDS)
+        initScheduledPool().scheduleAtFixedRate(
+            Runnable { MainLooper.runOnUiThread(runnable) },
+            initialDelay,
+            delay,
+            TimeUnit.MILLISECONDS
+        )
     }
 
     /**
      * 重复任务 主线程 任务之间没有关联
      */
-    fun scheduleMainAtFixedRate(fragment: Fragment, initialDelay: Long, delay: Long, runnable: Runnable) {
-        val future = initScheduledPool().scheduleAtFixedRate(Runnable { MainLooper.runOnUiThread(runnable) }, initialDelay, delay, TimeUnit.MILLISECONDS)
+    fun scheduleMainAtFixedRate(
+        fragment: Fragment,
+        initialDelay: Long,
+        delay: Long,
+        runnable: Runnable
+    ) {
+        val future = initScheduledPool().scheduleAtFixedRate(
+            Runnable { MainLooper.runOnUiThread(runnable) },
+            initialDelay,
+            delay,
+            TimeUnit.MILLISECONDS
+        )
         removeFuture(fragment, future)
     }
 
     /**
      * 重复任务 主线程 任务之间没有关联
      */
-    fun scheduleMainAtFixedRate(activity: FragmentActivity, initialDelay: Long, delay: Long, runnable: Runnable): ScheduledFuture<*> {
-        val future = initScheduledPool().scheduleAtFixedRate(Runnable { MainLooper.runOnUiThread(runnable) }, initialDelay, delay, TimeUnit.MILLISECONDS)
+    fun scheduleMainAtFixedRate(
+        activity: FragmentActivity,
+        initialDelay: Long,
+        delay: Long,
+        runnable: Runnable
+    ): ScheduledFuture<*> {
+        val future = initScheduledPool().scheduleAtFixedRate(
+            Runnable { MainLooper.runOnUiThread(runnable) },
+            initialDelay,
+            delay,
+            TimeUnit.MILLISECONDS
+        )
         removeFuture(activity, future)
         return future
     }
@@ -173,16 +266,34 @@ class Pool {
     /**
      * 重复任务 主线程 上一个任务执行后再定时执行
      */
-    fun scheduleMainWithFixedDelay(initialDelay: Long, delay: Long, runnable: Runnable): ScheduledFuture<*> {
-        return initScheduledPool().scheduleWithFixedDelay(Runnable { MainLooper.runOnUiThread(runnable) }, initialDelay, delay, TimeUnit.MILLISECONDS)
+    fun scheduleMainWithFixedDelay(
+        initialDelay: Long,
+        delay: Long,
+        runnable: Runnable
+    ): ScheduledFuture<*> {
+        return initScheduledPool().scheduleWithFixedDelay(Runnable {
+            MainLooper.runOnUiThread(
+                runnable
+            )
+        }, initialDelay, delay, TimeUnit.MILLISECONDS)
     }
 
 
     /**
      * 重复任务 主线程 上一个任务执行后再定时执行
      */
-    fun scheduleMainWithFixedDelay(fragment: Fragment, initialDelay: Long, delay: Long, runnable: Runnable): ScheduledFuture<*> {
-        val future = initScheduledPool().scheduleWithFixedDelay(Runnable { MainLooper.runOnUiThread(runnable) }, initialDelay, delay, TimeUnit.MILLISECONDS)
+    fun scheduleMainWithFixedDelay(
+        fragment: Fragment,
+        initialDelay: Long,
+        delay: Long,
+        runnable: Runnable
+    ): ScheduledFuture<*> {
+        val future = initScheduledPool().scheduleWithFixedDelay(
+            Runnable { MainLooper.runOnUiThread(runnable) },
+            initialDelay,
+            delay,
+            TimeUnit.MILLISECONDS
+        )
         removeFuture(fragment, future)
         return future
     }
@@ -190,19 +301,29 @@ class Pool {
     /**
      * 重复任务 主线程 上一个任务执行后再定时执行
      */
-    fun scheduleMainWithFixedDelay(activity: FragmentActivity, initialDelay: Long, delay: Long, runnable: Runnable) {
-        val future = initScheduledPool().scheduleWithFixedDelay(Runnable { MainLooper.runOnUiThread(runnable) }, initialDelay, delay, TimeUnit.MILLISECONDS)
+    fun scheduleMainWithFixedDelay(
+        activity: FragmentActivity,
+        initialDelay: Long,
+        delay: Long,
+        runnable: Runnable
+    ) {
+        val future = initScheduledPool().scheduleWithFixedDelay(
+            Runnable { MainLooper.runOnUiThread(runnable) },
+            initialDelay,
+            delay,
+            TimeUnit.MILLISECONDS
+        )
         removeFuture(activity, future)
     }
 
     fun initFixedPool(): ExecutorService {
         if (!::fixedThreadPool.isInitialized) {
             fixedThreadPool = ThreadPoolExecutor(
-                    SCHEDULE_POOL_SIZE,
-                    SCHEDULE_POOL_SIZE,
-                    0L,
-                    TimeUnit.MICROSECONDS,
-                    LinkedBlockingQueue()
+                SCHEDULE_POOL_SIZE,
+                SCHEDULE_POOL_SIZE,
+                0L,
+                TimeUnit.MICROSECONDS,
+                LinkedBlockingQueue()
             )
         }
         return fixedThreadPool

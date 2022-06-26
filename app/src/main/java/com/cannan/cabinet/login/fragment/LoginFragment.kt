@@ -139,25 +139,26 @@ class LoginFragment(
         }
 
         login_btn.clickSingle {
-            pool {
-                passwordUserBean = Bs.instance.getUserDao()
-                    .getUser(username_edit.text.toString(), pwd_edit.text.toString())
-                MainLooper.runOnUiThread {
-                    if (passwordUserBean == null) {
-                        pwd_success.visibility = View.GONE
-                        pwd_err.visibility = View.VISIBLE
-                    } else {
-                        pwd_success.visibility = View.VISIBLE
-                        pwd_err.visibility = View.GONE
-                    }
-                    TextToSpeechUtil.getsInstance().init(activity as MainActivity);
-                    TextToSpeechUtil.getsInstance().onInit(0)
-                    TextToSpeechUtil.getsInstance().speak("密码通过");
-                    login()
-                }
-            }
+//            pool {
+//                passwordUserBean = Bs.instance.getUserDao()
+//                    .getUser(username_edit.text.toString(), pwd_edit.text.toString())
+//                MainLooper.runOnUiThread {
+//                    if (passwordUserBean == null) {
+//                        pwd_success.visibility = View.GONE
+//                        pwd_err.visibility = View.VISIBLE
+//                    } else {
+//                        pwd_success.visibility = View.VISIBLE
+//                        pwd_err.visibility = View.GONE
+//                    }
+//                    TextToSpeechUtil.getsInstance().init(activity as MainActivity);
+//                    TextToSpeechUtil.getsInstance().onInit(0)
+//                    TextToSpeechUtil.getsInstance().speak("密码通过");
+//                    login()
+//                }
+//            }
 
-//            loginSuccess(null)
+            loginSuccess(null)
+
         }
     }
 

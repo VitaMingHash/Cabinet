@@ -97,7 +97,6 @@
         <EditText
             android:id="@+id/handle_warn_suggest_1"
             style="@style/EditInputStyle"
-            android:imeOptions="actionDone"
             android:layout_height="100px"
             android:gravity="top"
             android:hint="请输入"

@@ -19,16 +19,6 @@ import com.cannan.lib.utils.MainLooper
  */
 class CheckDrawerPresenter : BasePresenter() {
 
-
-    fun getCabinetList(cabinetName: String, position: Int, drawerBean: CheckDrawerBean) {
-        var list = mutableListOf<DrawerFragmentCabinetBean>()
-        var bean = DrawerFragmentCabinetBean()
-        bean.name = cabinetName
-        bean.num = position
-        list.add(bean)
-        (v as CheckDrawerFragment).showCabinetList(list)
-    }
-
     fun getGridList(drawerBean: CheckBean) {
         pool {
             var gridCodeToBeanMap = mutableMapOf<Int, DataBean>()

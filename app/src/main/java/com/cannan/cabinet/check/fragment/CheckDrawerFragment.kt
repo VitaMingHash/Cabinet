@@ -3,7 +3,9 @@ package com.cannan.cabinet.check.fragment
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
+import android.widget.TextView
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.cannan.cabinet.*
@@ -66,10 +68,6 @@ class CheckDrawerFragment(
         val manager = LinearLayoutManager(activity)
         getGridStatus()
         manager.orientation = LinearLayoutManager.HORIZONTAL
-        recycler.layoutManager = manager
-        adapter = DrawerFragmentCabinetListAdapter()
-        recycler.adapter = adapter
-//        p?.getCabinetList(cabinetName, position, drawerBean)
 
         drawerlist.layoutManager = GridLayoutManager(activity, drawerBean.width)
         drawerlist.addItemDecoration(GridAdapterItemDecoration())
@@ -81,6 +79,9 @@ class CheckDrawerFragment(
         }
         drawerlist.adapter = adapter2
         p?.getGridList(drawerBean)
+
+        showDrawer()
+        cabinet_name.text = drawerBean.cabinetName
     }
 
 
@@ -338,5 +339,40 @@ class CheckDrawerFragment(
 //            }
 //        }
 //    }
+
+    private fun showDrawer() {
+        when (position) {
+            0 -> {
+                changeColor(tv1)
+            }
+
+            1 -> {
+                changeColor(tv2)
+            }
+
+            2 -> {
+                changeColor(tv3)
+            }
+
+            3 -> {
+                changeColor(tv4)
+            }
+
+            4 -> {
+                changeColor(tv5)
+            }
+
+            5 -> {
+                changeColor(tv6)
+            }
+        }
+    }
+
+    private fun changeColor(tv: TextView) {
+        tv.setTextColor(ContextCompat.getColor(activity as MainActivity, R.color.white))
+        tv.background =
+            ContextCompat.getDrawable(activity as MainActivity, R.drawable.item_radius_2_297ff9)
+
+    }
 
 }

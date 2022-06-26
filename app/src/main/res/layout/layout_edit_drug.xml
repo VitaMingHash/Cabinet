@@ -50,7 +50,6 @@
             android:id="@+id/edit_drug_code"
             style="@style/EditInputStyle"
             android:gravity="center_vertical"
-            android:imeOptions="actionDone"
             android:hint="请输入代码" />
 
 
@@ -70,7 +69,6 @@
         <EditText
             android:id="@+id/edit_drug_classnmae"
             style="@style/EditInputStyle"
-            android:imeOptions="actionDone"
             android:hint="请输入品名"
             android:nextFocusDown="@+id/edit_dug_safecount" />
 
@@ -254,7 +252,6 @@
         <EditText
             android:id="@+id/edit_dug_safecount"
             style="@style/EditInputStyle"
-            android:imeOptions="actionDone"
             android:hint="请输入数量"
             android:inputType="number" />
 

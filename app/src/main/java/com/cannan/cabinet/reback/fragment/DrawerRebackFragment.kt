@@ -12,8 +12,13 @@ import com.cannan.cabinet.*
 import com.cannan.cabinet.add.activity.DrugMsgActivity
 import com.cannan.cabinet.add.activity.DrugMsgByScanActivity
 import com.cannan.cabinet.add.activity.VerifyActivity
-import com.cannan.cabinet.add.adapter.*
-import com.cannan.cabinet.add.bean.*
+import com.cannan.cabinet.add.adapter.DrawerFragmentCabinetListAdapter
+import com.cannan.cabinet.add.adapter.DrawerGridAdapter
+import com.cannan.cabinet.add.adapter.GridAdapterItemDecoration
+import com.cannan.cabinet.add.bean.AddCabinetBean
+import com.cannan.cabinet.add.bean.DrawerBean
+import com.cannan.cabinet.add.bean.GridBean
+import com.cannan.cabinet.add.bean.GridBeanList
 import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.reback.activity.VerifyRebackActivity
 import com.cannan.cabinet.reback.presenter.DrawerRebackPresenter
@@ -26,20 +31,7 @@ import com.cannan.lib.framework.BaseMVPFragment
 import com.cannan.lib.utils.ActivityStackManager
 import com.cannan.lib.utils.LogUtil
 import com.cannan.lib.utils.MainLooper
-import kotlinx.android.synthetic.main.fragment_drawer_reback.added_num
-import kotlinx.android.synthetic.main.fragment_drawer_reback.all
-import kotlinx.android.synthetic.main.fragment_drawer_reback.drawerlist
-import kotlinx.android.synthetic.main.fragment_drawer_reback.empty
-import kotlinx.android.synthetic.main.fragment_drawer_reback.inputTV
-import kotlinx.android.synthetic.main.fragment_drawer_reback.kind
-import kotlinx.android.synthetic.main.fragment_drawer_reback.name
-import kotlinx.android.synthetic.main.fragment_drawer_reback.need_add_num
-import kotlinx.android.synthetic.main.fragment_drawer_reback.tv1
-import kotlinx.android.synthetic.main.fragment_drawer_reback.tv2
-import kotlinx.android.synthetic.main.fragment_drawer_reback.tv3
-import kotlinx.android.synthetic.main.fragment_drawer_reback.tv4
-import kotlinx.android.synthetic.main.fragment_drawer_reback.tv5
-import kotlinx.android.synthetic.main.fragment_drawer_reback.tv6
+import kotlinx.android.synthetic.main.fragment_drawer_reback.*
 import java.lang.StringBuilder
 import java.util.concurrent.ScheduledFuture
 
