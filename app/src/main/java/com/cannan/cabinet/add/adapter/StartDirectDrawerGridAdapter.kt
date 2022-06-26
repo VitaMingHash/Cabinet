@@ -68,6 +68,15 @@ class StartDirectDrawerGridAdapter(
         holder.clear_empty.clickSingle {
             if (list[position].type == 4) {
                 activity.openDrawer(position)
+                activity.clearDrawer()
+                Pool.instance.schedule {
+                    var list =
+                        Bs.instance.getDataDao().getEmptyDrugByDrawerCode(list[position].drawerCode)
+                    list.forEach {
+                        it.type = "2"
+                    }
+                    Bs.instance.getDataDao().updateList(list)
+                }
             }
         }
 

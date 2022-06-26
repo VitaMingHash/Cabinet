@@ -13,6 +13,7 @@ import android.widget.LinearLayout
 import androidx.core.content.ContextCompat
 import com.cannan.cabinet.*
 import com.cannan.cabinet.main.MainActivity
+import com.cannan.cabinet.main.SplashActivity
 import com.cannan.cabinet.room.bean.LogBean
 import com.cannan.cabinet.room.bean.UserBean
 import com.cannan.cabinet.room.bean.WarnBillBean
