@@ -14,6 +14,7 @@ import com.cannan.lib.framework.BaseFragment
 import com.cannan.lib.utils.LogUtil
 import com.cannan.lib.utils.MainLooper
 import kotlinx.android.synthetic.main.fragment_search_check_main.*
+import java.text.SimpleDateFormat
 
 /**
  * @author Ming
@@ -22,13 +23,16 @@ import kotlinx.android.synthetic.main.fragment_search_check_main.*
  */
 class SearchCheckFragment : BaseFragment() {
     lateinit var adapter: CheckFragmentMainRecordListAdapter
-
+    var startTime = ""
+    var endTime = ""
 
     override fun getLayoutId(): Int {
         return R.layout.fragment_search_check_main
     }
 
     override fun initView(view: View, savedInstanceState: Bundle?) {
+        startTime = arguments?.getString("startTime").toString()
+        endTime = arguments?.getString("endTime").toString()
         recycler_record_add.layoutManager = LinearLayoutManager(activity)
         adapter = CheckFragmentMainRecordListAdapter {
         }
@@ -36,8 +40,17 @@ class SearchCheckFragment : BaseFragment() {
     }
 
     override fun initData() {
-        Bs.instance.getCheckDrugDao().getCheckedBill(MainActivity.userCode).observe(this) {
-            showCheckedList(it)
+        if(startTime!="" && endTime!=""){
+            val formatter: SimpleDateFormat = SimpleDateFormat("yyyy-MM-dd")
+            var start = formatter.parse(startTime).time
+            var end = formatter.parse(endTime).time
+            Bs.instance.getCheckDrugDao().getCheckedBillCreate(MainActivity.userCode,start,end).observe(this) {
+                showCheckedList(it)
+            }
+        }else{
+            Bs.instance.getCheckDrugDao().getCheckedBill(MainActivity.userCode).observe(this) {
+                showCheckedList(it)
+            }
         }
     }
 

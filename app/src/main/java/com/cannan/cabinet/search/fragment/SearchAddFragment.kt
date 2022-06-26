@@ -9,7 +9,6 @@ import com.cannan.cabinet.DATA
 import com.cannan.cabinet.R
 import com.cannan.cabinet.add.activity.AddBillRecordDetailActivity
 import com.cannan.cabinet.add.adapter.AddFragmentMainRecordListAdapter
-import com.cannan.cabinet.add.fragments.AddMainFragment
 import com.cannan.cabinet.data.DrugData
 import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.pool
@@ -18,6 +17,8 @@ import com.cannan.cabinet.room.bean.UnAddBillAll
 import com.cannan.lib.framework.BaseFragment
 import com.cannan.lib.utils.MainLooper
 import kotlinx.android.synthetic.main.fragment_search_add_main.*
+import java.text.SimpleDateFormat
+import java.util.*
 
 /**
  * @author Ming
@@ -26,13 +27,16 @@ import kotlinx.android.synthetic.main.fragment_search_add_main.*
  */
 class SearchAddFragment :BaseFragment() {
     lateinit var adapter: AddFragmentMainRecordListAdapter
+    var startTime = ""
+    var endTime = ""
 
     override fun getLayoutId(): Int {
         return R.layout.fragment_search_add_main
     }
 
     override fun initView(view: View, savedInstanceState: Bundle?) {
-
+        startTime = arguments?.getString("startTime").toString()
+        endTime = arguments?.getString("endTime").toString()
         recycler_record_add.layoutManager = LinearLayoutManager(activity)
         adapter = AddFragmentMainRecordListAdapter {
             var intent = Intent(activity, AddBillRecordDetailActivity::class.java)
@@ -48,11 +52,25 @@ class SearchAddFragment :BaseFragment() {
 
     fun getAddBill() {
         pool {
-            val addList = Bs.instance.getAddBillDao().getAddBill(MainActivity.userCode)
-            val addmap = DrugData().getDrugMap()
-            MainLooper.runOnUiThread {
-                addList.observe(this){
-                    showAddedBill(it, addmap)
+            if(startTime!="" && endTime!=""){
+                val formatter: SimpleDateFormat = SimpleDateFormat("yyyy-MM-dd")
+                var start = formatter.parse(startTime).time
+                var end = formatter.parse(endTime).time
+                val addList = Bs.instance.getAddBillDao().getAddBillByCreate(MainActivity.userCode,start,end)
+                val addmap = DrugData().getDrugMap()
+                MainLooper.runOnUiThread {
+                    addList.observe(this){
+                        showAddedBill(it, addmap)
+                    }
+                }
+            }
+            else{
+                val addList = Bs.instance.getAddBillDao().getAddBill(MainActivity.userCode)
+                val addmap = DrugData().getDrugMap()
+                MainLooper.runOnUiThread {
+                    addList.observe(this){
+                        showAddedBill(it, addmap)
+                    }
                 }
             }
         }

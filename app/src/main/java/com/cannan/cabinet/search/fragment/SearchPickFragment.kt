@@ -18,6 +18,7 @@ import com.cannan.cabinet.room.bean.UnPickBillAll
 import com.cannan.lib.framework.BaseFragment
 import com.cannan.lib.utils.MainLooper
 import kotlinx.android.synthetic.main.fragment_search_pick_main.*
+import java.text.SimpleDateFormat
 
 /**
  * @author Ming
@@ -26,12 +27,16 @@ import kotlinx.android.synthetic.main.fragment_search_pick_main.*
  */
 class SearchPickFragment : BaseFragment() {
     lateinit var adapter: PickFragmentMainRecordListAdapter
+    var startTime = ""
+    var endTime = ""
 
     override fun getLayoutId(): Int {
         return R.layout.fragment_search_pick_main
     }
 
     override fun initView(view: View, savedInstanceState: Bundle?) {
+        startTime = arguments?.getString("startTime").toString()
+        endTime = arguments?.getString("endTime").toString()
         recycler_record_add.layoutManager = LinearLayoutManager(activity)
         adapter = PickFragmentMainRecordListAdapter {
             var intent = Intent(activity, PickBillRecordDetailActivity::class.java)
@@ -47,13 +52,27 @@ class SearchPickFragment : BaseFragment() {
 
     fun getAddBill() {
         pool {
-            val addList = Bs.instance.getPickBillDao().getPickBillLive(MainActivity.userCode)
-            val addmap = DrugData().getDrugMap()
-            MainLooper.runOnUiThread {
-                addList.observe(this) {
-                    showPickedBill(it, addmap)
+            if(startTime!="" && endTime!=""){
+                val formatter: SimpleDateFormat = SimpleDateFormat("yyyy-MM-dd")
+                var start = formatter.parse(startTime).time
+                var end = formatter.parse(endTime).time
+                val addList = Bs.instance.getPickBillDao().getPickBillLiveCreate(MainActivity.userCode,start,end)
+                val addmap = DrugData().getDrugMap()
+                MainLooper.runOnUiThread {
+                    addList.observe(this) {
+                        showPickedBill(it, addmap)
+                    }
+                }
+            }else{
+                val addList = Bs.instance.getPickBillDao().getPickBillLive(MainActivity.userCode)
+                val addmap = DrugData().getDrugMap()
+                MainLooper.runOnUiThread {
+                    addList.observe(this) {
+                        showPickedBill(it, addmap)
+                    }
                 }
             }
+
         }
     }
 

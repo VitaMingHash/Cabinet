@@ -7,12 +7,14 @@ import android.content.Intent
 import android.os.Bundle
 import android.text.InputType
 import android.util.Base64
+import android.util.Log
 import android.view.View
 import android.view.ViewTreeObserver
 import android.widget.LinearLayout
 import androidx.core.content.ContextCompat
 import com.cannan.cabinet.*
 import com.cannan.cabinet.main.MainActivity
+import com.cannan.cabinet.main.SplashActivity
 import com.cannan.cabinet.room.bean.LogBean
 import com.cannan.cabinet.room.bean.UserBean
 import com.cannan.cabinet.room.bean.WarnBillBean
@@ -146,6 +148,7 @@ class LoginFragment(
                     if (passwordUserBean == null) {
                         pwd_success.visibility = View.GONE
                         pwd_err.visibility = View.VISIBLE
+                        SplashActivity.mTts?.startSpeaking("权限无效",null)
                     } else {
                         pwd_success.visibility = View.VISIBLE
                         pwd_err.visibility = View.GONE

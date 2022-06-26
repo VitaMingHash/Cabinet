@@ -27,8 +27,16 @@ interface AddBillDao {
     fun getAddBill(personCode: String): LiveData<List<UnAddBillAll>>
 
     @Transaction
+    @Query("SELECT * FROM addBill where personCode = :personCode and status = 1 and type = 1 and createTime > :startTime and createTime < :endTime order by id desc")
+    fun getAddBillByCreate(personCode: String, startTime: Long, endTime: Long): LiveData<List<UnAddBillAll>>
+
+    @Transaction
     @Query("SELECT * FROM addBill where personCode = :personCode and status = 1 and type = 2 order by id desc")
     fun getRebackBill(personCode: String): LiveData<List<UnAddBillAll>>
+
+    @Transaction
+    @Query("SELECT * FROM addBill where personCode = :personCode and status = 1 and type = 2 and createTime > :startTime and createTime < :endTime order by id desc")
+    fun getRebackBillByCreate(personCode: String, startTime: Long, endTime: Long): LiveData<List<UnAddBillAll>>
 
     @Transaction
     @Query("SELECT * FROM addBill where addBillCode = :addBillCode and status = 0 and type = 1 order by id desc")
