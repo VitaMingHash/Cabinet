@@ -32,6 +32,7 @@ class AcceptWarningService : Service() {
             warningBean.s2 = s2
             warningBean.s3 = s3
             warningBean.s4 = s4
+            LogUtil.e("发送数据", warningBean.toString())
             EventBus.getDefault().post(warningBean)
         }
     }

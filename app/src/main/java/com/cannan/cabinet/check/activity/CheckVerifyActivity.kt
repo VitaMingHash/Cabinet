@@ -7,10 +7,9 @@ import android.view.WindowManager
 import androidx.core.content.ContextCompat
 import com.cannan.cabinet.*
 import com.cannan.cabinet.check.bean.ChangeGridBean
+import com.cannan.cabinet.view.time.day.TimeDayAlertUtil
 import com.cannan.lib.clickSingle
 import com.cannan.lib.framework.BaseActivity
-import com.cannan.lib.framework.BaseFragment
-import com.cannan.lib.utils.LogUtil
 import kotlinx.android.synthetic.main.activity_check_verify.*
 import org.greenrobot.eventbus.EventBus
 import org.greenrobot.eventbus.Subscribe
@@ -43,6 +42,9 @@ class CheckVerifyActivity : BaseActivity() {
     var position: Int = 0
     var result: Int? = 0
     var code = 0
+    var year = ""
+    var month = ""
+    var day = ""
 
     override fun getLayoutId(): Int {
         return R.layout.activity_check_verify
@@ -100,7 +102,7 @@ class CheckVerifyActivity : BaseActivity() {
                 intent.putExtra(DATA, ERR_MOVE)
                 intent.putExtra(DATA2, position)
                 if (code != 0) {
-                    intent.putExtra(DATA3, code-1 )
+                    intent.putExtra(DATA3, code - 1)
                 }
             } else if (clickPosition == 1 && result == 1) {
                 intent.putExtra(DATA, ERR)
@@ -108,6 +110,15 @@ class CheckVerifyActivity : BaseActivity() {
             }
             setResult(CHECK_CODE, intent)
             finish()
+        }
+
+        validityEd.clickSingle {
+            TimeDayAlertUtil.create(this) {
+                year = it[0]
+                month = it[1]
+                day = it[2]
+                validityEd.text = "${year}-${month}-${day}"
+            }.show()
         }
 
         close.clickSingle {

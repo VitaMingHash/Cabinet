@@ -34,12 +34,13 @@ fun BasePresenter.pool(runnable: Runnable) {
 /**
  * 单次定时执行
  */
-fun BasePresenter.pool(delay: Long, runnable: Runnable) {
+fun BasePresenter.pool(delay: Long, runnable: Runnable): ScheduledFuture<*>? {
     if (this.v is Activity) {
-        Pool.instance.schedule(this.v as FragmentActivity, delay, runnable)
+        return Pool.instance.schedule(this.v as FragmentActivity, delay, runnable)
     } else if (this.v is Fragment) {
-        Pool.instance.schedule(this.v as Fragment, delay, runnable)
+        return Pool.instance.schedule(this.v as Fragment, delay, runnable)
     }
+    return null
 }
 
 /**

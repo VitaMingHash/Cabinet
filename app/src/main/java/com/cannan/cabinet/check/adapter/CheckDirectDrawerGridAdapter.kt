@@ -65,26 +65,35 @@ class CheckDirectDrawerGridAdapter(
             }
         }
 
-        if (list[position].finish) {
-            holder.fixed.visibility = View.VISIBLE
+
+
+        if (list[position].type == 4) {
+            holder.fixed.visibility = View.GONE
             holder.normal.visibility = View.GONE
             holder.err.visibility = View.GONE
         } else {
-            if (list[position].err) {
-                holder.fixed.visibility = View.GONE
+            if (list[position].finish) {
+                holder.fixed.visibility = View.VISIBLE
                 holder.normal.visibility = View.GONE
-                holder.err.visibility = View.VISIBLE
-            } else {
-                holder.fixed.visibility = View.GONE
-                holder.normal.visibility = View.VISIBLE
                 holder.err.visibility = View.GONE
+            } else {
+                if (list[position].err) {
+                    holder.fixed.visibility = View.GONE
+                    holder.normal.visibility = View.GONE
+                    holder.err.visibility = View.VISIBLE
+                } else {
+                    holder.fixed.visibility = View.GONE
+                    holder.normal.visibility = View.VISIBLE
+                    holder.err.visibility = View.GONE
+                }
             }
         }
 
+
         if (list[position].type == 4) {
             holder.drawerEmpty.visibility = View.VISIBLE
-            holder.emptyll.visibility = View.VISIBLE
-            holder.clear_empty.visibility = View.VISIBLE
+            holder.emptyll.visibility = View.GONE
+            holder.clear_empty.visibility = View.GONE
 
             holder.drugll1.visibility = View.GONE
             holder.drugrl.visibility = View.GONE
@@ -118,12 +127,16 @@ class CheckDirectDrawerGridAdapter(
             }
 
             holder.itemView.clickSingle {
+                if (list[position].type == 4) {
+                    ToastUtil.create(ToastType.COMMON, "该抽屉为回收抽屉", holder.itemView.context)
+                    return@clickSingle
+                }
                 if (!list[position].err) {
-                    ToastUtil.create(ToastType.FALSE, "该抽屉数据正常", holder.itemView.context)
+                    ToastUtil.create(ToastType.COMMON, "该抽屉数据正常", holder.itemView.context)
                     return@clickSingle
                 }
                 if (list[position].finish) {
-                    ToastUtil.create(ToastType.FALSE, "该抽屉数据已修复", holder.itemView.context)
+                    ToastUtil.create(ToastType.COMMON, "该抽屉数据已修复", holder.itemView.context)
                     return@clickSingle
                 }
                 activity.openDrawer(position)

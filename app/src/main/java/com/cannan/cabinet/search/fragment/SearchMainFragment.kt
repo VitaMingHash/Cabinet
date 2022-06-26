@@ -7,8 +7,10 @@ import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import com.cannan.cabinet.Bs
 import com.cannan.cabinet.R
+import com.cannan.cabinet.*
 import com.cannan.cabinet.add.presenter.AddMainPresenter
 import com.cannan.cabinet.main.MainActivity
+import com.cannan.cabinet.room.bean.LogBean
 import com.cannan.cabinet.print.USBPrinter
 import com.cannan.cabinet.view.time.day.TimeDayAlertUtil
 import com.cannan.lib.clickSingle
@@ -110,6 +112,7 @@ class SearchMainFragment : BaseMVPFragment<AddMainPresenter>() {
             click(3)
         }
         showFragment(SearchAddFragment())
+        createLog()
     }
 
     override fun initData() {
@@ -195,6 +198,19 @@ class SearchMainFragment : BaseMVPFragment<AddMainPresenter>() {
         }
         activity?.supportFragmentManager?.beginTransaction()?.replace(R.id.search_content, fragment)
             ?.commit()
+    }
+
+
+    private fun createLog() {
+        pool {
+            var logBean = LogBean(
+                MainActivity.userBean?.codeName.toString(),
+                MainActivity.userBean?.userName.toString(),
+                SEARCH,
+                System.currentTimeMillis(),
+            )
+            Bs.instance.getLogDao().insert(logBean)
+        }
     }
 
 }

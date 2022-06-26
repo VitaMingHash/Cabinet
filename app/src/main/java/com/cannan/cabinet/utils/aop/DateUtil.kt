@@ -50,9 +50,13 @@ class DateUtil {
      * 比较时间 time1大于time2 true
      */
     fun compareDate(time1: String, time2: String): Boolean {
-        LogUtil.e("1111", time1)
-        LogUtil.e("2222", time2)
         val format = SimpleDateFormat("yyyy-MM-dd")
+        if (time1 == "") {
+            return false
+        }
+        if (time2 == "") {
+            return true
+        }
         val date1 = format.parse(time1)
         val date2 = format.parse(time2)
         return date1.time >= date2.time

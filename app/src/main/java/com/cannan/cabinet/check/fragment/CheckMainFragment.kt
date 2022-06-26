@@ -5,7 +5,7 @@ import android.os.Bundle
 import android.view.View
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.cannan.cabinet.R
+import com.cannan.cabinet.*
 import com.cannan.cabinet.add.bean.AddCabinetBean
 import com.cannan.cabinet.check.adapter.CheckFragmentMainListAdapter
 import com.cannan.cabinet.check.adapter.CheckFragmentMainRecordListAdapter
@@ -13,6 +13,7 @@ import com.cannan.cabinet.check.presenter.CheckMainPresenter
 import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.room.bean.CabinetBean
 import com.cannan.cabinet.room.bean.CheckDrugBean
+import com.cannan.cabinet.room.bean.LogBean
 import com.cannan.lib.clickSingle
 import com.cannan.lib.framework.BaseMVPFragment
 import com.cannan.lib.utils.LogUtil
@@ -65,6 +66,7 @@ class CheckMainFragment : BaseMVPFragment<CheckMainPresenter>() {
         back.clickSingle {
             activity?.onBackPressed()
         }
+        createLog()
     }
 
     override fun initData() {
@@ -75,7 +77,6 @@ class CheckMainFragment : BaseMVPFragment<CheckMainPresenter>() {
             (activity as MainActivity).showFragment(DirectCheckFragment(position, it))
         }
         recycler1.adapter = adapter
-
 
         recycler_record_add.layoutManager = LinearLayoutManager(activity)
         adapter2 = CheckFragmentMainRecordListAdapter {
@@ -107,6 +108,19 @@ class CheckMainFragment : BaseMVPFragment<CheckMainPresenter>() {
     override fun onDestroy() {
         super.onDestroy()
         (activity as MainActivity).stopTime()
+    }
+
+
+    private fun createLog() {
+        pool {
+            var logBean = LogBean(
+                MainActivity.userBean?.codeName.toString(),
+                MainActivity.userBean?.userName.toString(),
+                CHECKDRUG,
+                System.currentTimeMillis(),
+            )
+            Bs.instance.getLogDao().insert(logBean)
+        }
     }
 
 }

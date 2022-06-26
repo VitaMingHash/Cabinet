@@ -19,6 +19,7 @@ import com.cannan.cabinet.utils.aop.loading.LoadingUtil
 import com.cannan.lib.framework.BasePresenter
 import com.cannan.lib.utils.LogUtil
 import com.cannan.lib.utils.MainLooper
+import java.util.concurrent.ScheduledFuture
 
 /**
  * @author Ming
@@ -26,6 +27,9 @@ import com.cannan.lib.utils.MainLooper
  *
  */
 class DirectCheckPresenter : BasePresenter() {
+    var gridTask: ScheduledFuture<*>? = null
+    var isGetingStatus = true
+
     var timeMap = mutableMapOf<Int, Int>().apply {
         this[1] = 1
         this[2] = 1
@@ -63,6 +67,8 @@ class DirectCheckPresenter : BasePresenter() {
             return
         }
         var queueMutableList = QueueMutableList(drawerRoomList) {
+            isGetingStatus = false
+            gridTask?.cancel(false)
             MainLooper.runOnUiThread {
                 LoadingUtil.dismiss()
                 (v as DirectCheckFragment).showCabinet(0, checkBeanList)
@@ -132,7 +138,6 @@ class DirectCheckPresenter : BasePresenter() {
                 }
                 resultList.add(checkGridBean)
             }
-
             if (cabinetBean.type == 2 || cabinetBean.type == 3) {
                 checkBean.drugCode = cabinetBean.drugCode
                 var drugBean = drugMap[cabinetBean.drugCode]
@@ -185,6 +190,9 @@ class DirectCheckPresenter : BasePresenter() {
         resultUnit: (ArrayList<Boolean>) -> Unit
     ) {
         activity.getGridStatusDrawerCode(deviceNum) { code, it ->
+            if (!isGetingStatus) {
+                return@getGridStatusDrawerCode
+            }
             var calculateList: MutableList<Boolean>
             if (cabinetBean.width == 2 && cabinetBean.height == 9) {
                 calculateList = CabinetConversion(CabinetConversion.Type.A).calculate(it)
@@ -199,11 +207,16 @@ class DirectCheckPresenter : BasePresenter() {
                 } else {
                     timeMap[deviceNum] = num + 1
                     merge.merge(calculateList)
-                    pool(100) {
+                    gridTask = pool(100) {
                         getGridStatus(merge, activity, deviceNum, cabinetBean, resultUnit)
                     }
                 }
             }
+//            else {
+//                gridTask = pool(100) {
+//                    getGridStatus(merge, activity, deviceNum, cabinetBean, resultUnit)
+//                }
+//            }
         }
     }
 

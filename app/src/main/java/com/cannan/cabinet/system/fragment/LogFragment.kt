@@ -29,7 +29,6 @@ class LogFragment : BasePageFragment() {
 
     override fun initData() {
         pool {
-
             val dao = Bs.instance.getLogDao()
             mToalSize = dao.getLogCount()
             if (mToalSize > 0) {
@@ -45,8 +44,6 @@ class LogFragment : BasePageFragment() {
                 }
 
             }
-
-
         }
     }
 

@@ -3,16 +3,22 @@ package com.cannan.cabinet.reback.fragment
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
+import android.widget.TextView
 import android.widget.EditText
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.GridLayoutManager
-import androidx.recyclerview.widget.LinearLayoutManager
 import com.cannan.cabinet.*
 import com.cannan.cabinet.add.activity.DrugMsgActivity
 import com.cannan.cabinet.add.activity.DrugMsgByScanActivity
 import com.cannan.cabinet.add.activity.VerifyActivity
-import com.cannan.cabinet.add.adapter.*
-import com.cannan.cabinet.add.bean.*
+import com.cannan.cabinet.add.adapter.DrawerFragmentCabinetListAdapter
+import com.cannan.cabinet.add.adapter.DrawerGridAdapter
+import com.cannan.cabinet.add.adapter.GridAdapterItemDecoration
+import com.cannan.cabinet.add.bean.AddCabinetBean
+import com.cannan.cabinet.add.bean.DrawerBean
+import com.cannan.cabinet.add.bean.GridBean
+import com.cannan.cabinet.add.bean.GridBeanList
 import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.reback.activity.VerifyRebackActivity
 import com.cannan.cabinet.reback.presenter.DrawerRebackPresenter
@@ -93,32 +99,22 @@ class DrawerRebackFragment(
 
 
     override fun initData() {
-        val manager = LinearLayoutManager(activity)
         getGridStatus()
-        manager.orientation = LinearLayoutManager.HORIZONTAL
-        recycler.layoutManager = manager
-        adapter = DrawerFragmentCabinetListAdapter()
-        recycler.adapter = adapter
-        p?.getCabinetList(drawerBean, cabinetList)
-
         drawerlist.layoutManager = GridLayoutManager(activity, drawerBean.width)
         drawerlist.addItemDecoration(GridAdapterItemDecoration())
         adapter2 = DrawerGridAdapter()
         drawerlist.adapter = adapter2
         p?.getGridList(drawerBean)
+        showDrawer()
     }
 
-
-    fun showCabinetList(list: MutableList<DrawerFragmentCabinetBean>) {
-        adapter.setData(list)
-    }
 
     fun showGridList(list: MutableList<GridBean>) {
         adapter2.setData(list)
     }
 
     fun getGridStatus() {
-        future = poolWith(0, 100) {
+        future = poolWith(0, 200) {
             var pickNum = 0
             (activity as MainActivity).getGridStatus(position + 1) {
                 var butten = StringBuilder()
@@ -334,4 +330,40 @@ class DrawerRebackFragment(
                 }
             }
         }
+
+
+    private fun showDrawer() {
+        when (position) {
+            0 -> {
+                changeColor(tv1)
+            }
+
+            1 -> {
+                changeColor(tv2)
+            }
+
+            2 -> {
+                changeColor(tv3)
+            }
+
+            3 -> {
+                changeColor(tv4)
+            }
+
+            4 -> {
+                changeColor(tv5)
+            }
+
+            5 -> {
+                changeColor(tv6)
+            }
+        }
+    }
+
+    private fun changeColor(tv: TextView) {
+        tv.setTextColor(ContextCompat.getColor(activity as MainActivity, R.color.white))
+        tv.background =
+            ContextCompat.getDrawable(activity as MainActivity, R.drawable.item_radius_2_297ff9)
+
+    }
 }

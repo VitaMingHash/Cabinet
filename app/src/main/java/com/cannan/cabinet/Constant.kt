@@ -32,6 +32,15 @@ const val WARNING_VALIDITY = 9//药品效期
 const val LOGINTYPE = "login_type"
 const val BlueToothIntent = 999
 
+const val LOGIN = "登录"
+const val ADDDRUG = "加药"
+const val PICKDRUG = "取药"
+const val BACKDRUG = "退药"
+const val RECYCLEDRUG = "回收"
+const val CHECKDRUG = "盘点"
+const val SEARCH = "查询"
+
+
 /**
  * 红外感应时间间隔
  */

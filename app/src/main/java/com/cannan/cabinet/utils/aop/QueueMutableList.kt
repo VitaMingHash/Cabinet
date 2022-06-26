@@ -1,6 +1,7 @@
 package com.cannan.cabinet.utils.aop
 
 import com.cannan.cabinet.room.bean.CabinetBean
+import com.cannan.lib.utils.LogUtil
 
 /**
  * @author Ming
@@ -12,10 +13,12 @@ class QueueMutableList<T>(var list: MutableList<T>, var finish: () -> Unit) {
     var length = list.size
 
     fun execute(run: (t: T) -> Unit) {
+        LogUtil.e("执行任务111", position)
         if (position >= length - 1) {
             finish.invoke()
             return
         }
+        LogUtil.e("执行任务222", position)
         position++
         run.invoke(list[position])
     }

@@ -11,39 +11,33 @@ import androidx.room.PrimaryKey
  * 日志
  */
 
-@Entity(tableName = "log", indices = [Index(value = ["code"], unique = true)])
+@Entity(tableName = "log", indices = [Index(value = ["id"], unique = true)])
 data class LogBean(
 
-        /**
-         * 序号
-         */
-        var code: Int,
+    /**
+     * 操作用户
+     */
+    var personName: String,
 
-        /**
-         * 操作用户
-         */
-        var name: String,
-        /**
-         * 操作内容
-         */
-        var content: String,
-        /**
-         * 执行结果
-         * 1/成功 0失败
-         */
-        var status: Int,
+    /**
+     * 操作用户
+     */
+    var personCode: String,
 
-        /**
-         * 创建时间
-         */
-        var createTime: Long = System.currentTimeMillis(),
+    /**
+     * 操作内容
+     */
+    var content: String,
 
-        ) {
+    /**
+     * 创建时间
+     */
+    var time: Long = System.currentTimeMillis(),
+
+    ) {
     @PrimaryKey(autoGenerate = true)
     @ColumnInfo(name = "id")
     var id: Int = 0
-
-
 
 
 }

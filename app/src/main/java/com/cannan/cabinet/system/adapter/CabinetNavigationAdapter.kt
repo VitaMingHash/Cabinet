@@ -12,7 +12,10 @@ import com.cannan.cabinet.event.AppLOG
 import com.cannan.cabinet.room.bean.CabinetBean
 import com.cannan.cabinet.view.multisteList.ViewHolder
 import com.cannan.cabinet.window.EditCabineMangerPop
+import com.cannan.cabinet.window.EditCabinetPopupView
+import com.cannan.cabinet.window.PopManager
 import com.cannan.lib.clickSingle
+import com.cannan.lib.utils.LogUtil
 import com.lxj.xpopup.XPopup
 import com.lxj.xpopup.enums.PopupPosition
 
@@ -55,8 +58,9 @@ class CabinetNavigationAdapter(items: List<List<CabinetBean>>) :
                     nav_item_view.setTag(R.id.item_index, item.index)
                     nav_item_view.setTag(R.id.item_device_code, item.value.deviceCode)
                     nav_item_view.setOnLongClickListener { v ->
-                        AppLOG.printMessage("isSleected__v_" + v.isSelected)
-                        showCabinetManagerPop(item.value, v)
+                        PopManager.showEditPop(EditCabinetPopupView(context).apply {
+                            cabinetBean = item.value
+                        })
                         true
                     }
                     nav_item_view.clickSingle {

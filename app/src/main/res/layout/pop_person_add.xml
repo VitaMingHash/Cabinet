@@ -32,7 +32,6 @@
         <EditText
             android:id="@+id/person_add_username"
             style="@style/EditInputStyle"
-            android:imeOptions="actionDone"
             android:hint="请输入用户名" />
 
         <LinearLayout style="@style/EditTitleContainerStyle">
@@ -51,7 +50,6 @@
         <EditText
             android:id="@+id/person_add_name"
             style="@style/EditInputStyle"
-            android:imeOptions="actionDone"
             android:hint="请输入姓名" />
 
         <LinearLayout style="@style/EditTitleContainerStyle">
@@ -70,7 +68,6 @@
         <EditText
             android:id="@+id/person_add_psw"
             style="@style/EditInputStyle"
-            android:imeOptions="actionDone"
             android:hint="请输入密码" />
 
 

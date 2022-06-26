@@ -43,7 +43,7 @@
             android:layout_height="wrap_content"
             android:text="数量"
             android:textColor="@color/color_959BA3"
-            android:textSize="10px" />
+            android:textSize="13px" />
 
         <TextView
             android:id="@+id/num"
@@ -53,7 +53,7 @@
             android:layout_marginLeft="10px"
             android:text="30"
             android:textColor="@color/color_262A30"
-            android:textSize="10px"
+            android:textSize="13px"
             android:textStyle="bold" />
     </LinearLayout>
 

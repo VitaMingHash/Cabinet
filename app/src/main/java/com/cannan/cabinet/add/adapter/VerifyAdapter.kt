@@ -34,7 +34,7 @@ class VerifyAdapter() : RecyclerView.Adapter<VerifyAdapter.Holder>() {
     override fun onBindViewHolder(holder: VerifyAdapter.Holder, @SuppressLint("RecyclerView") position: Int) {
         holder.batch.text = list[position].batch
         holder.validity.text = list[position].validity
-        holder.factory.text = list[position].factory
+        holder.factory.text = "\t${list[position].factory}"
         holder.num.text = "该批号 +${list[position].num}"
     }
 

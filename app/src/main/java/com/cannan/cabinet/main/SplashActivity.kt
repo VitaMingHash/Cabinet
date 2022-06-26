@@ -126,216 +126,6 @@ public class SplashActivity : BaseActivity() {
             drugDao.insert(drugList)
             val cabinetDao = Bs.instance.getCabinetDao()
             cabinetDao.insert(DatatFactory.createCabinet("01", "1号柜子"))
-//            for (i in 1..3) {
-//                DatatFactory.createCabinet(
-//                    "0" + i,
-//                    i.toString() + "号柜子"
-//                )
-//
-//            }
-
-//            val cabinetBean1 = CabinetBean(
-//                "01",
-//                "1号柜子",
-//                0,
-//                "",
-//                "",
-//                1,
-//                1,
-//                0,
-//                0,
-//                System.currentTimeMillis(),
-//                System.currentTimeMillis(),
-//                "张三",
-//                "张三"
-//            )
-//            val cabinetBean9 = CabinetBean(
-//                "02",
-//                "2号柜子",
-//                0,
-//                "",
-//                "",
-//                1,
-//                1,
-//                0,
-//                0,
-//                System.currentTimeMillis(),
-//                System.currentTimeMillis(),
-//                "张三",
-//                "张三"
-//            )
-//            val cabinetBean10 = CabinetBean(
-//                "03",
-//                "3号柜子",
-//                0,
-//                "",
-//                "",
-//                1,
-//                1,
-//                0,
-//                0,
-//                System.currentTimeMillis(),
-//                System.currentTimeMillis(),
-//                "张三",
-//                "张三"
-//            )
-//            val cabinetBean11 = CabinetBean(
-//                "04",
-//                "4号柜子",
-//                0,
-//                "",
-//                "",
-//                1,
-//                1,
-//                0,
-//                0,
-//                System.currentTimeMillis(),
-//                System.currentTimeMillis(),
-//                "张三",
-//                "张三"
-//            )
-//            val cabinetBean12 = CabinetBean(
-//                "05",
-//                "5号柜子",
-//                0,
-//                "",
-//                "",
-//                1,
-//                1,
-//                0,
-//                0,
-//                System.currentTimeMillis(),
-//                System.currentTimeMillis(),
-//                "张三",
-//                "张三"
-//            )
-
-//                this.add(cabinetBean2)
-//                this.add(cabinetBean9)
-//                this.add(cabinetBean10)
-//                this.add(cabinetBean11)
-//                this.add(cabinetBean12)
-////                this.add(cabinetBean2)
-////                this.add(cabinetBean9)
-////                this.add(cabinetBean10)
-////                this.add(cabinetBean11)
-////                this.add(cabinetBean12)
-////                this.add(cabinetBean13)
-////                this.add(cabinetBean14)
-//            }
-//            cabinetDao.insert(cabinetList)
-//            val count = cabinetDao.getCabinetCount()
-//            AppLOG.printMessage("list size____count__" + count)
-//
-//            val addBillBean = AddBillBean(
-//                "202205100001",
-//                "001",
-//                "张三",
-//                "李四",
-//                System.currentTimeMillis(),
-//                System.currentTimeMillis(),
-//                System.currentTimeMillis(),
-//                1,
-//                1
-//            )
-//            val addBillDao = Bs.instance.getAddBillDao()
-//            addBillDao.insert(addBillBean)
-
-
-//            val unaddBillBean1 = UnAddBillBean("202205100001", "001", "0001", "芬太尼", 1, 1, 2, 0)
-//            val unaddBillBean2 = UnAddBillBean("202205100001", "002", "0001", "芬太尼", 1, 1, 2, 0)
-//            val unaddBillDao = Bs.instance.getUnAddBillDao()
-//            val unaddBillDaoList = mutableListOf<UnAddBillBean>().apply {
-//                this.add(unaddBillBean1)
-//                this.add(unaddBillBean2)
-//            }
-//            unaddBillDao.insert(unaddBillDaoList)
-
-//            val detail1 = AddDetailBean(
-//                "202205100001",
-//                "01",
-//                "1号柜子",
-//                "0101",
-//                "1号抽屉",
-//                "0101001",
-//                "1号抽屉",
-//                "0001",
-//                System.currentTimeMillis(),
-//                1,
-//                "001",
-//                "2022/5/13",
-//                "万孚生物"
-//            )
-//            val detail2 = AddDetailBean(
-//                "202205100001",
-//                "01",
-//                "1号柜子",
-//                "0101",
-//                "1号抽屉",
-//                "0101002",
-//                "1号抽屉",
-//                "0001",
-//                System.currentTimeMillis(),
-//                1,
-//                "001",
-//                "2022/5/13",
-//                "万孚生物"
-//            )
-//            val addDetailDao = Bs.instance.getAddDetailDao()
-//            val addDetailList = mutableListOf<AddDetailBean>().apply {
-//                this.add(detail1)
-//                this.add(detail2)
-//            }
-//            addDetailDao.insertList(addDetailList)
-//
-//            val data1 = DataBean(
-//                "11",
-//                "01",
-//                "0101",
-//                1,
-//                "0001",
-//                "1",
-//                1,
-//                "",
-//                "22",
-//                "22",
-//                "11",
-//                System.currentTimeMillis(),
-//                "1"
-//            )
-//            val data2 = DataBean(
-//                "11",
-//                "01",
-//                "0101",
-//                2,
-//                "0001",
-//                "1",
-//                1,
-//                "",
-//                "22",
-//                "22",
-//                "11",
-//                System.currentTimeMillis(),
-//                "1"
-//            )
-//            val data3 = DataBean(
-//                "11",
-//                "01",
-//                "0101",
-//                3,
-//                "0001",
-//                "1",
-//                1,
-//                "",
-//                "22",
-//                "22",
-//                "11",
-//                System.currentTimeMillis(),
-//                "1"
-//            )
-//            Bs.instance.getDataDao().insert(data1)
-//            Bs.instance.getDataDao().insert(data2)
-//            Bs.instance.getDataDao().insert(data3)
 
             var argumentList = mutableListOf<ArgumentBean>()
             val ar1 = ArgumentBean(WARNING_TEM_UP, 1, "10")
@@ -358,6 +148,8 @@ public class SplashActivity : BaseActivity() {
 
             val ar12 = ArgumentBean(TIME_OVER, 1, "09:30")
             val ar13 = ArgumentBean(OVER, 1, "1")
+            val ar15 = ArgumentBean(COMPANAY, 1, "-")
+            val ar17 = ArgumentBean(AFTER_SALE_CALL, 1, "-")
             argumentList.add(ar1)
             argumentList.add(ar2)
             argumentList.add(ar3)
@@ -372,29 +164,10 @@ public class SplashActivity : BaseActivity() {
             argumentList.add(ar12)
             argumentList.add(ar13)
             argumentList.add(ar14)
+            argumentList.add(ar15)
             argumentList.add(ar16)
+            argumentList.add(ar17)
             Bs.instance.getArgumentDao().insert(argumentList)
-//            val log1 = LogBean(0, "l1", "l1_conent", 1)
-//            val log2 = LogBean(1, "l2", "l1_conent", 1)
-//            Bs.instance.getLogDao().insert(log1)
-//            Bs.instance.getLogDao().insert(log2)
-//            val warningBean1 =
-//                WarnBillBean("", "", WARNING_TEM_LOW, "保持关注", 0, System.currentTimeMillis()).apply {
-//                    name = "李华"
-//                }
-//            val warningBean2 =
-//                WarnBillBean(
-//                    "",
-//                    "",
-//                    WARNING_TEM_OVER,
-//                    "定期巡查",
-//                    0,
-//                    System.currentTimeMillis()
-//                ).apply {
-//                    name = "李华"
-//                }
-//            Bs.instance.getWarningDao().insert(warningBean1)
-//            Bs.instance.getWarningDao().insert(warningBean2)
 
         }
     }

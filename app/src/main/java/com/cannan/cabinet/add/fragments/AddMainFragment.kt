@@ -9,8 +9,7 @@ import android.view.ViewGroup
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.cannan.cabinet.DATA
-import com.cannan.cabinet.R
+import com.cannan.cabinet.*
 import com.cannan.cabinet.add.activity.AddBillActivity
 import com.cannan.cabinet.add.activity.AddBillDetailActivity
 import com.cannan.cabinet.add.activity.AddBillRecordDetailActivity
@@ -23,6 +22,7 @@ import com.cannan.lib.clickSingle
 import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.room.bean.AddBillAll
 import com.cannan.cabinet.room.bean.DrugBean
+import com.cannan.cabinet.room.bean.LogBean
 import com.cannan.cabinet.room.bean.UnAddBillAll
 import com.cannan.lib.framework.BaseMVPFragment
 import com.cannan.lib.log
@@ -79,6 +79,7 @@ class AddMainFragment : BaseMVPFragment<AddMainPresenter>() {
         back.clickSingle {
             activity?.onBackPressed()
         }
+        createLog()
     }
 
     override fun initData() {
@@ -132,4 +133,16 @@ class AddMainFragment : BaseMVPFragment<AddMainPresenter>() {
         (activity as MainActivity).stopTime()
     }
 
+
+    private fun createLog() {
+        pool {
+            var logBean = LogBean(
+                MainActivity.userBean?.codeName.toString(),
+                MainActivity.userBean?.userName.toString(),
+                ADDDRUG,
+                System.currentTimeMillis()
+            )
+            Bs.instance.getLogDao().insert(logBean)
+        }
+    }
 }

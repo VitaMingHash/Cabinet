@@ -11,6 +11,8 @@ import com.cannan.cabinet.pick.adapter.PickBillGridAdapter
 import com.cannan.cabinet.pick.bean.PickBillListBean
 import com.cannan.cabinet.pick.presenter.PickBillPresenter
 import com.cannan.cabinet.utils.aop.AlertUtil
+import com.cannan.cabinet.utils.aop.toast.ToastType
+import com.cannan.cabinet.utils.aop.toast.ToastUtil
 import com.cannan.lib.clickSingle
 import com.cannan.lib.framework.BaseMVPActivity
 import kotlinx.android.synthetic.main.activity_add_bill.*
@@ -31,44 +33,13 @@ class PickBillActivity : BaseMVPActivity<PickBillPresenter>() {
             var checkNum = 0
             adapter.list.forEach {
                 if (it.clicked) {
-                    checkNum++
-                    return@forEach
+                    checkNum += it.num
                 }
             }
             if (checkNum == 0) {
-                AlertUtil.Builder(this)
-                        .setContent("暂未选择药品，是否结束添加药单")
-                        .setLeft("取消")
-                        .setRight("确认")
-                        .setLeftClickListener {
-                            it.cancel()
-                        }
-                        .setRightClickListener {
-                            it.cancel()
-                            finish()
-                        }
-                        .build()
-                        .show()
+                ToastUtil.create(ToastType.FALSE, "取药数量为0", this)
                 return@clickSingle
             }
-//            adapter.list.forEach {
-//                if (it.num == 0) {
-//                    AlertUtil.Builder(this)
-//                            .setContent("待加数量为0，是否完成添加药单")
-//                            .setLeft("取消")
-//                            .setRight("确认")
-//                            .setLeftClickListener {
-//                                it.cancel()
-//                            }
-//                            .setRightClickListener {
-//                                it.cancel()
-//                                createBill()
-//                            }
-//                            .build()
-//                            .show()
-//                    return@setOnClickListener
-//                }
-//            }
             createBill()
         }
     }
@@ -95,12 +66,13 @@ class PickBillActivity : BaseMVPActivity<PickBillPresenter>() {
 
     private fun changeSize() {
         var win = this.window
-        win.getDecorView().setPadding(0, 0, 0, 0);
-        var lp: WindowManager.LayoutParams = win.getAttributes();
+        win.getDecorView().setPadding(0, 0, 0, 0)
+        win.setDimAmount(0f)
+        var lp: WindowManager.LayoutParams = win.getAttributes()
         lp.width = 1024
         lp.height = 768
-        lp.gravity = Gravity.RIGHT;
-        win.setAttributes(lp);
+        lp.gravity = Gravity.RIGHT
+        win.setAttributes(lp)
     }
 
     fun showList(list: MutableList<PickBillListBean>) {

@@ -4,6 +4,7 @@ import android.content.Context
 import android.os.Bundle
 import android.view.View
 import androidx.core.content.ContextCompat
+import com.cannan.cabinet.LOGIN
 import com.cannan.cabinet.LOGINTYPE
 import com.cannan.cabinet.R
 import com.cannan.cabinet.main.MainActivity
@@ -71,6 +72,7 @@ class MainFragment(var loginSuccess: (UserBean?) -> Unit) : BaseFragment() {
             poolMain(100) {
                 (activity as MainActivity).showFragment(
                     LoginFragment(
+                        LOGIN,
                         this@MainFragment,
                         logSet.toList().toMutableList(),
                         loginSuccess

@@ -86,6 +86,7 @@
 
 
         <include
+            android:visibility="gone"
             layout="@layout/layout_page_switch"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"

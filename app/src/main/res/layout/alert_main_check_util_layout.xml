@@ -20,8 +20,7 @@
         <com.cannan.cabinet.view.RoundImageView
             android:id="@+id/head_img"
             android:layout_width="50px"
-            android:layout_height="50px"
-            android:src="@mipmap/ic_launcher" />
+            android:layout_height="50px" />
 
         <LinearLayout
             android:layout_width="wrap_content"
@@ -44,6 +43,7 @@
                     android:textStyle="bold" />
 
                 <ImageView
+                    android:id="@+id/position_img"
                     android:layout_width="58px"
                     android:layout_height="20px"
                     android:layout_gravity="center_vertical"

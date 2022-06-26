@@ -63,10 +63,10 @@ class DrugMsgActivity : BaseActivity() {
 
         }
 
-        if(!PrinterHelper.IsOpened()){
+        if (!PrinterHelper.IsOpened()) {
             connectBlue.visibility = View.VISIBLE;
             print.visibility = View.GONE;
-        }else{
+        } else {
             connectBlue.visibility = View.GONE;
             print.visibility = View.VISIBLE;
         }
@@ -111,15 +111,15 @@ class DrugMsgActivity : BaseActivity() {
                 ToastUtil.create(ToastType.FALSE, "请输入生产厂家", this)
                 return@clickSingle
             }
-            str1 = str1.substring(str1.length-2);
-            if(str2.length>2){
-                str2 = str2.substring(str2.length-2);
+            str1 = str1.substring(str1.length - 2);
+            if (str2.length > 2) {
+                str2 = str2.substring(str2.length - 2);
             }
-            qrcode = str1+str2;
+            qrcode = str1 + str2;
 
             qrcodeNum = str4.toInt();
-            for(index in 1..qrcodeNum){
-                printLabel(qrcode+(index-1));
+            for (index in 1..qrcodeNum) {
+                printLabel(qrcode + (index - 1));
             }
 
         }
@@ -186,23 +186,43 @@ class DrugMsgActivity : BaseActivity() {
         finish()
     }
 
-    private fun connectBlue(){
+    private fun connectBlue() {
         //获取蓝牙动态权限
 
-        if (ActivityCompat.checkSelfPermission(this, Manifest.permission.BLUETOOTH) != PackageManager.PERMISSION_GRANTED || ActivityCompat.checkSelfPermission(this, Manifest.permission.BLUETOOTH_ADMIN) != PackageManager.PERMISSION_GRANTED) {
+        if (ActivityCompat.checkSelfPermission(
+                this,
+                Manifest.permission.BLUETOOTH
+            ) != PackageManager.PERMISSION_GRANTED || ActivityCompat.checkSelfPermission(
+                this,
+                Manifest.permission.BLUETOOTH_ADMIN
+            ) != PackageManager.PERMISSION_GRANTED
+        ) {
             ToastUtil.create(ToastType.FALSE, "蓝牙权限获取失败", this)
             return@connectBlue
         }
-        var intent =  Intent(this,BTActivity::class.java)
+        var intent = Intent(this, BTActivity::class.java)
         intent.putExtra("TAG", 0);
-        startActivityForResult(intent,0);
+        startActivityForResult(intent, 0);
     }
 
-    private fun printLabel(rootstring: String){
-        Log.e("code",rootstring);
-        PrinterHelper.printAreaSize("0", "100","100","150","1");
+    private fun printLabel(rootstring: String) {
+        Log.e("code", rootstring);
+        PrinterHelper.printAreaSize("0", "100", "100", "150", "1");
         PrinterHelper.PageWidth("400");
-        PrinterHelper.Barcode(PrinterHelper.BARCODE, PrinterHelper.code128,"1","0","50", "0","0",false,"7","0","5",rootstring);
+        PrinterHelper.Barcode(
+            PrinterHelper.BARCODE,
+            PrinterHelper.code128,
+            "1",
+            "0",
+            "50",
+            "0",
+            "0",
+            false,
+            "7",
+            "0",
+            "5",
+            rootstring
+        );
         PrinterHelper.Form();
         PrinterHelper.Print();
     }
@@ -230,10 +250,10 @@ class DrugMsgActivity : BaseActivity() {
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        var strIsConnected="";
-        if (data==null)
+        var strIsConnected = "";
+        if (data == null)
             return;
-        if(data.getStringExtra("SelectedBDAddress")==null){
+        if (data.getStringExtra("SelectedBDAddress") == null) {
             return;
         }
         var selectedBDAddress = data.getStringExtra("SelectedBDAddress").toString();
@@ -243,7 +263,7 @@ class DrugMsgActivity : BaseActivity() {
 
     }
 
-     fun connectBT(selectedBDAddress: String) {
+    fun connectBT(selectedBDAddress: String) {
         if (TextUtils.isEmpty(selectedBDAddress))
 
             return

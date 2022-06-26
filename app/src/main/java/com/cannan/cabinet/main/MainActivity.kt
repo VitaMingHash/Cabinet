@@ -19,7 +19,10 @@ import com.cannan.cabinet.system.fragment.SystemManagerFragment
 import com.cannan.cabinet.utils.aop.TextToSpeechUtil
 import com.cannan.cabinet.utils.aop.loading.LoadingType
 import com.cannan.cabinet.utils.aop.loading.LoadingUtil
-import com.cannan.cabinet.warning.*
+import com.cannan.cabinet.warning.HUM
+import com.cannan.cabinet.warning.TEM
+import com.cannan.cabinet.warning.WarningBean
+import com.cannan.cabinet.warning.WarningService
 import com.cannan.lib.clickSingle
 import com.cannan.lib.framework.BaseFragment
 import com.cannan.lib.framework.BaseMVPActivity
@@ -49,8 +52,10 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
     lateinit var gridListenerDrawerCode: (Int, ArrayList<Boolean>) -> Unit?
     lateinit var drawerListener: (ArrayList<Boolean>) -> Unit?
     lateinit var currentFragment: Fragment
-    lateinit var onRecycler: (Int) -> Unit
+    lateinit var onRecycler: () -> Unit
+    var lightOpen = false
 
+    var login = true
     var remove = false
     var temup = 0.0f
     var temdown = 0.0f
@@ -90,7 +95,6 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
     }
 
     override fun initData() {
-        startWarningService()
         p?.getFunctionTimeOut()
         EventBus.getDefault().register(this)
         var intentFilter = IntentFilter()
@@ -116,6 +120,21 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
 
         getWarningMsg()
 //        LogData.fetchDocs()
+
+        Bs.instance.getArgumentDao().getFactory().observe(this) {
+            var factory = ""
+            var tel = ""
+            it.forEach {
+                if (it.key == COMPANAY) {
+                    factory = it.value
+                }
+
+                if (it.key == AFTER_SALE_CALL) {
+                    tel = it.value
+                }
+            }
+            main_content.text = "$factory 服务热线 $tel"
+        }
     }
 
     /**
@@ -139,6 +158,11 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
             }
 
             showFragment(HomeFragment())
+//            if (userBean?.role == 1) {
+//                system.visibility = View.VISIBLE
+//            } else {
+//                system.visibility = View.INVISIBLE
+//            }
         })
     }
 
@@ -215,6 +239,7 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
 
     @Subscribe(threadMode = ThreadMode.MAIN)
     fun Event3(warningBean: WarningBean) {
+        LogUtil.e("接收广播", warningBean)
         when (warningBean.type) {
             TEM.toString() -> {
                 if (warningBean.s1!!.toFloat() != 0.0f && warningBean.s2!!.toFloat() != 0.0f) {
@@ -231,7 +256,6 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
                     getTem()
                 }
             }
-
         }
     }
 
@@ -246,6 +270,8 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
             deviceVersionNumber: String?,
             deviceRemoteAddress: String?
         ) {
+            LogUtil.e("重新连接重新连接重新连接")
+            cabinetList.clear()
             MainLooper.runOnUiThread {
                 unonline.visibility = View.GONE
                 online.visibility = View.VISIBLE
@@ -257,6 +283,7 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
             if (remove) {
                 LoadingUtil.dismiss()
             }
+//            startWarningService()
         }
 
         /**
@@ -270,10 +297,13 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
          * 设备掉线
          */
         override fun onRemoved(deviceId: String?) {
-            unonline.visibility = View.VISIBLE
-            online.visibility = View.GONE
-            remove = true
-            LoadingUtil.create(LoadingType.LOADING, this as Context, "正在重新连接").show()
+            MainLooper.runOnUiThread {
+                unonline.visibility = View.VISIBLE
+                online.visibility = View.GONE
+                remove = true
+                LogUtil.e("掉线掉线掉线掉线掉线掉线")
+                LoadingUtil.create(LoadingType.LOADING, this@MainActivity, "正在重新连接").show()
+            }
         }
 
         /**
@@ -339,6 +369,7 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
                 gridListener.invoke(storeStateList)
             }
             if (::gridListenerDrawerCode.isInitialized) {
+                LogUtil.e("获取抽屉position", boxNumber)
                 gridListenerDrawerCode.invoke(boxNumber, storeStateList)
             }
         }
@@ -374,10 +405,15 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
          */
         override fun onGetRecycleCount(deviceId: String?, count: Int, i: Int) {
             if (::onRecycler.isInitialized && putNum != i) {
-                var put = i - putNum
-                putNum = i
-                onRecycler.invoke(put)
+//                LogUtil.e("结束", i)
+//                var put = i - putNum
+//                putNum = i
+                onRecycler.invoke()
             }
+        }
+
+        override fun onSetRecycleCount(p0: String?, p1: Boolean) {
+
         }
 
         /**
@@ -509,6 +545,7 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
      * 柜子灯控制
      */
     fun openCabinetLight(open: Boolean) {
+        lightOpen = open
         if (cabinetList.size > 0) {
             SmartControlEntrance.getInstance().sendMessage(
                 SmartSendInfo.Builder()
@@ -548,7 +585,7 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
         }
     }
 
-    fun getRecycleCount(drawer: Int, onRecycler: (Int) -> Unit) {
+    fun getRecycleCount(drawer: Int, onRecycler: () -> Unit) {
         this.onRecycler = onRecycler
         SmartControlEntrance.getInstance()
             .sendMessage(SmartSendInfo.Builder().getRecycleCount(cabinetList[0], drawer).build())
@@ -567,6 +604,7 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
         position: Int,
         gridListenerDrawerCode: (Int, ArrayList<Boolean>) -> Unit
     ) {
+        LogUtil.e("获取抽屉position", position)
         this.gridListenerDrawerCode = gridListenerDrawerCode
         if (cabinetList.size > 0) {
             SmartControlEntrance.getInstance().sendMessage(
@@ -619,6 +657,19 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
         )
     }
 
+    /**
+     * 清空回收抽屉
+     */
+    fun clearDrawer() {
+        SmartControlEntrance.getInstance().sendMessage(
+            SmartSendInfo.Builder().setRecycleCount(
+                cabinetList[0],
+                1,
+                0
+            ).build()
+        )
+    }
+
 
     /**
      * 打开指定格子的灯
@@ -628,20 +679,21 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
      * 是否是盒子
      */
     fun openDrawerLight(drawer: Int, gridCode: Int, box: Boolean) {
+        LogUtil.e("控制灯", drawer)
         var list = arrayListOf<Int>()
-        if (!box) {
+        if (box) {
             for (index in 0..63) {
                 if (index == gridCode) {
-                    list.add(1)
+                    list.add(0x03)
                 } else {
-                    list.add(0)
+                    list.add(0x00)
                 }
             }
         }
         SmartControlEntrance.getInstance().sendMessage(
             SmartSendInfo.Builder().multipleLightControl(
                 cabinetList[0],
-                drawer,
+                drawer + 1,
                 list
             ).build()
         )
@@ -650,6 +702,9 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
     fun startTime() {
         time_tv.visibility = View.VISIBLE
         taskTimeout = timeout
+        if (::timeFuture.isInitialized) {
+            timeFuture.cancel(false)
+        }
         timeFuture = poolMainAt(0, 1000) {
             if (taskTimeout <= 0) {
                 // TODO: 重新登录
@@ -717,8 +772,51 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
     }
 
     private fun startWarningService() {
-        val intentService = Intent(this, WarningService::class.java)
-        bindService(intentService, serviceConnection, BIND_AUTO_CREATE)
+        if (login) {
+            login = false
+            val intentService = Intent(this, WarningService::class.java)
+            bindService(intentService, serviceConnection, BIND_AUTO_CREATE)
+        }
+    }
+
+
+    lateinit var warningLightTask: ScheduledFuture<*>
+
+    /**
+     * 前置闪光灯
+     */
+    fun fontWarningLightStart() {
+        if (::warningLightTask.isInitialized) {
+            warningLightTask.cancel(false)
+        }
+        if (cabinetList.size > 0) {
+            var time = 0
+            warningLightTask = poolWith(0, 100) {
+                if (time > 10) {
+                    SmartControlEntrance.getInstance().sendMessage(
+                        SmartSendInfo.Builder()
+                            .warningOutput(cabinetList[0], lightOpen, false, false, false, false)
+                            .build()
+                    )
+                    warningLightTask.cancel(false)
+                    return@poolWith
+                }
+                SmartControlEntrance.getInstance().sendMessage(
+                    SmartSendInfo.Builder()
+                        .warningOutput(cabinetList[0], lightOpen, true, false, false, false).build()
+                )
+                pool(50) {
+                    SmartControlEntrance.getInstance().sendMessage(
+                        SmartSendInfo.Builder()
+                            .warningOutput(cabinetList[0], lightOpen, false, true, false, false)
+                            .build()
+                    )
+                }
+                time++
+            }
+
+
+        }
     }
 
 }

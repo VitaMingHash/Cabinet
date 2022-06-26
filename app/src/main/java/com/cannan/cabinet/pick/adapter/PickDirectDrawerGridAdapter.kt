@@ -64,10 +64,10 @@ class PickDirectDrawerGridAdapter(
     ) {
         holder.drawerName.text = list[position].drawerName
 
-
         holder.clear_empty.clickSingle {
             if (list[position].type == 4) {
-                //清空抽屉
+                activity.openDrawer(position)
+                activity.clearDrawer()
             }
         }
 
@@ -86,7 +86,6 @@ class PickDirectDrawerGridAdapter(
 
             holder.drugll1.visibility = View.VISIBLE
             holder.drugrl.visibility = View.VISIBLE
-
 
             holder.name.text = list[position].drugName
             holder.kind.text = "${list[position].kindName} (${list[position].unitName})"
@@ -136,6 +135,7 @@ class PickDirectDrawerGridAdapter(
 
                 if (list[position].converNum == 0) {
                     ToastUtil.create(ToastType.FALSE, "该抽屉库存为0", holder.itemView.context)
+                    return@clickSingle
                 }
 
                 if (list[position].checked || bean == null) {

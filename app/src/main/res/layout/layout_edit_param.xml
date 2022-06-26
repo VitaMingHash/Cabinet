@@ -103,7 +103,6 @@
                     android:id="@+id/edit_hum_down"
                     style="@style/EditInputStyle"
                     android:layout_width="0dp"
-                    android:imeOptions="actionDone"
                     android:layout_weight="0.45"
                     android:layout_gravity="left"
                     android:maxLines="1"
@@ -126,7 +125,6 @@
                     android:id="@+id/edit_hum_up"
                     style="@style/EditInputStyle"
                     android:maxLines="1"
-                    android:imeOptions="actionDone"
                     android:inputType="number"
                     android:layout_width="0px"
                     android:layout_weight="0.45"
@@ -157,7 +155,6 @@
 
             <EditText
                 android:id="@+id/edit_param"
-                android:imeOptions="actionDone"
                 style="@style/EditInputStyle"
                 android:gravity="center_vertical"
                 android:hint="请输入" />
@@ -187,22 +184,48 @@
             <EditText
                 android:id="@+id/edit_p_point_tem"
                 style="@style/EditInputStyle"
-                android:imeOptions="actionDone"
                 android:gravity="center_vertical"
                 android:hint="请输入" />
             <EditText
                 android:id="@+id/edit_p_point_hum"
                 style="@style/EditInputStyle"
-                android:imeOptions="actionDone"
                 android:gravity="center_vertical"
                 android:visibility="gone"
                 android:hint="请输入" />
             <EditText
                 android:id="@+id/edit_p_point_otime"
                 style="@style/EditInputStyle"
-                android:imeOptions="actionDone"
                 android:gravity="center_vertical"
                 android:visibility="gone"
+                android:hint="请输入" />
+
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/param_time_content"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            android:orientation="vertical">
+
+            <LinearLayout style="@style/EditTitleContainerStyle">
+
+                <ImageView
+                    style="@style/EditTitleIconStyle"
+                    android:src="@mipmap/ic_time_point" />
+
+                <TextView
+                    android:id="@+id/time_content"
+                    style="@style/EditTitleStyle"
+                    android:text="公司名称" />
+
+            </LinearLayout>
+
+            <EditText
+                android:id="@+id/edit_p_point_content"
+                style="@style/EditInputStyle"
+                android:gravity="center_vertical"
                 android:hint="请输入" />
 
 
@@ -230,7 +253,6 @@
             <TextView
                 android:id="@+id/edit_time_point"
                 style="@style/EditInputStyle"
-                android:imeOptions="actionDone"
                 android:gravity="center_vertical"
                 android:hint="请输入" />
 
@@ -258,7 +280,6 @@
             <EditText
                 android:id="@+id/edit_time_ahead"
                 style="@style/EditInputStyle"
-                android:imeOptions="actionDone"
                 android:gravity="center_vertical"
                 android:hint="请输入" />
 
@@ -289,7 +310,6 @@
                 style="@style/EditInputStyle"
                 android:layout_height="100px"
                 android:gravity="top"
-                android:imeOptions="actionDone"
                 android:hint="请输入"
                 android:paddingTop="14px" />
 
@@ -318,7 +338,6 @@
             <EditText
                 android:id="@+id/edit_aftersale_call"
                 style="@style/EditInputStyle"
-                android:imeOptions="actionDone"
                 android:gravity="center_vertical"
                 android:hint="请输入" />
 

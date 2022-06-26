@@ -5,6 +5,7 @@ import android.text.TextUtils
 import android.util.Log
 import android.view.View
 import android.widget.EditText
+import android.widget.LinearLayout
 import android.widget.TextView
 import com.cannan.cabinet.*
 import com.cannan.cabinet.room.bean.ArgumentBean
@@ -30,6 +31,8 @@ class EditParamPopupView(
     lateinit var mHumpDownEdit: EditText
     lateinit var mHumpUpEdit: EditText
     lateinit var mTimePointEdit: TextView
+    lateinit var edit_p_point_content: EditText
+    lateinit var param_time_content: LinearLayout
     lateinit var mTimeAheadEdit: EditText
     lateinit var mCompanyEdit: EditText
     lateinit var mCallEdit: EditText
@@ -106,6 +109,22 @@ class EditParamPopupView(
                     updataList.add(funciton_time)
                 }
             }
+
+            "公司名称" -> {
+                var funciton_time = argumentMap[COMPANAY]
+                funciton_time?.value = edit_p_point_content.text.toString()
+                if (funciton_time != null) {
+                    updataList.add(funciton_time)
+                }
+            }
+
+            "售后电话" -> {
+                var funciton_time = argumentMap[AFTER_SALE_CALL]
+                funciton_time?.value = edit_p_point_content.text.toString()
+                if (funciton_time != null) {
+                    updataList.add(funciton_time)
+                }
+            }
         }
         if (updataList.isNotEmpty()) {
             Pool.instance.schedule {
@@ -133,6 +152,7 @@ class EditParamPopupView(
     }
 
     override fun initView() {
+        LogUtil.e("1111", str)
         save_tv?.isEnabled = true
         val paramContainer: View = findViewById(R.id.edit_param_container)
         mParamEdit = findViewById(R.id.edit_param)
@@ -151,6 +171,8 @@ class EditParamPopupView(
 
         val timePointCotainer: View = findViewById(R.id.param_time_point_container)
         mTimePointEdit = findViewById(R.id.edit_time_point)
+        edit_p_point_content = findViewById(R.id.edit_p_point_content)
+        param_time_content = findViewById(R.id.param_time_content)
         val timeAheadCotainer: View = findViewById(R.id.param_time_adhead_container)
         mTimeAheadEdit = findViewById(R.id.edit_time_ahead)
         val companyContainer: View = findViewById(R.id.param_company_container)
@@ -203,6 +225,16 @@ class EditParamPopupView(
                 timePointCotainer.visibility = View.VISIBLE
                 mTimePointEdit.setText(argumentMap[TIME_OVER]?.value)
             }
+
+            "公司名称" -> {
+                param_time_content.visibility = View.VISIBLE
+                edit_p_point_content.setText(argumentMap[COMPANAY]?.value)
+            }
+
+            "售后电话" -> {
+                param_time_content.visibility = View.VISIBLE
+                edit_p_point_content.setText(argumentMap[AFTER_SALE_CALL]?.value)
+            }
         }
 
         mTimePointEdit.clickSingle {
@@ -218,7 +250,6 @@ class EditParamPopupView(
             if (time != "" && time != "null") {
                 var h = time!!.split(":")[0]
                 var m = time!!.split(":")[1]
-                LogUtil.e("1111", 123123)
                 TimeHourAlertUtil.create(context) {
                     mTimePointEdit.text = "${it[0]}:${it[1]}"
                 }.setTime(h, m).show()

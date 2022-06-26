@@ -5,7 +5,9 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.EditText
+import android.widget.TextView
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.cannan.cabinet.*
@@ -27,15 +29,6 @@ import com.cannan.lib.utils.ActivityStackManager
 import com.cannan.lib.utils.LogUtil
 import com.cannan.lib.utils.MainLooper
 import kotlinx.android.synthetic.main.fragment_drawer_add.*
-import kotlinx.android.synthetic.main.fragment_drawer_add.added_num
-import kotlinx.android.synthetic.main.fragment_drawer_add.all
-import kotlinx.android.synthetic.main.fragment_drawer_add.drawerlist
-import kotlinx.android.synthetic.main.fragment_drawer_add.empty
-import kotlinx.android.synthetic.main.fragment_drawer_add.kind
-import kotlinx.android.synthetic.main.fragment_drawer_add.name
-import kotlinx.android.synthetic.main.fragment_drawer_add.need_add_num
-import kotlinx.android.synthetic.main.fragment_drawer_add.recycler
-import kotlinx.android.synthetic.main.fragment_drawer_pick.*
 import java.lang.StringBuilder
 import java.util.concurrent.ScheduledFuture
 
@@ -51,7 +44,6 @@ class DrawerFragment(
     var unAddBillBean: UnAddBillBean?,
     var cabinetList: MutableList<AddCabinetBean>
 ) : BaseMVPFragment<DrawerPresenter>() {
-    lateinit var adapter: DrawerFragmentCabinetListAdapter
     lateinit var adapter2: DrawerGridAdapter
     lateinit var future: ScheduledFuture<*>
     var needAddNum = 0
@@ -79,7 +71,7 @@ class DrawerFragment(
         }
 
         scanInputTV.clickSingle {
-            var inputCode = EditText(activity);
+            var inputCode = EditText(activity)
 
             AlertEditUtil.Builder(activity as MainActivity)
                 .setTitle("请确认条形码")
@@ -102,24 +94,14 @@ class DrawerFragment(
 
 
     override fun initData() {
-        val manager = LinearLayoutManager(activity)
         getGridStatus()
-        manager.orientation = LinearLayoutManager.HORIZONTAL
-        recycler.layoutManager = manager
-        adapter = DrawerFragmentCabinetListAdapter()
-        recycler.adapter = adapter
-        p?.getCabinetList(drawerBean, cabinetList)
-
         drawerlist.layoutManager = GridLayoutManager(activity, drawerBean.width)
         drawerlist.addItemDecoration(GridAdapterItemDecoration())
         adapter2 = DrawerGridAdapter()
         drawerlist.adapter = adapter2
         p?.getGridList(drawerBean)
-    }
-
-
-    fun showCabinetList(list: MutableList<DrawerFragmentCabinetBean>) {
-        adapter.setData(list)
+        showDrawer()
+        cabinet_name.text = drawerBean.cabinetName
     }
 
     fun showGridList(list: MutableList<GridBean>) {
@@ -127,7 +109,7 @@ class DrawerFragment(
     }
 
     fun getGridStatus() {
-        future = poolWith(0, 100) {
+        future = poolWith(0, 200) {
             var pickNum = 0
             (activity as MainActivity).getGridStatus(position + 1) {
                 var butten = StringBuilder()
@@ -297,7 +279,7 @@ class DrawerFragment(
                         it.batch = batch.toString()
                         it.validity = validity.toString()
                         it.factory = factory.toString()
-                        it.qrcode = qrcode.toString()+position
+                        it.qrcode = qrcode.toString() + position
                         it.input = true
                         it.put = false
                         it.finish = true
@@ -338,5 +320,40 @@ class DrawerFragment(
         if (::future.isInitialized) {
             future.cancel(false)
         }
+    }
+
+    private fun showDrawer() {
+        when (position) {
+            0 -> {
+                changeColor(tv1)
+            }
+
+            1 -> {
+                changeColor(tv2)
+            }
+
+            2 -> {
+                changeColor(tv3)
+            }
+
+            3 -> {
+                changeColor(tv4)
+            }
+
+            4 -> {
+                changeColor(tv5)
+            }
+
+            5 -> {
+                changeColor(tv6)
+            }
+        }
+    }
+
+    private fun changeColor(tv: TextView) {
+        tv.setTextColor(ContextCompat.getColor(activity as MainActivity, R.color.white))
+        tv.background =
+            ContextCompat.getDrawable(activity as MainActivity, R.drawable.item_radius_2_297ff9)
+
     }
 }
