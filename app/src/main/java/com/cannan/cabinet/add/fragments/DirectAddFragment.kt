@@ -114,7 +114,7 @@ class DirectAddFragment() : BaseMVPFragment<DirectAddPresenter>() {
                     )
                 )
                 var tmp = position + 1;
-                SplashActivity.mTts?.startSpeaking(tmp.toString() + "号抽屉打开",null)
+
             }
         recyclerview2.adapter = adapterDrawer
         p?.getList(addBillCode)
