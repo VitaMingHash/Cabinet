@@ -437,25 +437,25 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
                 val warningBean =
                     WarnBillBean("", "", WARNING_TEM_LOW, "", 0, System.currentTimeMillis())
                 Bs.instance.getWarningDao().insert(warningBean)
-                SplashActivity.mTts?.startSpeaking("温度超限，请处理",null)
+                SplashActivity.mTts?.startSpeaking("温度超限，请处理", null)
             }
             if (temup != 0.0f && temperature > temup) {
                 val warningBean =
                     WarnBillBean("", "", WARNING_TEM_OVER, "", 0, System.currentTimeMillis())
                 Bs.instance.getWarningDao().insert(warningBean)
-                SplashActivity.mTts?.startSpeaking("温度超限，请处理",null)
+                SplashActivity.mTts?.startSpeaking("温度超限，请处理", null)
             }
             if (humdown != 0.0f && humidity < humdown) {
                 val warningBean =
                     WarnBillBean("", "", WARNING_HUM_LOW, "", 0, System.currentTimeMillis())
                 Bs.instance.getWarningDao().insert(warningBean)
-                SplashActivity.mTts?.startSpeaking("湿度超限，请处理",null)
+                SplashActivity.mTts?.startSpeaking("湿度超限，请处理", null)
             }
             if (humup != 0.0f && humidity > humup) {
                 val warningBean =
                     WarnBillBean("", "", WARNING_HUM_OVER, "", 0, System.currentTimeMillis())
                 Bs.instance.getWarningDao().insert(warningBean)
-                SplashActivity.mTts?.startSpeaking("湿度超限，请处理",null)
+                SplashActivity.mTts?.startSpeaking("湿度超限，请处理", null)
             }
         }
 
@@ -525,7 +525,7 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
             SmartControlEntrance.getInstance()
                 .sendMessage(SmartSendInfo.Builder().lockControl(cabinetList[0], 7, 1).build())
         }
-        SplashActivity.mTts?.startSpeaking("门已打开",null)
+        SplashActivity.mTts?.startSpeaking("门已打开", null)
     }
 
     /**

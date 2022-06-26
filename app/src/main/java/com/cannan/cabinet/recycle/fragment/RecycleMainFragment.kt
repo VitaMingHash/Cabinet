@@ -125,7 +125,6 @@ class RecycleMainFragment : BaseFragment() {
             MainLooper.runOnUiThread {
                 Bs.instance.getDataDao().getEmptyDrugByDrawerCodeLiveData(emptyList[0].deviceCode)
                     .observe(this) {
-                        LogUtil.e("添加回收")
                         map[emptyList[0].deviceCode] = it
                         adapter2.setData(emptyList, map)
                     }
