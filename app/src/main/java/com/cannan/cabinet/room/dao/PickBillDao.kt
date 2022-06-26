@@ -28,6 +28,9 @@ interface PickBillDao {
     @Transaction
     @Query("SELECT * FROM pickBill where personCode = :personCode and status = 1 order by id desc")
     fun getPickBillLive(personCode: String): LiveData<List<UnPickBillAll>>
+    @Transaction
+    @Query("SELECT * FROM pickBill where personCode = :personCode and status = 1 and createTime > :startTime and createTime < :endTime order by id desc")
+    fun getPickBillLiveCreate(personCode: String, startTime: Long, endTime: Long): LiveData<List<UnPickBillAll>>
 
     @Transaction
     @Query("SELECT * FROM pickBill where pickBillCode = :pickBillCode and status = 0 order by id desc")

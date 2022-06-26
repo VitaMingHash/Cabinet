@@ -7,6 +7,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.text.InputType
 import android.util.Base64
+import android.util.Log
 import android.view.View
 import android.view.ViewTreeObserver
 import android.widget.LinearLayout
@@ -147,6 +148,7 @@ class LoginFragment(
                     if (passwordUserBean == null) {
                         pwd_success.visibility = View.GONE
                         pwd_err.visibility = View.VISIBLE
+                        SplashActivity.mTts?.startSpeaking("权限无效",null)
                     } else {
                         pwd_success.visibility = View.VISIBLE
                         pwd_err.visibility = View.GONE

@@ -2,6 +2,7 @@ package com.cannan.cabinet.search.fragment
 
 import android.content.Context
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
@@ -78,9 +79,6 @@ class SearchMainFragment : BaseMVPFragment<AddMainPresenter>() {
             }
         }
 
-        queryrecord.clickSingle{
-
-        }
 
         printByUsb.clickSingle{
             usbPrinter.bold(true);
@@ -193,7 +191,6 @@ class SearchMainFragment : BaseMVPFragment<AddMainPresenter>() {
             val bundle = Bundle()
             bundle.putString("startTime", startTime.text.toString())
             bundle.putString("endTime", endTime.text.toString())
-            val fragment = SearchMainFragment()
             fragment.arguments = bundle
         }
         activity?.supportFragmentManager?.beginTransaction()?.replace(R.id.search_content, fragment)
