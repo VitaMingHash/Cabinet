@@ -12,6 +12,7 @@ import android.view.WindowManager
 import androidx.core.app.ActivityCompat
 import com.cannan.cabinet.*
 import com.cannan.cabinet.Constant.Companion.getPostType
+import com.cannan.cabinet.main.SplashActivity
 import com.cannan.cabinet.room.bean.ParameterBean
 import com.cannan.cabinet.utils.aop.AlertCheckUtil
 import com.cannan.cabinet.utils.aop.TextToSpeechUtil
@@ -21,10 +22,8 @@ import com.cannan.cabinet.view.time.day.TimeDayAlertUtil
 import com.cannan.lib.clickSingle
 import com.cannan.lib.fc
 import com.cannan.lib.framework.BaseActivity
-import com.google.gson.JsonObject
 import cpcl.PrinterHelper
 import kotlinx.android.synthetic.main.activity_drugmsg.*
-import org.json.JSONObject
 
 
 class DrugMsgActivity : BaseActivity() {
@@ -36,6 +35,8 @@ class DrugMsgActivity : BaseActivity() {
     var qrcode = "";
     var qrcodeNum = 1;
     lateinit var parameterList: List<ParameterBean>
+
+
 
     override fun getLayoutId(): Int? {
         return R.layout.activity_drugmsg
@@ -227,9 +228,7 @@ class DrugMsgActivity : BaseActivity() {
     }
 
     override fun initData() {
-        TextToSpeechUtil.getsInstance().init(this);
-        TextToSpeechUtil.getsInstance().onInit(0)
-        TextToSpeechUtil.getsInstance().speak("请输入药品信息");
+        SplashActivity.mTts?.startSpeaking("请输入药品信息",null)
         getFactory()
         type = intent.getIntExtra("type", 0)
         var win = this.window

@@ -10,9 +10,11 @@ import com.cannan.cabinet.add.presenter.AddMainPresenter
 import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.room.bean.LogBean
 import com.cannan.cabinet.print.USBPrinter
+import com.cannan.cabinet.view.time.day.TimeDayAlertUtil
 import com.cannan.lib.clickSingle
 import com.cannan.lib.framework.BaseMVPFragment
 import com.cannan.lib.lifecycle.EmptyFragment
+import kotlinx.android.synthetic.main.activity_drugmsg.*
 import kotlinx.android.synthetic.main.fragment_search_main.*
 
 /**
@@ -22,7 +24,9 @@ import kotlinx.android.synthetic.main.fragment_search_main.*
  */
 class SearchMainFragment : BaseMVPFragment<AddMainPresenter>() {
     var position = 0
-
+    var year = ""
+    var month = ""
+    var day = ""
 
     override fun getLayoutId(): Int {
         return R.layout.fragment_search_main
@@ -34,6 +38,42 @@ class SearchMainFragment : BaseMVPFragment<AddMainPresenter>() {
 
         back.clickSingle {
             activity?.onBackPressed()
+        }
+
+        startTime.clickSingle {
+            if (year == "" && month == "" && day == "") {
+                TimeDayAlertUtil.create(activity as MainActivity) {
+                    year = it[0]
+                    month = it[1]
+                    day = it[2]
+                    startTime.text = "${year}-${month}-${day}"
+                }.show()
+            } else {
+                TimeDayAlertUtil.create(activity as MainActivity) {
+                    year = it[0]
+                    month = it[1]
+                    day = it[2]
+                    startTime.text = "${year}-${month}-${day}"
+                }.setTime(year, month, day).show()
+            }
+        }
+
+        endTime.clickSingle {
+            if (year == "" && month == "" && day == "") {
+                TimeDayAlertUtil.create(activity as MainActivity) {
+                    year = it[0]
+                    month = it[1]
+                    day = it[2]
+                    endTime.text = "${year}-${month}-${day}"
+                }.show()
+            } else {
+                TimeDayAlertUtil.create(activity as MainActivity) {
+                    year = it[0]
+                    month = it[1]
+                    day = it[2]
+                    endTime.text = "${year}-${month}-${day}"
+                }.setTime(year, month, day).show()
+            }
         }
 
         printByUsb.clickSingle{

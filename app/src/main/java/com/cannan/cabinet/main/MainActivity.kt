@@ -362,10 +362,8 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
             storeStateList: ArrayList<Boolean>
         ) {
             if (storeStateList[7]) {
-                TextToSpeechUtil.getsInstance().init(this@MainActivity);
-                TextToSpeechUtil.getsInstance().onInit(0)
-                TextToSpeechUtil.getsInstance().speak("门已关闭");
-                TextToSpeechUtil.getsInstance().stop();
+                //SplashActivity.mTts?.startSpeaking("门已打开",null)
+                //SplashActivity.mTts?.stopSpeaking()
             }
             if (::gridListener.isInitialized) {
                 gridListener.invoke(storeStateList)
@@ -439,33 +437,25 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
                 val warningBean =
                     WarnBillBean("", "", WARNING_TEM_LOW, "", 0, System.currentTimeMillis())
                 Bs.instance.getWarningDao().insert(warningBean)
-                TextToSpeechUtil.getsInstance().init(this as Context);
-                TextToSpeechUtil.getsInstance().onInit(0)
-                TextToSpeechUtil.getsInstance().speak("温度超限，请处理");
+                SplashActivity.mTts?.startSpeaking("温度超限，请处理",null)
             }
             if (temup != 0.0f && temperature > temup) {
                 val warningBean =
                     WarnBillBean("", "", WARNING_TEM_OVER, "", 0, System.currentTimeMillis())
                 Bs.instance.getWarningDao().insert(warningBean)
-                TextToSpeechUtil.getsInstance().init(this as Context);
-                TextToSpeechUtil.getsInstance().onInit(0)
-                TextToSpeechUtil.getsInstance().speak("温度超限，请处理");
+                SplashActivity.mTts?.startSpeaking("温度超限，请处理",null)
             }
             if (humdown != 0.0f && humidity < humdown) {
                 val warningBean =
                     WarnBillBean("", "", WARNING_HUM_LOW, "", 0, System.currentTimeMillis())
                 Bs.instance.getWarningDao().insert(warningBean)
-                TextToSpeechUtil.getsInstance().init(this as Context);
-                TextToSpeechUtil.getsInstance().onInit(0)
-                TextToSpeechUtil.getsInstance().speak("湿度超限，请处理");
+                SplashActivity.mTts?.startSpeaking("湿度超限，请处理",null)
             }
             if (humup != 0.0f && humidity > humup) {
                 val warningBean =
                     WarnBillBean("", "", WARNING_HUM_OVER, "", 0, System.currentTimeMillis())
                 Bs.instance.getWarningDao().insert(warningBean)
-                TextToSpeechUtil.getsInstance().init(this as Context);
-                TextToSpeechUtil.getsInstance().onInit(0)
-                TextToSpeechUtil.getsInstance().speak("湿度超限，请处理");
+                SplashActivity.mTts?.startSpeaking("湿度超限，请处理",null)
             }
         }
 
@@ -534,9 +524,7 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
             SmartControlEntrance.getInstance()
                 .sendMessage(SmartSendInfo.Builder().lockControl(cabinetList[0], 7, 1).build())
         }
-        TextToSpeechUtil.getsInstance().init(this);
-        TextToSpeechUtil.getsInstance().onInit(0)
-        TextToSpeechUtil.getsInstance().speak("门已打开");
+        SplashActivity.mTts?.startSpeaking("门已打开",null)
     }
 
     /**
