@@ -496,6 +496,7 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
      */
     fun openDrawer(position: Int) {
         if (cabinetList.size > 0) {
+            SplashActivity.mTts?.startSpeaking((position + 1).toString() + "号抽屉打开",null)
             SmartControlEntrance.getInstance().sendMessage(
                 SmartSendInfo.Builder().lockControl(cabinetList[0], position + 1, 1).build()
             )

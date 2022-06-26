@@ -32,6 +32,7 @@ class SearchAddFragment :BaseFragment() {
     }
 
     override fun initView(view: View, savedInstanceState: Bundle?) {
+
         recycler_record_add.layoutManager = LinearLayoutManager(activity)
         adapter = AddFragmentMainRecordListAdapter {
             var intent = Intent(activity, AddBillRecordDetailActivity::class.java)
