@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.view.View
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
+import com.cannan.cabinet.Bs
 import com.cannan.cabinet.R
 import com.cannan.cabinet.add.presenter.AddMainPresenter
 import com.cannan.cabinet.main.MainActivity
@@ -73,6 +74,10 @@ class SearchMainFragment : BaseMVPFragment<AddMainPresenter>() {
                     endTime.text = "${year}-${month}-${day}"
                 }.setTime(year, month, day).show()
             }
+        }
+
+        queryrecord.clickSingle{
+
         }
 
         printByUsb.clickSingle{
@@ -180,6 +185,14 @@ class SearchMainFragment : BaseMVPFragment<AddMainPresenter>() {
 
 
     private fun showFragment(fragment: Fragment) {
+        if(startTime.text.toString()!=null && startTime.text.toString()!="开始时间"
+            && endTime.text.toString()!=null && endTime.text.toString()!="结束时间"){
+            val bundle = Bundle()
+            bundle.putString("startTime", startTime.text.toString())
+            bundle.putString("endTime", endTime.text.toString())
+            val fragment = SearchMainFragment()
+            fragment.arguments = bundle
+        }
         activity?.supportFragmentManager?.beginTransaction()?.replace(R.id.search_content, fragment)
             ?.commit()
     }
