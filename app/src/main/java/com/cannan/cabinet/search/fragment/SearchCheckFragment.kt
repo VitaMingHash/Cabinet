@@ -1,6 +1,7 @@
 package com.cannan.cabinet.search.fragment
 
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.cannan.cabinet.Bs
@@ -40,7 +41,7 @@ class SearchCheckFragment : BaseFragment() {
     }
 
     override fun initData() {
-        if(startTime!="" && endTime!=""){
+        if(startTime!="null" && startTime!="" && endTime!="null" && endTime!=""){
             val formatter: SimpleDateFormat = SimpleDateFormat("yyyy-MM-dd")
             var start = formatter.parse(startTime).time
             var end = formatter.parse(endTime).time
