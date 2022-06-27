@@ -77,6 +77,7 @@ class RecycleMainFragmentAdapter2(
         var recycler = itemView.findViewById<TextView>(R.id.recycler)
         var clear = itemView.findViewById<TextView>(R.id.clear)
         var num = itemView.findViewById<TextView>(R.id.num)
+        var currentnum = itemView.findViewById<TextView>(R.id.currentnum)
         var title = itemView.findViewById<TextView>(R.id.title)
     }
 }

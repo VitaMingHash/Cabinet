@@ -122,7 +122,7 @@ class HomeFragment : BaseFragment() {
         }
 
         search.clickSingle {
-            activity.openCabinet()
+            //activity.openCabinet()
             activity.showFragment(SearchMainFragment())
             activity.startTime()
             activity.openCabinetLight(true)

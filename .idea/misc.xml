@@ -10,6 +10,7 @@
         <entry key="..\:/Program Files/Android/project/git/Cabinet/cabinet/app/src/main/res/layout/activity_finger_register.xml" value="0.358695652173913" />
         <entry key="..\:/Program Files/Android/project/git/Cabinet/cabinet/app/src/main/res/layout/activity_home.xml" value="0.358695652173913" />
         <entry key="..\:/Program Files/Android/project/git/Cabinet/cabinet/app/src/main/res/layout/activity_main.xml" value="0.20625" />
+        <entry key="..\:/Program Files/Android/project/git/Cabinet/cabinet/app/src/main/res/layout/activity_main5.xml" value="0.358695652173913" />
         <entry key="..\:/Program Files/Android/project/git/Cabinet/cabinet/app/src/main/res/layout/activity_system_main.xml" value="0.358695652173913" />
         <entry key="..\:/Program Files/Android/project/git/Cabinet/cabinet/app/src/main/res/layout/fragment_add_main.xml" value="0.358695652173913" />
         <entry key="..\:/Program Files/Android/project/git/Cabinet/cabinet/app/src/main/res/layout/fragment_cabinet.xml" value="0.358695652173913" />
@@ -20,10 +21,15 @@
         <entry key="..\:/Program Files/Android/project/git/Cabinet/cabinet/app/src/main/res/layout/fragment_start_direct.xml" value="0.358695652173913" />
         <entry key="..\:/Program Files/Android/project/git/Cabinet/cabinet/app/src/main/res/layout/fragment_system_manager.xml" value="0.19947916666666668" />
         <entry key="..\:/Program Files/Android/project/git/Cabinet/cabinet/app/src/main/res/layout/home_fragment.xml" value="0.358695652173913" />
+        <entry key="..\:/Program Files/Android/project/git/Cabinet/cabinet/app/src/main/res/layout/item_start_drawer_grid.xml" value="0.9" />
         <entry key="..\:/Program Files/Android/project/git/Cabinet/cabinet/app/src/main/res/layout/layout_edit_param.xml" value="0.358695652173913" />
         <entry key="..\:/Program Files/Android/project/git/Cabinet/cabinet/app/src/main/res/layout/layout_parameter_item.xml" value="0.358695652173913" />
         <entry key="..\:/Program Files/Android/project/git/Cabinet/cabinet/app/src/main/res/layout/login_fragment.xml" value="0.1875" />
         <entry key="..\:/Program Files/Android/project/git/Cabinet/cabinet/app/src/main/res/layout/login_fragment_main.xml" value="0.358695652173913" />
+        <entry key="..\:/Program Files/Android/project/git/Cabinet/cabinet/app/src/main/res/layout/recycler_fragment.xml" value="0.13697916666666668" />
+        <entry key="..\:/Program Files/Android/project/git/Cabinet/cabinet/app/src/main/res/layout/recyclerfragment_main_item_layout.xml" value="0.67" />
+        <entry key="..\:/Program Files/Android/project/git/Cabinet/cabinet/app/src/main/res/layout/recyclerfragment_main_item_layout2.xml" value="0.2640625" />
+        <entry key="..\:/Program Files/Android/project/git/Cabinet/cabinet/lib/src/main/res/drawable/item_radius_10_white.xml" value="0.269" />
         <entry key="..\:/SVN/DY-2022-T002/10code/Cabinet/app/src/main/res/drawable/checked_img.xml" value="0.2345" />
         <entry key="..\:/SVN/DY-2022-T002/10code/Cabinet/app/src/main/res/drawable/cliced.xml" value="0.235" />
         <entry key="..\:/SVN/DY-2022-T002/10code/Cabinet/app/src/main/res/drawable/ic_launcher_background.xml" value="0.2345" />
@@ -328,7 +334,7 @@
     </option>
   </component>
   <component name="ExternalStorageConfigurationManager" enabled="true" />
-  <component name="ProjectRootManager" version="2" languageLevel="JDK_16" project-jdk-name="Android Studio default JDK" project-jdk-type="JavaSDK">
+  <component name="ProjectRootManager" version="2" languageLevel="JDK_X" default="true" project-jdk-name="Android Studio default JDK" project-jdk-type="JavaSDK">
     <output url="file://$PROJECT_DIR$/build/classes" />
   </component>
   <component name="ProjectType">
