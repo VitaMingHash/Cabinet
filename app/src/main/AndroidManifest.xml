@@ -183,6 +183,10 @@
             android:name=".add.activity.BTActivity"
             android:configChanges="keyboard|keyboardHidden|navigation"
             android:exported="false" />
+        <activity
+            android:name=".print.PrintActivity"
+            android:configChanges="keyboard|keyboardHidden|navigation"
+            android:exported="false" />
         <service
             android:name=".monitor.MonitorService"
             android:process=":monitor" />

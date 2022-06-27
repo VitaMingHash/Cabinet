@@ -157,7 +157,7 @@ class SystemManagerFragment : BaseFragment() {
                 0,
                 0
             )
-            menuView.setTextSize(TypedValue.COMPLEX_UNIT_PX, 16f)
+            menuView.setTextSize(TypedValue.COMPLEX_UNIT_PX, 24f)
             val param = LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 50

@@ -9,6 +9,7 @@ import android.view.Gravity
 import android.view.View
 import android.view.WindowManager
 import com.cannan.cabinet.*
+import com.cannan.cabinet.main.SplashActivity
 import com.cannan.lib.framework.BaseActivity
 import com.cannan.lib.utils.LogUtil
 import com.cannan.lib.utils.MainLooper
@@ -111,6 +112,7 @@ class FingerRegisterActivity : BaseActivity() {
         poolMain(1000) {
             fingerrl1.visibility = View.GONE
             fingerrl2.visibility = View.VISIBLE
+            SplashActivity.mTts?.startSpeaking("录入第一次指纹",null)
         }
     }
 
@@ -119,6 +121,7 @@ class FingerRegisterActivity : BaseActivity() {
         poolMain(1000) {
             fingerrl2.visibility = View.GONE
             fingerrl3.visibility = View.VISIBLE
+            SplashActivity.mTts?.startSpeaking("录入第二次指纹",null)
         }
     }
 
@@ -127,6 +130,7 @@ class FingerRegisterActivity : BaseActivity() {
         poolMain(1000) {
             fingerrl2.visibility = View.GONE
             fingerrl3.visibility = View.VISIBLE
+            SplashActivity.mTts?.startSpeaking("录入第三次指纹",null)
         }
     }
 

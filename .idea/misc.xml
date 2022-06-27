@@ -7,13 +7,18 @@
         <entry key="..\:/Program Files/Android/project/git/Cabinet/cabinet/app/src/main/res/layout/activity_camera2.xml" value="0.358695652173913" />
         <entry key="..\:/Program Files/Android/project/git/Cabinet/cabinet/app/src/main/res/layout/activity_drugmsg.xml" value="0.1875" />
         <entry key="..\:/Program Files/Android/project/git/Cabinet/cabinet/app/src/main/res/layout/activity_drugmsgbyscan.xml" value="0.20625" />
+        <entry key="..\:/Program Files/Android/project/git/Cabinet/cabinet/app/src/main/res/layout/activity_finger_register.xml" value="0.358695652173913" />
         <entry key="..\:/Program Files/Android/project/git/Cabinet/cabinet/app/src/main/res/layout/activity_home.xml" value="0.358695652173913" />
         <entry key="..\:/Program Files/Android/project/git/Cabinet/cabinet/app/src/main/res/layout/activity_main.xml" value="0.20625" />
+        <entry key="..\:/Program Files/Android/project/git/Cabinet/cabinet/app/src/main/res/layout/activity_system_main.xml" value="0.358695652173913" />
         <entry key="..\:/Program Files/Android/project/git/Cabinet/cabinet/app/src/main/res/layout/fragment_add_main.xml" value="0.358695652173913" />
+        <entry key="..\:/Program Files/Android/project/git/Cabinet/cabinet/app/src/main/res/layout/fragment_cabinet.xml" value="0.358695652173913" />
         <entry key="..\:/Program Files/Android/project/git/Cabinet/cabinet/app/src/main/res/layout/fragment_drawer_add.xml" value="0.20625" />
         <entry key="..\:/Program Files/Android/project/git/Cabinet/cabinet/app/src/main/res/layout/fragment_drawer_reback.xml" value="0.20625" />
         <entry key="..\:/Program Files/Android/project/git/Cabinet/cabinet/app/src/main/res/layout/fragment_parameter.xml" value="0.358695652173913" />
+        <entry key="..\:/Program Files/Android/project/git/Cabinet/cabinet/app/src/main/res/layout/fragment_start_add.xml" value="0.19947916666666668" />
         <entry key="..\:/Program Files/Android/project/git/Cabinet/cabinet/app/src/main/res/layout/fragment_start_direct.xml" value="0.358695652173913" />
+        <entry key="..\:/Program Files/Android/project/git/Cabinet/cabinet/app/src/main/res/layout/fragment_system_manager.xml" value="0.19947916666666668" />
         <entry key="..\:/Program Files/Android/project/git/Cabinet/cabinet/app/src/main/res/layout/home_fragment.xml" value="0.358695652173913" />
         <entry key="..\:/Program Files/Android/project/git/Cabinet/cabinet/app/src/main/res/layout/layout_edit_param.xml" value="0.358695652173913" />
         <entry key="..\:/Program Files/Android/project/git/Cabinet/cabinet/app/src/main/res/layout/layout_parameter_item.xml" value="0.358695652173913" />

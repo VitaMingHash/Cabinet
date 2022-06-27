@@ -526,6 +526,7 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
                 .sendMessage(SmartSendInfo.Builder().lockControl(cabinetList[0], 7, 1).build())
         }
         SplashActivity.mTts?.startSpeaking("门已打开", null)
+
     }
 
     /**
