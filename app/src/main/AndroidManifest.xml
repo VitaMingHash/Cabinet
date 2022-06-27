@@ -197,6 +197,10 @@
             android:configChanges="keyboard|keyboardHidden|navigation"
             android:exported="false" />
         <activity
+            android:name=".print.PrintActivity"
+            android:configChanges="keyboard|keyboardHidden|navigation"
+            android:exported="false" />
+        <activity
             android:name=".camera.FragPreviewBySurfaceView"
             android:exported="false"
             android:theme="@style/dialog_style" />
@@ -218,6 +222,7 @@
             android:name=".warning.WarningService"
             android:process=":warning" />
         <service android:name=".warning.AcceptWarningService" />
+
     </application>
 
 </manifest>

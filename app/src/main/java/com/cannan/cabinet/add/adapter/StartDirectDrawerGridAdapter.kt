@@ -83,7 +83,7 @@ class StartDirectDrawerGridAdapter(
         if (list[position].type == 4) {
             holder.drawerEmpty.visibility = View.VISIBLE
             holder.emptyll.visibility = View.VISIBLE
-            holder.clear_empty.visibility = View.VISIBLE
+            holder.clear_empty.visibility = View.GONE
 
             holder.drugll1.visibility = View.GONE
             holder.drugrl.visibility = View.GONE

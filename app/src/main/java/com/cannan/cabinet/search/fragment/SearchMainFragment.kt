@@ -1,22 +1,24 @@
 package com.cannan.cabinet.search.fragment
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.os.Bundle
+import android.os.CancellationSignal
+import android.os.ParcelFileDescriptor
+import android.print.*
 import android.util.Log
 import android.view.View
 import androidx.core.content.ContextCompat
+import androidx.core.content.ContextCompat.getSystemService
 import androidx.fragment.app.Fragment
-import com.cannan.cabinet.Bs
-import com.cannan.cabinet.R
 import com.cannan.cabinet.*
 import com.cannan.cabinet.add.presenter.AddMainPresenter
 import com.cannan.cabinet.main.MainActivity
-import com.cannan.cabinet.room.bean.LogBean
 import com.cannan.cabinet.print.USBPrinter
+import com.cannan.cabinet.room.bean.LogBean
 import com.cannan.cabinet.view.time.day.TimeDayAlertUtil
 import com.cannan.lib.clickSingle
 import com.cannan.lib.framework.BaseMVPFragment
-import com.cannan.lib.lifecycle.EmptyFragment
 import kotlinx.android.synthetic.main.activity_drugmsg.*
 import kotlinx.android.synthetic.main.fragment_search_main.*
 
@@ -81,19 +83,37 @@ class SearchMainFragment : BaseMVPFragment<AddMainPresenter>() {
             }
         }
 
+        queryByCreate.clickSingle{
+            when(position){
+                0 -> {
+                    showFragment(SearchAddFragment())
+                }
+                1 -> {
+                    showFragment(SearchPickFragment())
+                }
+                2 -> {
+                    showFragment(SearchBackFragment())
+                }
+                3 -> {
+                    showFragment(SearchCheckFragment())
+                }
+            }
+        }
 
         printByUsb.clickSingle{
-            usbPrinter.bold(true);
-            usbPrinter.setTextSize(3);
-            usbPrinter.setAlign(1);
-            usbPrinter.printTextNewLine("11111");
-            usbPrinter.printLine(1);
-            usbPrinter.bold(false);
-            usbPrinter.printTextNewLine("出品单号：");
-            usbPrinter.printTextNewLine("出品员：");
-            usbPrinter.printBarCode("6936983800013");
-            usbPrinter.printLine(5);
-            usbPrinter.cutPager();
+//            startActivity(Intent(activity as MainActivity, PrintActivity::class.java))
+//            usbPrinter.bold(true);
+//            usbPrinter.setTextSize(3);
+//            usbPrinter.setAlign(1);
+//            usbPrinter.printTextNewLine("11111");
+//            usbPrinter.printLine(1);
+//            usbPrinter.bold(false);
+//            usbPrinter.printTextNewLine("出品单号：");
+//            usbPrinter.printTextNewLine("出品员：");
+//            usbPrinter.printBarCode("6936983800013");
+//            usbPrinter.printLine(5);
+//            usbPrinter.cutPager();
+
         }
 
         ll1.setOnClickListener {
@@ -116,6 +136,7 @@ class SearchMainFragment : BaseMVPFragment<AddMainPresenter>() {
 
     override fun initData() {
 
+
     }
 
     override fun onDestroy() {
@@ -128,6 +149,8 @@ class SearchMainFragment : BaseMVPFragment<AddMainPresenter>() {
         if (this.position == position) {
             return
         }
+        startTime.setText("开始时间")
+        endTime.setText("结束时间")
         this.position = position
         ll1.background = null
         ll2.background = null

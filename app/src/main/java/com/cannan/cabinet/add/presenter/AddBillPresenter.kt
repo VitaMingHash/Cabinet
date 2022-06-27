@@ -24,6 +24,7 @@ class AddBillPresenter : BasePresenter() {
 
     fun getDrugList() {
         pool {
+            var drawList = Bs.instance.getCabinetDao().getAll()
             var list = Bs.instance.getDrugDao().getDrugAll()
             var parameter = ParameterData()
             var map = parameter.getValueToParameterMapIntMap()
@@ -36,7 +37,10 @@ class AddBillPresenter : BasePresenter() {
                 bean.name = it.name
                 bean.unit = it.unit
                 bean.unitName = map?.get(UNIT)?.get(it.unit)!!.key
-                drugList.add(bean)
+                var isok = drawList.stream().anyMatch { drawit -> drawit.drugCode == it.drugCode }
+                if(isok){
+                    drugList.add(bean)
+                }
             }
             MainLooper.runOnUiThread {
                 (v as AddBillActivity).showList(drugList)
