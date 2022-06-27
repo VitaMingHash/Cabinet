@@ -5,6 +5,7 @@ import android.util.Log
 import android.view.View
 import com.cannan.cabinet.*
 import com.cannan.cabinet.event.AppLOG
+import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.room.bean.ArgumentBean
 import com.cannan.cabinet.system.adapter.ParameterFragmentAdapter
 import com.cannan.cabinet.system.adapter.WarnFragmentAdapter
@@ -67,6 +68,7 @@ class ParameterFragment : BasePageFragment() {
 
     override fun showPage(pageNum: Int) {
         if (mMaxPageNum >= pageNum) {
+            adapterList.add("温度控制")
             adapterList.add("温度监控")
             adapterList.add("湿度监控")
             adapterList.add("操作超时")
@@ -74,7 +76,7 @@ class ParameterFragment : BasePageFragment() {
             adapterList.add("药品过期报警")
             adapterList.add("公司名称")
             adapterList.add("售后电话")
-            adapterList.add("测试测试")
+            adapterList.add("视频信息")
             Bs.instance.getArgumentDao().getAllLive().observe(this) {
                 var map = mutableMapOf<String, ArgumentBean>()
                 it.forEach {
@@ -83,7 +85,7 @@ class ParameterFragment : BasePageFragment() {
                 MainLooper.runOnUiThread {
                     if (mParamAdapter == null) {
                         params_rlv.addItemDecoration(LineItemDecoration())
-                        mParamAdapter = ParameterFragmentAdapter(map)
+                        mParamAdapter = ParameterFragmentAdapter(activity as MainActivity, map)
                         params_rlv.adapter = mParamAdapter
                     }
                     mParamAdapter?.setData(adapterList)

@@ -25,6 +25,7 @@ import java.util.concurrent.ScheduledFuture
  *
  */
 class RecycleMainFragment : BaseFragment() {
+    var startTime = 0L
     lateinit var adapter: RecycleMainFragmentAdapter
     lateinit var adapter2: RecycleMainFragmentAdapter2
 
@@ -36,10 +37,10 @@ class RecycleMainFragment : BaseFragment() {
         back.clickSingle {
             activity?.onBackPressed()
         }
-        createLog()
     }
 
     override fun initData() {
+        createLog()
         var layoutManager = LinearLayoutManager(activity)
         layoutManager.orientation = LinearLayoutManager.HORIZONTAL
         recyclerview1.layoutManager = layoutManager
@@ -144,6 +145,7 @@ class RecycleMainFragment : BaseFragment() {
                 MainActivity.userBean?.codeName.toString(),
                 MainActivity.userBean?.userName.toString(),
                 RECYCLEDRUG,
+                startTime,
                 System.currentTimeMillis(),
             )
             Bs.instance.getLogDao().insert(logBean)

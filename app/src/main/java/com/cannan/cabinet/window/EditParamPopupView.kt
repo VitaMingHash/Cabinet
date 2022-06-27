@@ -18,7 +18,8 @@ import kotlinx.android.synthetic.main.layout_edit_param.view.*
 class EditParamPopupView(
     context: Context,
     var str: String,
-    var argumentMap: MutableMap<String, ArgumentBean>
+    var argumentMap: MutableMap<String, ArgumentBean>,
+    var setTemHum: () -> Unit
 ) : BaseEditPopupView(context) {
     var isTemp = false
     var mDataUpdateListener: DataUpdateListener? = null
@@ -49,6 +50,13 @@ class EditParamPopupView(
         dialog.dismiss()
         var updataList = mutableListOf<ArgumentBean>()
         when (str) {
+            "温度控制" -> {
+                var tem = argumentMap[SYSTEM_TEM]
+                tem?.value = edit_aftersale_setting_tem_ed.text.toString()
+                if (tem != null) {
+                    updataList.add(tem)
+                }
+            }
             "温度监控" -> {
                 var temup = argumentMap[WARNING_TEM_UP]
                 temup?.value = mTempUpEdit.text.toString()
@@ -120,15 +128,46 @@ class EditParamPopupView(
 
             "售后电话" -> {
                 var funciton_time = argumentMap[AFTER_SALE_CALL]
-                funciton_time?.value = edit_p_point_content.text.toString()
+                funciton_time?.value = mCallEdit.text.toString()
                 if (funciton_time != null) {
                     updataList.add(funciton_time)
+                }
+            }
+
+            "摄像头信息" -> {
+                val name = argumentMap[CAMERA_NAME]
+                val ip = argumentMap[CAMERA_IP]
+                val port = argumentMap[CAMERA_PORT]
+                val username = argumentMap[CAMERA_USERNAME]
+                val pwd = argumentMap[CAMERA_PWD]
+                name?.value = edit_aftersale_ip_name.text.toString()
+                ip?.value = edit_aftersale_ip.text.toString()
+                port?.value = edit_aftersale_ip_port.text.toString()
+                username?.value = edit_aftersale_ip_username.text.toString()
+                pwd?.value = edit_aftersale_ip_pwd.text.toString()
+                if (name != null) {
+                    updataList.add(name)
+                }
+                if (ip != null) {
+                    updataList.add(ip)
+                }
+                if (port != null) {
+                    updataList.add(port)
+                }
+                if (username != null) {
+                    updataList.add(username)
+                }
+                if (pwd != null) {
+                    updataList.add(pwd)
                 }
             }
         }
         if (updataList.isNotEmpty()) {
             Pool.instance.schedule {
                 Bs.instance.getArgumentDao().update(updataList)
+                if (str == "温湿度设置") {
+                    setTemHum.invoke()
+                }
             }
         }
     }
@@ -181,8 +220,12 @@ class EditParamPopupView(
         mCallEdit = findViewById(R.id.edit_aftersale_call)
 
 
-
         when (str) {
+            "温度控制" -> {
+                param_aftersale_setting_tem_ll.visibility = View.VISIBLE
+                edit_aftersale_setting_tem_ed.setText(argumentMap[SYSTEM_TEM]?.value)
+            }
+
             "温度监控" -> {
                 tempContainer.visibility = View.VISIBLE
                 mTempUpEdit.setText(argumentMap[WARNING_TEM_UP]?.value)
@@ -232,8 +275,23 @@ class EditParamPopupView(
             }
 
             "售后电话" -> {
-                param_time_content.visibility = View.VISIBLE
-                edit_p_point_content.setText(argumentMap[AFTER_SALE_CALL]?.value)
+                callContainer.visibility = View.VISIBLE
+                mCallEdit.setText(argumentMap[AFTER_SALE_CALL]?.value)
+            }
+
+
+            "摄像头信息" -> {
+                param_aftersale_ip_name.visibility = View.VISIBLE
+                param_aftersale_ip.visibility = View.VISIBLE
+                param_aftersale_ip_port.visibility = View.VISIBLE
+                param_aftersale_ip_username.visibility = View.VISIBLE
+                param_aftersale_ip_pwd.visibility = View.VISIBLE
+
+                edit_aftersale_ip_name.setText(argumentMap[CAMERA_NAME]?.value)
+                edit_aftersale_ip.setText(argumentMap[CAMERA_IP]?.value)
+                edit_aftersale_ip_port.setText(argumentMap[CAMERA_PORT]?.value)
+                edit_aftersale_ip_username.setText(argumentMap[CAMERA_USERNAME]?.value)
+                edit_aftersale_ip_pwd.setText(argumentMap[CAMERA_PWD]?.value)
             }
         }
 

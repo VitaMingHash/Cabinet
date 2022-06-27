@@ -11,6 +11,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.cannan.cabinet.*
 import com.cannan.cabinet.add.adapter.*
 import com.cannan.cabinet.add.bean.*
+import com.cannan.cabinet.camera.CameraManager
 import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.pick.activity.VerifyPickActivity
 import com.cannan.cabinet.pick.adapter.DrawerPickGridAdapter
@@ -21,11 +22,28 @@ import com.cannan.cabinet.utils.aop.CabinetConversion
 import com.cannan.cabinet.utils.aop.DateUtil
 import com.cannan.cabinet.utils.aop.loading.LoadingType
 import com.cannan.cabinet.utils.aop.loading.LoadingUtil
+import com.cannan.lib.clickSingle
 import com.cannan.lib.framework.BaseMVPFragment
 import com.cannan.lib.utils.ActivityStackManager
 import com.cannan.lib.utils.LogUtil
 import com.cannan.lib.utils.MainLooper
+import kotlinx.android.synthetic.main.fragment_drawer_add.*
 import kotlinx.android.synthetic.main.fragment_drawer_pick.*
+import kotlinx.android.synthetic.main.fragment_drawer_pick.added_num
+import kotlinx.android.synthetic.main.fragment_drawer_pick.all
+import kotlinx.android.synthetic.main.fragment_drawer_pick.cabinet_name
+import kotlinx.android.synthetic.main.fragment_drawer_pick.camera
+import kotlinx.android.synthetic.main.fragment_drawer_pick.drawerlist
+import kotlinx.android.synthetic.main.fragment_drawer_pick.empty
+import kotlinx.android.synthetic.main.fragment_drawer_pick.kind
+import kotlinx.android.synthetic.main.fragment_drawer_pick.name
+import kotlinx.android.synthetic.main.fragment_drawer_pick.need_add_num
+import kotlinx.android.synthetic.main.fragment_drawer_pick.tv1
+import kotlinx.android.synthetic.main.fragment_drawer_pick.tv2
+import kotlinx.android.synthetic.main.fragment_drawer_pick.tv3
+import kotlinx.android.synthetic.main.fragment_drawer_pick.tv4
+import kotlinx.android.synthetic.main.fragment_drawer_pick.tv5
+import kotlinx.android.synthetic.main.fragment_drawer_pick.tv6
 import java.util.concurrent.ScheduledFuture
 
 /**
@@ -64,6 +82,10 @@ class PickDrawerFragment(
 
         name.text = drawerBean.drugName
         kind.text = "${drawerBean.kindName}(${drawerBean.unitName})"
+
+        camera.clickSingle {
+            CameraManager().login(activity as MainActivity)
+        }
     }
 
 
@@ -100,7 +122,7 @@ class PickDrawerFragment(
                 if (adapter2.list.size == 0) {
                     return@getGridStatus
                 }
-                if (gridList.size > 0 && it.size > 0 && (gridList.toString() == it.toString())) {
+                if (gridList.size > 0 && it.size > 0 && (gridList.toString() == calculateList.toString())) {
                     return@getGridStatus
                 }
                 gridList = calculateList
@@ -251,26 +273,27 @@ class PickDrawerFragment(
 
 
     private fun showMin() {
-        var putList = mutableListOf<GridBean>()
+        var putMap = mutableMapOf<Int, GridBean>()
         adapter2.list.forEach {
             if (!it.put && it.factory != "" && it.validity != "" && it.batch != "") {
-                putList.add(it)
+                putMap[it.code] = it
             }
         }
-        LogUtil.e("暂未取出的列表", putList.size)
-        minList.forEach { min ->
-            putList.forEachIndexed { index, it ->
-                if (min.code == it.code) {
-                    return@forEach
-                }
-                if (index == putList.size - 1) {
-                    if (::lightGridBean.isInitialized && lightGridBean != it) {
-                        LogUtil.e("1111", it)
-                        (activity as MainActivity).openDrawerLight(position, min.code, true)
+        run loop@{
+            minList.forEach { min ->
+                val bean = putMap[min.code]
+                if (bean != null) {
+                    if (drawerBean.width == 2) {
+                        LogUtil.e("显示格子", min.code)
+                        (activity as MainActivity).openGridLight(position, min.code, true)
+                    } else {
+                        (activity as MainActivity).openGridLight(position, min.code - 1, false)
                     }
+                    return@loop
                 }
             }
         }
+
         LoadingUtil.dismiss()
     }
 

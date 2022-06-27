@@ -13,6 +13,8 @@ import android.view.ViewTreeObserver
 import android.widget.LinearLayout
 import androidx.core.content.ContextCompat
 import com.cannan.cabinet.*
+import com.cannan.cabinet.camera.CameraDialogAvtivity
+import com.cannan.cabinet.camera.CameraManager
 import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.main.SplashActivity
 import com.cannan.cabinet.room.bean.LogBean
@@ -141,24 +143,30 @@ class LoginFragment(
         }
 
         login_btn.clickSingle {
-            pool {
-                passwordUserBean = Bs.instance.getUserDao()
-                    .getUser(username_edit.text.toString(), pwd_edit.text.toString())
-                MainLooper.runOnUiThread {
-                    if (passwordUserBean == null) {
-                        pwd_success.visibility = View.GONE
-                        pwd_err.visibility = View.VISIBLE
-                        SplashActivity.mTts?.startSpeaking("权限无效",null)
-                    } else {
-                        pwd_success.visibility = View.VISIBLE
-                        pwd_err.visibility = View.GONE
-                    }
+//            pool {
+//                passwordUserBean = Bs.instance.getUserDao()
+//                    .getUser(username_edit.text.toString(), pwd_edit.text.toString())
+//                MainLooper.runOnUiThread {
+//                    if (passwordUserBean == null) {
+//                        pwd_success.visibility = View.GONE
+//                        pwd_err.visibility = View.VISIBLE
+//                        SplashActivity.mTts?.startSpeaking("权限无效",null)
+//                    } else {
+//                        pwd_success.visibility = View.VISIBLE
+//                        pwd_err.visibility = View.GONE
+//                    }
+//
+//                    login()
+//                }
+//            }
 
-                    login()
-                }
-            }
+            loginSuccess(null)
 
-            //loginSuccess(null)
+
+//            CameraManager().login(activity as MainActivity) {
+//
+//            }
+//            CameraManager().login2(activity as MainActivity)
         }
     }
 
@@ -189,7 +197,7 @@ class LoginFragment(
                                 if (!pwdLogin && username_edit.text.toString() == "") {
                                     username_edit.setText(fingerUserBean?.userName)
                                 }
-                                SplashActivity.mTts?.startSpeaking("指纹通过",null)
+                                SplashActivity.mTts?.startSpeaking("指纹通过", null)
                                 login()
                             }
                         } else {
@@ -241,7 +249,7 @@ class LoginFragment(
                     if (!pwdLogin && username_edit.text.toString() == "") {
                         username_edit.setText(faceUserBean?.userName)
                     }
-                    SplashActivity.mTts?.startSpeaking("刷脸通过",null)
+                    SplashActivity.mTts?.startSpeaking("刷脸通过", null)
                     login()
                 }
             }
@@ -292,7 +300,7 @@ class LoginFragment(
                 ZKFingerEntrance.getInstance().close()
             }
             if (passwordUserBean.toString() == faceUserBean.toString()) {
-                SplashActivity.mTts?.startSpeaking("密码通过",null)
+                SplashActivity.mTts?.startSpeaking("密码通过", null)
                 loginSuccess(passwordUserBean)
             } else {
                 loginFailed()
@@ -307,7 +315,7 @@ class LoginFragment(
      * 登录成功
      */
     fun loginSuccess(userBean: UserBean?) {
-        SplashActivity.mTts?.startSpeaking(userBean?.name+"登录成功",null)
+        SplashActivity.mTts?.startSpeaking(userBean?.name + "登录成功", null)
         loginSuccess.invoke(userBean)
         (activity as MainActivity).removeFragment(fragment)
         (activity as MainActivity).removeFragment(this)
@@ -318,7 +326,7 @@ class LoginFragment(
      * 登录失败
      */
     fun loginFailed() {
-        SplashActivity.mTts?.startSpeaking("权限无效",null)
+        SplashActivity.mTts?.startSpeaking("权限无效", null)
         AlertUtil.Builder(activity as MainActivity)
             .setTitle("提示")
             .setContent("登录失败")

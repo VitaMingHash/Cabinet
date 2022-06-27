@@ -17,7 +17,9 @@ import com.cannan.cabinet.add.activity.VerifyActivity
 import com.cannan.cabinet.add.adapter.*
 import com.cannan.cabinet.add.bean.*
 import com.cannan.cabinet.add.presenter.DrawerPresenter
+import com.cannan.cabinet.camera.CameraManager
 import com.cannan.cabinet.main.MainActivity
+import com.cannan.cabinet.main.SplashActivity
 import com.cannan.cabinet.room.bean.UnAddBillAll
 import com.cannan.cabinet.room.bean.UnAddBillBean
 import com.cannan.cabinet.utils.aop.AlertEditUtil
@@ -86,6 +88,9 @@ class DrawerFragment(
                 }
                 .build()
                 .show()
+        }
+        camera.clickSingle {
+            CameraManager().login(activity as MainActivity)
         }
 
         name.text = drawerBean.drugName
@@ -199,6 +204,8 @@ class DrawerFragment(
                     if (open) {
                         if (backNum >= 4) {
                             MainLooper.runOnUiThread {
+                                (activity as MainActivity).closeDrawerLight()
+                                SplashActivity.mTts?.startSpeaking((position + 1).toString() + "号抽屉关闭", null)
                                 activity?.onBackPressed()
                             }
                         }
@@ -290,7 +297,7 @@ class DrawerFragment(
                 if (type == 1) {
                     p?.verify()
                 }
-            }else if (result.resultCode == PUTSCAN){
+            } else if (result.resultCode == PUTSCAN) {
                 val batch = result.data?.getStringExtra("batch")
                 val validity = result.data?.getStringExtra("validity")
                 val factory = result.data?.getStringExtra("factory")

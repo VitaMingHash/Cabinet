@@ -82,4 +82,8 @@ interface ArgumentDao {
 
     @Query("select count(*) from argument")
     fun getParamCount(): Int
+
+    @Transaction
+    @Query("select * from argument where `key`= 'system_tem' or  `key`= 'system_hum' or `key`= 'system_tem_hum_open' ")
+    fun getSettingTemHum(): List<ArgumentBean>
 }

@@ -20,6 +20,7 @@ const val POSITION = "岗位"
 const val ROLE = "角色"
 const val LAYOUT = "布局"
 const val FACTORY = "厂家"
+const val DESCRIPTION = "品名"
 const val WARNING_MOVE = 0
 const val WARNING_LIGHT = 1
 const val WARNING_TEM_OVER = 2//温度过高
@@ -46,6 +47,12 @@ const val SEARCH = "查询"
  */
 const val WARNING_INTERVAL = 300L
 
+/**
+ * 温湿度设置
+ */
+const val SYSTEM_TEM = "system_tem"
+const val SYSTEM_HUM = "system_hum"
+const val SYSTEM_TEM_HUM_OPEN = "system_tem_hum_open"
 
 /**
  *  温度上下限
@@ -72,6 +79,15 @@ const val COMPANAY = "compny"//公司
 const val AFTER_SALE_CALL = "after_sale_call"//售后电话
 
 /**
+ * 摄像头信息
+ */
+const val CAMERA_NAME = "camera_name"//摄像头名称
+const val CAMERA_IP = "camera_ip"//摄像头IP
+const val CAMERA_PORT = "camera_port"//摄像头端口号
+const val CAMERA_USERNAME = "camera_username"//摄像头用户名
+const val CAMERA_PWD = "camera_pwd"//摄像头密码
+
+/**
  * 操作超时
  */
 const val WARNING_FUNCTION_TIMEOVER = "function_timeover"
@@ -88,6 +104,7 @@ class Constant {
                 this[ROLE] = 4
                 this[LAYOUT] = 5
                 this[FACTORY] = 6
+                this[DESCRIPTION] = 7
             }
         }
 
@@ -99,6 +116,7 @@ class Constant {
                 this[4] = ROLE
                 this[5] = LAYOUT
                 this[6] = FACTORY
+                this[7] = DESCRIPTION
             }
         }
 

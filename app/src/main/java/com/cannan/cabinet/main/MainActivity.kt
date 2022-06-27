@@ -34,10 +34,13 @@ import com.wbliot.smart.bean.SmartSendInfo
 import com.wbliot.smart.callback.SmartDeviceControlListener
 import com.wbliot.smart.callback.SmartDeviceInfoListener
 import kotlinx.android.synthetic.main.activity_main.*
+import kotlinx.android.synthetic.main.activity_main.time
+import kotlinx.android.synthetic.main.warning_item_layout.*
 import org.greenrobot.eventbus.EventBus
 import org.greenrobot.eventbus.Subscribe
 import org.greenrobot.eventbus.ThreadMode
 import java.io.File
+import java.text.DecimalFormat
 import java.util.concurrent.ScheduledFuture
 
 
@@ -55,6 +58,10 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
     lateinit var onRecycler: () -> Unit
     var lightOpen = false
 
+    var tem1 = 0f
+    var hum1 = 0f
+    var tem2 = 0f
+    var hum2 = 0f
     var login = true
     var remove = false
     var temup = 0.0f
@@ -64,6 +71,8 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
     var putNum = 0
     var timeout = 200
     var taskTimeout = 200
+    var temTaskStart = true
+    var isSetTemHum = true
     lateinit var timeFuture: ScheduledFuture<*>
 
     companion object {
@@ -283,6 +292,15 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
             if (remove) {
                 LoadingUtil.dismiss()
             }
+            if (temTaskStart) {
+                temTaskStart = false
+                getAllTem()
+            }
+            if (isSetTemHum) {
+                isSetTemHum = false
+                setTemHum()
+            }
+
 //            startWarningService()
         }
 
@@ -378,7 +396,6 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
          * 灯控制
          */
         override fun onLightControl(deviceId: String?, success: Boolean) {
-            LogUtil.e("onLightControl", success.toString())
         }
 
 
@@ -432,31 +449,48 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
             temperature: Float,
             humidity: Float
         ) {
-            LogUtil.e("温度检测")
-            if (temdown != 0.0f && temperature < temdown) {
-                val warningBean =
-                    WarnBillBean("", "", WARNING_TEM_LOW, "", 0, System.currentTimeMillis())
-                Bs.instance.getWarningDao().insert(warningBean)
-                SplashActivity.mTts?.startSpeaking("温度超限，请处理", null)
+            if (i == 1) {
+                tem1 = temperature
+                hum1 = humidity
             }
-            if (temup != 0.0f && temperature > temup) {
-                val warningBean =
-                    WarnBillBean("", "", WARNING_TEM_OVER, "", 0, System.currentTimeMillis())
-                Bs.instance.getWarningDao().insert(warningBean)
-                SplashActivity.mTts?.startSpeaking("温度超限，请处理", null)
+            if (i == 2) {
+                tem2 = temperature
+                hum2 = humidity
             }
-            if (humdown != 0.0f && humidity < humdown) {
-                val warningBean =
-                    WarnBillBean("", "", WARNING_HUM_LOW, "", 0, System.currentTimeMillis())
-                Bs.instance.getWarningDao().insert(warningBean)
-                SplashActivity.mTts?.startSpeaking("湿度超限，请处理", null)
+            MainLooper.runOnUiThread {
+                val df = DecimalFormat("#.0")
+                tem_content.text =
+                    "温湿度:${df.format(tem1)}°C;${df.format(hum1)}     温湿度:${df.format(tem2)}°C;${
+                        df.format(
+                            hum2
+                        )
+                    } "
             }
-            if (humup != 0.0f && humidity > humup) {
-                val warningBean =
-                    WarnBillBean("", "", WARNING_HUM_OVER, "", 0, System.currentTimeMillis())
-                Bs.instance.getWarningDao().insert(warningBean)
-                SplashActivity.mTts?.startSpeaking("湿度超限，请处理", null)
-            }
+
+//            if (temdown != 0.0f && temperature < temdown) {
+//                val warningBean =
+//                    WarnBillBean("", "", WARNING_TEM_LOW, "", 0, System.currentTimeMillis())
+//                Bs.instance.getWarningDao().insert(warningBean)
+//                SplashActivity.mTts?.startSpeaking("温度超限，请处理", null)
+//            }
+//            if (temup != 0.0f && temperature > temup) {
+//                val warningBean =
+//                    WarnBillBean("", "", WARNING_TEM_OVER, "", 0, System.currentTimeMillis())
+//                Bs.instance.getWarningDao().insert(warningBean)
+//                SplashActivity.mTts?.startSpeaking("温度超限，请处理", null)
+//            }
+//            if (humdown != 0.0f && humidity < humdown) {
+//                val warningBean =
+//                    WarnBillBean("", "", WARNING_HUM_LOW, "", 0, System.currentTimeMillis())
+//                Bs.instance.getWarningDao().insert(warningBean)
+//                SplashActivity.mTts?.startSpeaking("湿度超限，请处理", null)
+//            }
+//            if (humup != 0.0f && humidity > humup) {
+//                val warningBean =
+//                    WarnBillBean("", "", WARNING_HUM_OVER, "", 0, System.currentTimeMillis())
+//                Bs.instance.getWarningDao().insert(warningBean)
+//                SplashActivity.mTts?.startSpeaking("湿度超限，请处理", null)
+//            }
         }
 
         /**
@@ -496,7 +530,8 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
      */
     fun openDrawer(position: Int) {
         if (cabinetList.size > 0) {
-            SplashActivity.mTts?.startSpeaking((position + 1).toString() + "号抽屉打开",null)
+            SplashActivity.mTts?.startSpeaking((position + 1).toString() + "号抽屉打开", null)
+            openDrawerLight()
             SmartControlEntrance.getInstance().sendMessage(
                 SmartSendInfo.Builder().lockControl(cabinetList[0], position + 1, 1).build()
             )
@@ -602,8 +637,7 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
     }
 
     fun getGridStatusDrawerCode(
-        position: Int,
-        gridListenerDrawerCode: (Int, ArrayList<Boolean>) -> Unit
+        position: Int, gridListenerDrawerCode: (Int, ArrayList<Boolean>) -> Unit
     ) {
         LogUtil.e("获取抽屉position", position)
         this.gridListenerDrawerCode = gridListenerDrawerCode
@@ -671,6 +705,18 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
         )
     }
 
+    lateinit var pt: ScheduledFuture<*>
+    fun openGridLight(drawer: Int, gridCode: Int, box: Boolean) {
+        var time = 0
+        pt = poolWith(0, 100) {
+            if (time >= 2) {
+                pt.cancel(false)
+            }
+            openDrawerLight(drawer, gridCode, box)
+            time++
+        }
+    }
+
 
     /**
      * 打开指定格子的灯
@@ -679,12 +725,20 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
      * 格子号
      * 是否是盒子
      */
-    fun openDrawerLight(drawer: Int, gridCode: Int, box: Boolean) {
-        LogUtil.e("控制灯", drawer)
+    private fun openDrawerLight(drawer: Int, gridCode: Int, box: Boolean) {
         var list = arrayListOf<Int>()
-        if (box) {
+        if (!box) {
             for (index in 0..63) {
                 if (index == gridCode) {
+                    list.add(0x03)
+                } else {
+                    list.add(0x00)
+                }
+            }
+        } else {
+            var startPosition = 3 * (gridCode - 1) + gridCode / 2
+            for (index in 0..63) {
+                if (index == startPosition || index == startPosition + 1 || index == startPosition + 2) {
                     list.add(0x03)
                 } else {
                     list.add(0x00)
@@ -815,9 +869,116 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
                 }
                 time++
             }
-
-
         }
+    }
+
+    lateinit var lightTask: ScheduledFuture<*>
+
+    /**
+     * 开闪光灯
+     */
+    fun startWarningLight() {
+        if (::lightTask.isInitialized) {
+            lightTask.cancel(false)
+        }
+        if (cabinetList.size > 0) {
+            var time = 0
+            lightTask = poolWith(0, 100) {
+                SmartControlEntrance.getInstance().sendMessage(
+                    SmartSendInfo.Builder()
+                        .warningOutput(cabinetList[0], lightOpen, true, false, false, false).build()
+                )
+                pool(50) {
+                    SmartControlEntrance.getInstance().sendMessage(
+                        SmartSendInfo.Builder()
+                            .warningOutput(cabinetList[0], lightOpen, false, true, false, false)
+                            .build()
+                    )
+                }
+                time++
+            }
+        }
+    }
+
+
+    /**
+     * 关闭闪光灯
+     */
+    fun stopWarning() {
+        if (::lightTask.isInitialized) {
+            lightTask.cancel(false)
+        }
+    }
+
+
+    fun getAllTem() {
+        poolWith(0, 10000) {
+            SmartControlEntrance.getInstance().sendMessage(
+                SmartSendInfo.Builder().getTemperatureHumidity(cabinetList[0], 2).build()
+            )
+        }
+        pool(100) {
+            poolWith(0, 10000) {
+                SmartControlEntrance.getInstance().sendMessage(
+                    SmartSendInfo.Builder().getTemperatureHumidity(cabinetList[0], 1).build()
+                )
+            }
+        }
+    }
+
+
+    fun setTemHum() {
+        pool {
+            var list = Bs.instance.getArgumentDao().getSettingTemHum()
+            var tem = ""
+            var hum = ""
+            var open = ""
+            list.forEach {
+                when (it.key) {
+                    SYSTEM_TEM -> {
+                        tem = it.value
+                    }
+                    SYSTEM_HUM -> {
+                        hum = it.value
+                    }
+                    SYSTEM_TEM_HUM_OPEN -> {
+                        open = it.value
+                    }
+                }
+            }
+            if (tem != "" && hum != "" && open != "") {
+                if (cabinetList.size > 0) {
+                    SmartControlEntrance.getInstance().sendMessage(
+                        SmartSendInfo.Builder().setTemperatureHumidity(
+                            cabinetList[0],
+                            tem.toInt(),
+                            hum.toInt()
+                        ).build()
+                    )
+                }
+            }
+        }
+    }
+
+
+    /**
+     * 开绿灯
+     */
+    fun openDrawerLight() {
+        SmartControlEntrance.getInstance().sendMessage(
+            SmartSendInfo.Builder()
+                .warningOutput(cabinetList[0], lightOpen, true, false, false, false).build()
+        )
+    }
+
+    /**
+     * 关开绿灯
+     */
+    fun closeDrawerLight() {
+        SmartControlEntrance.getInstance().sendMessage(
+            SmartSendInfo.Builder()
+                .warningOutput(cabinetList[0], lightOpen, false, false, false, false).build()
+        )
     }
 
 }

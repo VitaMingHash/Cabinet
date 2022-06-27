@@ -22,7 +22,7 @@ import com.cannan.lib.view.dialog.DialogTool
  * 2022/5/10
  *
  */
-class DrawerPickGridAdapter() : RecyclerView.Adapter<DrawerPickGridAdapter.Holder>() {
+class DrawerPickGridAdapter: RecyclerView.Adapter<DrawerPickGridAdapter.Holder>() {
     var list: MutableList<GridBean> = mutableListOf()
 
 
@@ -50,16 +50,35 @@ class DrawerPickGridAdapter() : RecyclerView.Adapter<DrawerPickGridAdapter.Holde
         if (list[position].batch == "" && list[position].validity == "" && list[position].factory == "") {
             holder.emptytv.visibility = View.VISIBLE
             holder.putTV.visibility = View.GONE
-            holder.detailll.visibility = View.GONE
+            holder.contain.visibility = View.GONE
+            holder.code.setTextColor(
+                ContextCompat.getColor(
+                    holder.code.context,
+                    R.color.color_262A30
+                )
+            )
         } else {
             if (list[position].put) {
                 holder.emptytv.visibility = View.GONE
                 holder.putTV.visibility = View.VISIBLE
-                holder.detailll.visibility = View.GONE
+                holder.code.setTextColor(
+                    ContextCompat.getColor(
+                        holder.code.context,
+                        R.color.color_27C777
+                    )
+                )
+                holder.contain.visibility = View.GONE
             } else {
                 holder.emptytv.visibility = View.GONE
                 holder.putTV.visibility = View.GONE
-                holder.detailll.visibility = View.VISIBLE
+                holder.contain.visibility = View.VISIBLE
+
+                holder.code.setTextColor(
+                    ContextCompat.getColor(
+                        holder.code.context,
+                        R.color.color_262A30
+                    )
+                )
             }
         }
 
@@ -77,6 +96,7 @@ class DrawerPickGridAdapter() : RecyclerView.Adapter<DrawerPickGridAdapter.Holde
         var putTV = itemView.findViewById<TextView>(R.id.putTV)
         var emptytv = itemView.findViewById<TextView>(R.id.emptytv)
         var detailll = itemView.findViewById<LinearLayout>(R.id.detailll)
+        var contain = itemView.findViewById<TextView>(R.id.contain)
 
     }
 }

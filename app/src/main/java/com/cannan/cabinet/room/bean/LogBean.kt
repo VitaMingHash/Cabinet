@@ -32,7 +32,12 @@ data class LogBean(
     /**
      * 创建时间
      */
-    var time: Long = System.currentTimeMillis(),
+    var startTime: Long = System.currentTimeMillis(),
+
+    /**
+     * 结束时间
+     */
+    var endTime: Long = System.currentTimeMillis(),
 
     ) {
     @PrimaryKey(autoGenerate = true)

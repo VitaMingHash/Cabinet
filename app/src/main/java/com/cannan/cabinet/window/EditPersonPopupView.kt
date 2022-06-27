@@ -1,23 +1,17 @@
 package com.cannan.cabinet.window
 
 import android.content.Context
-import android.content.Intent
 import android.graphics.Color
 import android.text.TextUtils
-import android.util.Log
 import android.view.View
 import android.widget.EditText
 import android.widget.TextView
-import androidx.activity.result.contract.ActivityResultContracts
 import com.cannan.cabinet.*
 import com.cannan.cabinet.data.ParameterData
 import com.cannan.cabinet.event.InfoRecordEvent
 import com.cannan.cabinet.event.UpdateUserListEvent
-import com.cannan.cabinet.login.activity.FaceRegisterActivity
-import com.cannan.cabinet.login.activity.FingerRegisterActivity
 import com.cannan.cabinet.room.bean.ParameterBean
 import com.cannan.cabinet.room.bean.UserBean
-import com.cannan.cabinet.room.dao.ParameterDao
 import com.cannan.cabinet.utils.aop.AlertCheckUtil
 import com.cannan.cabinet.utils.aop.AlertUtil
 import com.cannan.lib.framework.BaseActivity

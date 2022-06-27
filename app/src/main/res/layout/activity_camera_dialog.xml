@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="400px"
+    android:layout_height="400px"
+    android:background="@drawable/item_radius_5_white"
+    android:orientation="vertical"
+    tools:context=".add.activity.VerifyActivity">
+
+
+    <SurfaceView
+        android:id="@+id/surface"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginLeft="20px"
+        android:layout_marginTop="70px"
+        android:layout_marginRight="20px"
+        android:layout_marginBottom="20px"
+        android:background="@color/select_title_text" />
+
+    <ImageView
+        android:id="@+id/close"
+        android:layout_width="40px"
+        android:layout_height="40px"
+        android:layout_alignParentRight="true"
+        android:layout_marginTop="20px"
+        android:layout_marginRight="20px"
+        android:background="@drawable/item_radius_5_297ff9"
+        android:padding="8px"
+        android:src="@mipmap/menu_close" />
+</RelativeLayout>

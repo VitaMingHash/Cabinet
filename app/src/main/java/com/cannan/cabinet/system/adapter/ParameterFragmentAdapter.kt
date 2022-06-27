@@ -1,5 +1,6 @@
 package com.cannan.cabinet.system.adapter
 
+import android.content.Context
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -7,6 +8,7 @@ import android.widget.CheckBox
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.cannan.cabinet.*
+import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.room.bean.ArgumentBean
 import com.cannan.cabinet.window.BaseEditPopupView
 import com.cannan.cabinet.window.EditParamPopupView
@@ -22,7 +24,10 @@ import com.cannan.lib.utils.MainLooper
  * 2022/5/10
  *
  */
-class ParameterFragmentAdapter(var argumentMap: MutableMap<String, ArgumentBean>) :
+class ParameterFragmentAdapter(
+    var activity: MainActivity,
+    var argumentMap: MutableMap<String, ArgumentBean>
+) :
     RecyclerView.Adapter<ParameterFragmentAdapter.Holder>(),
     BaseEditPopupView.DataUpdateListener {
     var list: MutableList<String> = mutableListOf()
@@ -51,6 +56,15 @@ class ParameterFragmentAdapter(var argumentMap: MutableMap<String, ArgumentBean>
         var argument: ArgumentBean? = null
         val item = list[position]
         when (item) {
+            "温度控制" -> {
+                holder.checkBox.visibility = View.VISIBLE
+                val tem = argumentMap[SYSTEM_TEM_HUM_OPEN]
+                argument = argumentMap[SYSTEM_TEM_HUM_OPEN]
+                holder.checkBox.isChecked = tem?.value == "1"
+                holder.valueTv.text =
+                    "温度:${argumentMap[SYSTEM_TEM]?.value}"
+            }
+
             "温度监控" -> {
                 holder.checkBox.visibility = View.VISIBLE
                 val tem = argumentMap[WARNING_TEM]
@@ -105,6 +119,13 @@ class ParameterFragmentAdapter(var argumentMap: MutableMap<String, ArgumentBean>
                 holder.checkBox.visibility = View.GONE
                 holder.valueTv.text = argumentMap[AFTER_SALE_CALL]?.value
             }
+
+            "视频信息" -> {
+                holder.checkBox.visibility = View.GONE
+                val ip = argumentMap[CAMERA_IP]?.value
+                val port = argumentMap[CAMERA_PORT]?.value
+                holder.valueTv.text = "IP地址  $ip:$port"
+            }
         }
         holder.keyTV.text = item
         holder.editTv.clickSingle() {
@@ -113,7 +134,9 @@ class ParameterFragmentAdapter(var argumentMap: MutableMap<String, ArgumentBean>
                     holder.editTv.context,
                     list[position],
                     argumentMap
-                ).apply {
+                ) {
+                    activity.setTemHum()
+                }.apply {
                     mDataUpdateListener = this@ParameterFragmentAdapter
                 })
         }

@@ -16,10 +16,14 @@ import com.cannan.cabinet.event.AppLOG
 import com.cannan.cabinet.event.UpdateDrugEvent
 import com.cannan.cabinet.room.bean.DrugBean
 import com.cannan.cabinet.utils.aop.AlertCheckUtil
+import com.cannan.lib.fa
+import com.cannan.lib.fc
 import com.cannan.lib.framework.BaseActivity
+import com.cannan.lib.threadpool.Pool
 import com.cannan.lib.utils.MainLooper
 import com.cannan.lib.view.alert.AlertToastUtil
 import kotlinx.android.synthetic.main.drug_fragment_item.view.*
+import kotlinx.android.synthetic.main.layout_edit_drug.view.*
 import org.greenrobot.eventbus.EventBus
 
 class EditDrugPopupView(context: Context, drugBean: DrugBean?) :
@@ -35,6 +39,7 @@ class EditDrugPopupView(context: Context, drugBean: DrugBean?) :
     lateinit var countEdit: EditText
     lateinit var safeCountEdit: EditText
     lateinit var cotainContainer: View
+    lateinit var descriptionAlert: AlertCheckUtil
     var mParameterData: ParameterData
     var wrapSpecificationDialog: AlertCheckUtil? = null
     var wrapUnitDialog: AlertCheckUtil? = null
@@ -101,7 +106,39 @@ class EditDrugPopupView(context: Context, drugBean: DrugBean?) :
                 initParamConfig()
 
             }
+        }
 
+        Pool.instance.schedule {
+            var map = ParameterData().getKeyToParameterMapStringMap()
+            val list = map[DESCRIPTION]
+            MainLooper.runOnUiThread {
+                descriptionAlert =
+                    AlertCheckUtil.Builder(context)
+//                        .apply {
+//                            list?.forEachIndexed { index, parameterBean ->
+//                                if (parameterBean.key == edit_drug_classnmae.text.toString()) {
+//                                    this.setCheckedPosition(index)
+//                                    return@forEachIndexed
+//                                }
+//                            }
+//                        }
+                        .apply {
+                            list?.forEach {
+                                this.addItem(it.key)
+                            }
+                        }
+                        .setOnItemClickListener { s, i, alert ->
+                            edit_drug_classnmae.setText(s)
+                            alert.dismiss()
+                        }
+                        .build(select_drug)
+            }
+        }
+
+
+
+        select_drug.setOnClickListener {
+            descriptionAlert.show()
         }
 
     }

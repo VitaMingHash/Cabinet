@@ -16,6 +16,7 @@
     <color name="color_DC5C1C">#DC5C1C</color>
     <color name="color_10_DC5C1C">#1ADC5C1C</color>
     <color name="color_30_DC5C1C">#4DDC5C1C</color>
+    <color name="current_time_text">#666666</color>
     <color name="color_5C626B">#5C626B</color>
     <color name="color_70_white">#B3FFFFFF</color>
     <color name="color_10_white">#1AFFFFFF</color>
@@ -24,4 +25,8 @@
     <color name="color_959BA3">#959BA3</color>
     <color name="color_10_27C777">#1A27C777</color>
     <color name="color_FF6D46">#FF6D46</color>
+    <color name="main_bg">#F0F0F0</color>
+    <color name="content_text">#000000</color>
+    <color name="current_time_bg">#FFFFFF</color>
+    <color name="select_title_text">#B0B0B0</color>
 </resources>

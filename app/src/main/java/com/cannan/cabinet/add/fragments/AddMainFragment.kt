@@ -38,6 +38,7 @@ import kotlinx.android.synthetic.main.fragment_add_main.add_bill
  */
 class AddMainFragment : BaseMVPFragment<AddMainPresenter>() {
     var clicked = 1
+    var startTime = 0L
     lateinit var adapter: AddFragmentMainListAdapter
     lateinit var adapter2: AddFragmentMainRecordListAdapter
 
@@ -46,6 +47,8 @@ class AddMainFragment : BaseMVPFragment<AddMainPresenter>() {
     }
 
     override fun initView(view: View, savedInstanceState: Bundle?) {
+        createLog()
+        startTime = System.currentTimeMillis()
         ll1.clickSingle {
             if (clicked == 1) {
                 return@clickSingle
@@ -79,7 +82,6 @@ class AddMainFragment : BaseMVPFragment<AddMainPresenter>() {
         back.clickSingle {
             activity?.onBackPressed()
         }
-        createLog()
     }
 
     override fun initData() {
@@ -140,6 +142,7 @@ class AddMainFragment : BaseMVPFragment<AddMainPresenter>() {
                 MainActivity.userBean?.codeName.toString(),
                 MainActivity.userBean?.userName.toString(),
                 ADDDRUG,
+                startTime,
                 System.currentTimeMillis()
             )
             Bs.instance.getLogDao().insert(logBean)

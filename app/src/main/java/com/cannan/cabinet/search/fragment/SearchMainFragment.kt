@@ -26,6 +26,7 @@ import kotlinx.android.synthetic.main.fragment_search_main.*
  *
  */
 class SearchMainFragment : BaseMVPFragment<AddMainPresenter>() {
+    var startime = 0L
     var position = 0
     var year = ""
     var month = ""
@@ -36,6 +37,7 @@ class SearchMainFragment : BaseMVPFragment<AddMainPresenter>() {
     }
 
     override fun initView(view: View, savedInstanceState: Bundle?) {
+        createLog()
         var usbPrinter = USBPrinter.getInstance();
         usbPrinter.initPrinter(activity as MainActivity);
 
@@ -110,7 +112,6 @@ class SearchMainFragment : BaseMVPFragment<AddMainPresenter>() {
             click(3)
         }
         showFragment(SearchAddFragment())
-        createLog()
     }
 
     override fun initData() {
@@ -204,6 +205,7 @@ class SearchMainFragment : BaseMVPFragment<AddMainPresenter>() {
                 MainActivity.userBean?.codeName.toString(),
                 MainActivity.userBean?.userName.toString(),
                 SEARCH,
+                startime,
                 System.currentTimeMillis(),
             )
             Bs.instance.getLogDao().insert(logBean)
