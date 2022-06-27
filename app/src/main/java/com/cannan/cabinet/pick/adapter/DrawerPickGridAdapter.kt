@@ -31,11 +31,11 @@ class DrawerPickGridAdapter() : RecyclerView.Adapter<DrawerPickGridAdapter.Holde
         notifyDataSetChanged()
     }
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): DrawerPickGridAdapter.Holder {
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): Holder {
         return Holder(LayoutInflater.from(parent.context).inflate(R.layout.pick_putgrid_item_layout, parent, false))
     }
 
-    override fun onBindViewHolder(holder: DrawerPickGridAdapter.Holder, position: Int) {
+    override fun onBindViewHolder(holder: Holder, position: Int) {
         if (list[position].code < 10) {
             holder.code.text = "0${list[position].code}"
         } else {

@@ -24,11 +24,11 @@ class PutDetailListAdapter(var putAddBean: PutDetailListBean) : RecyclerView.Ada
         notifyDataSetChanged()
     }
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): PutDetailListAdapter.Holder {
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): Holder {
         return Holder(LayoutInflater.from(parent.context).inflate(R.layout.putdetail_item_layout, parent, false))
     }
 
-    override fun onBindViewHolder(holder: PutDetailListAdapter.Holder, position: Int) {
+    override fun onBindViewHolder(holder: Holder, position: Int) {
         holder.position.text = (position + 1).toString()
         holder.drugCode.text = putAddBean.drugCode
         holder.name.text = putAddBean.name

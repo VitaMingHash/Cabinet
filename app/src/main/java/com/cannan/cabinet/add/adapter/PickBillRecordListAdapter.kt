@@ -34,11 +34,11 @@ class PickBillRecordListAdapter() : RecyclerView.Adapter<PickBillRecordListAdapt
         notifyDataSetChanged()
     }
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): PickBillRecordListAdapter.Holder {
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): Holder {
         return Holder(LayoutInflater.from(parent.context).inflate(R.layout.addbillrecord_layout, parent, false))
     }
 
-    override fun onBindViewHolder(holder: PickBillRecordListAdapter.Holder, position: Int) {
+    override fun onBindViewHolder(holder: Holder, position: Int) {
         holder.sendTime.text = list.get(position).billBean.createTime.dt()
         holder.add_person.text = list.get(position).billBean.personName
         holder.drug_name.text = getDrug(list.get(position).detailList.toMutableList())

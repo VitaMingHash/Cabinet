@@ -19,7 +19,9 @@ import com.cannan.cabinet.utils.aop.AlertUtil
 import com.cannan.lib.clickSingle
 import com.cannan.lib.fc
 import com.cannan.lib.framework.BaseMVPFragment
+import com.cannan.lib.threadpool.Pool
 import com.cannan.lib.utils.LogUtil
+import com.cannan.lib.utils.MainLooper
 import kotlinx.android.synthetic.main.fragment_start_direct.*
 import kotlinx.android.synthetic.main.fragment_start_pick.*
 import kotlinx.android.synthetic.main.fragment_start_pick.add_bill
@@ -110,7 +112,7 @@ class StartPickFragment(var bean: UnPickBillAll?) : BaseMVPFragment<StartPickPre
 
         recyclerview2.layoutManager = GridLayoutManager(activity, 2)
         adapterDrawer =
-            StartPickDrawerGridAdapter(bean, activity as MainActivity) { drawerBean, position ->
+            StartPickDrawerGridAdapter(bean, activity as MainActivity, { drawerBean, position ->
                 var unAdd: UnPickBillBean? = null
                 bean?.detailList?.forEach {
                     if (it.clicked) {
@@ -127,7 +129,23 @@ class StartPickFragment(var bean: UnPickBillAll?) : BaseMVPFragment<StartPickPre
                         list
                     )
                 )
-            }
+            }, {
+                (activity as MainActivity).openDrawer(it)
+                (activity as MainActivity).clearDrawer()
+                Pool.instance.schedule {
+                    var list =
+                        Bs.instance.getDataDao()
+                            .getEmptyDrugByDrawerCode(adapterDrawer.list[it].drawerCode)
+                    list.forEach {
+                        it.type = "2"
+                    }
+                    Bs.instance.getDataDao().updateList(list)
+                    MainLooper.runOnUiThread {
+                        adapterDrawer.emptyNum = 0
+                        adapterDrawer.setData(0, adapterDrawer.list)
+                    }
+                }
+            })
 
         recyclerview2.adapter = adapterDrawer
     }

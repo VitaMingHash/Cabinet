@@ -47,7 +47,7 @@ class CreatePickAdapter(var activity: CreatePickActivity) : RecyclerView.Adapter
         notifyDataSetChanged()
     }
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): CreatePickAdapter.Holder {
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): Holder {
         return Holder(LayoutInflater.from(parent.context).inflate(R.layout.create_pick_item_layout, parent, false))
     }
 

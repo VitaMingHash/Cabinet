@@ -64,7 +64,6 @@ class StartDirectDrawerGridAdapter(
     ) {
         holder.drawerName.text = list[position].drawerName
 
-
         holder.clear_empty.clickSingle {
             if (list[position].type == 4) {
                 activity.openDrawer(position)
@@ -76,6 +75,7 @@ class StartDirectDrawerGridAdapter(
                         it.type = "2"
                     }
                     Bs.instance.getDataDao().updateList(list)
+                    emptyNum = 0
                 }
             }
         }

@@ -34,11 +34,11 @@ class PickDirectDrugGridAdapter() : RecyclerView.Adapter<PickDirectDrugGridAdapt
         notifyDataSetChanged()
     }
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): PickDirectDrugGridAdapter.Holder {
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): Holder {
         return Holder(LayoutInflater.from(parent.context).inflate(R.layout.item_start_pick_direct_drug_grid, parent, false))
     }
 
-    override fun onBindViewHolder(holder: PickDirectDrugGridAdapter.Holder, @SuppressLint("RecyclerView") position: Int) {
+    override fun onBindViewHolder(holder: Holder, @SuppressLint("RecyclerView") position: Int) {
         holder.position.text = "00${position + 1}"
         holder.code.text = list[position].drugCode
         holder.name.text = list[position].name

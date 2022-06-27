@@ -38,11 +38,11 @@ class PickBillDetailGridAdapter() : RecyclerView.Adapter<PickBillDetailGridAdapt
         notifyDataSetChanged()
     }
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): PickBillDetailGridAdapter.Holder {
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): Holder {
         return Holder(LayoutInflater.from(parent.context).inflate(R.layout.item_pickbill_detail_grid, parent, false))
     }
 
-    override fun onBindViewHolder(holder: PickBillDetailGridAdapter.Holder, @SuppressLint("RecyclerView") position: Int) {
+    override fun onBindViewHolder(holder: Holder, @SuppressLint("RecyclerView") position: Int) {
         holder.position.text = "00${position + 1}"
         holder.code.text = list[position].drugCode
         holder.name.text = list[position].name

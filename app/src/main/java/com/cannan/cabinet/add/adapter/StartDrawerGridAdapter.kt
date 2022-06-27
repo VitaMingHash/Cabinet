@@ -20,6 +20,7 @@ import com.cannan.cabinet.utils.aop.toast.ToastUtil
 import com.cannan.lib.clickSingle
 import com.cannan.lib.threadpool.Pool
 import com.cannan.lib.utils.LogUtil
+import com.cannan.lib.utils.MainLooper
 import kotlinx.android.synthetic.main.login_fragment.*
 import java.math.BigDecimal
 import java.util.concurrent.ScheduledFuture
@@ -32,7 +33,8 @@ import java.util.concurrent.ScheduledFuture
 class StartDrawerGridAdapter(
     var bean: UnAddBillAll?,
     var activity: MainActivity,
-    var clickItem: (DrawerBean, Int) -> Unit
+    var clickItem: (DrawerBean, Int) -> Unit,
+    var clear: (Int) -> Unit
 ) : RecyclerView.Adapter<StartDrawerGridAdapter.Holder>() {
     var emptyNum = 0
     var list: MutableList<DrawerBean> = mutableListOf()
@@ -49,7 +51,7 @@ class StartDrawerGridAdapter(
     override fun onCreateViewHolder(
         parent: ViewGroup,
         viewType: Int
-    ): StartDrawerGridAdapter.Holder {
+    ): Holder {
         return Holder(
             LayoutInflater.from(parent.context)
                 .inflate(R.layout.item_start_drawer_grid, parent, false)
@@ -57,19 +59,10 @@ class StartDrawerGridAdapter(
     }
 
     override fun onBindViewHolder(
-        holder: StartDrawerGridAdapter.Holder,
+        holder: Holder,
         @SuppressLint("RecyclerView") position: Int
     ) {
         holder.drawerName.text = list[position].drawerName
-
-
-        holder.clear_empty.clickSingle {
-            if (list[position].type == 4) {
-                activity.openDrawer(position)
-                activity.clearDrawer()
-            }
-        }
-
         if (list[position].type == 4) {
             holder.drawerEmpty.visibility = View.VISIBLE
             holder.emptyll.visibility = View.VISIBLE
@@ -118,7 +111,10 @@ class StartDrawerGridAdapter(
                     )
                 )
             }
-            holder.itemView.clickSingle {
+        }
+
+        holder.itemView.clickSingle {
+            if (list[position].type != 4) {
                 if (list[position].drugName == "") {
                     AlertUtil.Builder(activity)
                         .setTitle("提示")
@@ -137,15 +133,15 @@ class StartDrawerGridAdapter(
                 }
                 if (list[position].checked || bean == null) {
                     activity.openDrawer(position)
-//                    activity.openDrawer(6)
                     activity.getDrawerStatus {
                     }
                     clickItem.invoke(list[position], position)
                 }
+            } else {
+                clear.invoke(position)
             }
+
         }
-
-
     }
 
     override fun getItemCount(): Int {

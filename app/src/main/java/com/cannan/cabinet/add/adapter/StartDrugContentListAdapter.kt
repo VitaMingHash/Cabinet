@@ -24,11 +24,11 @@ class StartDrugContentListAdapter(var click: (Int) -> Unit) : RecyclerView.Adapt
         notifyDataSetChanged()
     }
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): StartDrugContentListAdapter.Holder {
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): Holder {
         return Holder(LayoutInflater.from(parent.context).inflate(R.layout.startcontent_item_layout, parent, false))
     }
 
-    override fun onBindViewHolder(holder: StartDrugContentListAdapter.Holder, position: Int) {
+    override fun onBindViewHolder(holder: Holder, position: Int) {
         holder.tv.text = list[position].cabinetName
 
         if (list[position].clicked) {

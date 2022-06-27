@@ -26,11 +26,11 @@ class CheckFragmentMainRecordListAdapter(var onClick: (CheckDrugBean) -> Unit) :
         notifyDataSetChanged()
     }
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): CheckFragmentMainRecordListAdapter.Holder {
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): Holder {
         return Holder(LayoutInflater.from(parent.context).inflate(R.layout.check_fragment_main_item_layout2, parent, false))
     }
 
-    override fun onBindViewHolder(holder: CheckFragmentMainRecordListAdapter.Holder, position: Int) {
+    override fun onBindViewHolder(holder: Holder, position: Int) {
         holder.position.text = (position + 1).toString()
         holder.time.text = TimeUtil.getYMD(list[position].createTime)
         holder.name.text = list[position].personName

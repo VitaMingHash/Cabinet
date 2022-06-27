@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.view.View
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.cannan.cabinet.Bs
 import com.cannan.cabinet.R
 import com.cannan.cabinet.add.adapter.StartDrawerGridAdapter
 import com.cannan.cabinet.add.adapter.StartDrugContentListAdapter
@@ -12,6 +13,7 @@ import com.cannan.cabinet.add.bean.AddCabinetBean
 import com.cannan.cabinet.add.presenter.StartAddPresenter
 import com.cannan.lib.clickSingle
 import com.cannan.cabinet.main.MainActivity
+import com.cannan.cabinet.pool
 import com.cannan.cabinet.room.bean.DrugBean
 import com.cannan.cabinet.room.bean.ParameterBean
 import com.cannan.cabinet.room.bean.UnAddBillAll
@@ -19,6 +21,9 @@ import com.cannan.cabinet.room.bean.UnAddBillBean
 import com.cannan.cabinet.utils.aop.AlertUtil
 import com.cannan.lib.fc
 import com.cannan.lib.framework.BaseMVPFragment
+import com.cannan.lib.threadpool.Pool
+import com.cannan.lib.utils.LogUtil
+import com.cannan.lib.utils.MainLooper
 import kotlinx.android.synthetic.main.fragment_start_add.*
 
 /**
@@ -102,7 +107,7 @@ class StartAddFragment(var bean: UnAddBillAll?) : BaseMVPFragment<StartAddPresen
 
         recyclerview2.layoutManager = GridLayoutManager(activity, 2)
         adapterDrawer =
-            StartDrawerGridAdapter(bean, activity as MainActivity) { drawerBean, position ->
+            StartDrawerGridAdapter(bean, activity as MainActivity, { drawerBean, position ->
                 var unAdd: UnAddBillBean? = null
                 bean?.detailList?.forEach {
                     if (it.clicked) {
@@ -119,7 +124,23 @@ class StartAddFragment(var bean: UnAddBillAll?) : BaseMVPFragment<StartAddPresen
                         list
                     )
                 )
-            }
+            }, {
+                (activity as MainActivity).openDrawer(it)
+                (activity as MainActivity).clearDrawer()
+                pool {
+                    var list =
+                        Bs.instance.getDataDao()
+                            .getEmptyDrugByDrawerCode(adapterDrawer.list[it].drawerCode)
+                    list.forEach {
+                        it.type = "2"
+                    }
+                    Bs.instance.getDataDao().updateList(list)
+                    MainLooper.runOnUiThread {
+                        adapterDrawer.emptyNum = 0
+                        adapterDrawer.setData(0, adapterDrawer.list)
+                    }
+                }
+            })
 
         recyclerview2.adapter = adapterDrawer
     }
