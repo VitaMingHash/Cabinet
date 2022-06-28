@@ -11,14 +11,23 @@
         <entry key="..\:/Program Files/Android/project/git/Cabinet/cabinet/app/src/main/res/layout/activity_main.xml" value="0.20625" />
         <entry key="..\:/Program Files/Android/project/git/Cabinet/cabinet/app/src/main/res/layout/fragment_add_main.xml" value="0.358695652173913" />
         <entry key="..\:/Program Files/Android/project/git/Cabinet/cabinet/app/src/main/res/layout/fragment_drawer_add.xml" value="0.20625" />
+        <entry key="..\:/Program Files/Android/project/git/Cabinet/cabinet/app/src/main/res/layout/fragment_cabinet.xml" value="0.358695652173913" />
+        <entry key="..\:/Program Files/Android/project/git/Cabinet/cabinet/app/src/main/res/layout/fragment_drawer_add.xml" value="0.33" />
         <entry key="..\:/Program Files/Android/project/git/Cabinet/cabinet/app/src/main/res/layout/fragment_drawer_reback.xml" value="0.20625" />
         <entry key="..\:/Program Files/Android/project/git/Cabinet/cabinet/app/src/main/res/layout/fragment_parameter.xml" value="0.358695652173913" />
         <entry key="..\:/Program Files/Android/project/git/Cabinet/cabinet/app/src/main/res/layout/fragment_start_direct.xml" value="0.358695652173913" />
         <entry key="..\:/Program Files/Android/project/git/Cabinet/cabinet/app/src/main/res/layout/home_fragment.xml" value="0.358695652173913" />
+        <entry key="..\:/Program Files/Android/project/git/Cabinet/cabinet/app/src/main/res/layout/item_check_drawer_grid.xml" value="0.20364583333333333" />
+        <entry key="..\:/Program Files/Android/project/git/Cabinet/cabinet/app/src/main/res/layout/item_start_drawer_grid.xml" value="0.9" />
         <entry key="..\:/Program Files/Android/project/git/Cabinet/cabinet/app/src/main/res/layout/layout_edit_param.xml" value="0.358695652173913" />
         <entry key="..\:/Program Files/Android/project/git/Cabinet/cabinet/app/src/main/res/layout/layout_parameter_item.xml" value="0.358695652173913" />
         <entry key="..\:/Program Files/Android/project/git/Cabinet/cabinet/app/src/main/res/layout/login_fragment.xml" value="0.1875" />
         <entry key="..\:/Program Files/Android/project/git/Cabinet/cabinet/app/src/main/res/layout/login_fragment_main.xml" value="0.358695652173913" />
+        <entry key="..\:/Program Files/Android/project/git/Cabinet/cabinet/app/src/main/res/layout/putgrid_item_layout.xml" value="0.5" />
+        <entry key="..\:/Program Files/Android/project/git/Cabinet/cabinet/app/src/main/res/layout/recycler_fragment.xml" value="0.13697916666666668" />
+        <entry key="..\:/Program Files/Android/project/git/Cabinet/cabinet/app/src/main/res/layout/recyclerfragment_main_item_layout.xml" value="0.67" />
+        <entry key="..\:/Program Files/Android/project/git/Cabinet/cabinet/app/src/main/res/layout/recyclerfragment_main_item_layout2.xml" value="0.2640625" />
+        <entry key="..\:/Program Files/Android/project/git/Cabinet/cabinet/lib/src/main/res/drawable/item_radius_10_white.xml" value="0.269" />
         <entry key="..\:/SVN/DY-2022-T002/10code/Cabinet/app/src/main/res/drawable/checked_img.xml" value="0.2345" />
         <entry key="..\:/SVN/DY-2022-T002/10code/Cabinet/app/src/main/res/drawable/cliced.xml" value="0.235" />
         <entry key="..\:/SVN/DY-2022-T002/10code/Cabinet/app/src/main/res/drawable/ic_launcher_background.xml" value="0.2345" />
@@ -127,7 +136,6 @@
         <entry key="app/src/main/res/layout/activity_add_bill_detail.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/activity_add_bill_record_detail.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/activity_camera2.xml" value="0.45316301703163014" />
-        <entry key="app/src/main/res/layout/activity_camera_dialog.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/activity_change_pwd.xml" value="0.24330900243309003" />
         <entry key="app/src/main/res/layout/activity_check_verify.xml" value="0.45316301703163014" />
         <entry key="app/src/main/res/layout/activity_choice.xml" value="0.45316301703163014" />
