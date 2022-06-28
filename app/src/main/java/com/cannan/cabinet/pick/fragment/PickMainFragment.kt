@@ -67,6 +67,7 @@ class PickMainFragment : BaseMVPFragment<PickMainPresenter>() {
         }
 
         directAdd.clickSingle {
+
             (activity as MainActivity).showFragment(DirectPickFragment())
         }
 
