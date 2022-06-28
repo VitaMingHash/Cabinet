@@ -56,8 +56,7 @@ class PickDrawerFragment(
     var position: Int,
     var drawerBean: DrawerBean,
     var unPickBillBean: UnPickBillBean?,
-    var cabinetList: MutableList<AddCabinetBean>,
-    var iscloseLight: Boolean
+    var cabinetList: MutableList<AddCabinetBean>
 ) : BaseMVPFragment<PickDrawerPresenter>() {
     lateinit var adapter2: DrawerPickGridAdapter
     lateinit var future: ScheduledFuture<*>
@@ -146,17 +145,8 @@ class PickDrawerFragment(
                 }
 
 //                LogUtil.e("计算最近效期")
-                // TODO: 显示问题 
-                //取药单取药 取出指定数量时关灯
-                if (iscloseLight && need_add_num.text.toString() != null && need_add_num.text.toString() != ""
-                    && need_add_num.text.toString() == added_num.text.toString()
-                ) {
-                    //关闭抽屉灯
-                    (activity as MainActivity).closeGridLight(position)
-                } else {
-                    showMin()
-                }
 
+                showMin()
                 //获取效期最近的
 //                var dt: String? = null
 //                var dtPosition = 0
@@ -191,6 +181,12 @@ class PickDrawerFragment(
                     }
                     if (added_num?.text?.toString()?.toInt() != pickNum) {
                         added_num?.text = pickNum.toString()
+                        // TODO: 显示问题
+                        //取药单取药 取出指定数量时关灯
+                        if (need_add_num?.text?.toString() != "null" && added_num?.text?.toString()?.toInt()!! >= pickNum) {
+                            //关闭抽屉灯
+                            (activity as MainActivity).closeGridLight(position)
+                        }
                     }
                     adapter2.setData(list)
                 }
