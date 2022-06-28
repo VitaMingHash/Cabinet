@@ -119,6 +119,7 @@ class RecycleMainFragment : BaseFragment() {
         list?.forEach {
             if (it.type == 4) {
                 emptyList.add(it)
+
             }
         }
         var map = mutableMapOf<String, List<DataBean>>()
