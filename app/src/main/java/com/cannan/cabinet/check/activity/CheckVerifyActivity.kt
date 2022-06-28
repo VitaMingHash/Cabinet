@@ -10,6 +10,7 @@ import com.cannan.cabinet.check.bean.ChangeGridBean
 import com.cannan.cabinet.view.time.day.TimeDayAlertUtil
 import com.cannan.lib.clickSingle
 import com.cannan.lib.framework.BaseActivity
+import com.cannan.lib.utils.LogUtil
 import kotlinx.android.synthetic.main.activity_check_verify.*
 import org.greenrobot.eventbus.EventBus
 import org.greenrobot.eventbus.Subscribe
@@ -90,21 +91,25 @@ class CheckVerifyActivity : BaseActivity() {
         success.clickSingle {
             var intent = Intent()
             if (clickPosition == 0 && result == 2) {
+                LogUtil.e("1111")
                 intent.putExtra(DATA, WITHOUT)
                 intent.putExtra(DATA2, position)
             } else if (clickPosition == 0 && result == 1) {
+                LogUtil.e("1111")
                 intent.putExtra(DATA, HAS)
                 intent.putExtra(DATA2, position)
                 intent.putExtra(DATA3, batchEd.text.toString())
                 intent.putExtra(DATA4, validityEd.text.toString())
                 intent.putExtra(DATA5, factoryEd.text.toString())
             } else if (clickPosition == 1 && result == 2) {
+                LogUtil.e("1111")
                 intent.putExtra(DATA, ERR_MOVE)
                 intent.putExtra(DATA2, position)
                 if (code != 0) {
                     intent.putExtra(DATA3, code - 1)
                 }
             } else if (clickPosition == 1 && result == 1) {
+                LogUtil.e("1111")
                 intent.putExtra(DATA, ERR)
                 intent.putExtra(DATA2, position)
             }

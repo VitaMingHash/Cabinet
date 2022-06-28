@@ -69,11 +69,13 @@ class DirectCheckPresenter : BasePresenter() {
         var queueMutableList = QueueMutableList(drawerRoomList) {
             isGetingStatus = false
             gridTask?.cancel(false)
+            LogUtil.e("1111")
             MainLooper.runOnUiThread {
                 LoadingUtil.dismiss()
                 (v as DirectCheckFragment).showCabinet(0, checkBeanList)
             }
         }
+        LogUtil.e("1111")
         queueMutableList.execute {
             createBean(
                 queueMutableList,
@@ -107,6 +109,7 @@ class DirectCheckPresenter : BasePresenter() {
         checkBean.drawerCode = cabinetBean.deviceCode
         checkBean.drawerName = cabinetBean.deviceName
         checkBean.type = cabinetBean.type
+        LogUtil.e("1111")
         val deviceNum =
             cabinetBean.deviceCode?.substring(
                 cabinetBean.deviceCode.length - 3,
@@ -114,9 +117,11 @@ class DirectCheckPresenter : BasePresenter() {
             )
                 ?.toInt()
         var merge = MergeCheckResult()
+        LogUtil.e("1111")
         getGridStatus(merge, activity, deviceNum, cabinetBean) {
             it.forEachIndexed { index, b ->
                 var checkGridBean = CheckGridBean()
+                LogUtil.e("1111")
                 val dataBean = map[cabinetBean.deviceCode]?.get(index + 1)
                 if (dataBean != null && b) {
                     checkGridBean.result = 0
@@ -129,6 +134,7 @@ class DirectCheckPresenter : BasePresenter() {
                 } else if (dataBean == null && !b) {
                     checkGridBean.result = 0
                 }
+                LogUtil.e("1111")
                 if (dataBean != null) {
                     checkGridBean.factory = dataBean.factory
                     checkGridBean.validity = dataBean.validity
@@ -136,11 +142,13 @@ class DirectCheckPresenter : BasePresenter() {
                     checkGridBean.code = index + 1
                     checkGridBean.dataBean = dataBean
                 }
+                LogUtil.e("1111")
                 resultList.add(checkGridBean)
             }
             if (cabinetBean.type == 2 || cabinetBean.type == 3) {
                 checkBean.drugCode = cabinetBean.drugCode
                 var drugBean = drugMap[cabinetBean.drugCode]
+                LogUtil.e("1111")
                 if (drugBean != null) {
                     checkBean.drugName = drugBean.name
                     checkBean.kind = drugBean.kind
@@ -148,6 +156,7 @@ class DirectCheckPresenter : BasePresenter() {
                     checkBean.kindName = parMap.get(KIND)?.get(drugBean.kind)?.key.toString()
                     checkBean.unitName = parMap.get(UNIT)?.get(drugBean.unit)?.key.toString()
                 }
+                LogUtil.e("1111")
                 checkBean.paramCode = cabinetBean.paramCode
                 checkBean.allNum = cabinetBean.width * cabinetBean.height
                 checkBean.width = cabinetBean.width
@@ -155,14 +164,17 @@ class DirectCheckPresenter : BasePresenter() {
                 if (resultList.isNotEmpty()) {
                     checkBean.dataList = resultList
                 }
+                LogUtil.e("1111")
                 val num = dataMap[cabinetBean.deviceCode]?.size
                 if (num != null) {
                     checkBean.converNum = num.toInt()
                 } else {
                     checkBean.converNum = 0
                 }
+                LogUtil.e("1111")
                 checkBean.emptyNum = checkBean.allNum - checkBean.converNum
             }
+            LogUtil.e("1111")
             checkBeanList.add(checkBean)
             queueMutableList.execute {
                 createBean(
@@ -193,6 +205,7 @@ class DirectCheckPresenter : BasePresenter() {
             if (!isGetingStatus) {
                 return@getGridStatusDrawerCode
             }
+            LogUtil.e("1111")
             var calculateList: MutableList<Boolean>
             if (cabinetBean.width == 2 && cabinetBean.height == 9) {
                 calculateList = CabinetConversion(CabinetConversion.Type.A).calculate(it)
@@ -203,6 +216,7 @@ class DirectCheckPresenter : BasePresenter() {
                 var num = timeMap.get(deviceNum)!!.toInt()
                 if (num >= 6) {
                     resultUnit.invoke(merge.getResult())
+                    LogUtil.e("1111")
                     return@getGridStatusDrawerCode
                 } else {
                     timeMap[deviceNum] = num + 1
