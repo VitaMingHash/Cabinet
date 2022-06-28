@@ -111,34 +111,31 @@ class EditDrugPopupView(context: Context, drugBean: DrugBean?) :
         Pool.instance.schedule {
             var map = ParameterData().getKeyToParameterMapStringMap()
             val list = map[DESCRIPTION]
-            MainLooper.runOnUiThread {
-                descriptionAlert =
-                    AlertCheckUtil.Builder(context)
-//                        .apply {
-//                            list?.forEachIndexed { index, parameterBean ->
-//                                if (parameterBean.key == edit_drug_classnmae.text.toString()) {
-//                                    this.setCheckedPosition(index)
-//                                    return@forEachIndexed
-//                                }
-//                            }
-//                        }
-                        .apply {
-                            list?.forEach {
-                                this.addItem(it.key)
+            if (!list.isNullOrEmpty()) {
+                MainLooper.runOnUiThread {
+                    descriptionAlert =
+                        AlertCheckUtil.Builder(context)
+                            .apply {
+                                list?.forEach {
+                                    this.addItem(it.key)
+                                }
                             }
-                        }
-                        .setOnItemClickListener { s, i, alert ->
-                            edit_drug_classnmae.setText(s)
-                            alert.dismiss()
-                        }
-                        .build(select_drug)
+                            .hideDimAmount(true)
+                            .setOnItemClickListener { s, i, alert ->
+                                edit_drug_classnmae.setText(s)
+                                alert.dismiss()
+                            }
+                            .build(select_drug)
+                }
             }
         }
 
 
 
         select_drug.setOnClickListener {
-            descriptionAlert.show()
+            if (::descriptionAlert.isInitialized) {
+                descriptionAlert.show()
+            }
         }
 
     }

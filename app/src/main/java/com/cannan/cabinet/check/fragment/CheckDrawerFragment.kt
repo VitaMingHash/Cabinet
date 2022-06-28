@@ -195,6 +195,7 @@ class CheckDrawerFragment(
                                 }
                             }
                             if (com) {
+                                (activity as MainActivity).closeDrawerLight()
                                 MainLooper.runOnUiThread {
                                     AlertUtil.Builder(activity as MainActivity)
                                         .setTitle("提示")
@@ -217,6 +218,7 @@ class CheckDrawerFragment(
                                 }
                             } else {
                                 pool {
+                                    (activity as MainActivity).closeDrawerLight()
                                     ver()
                                 }
                             }
@@ -236,6 +238,7 @@ class CheckDrawerFragment(
 //                                    }
 
                                 }
+
                             }
                         }
                         backNum++

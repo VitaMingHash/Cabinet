@@ -65,6 +65,7 @@
         android:layout_marginTop="10px"
         android:background="@drawable/item_stoke_2_f7f8fa"
         android:hint="请输入当前密码"
+        android:imeOptions="actionDone"
         android:paddingLeft="14px"
         android:textColor="@color/color_262A30"
         android:textColorHint="@color/color_ADB0B8"
@@ -98,6 +99,7 @@
         android:background="@drawable/item_stoke_2_f7f8fa"
         android:hint="请输入新密码"
         android:paddingLeft="14px"
+        android:imeOptions="actionDone"
         android:textColor="@color/color_262A30"
         android:textColorHint="@color/color_ADB0B8"
         android:textSize="18px" />

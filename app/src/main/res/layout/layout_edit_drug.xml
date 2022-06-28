@@ -50,6 +50,8 @@
             android:id="@+id/edit_drug_code"
             style="@style/EditInputStyle"
             android:gravity="center_vertical"
+            android:imeOptions="actionDone"
+            android:inputType="text"
             android:hint="请输入代码" />
 
 
@@ -79,6 +81,8 @@
                 android:layout_height="48px"
                 android:background="@null"
                 android:hint="请输入品名"
+                android:inputType="text"
+                android:imeOptions="actionDone"
                 android:nextFocusDown="@+id/edit_dug_safecount"
                 android:paddingLeft="14px"
                 android:textColor="#262A30"
@@ -139,6 +143,7 @@
                     android:gravity="center_vertical"
                     android:hint="请选择规格"
                     android:paddingLeft="14px"
+                    android:inputType="text"
                     android:paddingRight="30px" />
 
                 <ImageView
@@ -283,6 +288,7 @@
 
         <EditText
             android:id="@+id/edit_dug_safecount"
+            android:imeOptions="actionDone"
             style="@style/EditInputStyle"
             android:hint="请输入数量"
             android:inputType="number" />

@@ -98,6 +98,7 @@
             android:id="@+id/handle_warn_suggest_1"
             style="@style/EditInputStyle"
             android:layout_height="100px"
+            android:imeOptions="actionDone"
             android:gravity="top"
             android:hint="请输入"
             android:padding="14px" />

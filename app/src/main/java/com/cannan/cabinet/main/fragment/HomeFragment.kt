@@ -32,98 +32,98 @@ class HomeFragment : BaseFragment() {
 
     override fun initView(view: View, savedInstanceState: Bundle?) {
         var activity = activity as MainActivity
-//        add.clickSingle {
-//            activity.showFragment(MainFragment {
-//                activity.openCabinet()
-//                activity.showFragment(AddMainFragment())
-//                activity.startTime()
-//                activity.openCabinetLight(true)
-//            })
-//        }
-//
-//        pick.clickSingle {
-//            activity.showFragment(MainFragment {
-//                activity.openCabinet()
-//                activity.showFragment(PickMainFragment())
-//                activity.startTime()
-//                activity.openCabinetLight(true)
-//            })
-//        }
-//
-//        reback.clickSingle {
-//            activity.showFragment(MainFragment {
-//                activity.openCabinet()
-//                activity.showFragment(RebackMainFragment())
-//                activity.startTime()
-//                activity.openCabinetLight(true)
-//            })
-//        }
-//
-//        check.clickSingle {
-//            activity.showFragment(MainFragment {
-//                activity.openCabinet()
-//                activity.showFragment(CheckMainFragment())
-//                activity.startTime()
-//                activity.openCabinetLight(true)
-//            })
-//        }
-//
-//        back.clickSingle {
-//            activity.showFragment(MainFragment {
-//                activity.openCabinet()
-//                activity.showFragment(RecycleMainFragment())
-//                activity.startTime()
-//                activity.openCabinetLight(true)
-//            })
-//        }
-//
-//        search.clickSingle {
-//            activity.showFragment(MainFragment {
-//                activity.showFragment(SearchMainFragment())
-//                activity.startTime()
-//            })
-//        }
-
         add.clickSingle {
-            activity.openCabinet()
-            activity.showFragment(AddMainFragment())
-            activity.startTime()
-            activity.openCabinetLight(true)
+            activity.showFragment(MainFragment {
+                activity.openCabinet()
+                activity.showFragment(AddMainFragment())
+                activity.startTime()
+                activity.openCabinetLight(true)
+            })
         }
 
         pick.clickSingle {
-            activity.openCabinet()
-            activity.showFragment(PickMainFragment())
-            activity.startTime()
-            activity.openCabinetLight(true)
+            activity.showFragment(MainFragment {
+                activity.openCabinet()
+                activity.showFragment(PickMainFragment())
+                activity.startTime()
+                activity.openCabinetLight(true)
+            })
         }
 
         reback.clickSingle {
-            activity.openCabinet()
-            activity.showFragment(RebackMainFragment())
-            activity.startTime()
-            activity.openCabinetLight(true)
+            activity.showFragment(MainFragment {
+                activity.openCabinet()
+                activity.showFragment(RebackMainFragment())
+                activity.startTime()
+                activity.openCabinetLight(true)
+            })
         }
 
         check.clickSingle {
-            activity.openCabinet()
-            activity.showFragment(CheckMainFragment())
-            activity.startTime()
-            activity.openCabinetLight(true)
+            activity.showFragment(MainFragment {
+                activity.openCabinet()
+                activity.showFragment(CheckMainFragment())
+                activity.startTime()
+                activity.openCabinetLight(true)
+            })
         }
 
         back.clickSingle {
-            activity.openCabinet()
-            activity.showFragment(RecycleMainFragment())
-            activity.startTime()
-            activity.openCabinetLight(true)
+            activity.showFragment(MainFragment {
+                activity.openCabinet()
+                activity.showFragment(RecycleMainFragment())
+                activity.startTime()
+                activity.openCabinetLight(true)
+            })
         }
 
         search.clickSingle {
-            activity.showFragment(SearchMainFragment())
-            activity.startTime()
+            activity.showFragment(MainFragment {
+                activity.showFragment(SearchMainFragment())
+                activity.startTime()
+            })
         }
 
+//        add.clickSingle {
+//            activity.openCabinet()
+//            activity.showFragment(AddMainFragment())
+//            activity.startTime()
+//            activity.openCabinetLight(true)
+//        }
+//
+//        pick.clickSingle {
+//            activity.openCabinet()
+//            activity.showFragment(PickMainFragment())
+//            activity.startTime()
+//            activity.openCabinetLight(true)
+//        }
+//
+//        reback.clickSingle {
+//            activity.openCabinet()
+//            activity.showFragment(RebackMainFragment())
+//            activity.startTime()
+//            activity.openCabinetLight(true)
+//        }
+//
+//        check.clickSingle {
+//            activity.openCabinet()
+//            activity.showFragment(CheckMainFragment())
+//            activity.startTime()
+//            activity.openCabinetLight(true)
+//        }
+//
+//        back.clickSingle {
+//            activity.openCabinet()
+//            activity.showFragment(RecycleMainFragment())
+//            activity.startTime()
+//            activity.openCabinetLight(true)
+//        }
+//
+//        search.clickSingle {
+//            activity.showFragment(SearchMainFragment())
+//            activity.startTime()
+//        }
+//
 
 //        warning.clickSingle {
 //            var intent = Intent(activity, WarnActivity::class.java)

@@ -50,9 +50,11 @@
         <EditText
             android:id="@+id/edit_param_key"
             style="@style/EditInputStyle"
-            android:gravity="center_vertical"
             android:enabled="true"
-            android:hint="请输入" />
+            android:gravity="center_vertical"
+            android:hint="请输入"
+            android:imeOptions="actionDone"
+            android:inputType="text" />
 
 
         <LinearLayout style="@style/EditTitleContainerStyle">
@@ -71,9 +73,10 @@
         <EditText
             android:id="@+id/edit_param_value"
             style="@style/EditInputStyle"
-            android:inputType="number"
             android:enabled="true"
-            android:hint="请输入" />
+            android:hint="请输入"
+            android:imeOptions="actionDone"
+            android:inputType="number" />
 
 
         <LinearLayout style="@style/EditTitleContainerStyle">
@@ -137,6 +140,8 @@
             android:layout_height="100px"
             android:gravity="top"
             android:hint="请输入"
+            android:imeOptions="actionDone"
+            android:inputType="text"
             android:paddingVertical="14px" />
     </LinearLayout>
 

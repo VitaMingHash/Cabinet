@@ -229,6 +229,7 @@ class DrawerRebackFragment(
                             lock = it[position]
                             adapter2.list.forEach {
                                 if (it.put && !it.finish) {
+                                    (activity as MainActivity).closeDrawerLight()
                                     var intent = Intent(activity, DrugMsgActivity::class.java)
                                     intent.putExtra("type", 1)
                                     requestDataLauncher2.launch(intent)
@@ -283,6 +284,7 @@ class DrawerRebackFragment(
     }
 
     fun startVerfy(list: GridBeanList) {
+        (activity as MainActivity).closeDrawerLight()
         val intent = Intent(activity, VerifyRebackActivity::class.java)
         intent.putExtra(DATA, list)
         intent.putExtra(DATA2, drawerBean)
