@@ -2,7 +2,7 @@
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/gridbg"
     android:layout_width="match_parent"
-    android:layout_height="130px"
+    android:layout_height="54px"
     android:background="@color/color_EBF2FD"
     android:orientation="vertical"
     android:padding="0.5px">
@@ -12,7 +12,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:background="@color/white"
-        android:padding="10px">
+        android:padding="5px">
 
         <LinearLayout
             android:layout_width="wrap_content"

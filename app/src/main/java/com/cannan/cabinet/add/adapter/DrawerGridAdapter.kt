@@ -12,10 +12,13 @@ import androidx.recyclerview.widget.RecyclerView
 import com.cannan.cabinet.R
 import com.cannan.cabinet.add.bean.GridBean
 import com.cannan.cabinet.add.bean.PutBean
+import com.cannan.cabinet.main.MainActivity
+import com.cannan.cabinet.utils.aop.AlertUtil
 import com.cannan.lib.clickSingle
 import com.cannan.lib.view.dialog.ClickBean
 import com.cannan.lib.view.dialog.ContentType
 import com.cannan.lib.view.dialog.DialogTool
+import kotlinx.android.synthetic.main.putgrid_item_layout.view.*
 
 /**
  * @author Ming
@@ -43,6 +46,7 @@ class DrawerGridAdapter() : RecyclerView.Adapter<DrawerGridAdapter.Holder>() {
         } else {
             holder.code.text = list[position].code.toString()
         }
+        holder.batch.visibility = View.GONE
         holder.batch.text = list[position].batch
         holder.validity.text = list[position].validity
         holder.factory.text = "${list[position].factory}"
@@ -154,6 +158,19 @@ class DrawerGridAdapter() : RecyclerView.Adapter<DrawerGridAdapter.Holder>() {
 //            holder.gridbg.background = ContextCompat.getDrawable(holder.itemView.context, R.drawable.item_radius_10_white_2_e9ecf0)
         }
 
+        holder.itemView.setOnLongClickListener{
+            AlertUtil.Builder(it.context)
+                .setTitle("提示")
+                .setContent("批号："+it.batch.text.toString()+"\n"+"效期："+it.validity.text.toString()+"\n"+"厂家："+
+                        it.factory.text.toString())
+                .setCenter("确认")
+                .setCenterClickListener {
+                    it.dismiss()
+                }
+                .build()
+                .show()
+            true
+        }
 
         holder.itemView.clickSingle {
             if (!list[position].finish) {
