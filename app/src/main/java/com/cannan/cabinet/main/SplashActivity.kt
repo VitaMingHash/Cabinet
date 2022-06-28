@@ -39,7 +39,7 @@ public class SplashActivity : BaseActivity() {
             initDatabase()
         }
         FaceServerManager.getInstance().initFaceServer(this)
-        SpeechUtility.createUtility(this, SpeechConstant.APPID +"=880dd501");
+        SpeechUtility.createUtility(this, SpeechConstant.APPID + "=880dd501");
         // 初始化合成对象
         mTts = SpeechSynthesizer.createSynthesizer(this, mTtsInitListener);
         // 清空参数
@@ -106,16 +106,82 @@ public class SplashActivity : BaseActivity() {
     fun initDa() {
         pool {
             //添加用户
-            var user = UserBean("admin", "管理员", 1, 1, "123456", true, "123", "123", System.currentTimeMillis(), System.currentTimeMillis(), "123", "123", "")
+            var user = UserBean(
+                "admin",
+                "管理员",
+                1,
+                1,
+                "123456",
+                true,
+                "123",
+                "123",
+                System.currentTimeMillis(),
+                System.currentTimeMillis(),
+                "123",
+                "123",
+                ""
+            )
             user.codeName = "001"
             var userDao = Bs.instance.getUserDao()
             userDao.insert(user)
 
             //添加药品
-            val drugBean1 = DrugBean("0001", 0, "", "芬太尼", 1, 1, 25.236f, System.currentTimeMillis(), System.currentTimeMillis(), "张三", "张三", 1)
-            val drugBean2 = DrugBean("0002", 0, "", "芬太尼", 2, 1, 3.825f, System.currentTimeMillis(), System.currentTimeMillis(), "张三", "张三", 1)
-            val drugBean3 = DrugBean("0003", 0, "", "芬太尼", 1, 2, 13.9f, System.currentTimeMillis(), System.currentTimeMillis(), "张三", "张三", 1)
-            val drugBean4 = DrugBean("0004", 0, "", "芬太尼", 2, 2, 13.9f, System.currentTimeMillis(), System.currentTimeMillis(), "张三", "张三", 1)
+            val drugBean1 = DrugBean(
+                "0001",
+                0,
+                "",
+                "芬太尼",
+                1,
+                1,
+                25.236f,
+                System.currentTimeMillis(),
+                System.currentTimeMillis(),
+                "张三",
+                "张三",
+                1
+            )
+            val drugBean2 = DrugBean(
+                "0002",
+                0,
+                "",
+                "芬太尼",
+                2,
+                1,
+                3.825f,
+                System.currentTimeMillis(),
+                System.currentTimeMillis(),
+                "张三",
+                "张三",
+                1
+            )
+            val drugBean3 = DrugBean(
+                "0003",
+                0,
+                "",
+                "芬太尼",
+                1,
+                2,
+                13.9f,
+                System.currentTimeMillis(),
+                System.currentTimeMillis(),
+                "张三",
+                "张三",
+                1
+            )
+            val drugBean4 = DrugBean(
+                "0004",
+                0,
+                "",
+                "芬太尼",
+                2,
+                2,
+                13.9f,
+                System.currentTimeMillis(),
+                System.currentTimeMillis(),
+                "张三",
+                "张三",
+                1
+            )
             val drugDao = Bs.instance.getDrugDao()
             val drugList = mutableListOf<DrugBean>().apply {
                 this.add(drugBean1)
@@ -150,6 +216,16 @@ public class SplashActivity : BaseActivity() {
             val ar13 = ArgumentBean(OVER, 1, "1")
             val ar15 = ArgumentBean(COMPANAY, 1, "-")
             val ar17 = ArgumentBean(AFTER_SALE_CALL, 1, "-")
+
+            val ar18 = ArgumentBean(CAMERA_NAME, 1, "")
+            val ar19 = ArgumentBean(CAMERA_IP, 1, "")
+            val ar20 = ArgumentBean(CAMERA_PORT, 1, "")
+            val ar21 = ArgumentBean(CAMERA_USERNAME, 1, "")
+            val ar22 = ArgumentBean(CAMERA_PWD, 1, "")
+            val ar23 = ArgumentBean(SYSTEM_TEM, 1, "20")
+            val ar24 = ArgumentBean(SYSTEM_HUM, 1, "20")
+            val ar25 = ArgumentBean(SYSTEM_TEM_HUM_OPEN, 1, "1")
+
             argumentList.add(ar1)
             argumentList.add(ar2)
             argumentList.add(ar3)
@@ -167,6 +243,14 @@ public class SplashActivity : BaseActivity() {
             argumentList.add(ar15)
             argumentList.add(ar16)
             argumentList.add(ar17)
+            argumentList.add(ar18)
+            argumentList.add(ar19)
+            argumentList.add(ar20)
+            argumentList.add(ar21)
+            argumentList.add(ar22)
+            argumentList.add(ar23)
+            argumentList.add(ar24)
+            argumentList.add(ar25)
             Bs.instance.getArgumentDao().insert(argumentList)
 
         }
@@ -196,7 +280,7 @@ public class SplashActivity : BaseActivity() {
     private val mTtsInitListener = InitListener { code ->
         if (code != ErrorCode.SUCCESS) {
             mInit = false
-            Log.e("codeE",code.toString())
+            Log.e("codeE", code.toString())
         } else {
             mInit = true
         }

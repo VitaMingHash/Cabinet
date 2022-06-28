@@ -53,8 +53,19 @@
             android:layout_weight="1" />
 
         <TextView
+            android:id="@+id/camera"
+            android:layout_width="110px"
+            android:layout_height="40px"
+            android:layout_marginRight="10px"
+            android:background="@drawable/item_radius_5_29"
+            android:gravity="center"
+            android:text="查看监控"
+            android:textColor="@color/white"
+            android:textSize="20px" />
+
+        <TextView
             android:id="@+id/scanInputTV"
-            android:layout_width="160px"
+            android:layout_width="110px"
             android:layout_height="40px"
             android:layout_marginRight="10px"
             android:background="@drawable/item_radius_5_29"
@@ -65,7 +76,7 @@
 
         <TextView
             android:id="@+id/inputTV"
-            android:layout_width="160px"
+            android:layout_width="110px"
             android:layout_height="40px"
             android:layout_marginRight="10px"
             android:background="@drawable/item_radius_5_29"

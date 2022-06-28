@@ -136,17 +136,9 @@
 
 
     <ImageView
-        android:layout_width="360px"
-        android:layout_height="85px"
-        android:layout_marginTop="80px"
-        android:scaleType="fitXY"
-        android:src="@mipmap/ic_abount_bottom1" />
-
-
-    <ImageView
         android:layout_width="322px"
         android:layout_height="21px"
-        android:layout_marginTop="28px"
+        android:layout_marginTop="88px"
         android:scaleType="fitXY"
         android:src="@mipmap/ic_abount_bottom2" />
 

@@ -71,6 +71,7 @@
         <EditText
             android:id="@+id/edit_param_value"
             style="@style/EditInputStyle"
+            android:inputType="number"
             android:enabled="true"
             android:hint="请输入" />
 

@@ -2,9 +2,9 @@
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/gridbg"
     android:layout_width="match_parent"
-    android:layout_height="130px"
-    android:orientation="vertical"
+    android:layout_height="54px"
     android:background="@color/color_EBF2FD"
+    android:orientation="vertical"
     android:padding="0.5px">
 
     <RelativeLayout
@@ -12,7 +12,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:background="@color/white"
-        android:padding="10px">
+        android:padding="5px">
 
         <LinearLayout
             android:layout_width="wrap_content"
@@ -26,14 +26,15 @@
                 android:gravity="center_vertical"
                 android:text="01"
                 android:textColor="@color/color_262A30"
-                android:textSize="16px"
+                android:textSize="14px"
                 android:textStyle="bold" />
 
             <LinearLayout
                 android:id="@+id/detailll"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:orientation="vertical">
+                android:orientation="vertical"
+                android:visibility="gone">
 
                 <LinearLayout
                     android:layout_width="wrap_content"
@@ -108,7 +109,7 @@
         android:layout_alignParentRight="true"
         android:background="@color/color_10_27C777"
         android:gravity="center"
-        android:text="已取出药品"
+        android:text="已取出"
         android:textColor="@color/color_27C777"
         android:textSize="12px"
         android:visibility="gone" />
@@ -120,6 +121,16 @@
         android:gravity="center"
         android:text="空"
         android:textColor="@color/color_959BA3"
+        android:textSize="12px"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/contain"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:text="已放药"
+        android:textColor="@color/color_27C777"
         android:textSize="12px"
         android:visibility="gone" />
 </RelativeLayout>

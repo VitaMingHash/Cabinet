@@ -15,7 +15,6 @@ import com.cannan.cabinet.Constant.Companion.getPostType
 import com.cannan.cabinet.main.SplashActivity
 import com.cannan.cabinet.room.bean.ParameterBean
 import com.cannan.cabinet.utils.aop.AlertCheckUtil
-import com.cannan.cabinet.utils.aop.TextToSpeechUtil
 import com.cannan.cabinet.utils.aop.toast.ToastType
 import com.cannan.cabinet.utils.aop.toast.ToastUtil
 import com.cannan.cabinet.view.time.day.TimeDayAlertUtil

@@ -19,7 +19,7 @@ class LogFragmentAdapter(loginList: List<LogBean>) : BaseRecyclerAdapter<LogBean
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         mItems!![position].let {
             holder.setText(R.id.log_number_tv, (it.id + 1).toString())
-            holder.setText(R.id.log_time_tv, TimeUtil.getYMDHm(it.time))
+            holder.setText(R.id.log_time_tv, TimeUtil.getYMDHm(it.startTime))
             holder.setText(R.id.log_name_tv, it.personName)
             holder.setText(R.id.log_content_tv, it.content)
         }

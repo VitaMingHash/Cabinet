@@ -33,6 +33,7 @@ import kotlinx.android.synthetic.main.fragment_check_main.recycler_record_add
  */
 class CheckMainFragment : BaseMVPFragment<CheckMainPresenter>() {
     var clicked = 1
+    var startTime = 0L
     lateinit var adapter: CheckFragmentMainListAdapter
     lateinit var adapter2: CheckFragmentMainRecordListAdapter
 
@@ -41,6 +42,8 @@ class CheckMainFragment : BaseMVPFragment<CheckMainPresenter>() {
     }
 
     override fun initView(view: View, savedInstanceState: Bundle?) {
+        createLog()
+        startTime = System.currentTimeMillis()
         ll1.clickSingle {
             if (clicked == 1) {
                 return@clickSingle
@@ -66,7 +69,6 @@ class CheckMainFragment : BaseMVPFragment<CheckMainPresenter>() {
         back.clickSingle {
             activity?.onBackPressed()
         }
-        createLog()
     }
 
     override fun initData() {
@@ -117,6 +119,7 @@ class CheckMainFragment : BaseMVPFragment<CheckMainPresenter>() {
                 MainActivity.userBean?.codeName.toString(),
                 MainActivity.userBean?.userName.toString(),
                 CHECKDRUG,
+                startTime,
                 System.currentTimeMillis(),
             )
             Bs.instance.getLogDao().insert(logBean)

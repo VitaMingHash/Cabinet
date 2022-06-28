@@ -1,29 +1,20 @@
 package com.cannan.cabinet.reback.fragment
 
-import android.content.Context
 import android.content.Intent
 import android.os.Bundle
-import android.view.LayoutInflater
 import android.view.View
-import android.view.ViewGroup
-import androidx.core.content.ContextCompat
-import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.cannan.cabinet.*
-import com.cannan.cabinet.add.activity.AddBillActivity
-import com.cannan.cabinet.add.activity.AddBillDetailActivity
-import com.cannan.cabinet.add.activity.AddBillRecordDetailActivity
 import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.reback.activity.RebackBillRecordDetailActivity
 import com.cannan.cabinet.reback.adapter.RebackFragmentMainRecordListAdapter
 import com.cannan.cabinet.reback.presenter.RebackMainPresenter
-import com.cannan.cabinet.room.bean.AddBillAll
 import com.cannan.cabinet.room.bean.DrugBean
 import com.cannan.cabinet.room.bean.LogBean
 import com.cannan.cabinet.room.bean.UnAddBillAll
-import com.cannan.lib.aop.click.ClickSingle
 import com.cannan.lib.clickSingle
 import com.cannan.lib.framework.BaseMVPFragment
+import com.cannan.lib.utils.MainLooper
 import kotlinx.android.synthetic.main.fragment_reback_main.*
 
 /**
@@ -33,6 +24,7 @@ import kotlinx.android.synthetic.main.fragment_reback_main.*
  */
 class RebackMainFragment : BaseMVPFragment<RebackMainPresenter>() {
     var clicked = 1
+    var startTime = 0L
     lateinit var adapter2: RebackFragmentMainRecordListAdapter
 
     override fun getLayoutId(): Int {
@@ -40,7 +32,8 @@ class RebackMainFragment : BaseMVPFragment<RebackMainPresenter>() {
     }
 
     override fun initView(view: View, savedInstanceState: Bundle?) {
-
+        createLog()
+        startTime = System.currentTimeMillis()
         add_bill.clickSingle {
             (activity as MainActivity).showFragment(DirectRebackFragment())
         }
@@ -48,7 +41,6 @@ class RebackMainFragment : BaseMVPFragment<RebackMainPresenter>() {
         back.clickSingle {
             activity?.onBackPressed()
         }
-        createLog()
     }
 
     override fun initData() {
@@ -87,6 +79,7 @@ class RebackMainFragment : BaseMVPFragment<RebackMainPresenter>() {
                 MainActivity.userBean?.codeName.toString(),
                 MainActivity.userBean?.userName.toString(),
                 BACKDRUG,
+                startTime,
                 System.currentTimeMillis(),
             )
             Bs.instance.getLogDao().insert(logBean)

@@ -29,6 +29,7 @@ import kotlinx.android.synthetic.main.fragment_pick_main.*
  */
 class PickMainFragment : BaseMVPFragment<PickMainPresenter>() {
     var clicked = 1
+    var startTime = 0L
     lateinit var adapter: PickFragmentMainListAdapter
     lateinit var adapter2: PickFragmentMainRecordListAdapter
 
@@ -37,6 +38,8 @@ class PickMainFragment : BaseMVPFragment<PickMainPresenter>() {
     }
 
     override fun initView(view: View, savedInstanceState: Bundle?) {
+        createLog()
+        startTime = System.currentTimeMillis()
         ll1.clickSingle {
             if (clicked == 1) {
                 return@clickSingle
@@ -70,7 +73,6 @@ class PickMainFragment : BaseMVPFragment<PickMainPresenter>() {
         back.clickSingle {
             activity?.onBackPressed()
         }
-        createLog()
     }
 
     override fun initData() {
@@ -129,6 +131,7 @@ class PickMainFragment : BaseMVPFragment<PickMainPresenter>() {
                 MainActivity.userBean?.codeName.toString(),
                 MainActivity.userBean?.userName.toString(),
                 PICKDRUG,
+                startTime,
                 System.currentTimeMillis(),
             )
             Bs.instance.getLogDao().insert(logBean)

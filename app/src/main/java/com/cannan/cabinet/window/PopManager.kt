@@ -6,7 +6,6 @@ import com.cannan.cabinet.utils.aop.AlertCheckUtil
 import com.lxj.xpopup.XPopup
 import com.lxj.xpopup.enums.PopupPosition
 import com.lxj.xpopup.interfaces.OnSelectListener
-import kotlinx.android.synthetic.main.activity_warn.*
 
 object PopManager {
 

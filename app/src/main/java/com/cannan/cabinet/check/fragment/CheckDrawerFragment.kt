@@ -28,6 +28,7 @@ import com.cannan.lib.utils.LogUtil
 import com.cannan.lib.utils.MainLooper
 import kotlinx.android.synthetic.main.fragment_drawer_check.*
 import org.greenrobot.eventbus.EventBus
+import java.util.concurrent.ScheduledFuture
 
 /**
  * @author Ming
@@ -47,6 +48,7 @@ class CheckDrawerFragment(
     var statusList = mutableListOf<Boolean>()
     var backNum = 0
     var lockNum = 0
+    lateinit var gridTask: ScheduledFuture<*>
 
     override fun getLayoutId(): Int {
         return R.layout.fragment_drawer_check
@@ -56,7 +58,7 @@ class CheckDrawerFragment(
         all.text = drawerBean.allNum.toString()
         var errNum = 0
         drawerBean.dataList.forEach {
-            if(it.result != 0){
+            if (it.result != 0) {
                 errNum++
             }
         }
@@ -153,7 +155,7 @@ class CheckDrawerFragment(
     }
 
     fun getGridStatus() {
-        poolAt(0, 100) {
+        gridTask = poolAt(0, 100) {
             (activity as MainActivity).getGridStatus(position + 1) {
                 var calculateList: MutableList<Boolean>
                 if (drawerBean.width == 2 && drawerBean.height == 9) {
@@ -184,26 +186,41 @@ class CheckDrawerFragment(
                         if (lockNum >= 3) {
                             lock = it[position]
                             success = false
-                            MainLooper.runOnUiThread {
-                                AlertUtil.Builder(activity as MainActivity)
-                                    .setTitle("提示")
-                                    .setContent("是否结束修复")
-                                    .setLeft("取消")
-                                    .setRight("确认")
-                                    .setLeftClickListener {
-                                        it.dismiss()
-                                        (activity as MainActivity).openDrawer(position)
-                                        success = true
-                                    }
-                                    .setRightClickListener {
-                                        pool {
-                                            ver()
-                                        }
-                                        it.dismiss()
-                                    }
-                                    .build()
-                                    .show()
+
+                            var com = false
+                            adapter2.list.forEach {
+                                if (it.result != 0 && !it.finish) {
+                                    com = true
+                                    return@forEach
+                                }
                             }
+                            if (com) {
+                                MainLooper.runOnUiThread {
+                                    AlertUtil.Builder(activity as MainActivity)
+                                        .setTitle("提示")
+                                        .setContent("错误未被纠正，是否退出")
+                                        .setLeft("取消")
+                                        .setRight("确认")
+                                        .setLeftClickListener {
+                                            it.dismiss()
+                                            (activity as MainActivity).openDrawer(position)
+                                            success = true
+                                        }
+                                        .setRightClickListener {
+                                            it.dismiss()
+                                            pool {
+                                                ver()
+                                            }
+                                        }
+                                        .build()
+                                        .show()
+                                }
+                            } else {
+                                pool {
+                                    ver()
+                                }
+                            }
+
                         }
                         lockNum++
                     } else {
@@ -372,7 +389,13 @@ class CheckDrawerFragment(
         tv.setTextColor(ContextCompat.getColor(activity as MainActivity, R.color.white))
         tv.background =
             ContextCompat.getDrawable(activity as MainActivity, R.drawable.item_radius_2_297ff9)
+    }
 
+    override fun onDestroy() {
+        super.onDestroy()
+        if (::gridTask.isInitialized) {
+            gridTask.cancel(false)
+        }
     }
 
 }

@@ -14,8 +14,9 @@ import java.text.SimpleDateFormat
 class ExampleUnitTest {
     @Test
     fun addition_isCorrect() {
-        var l = DateUtil().timeIs("18:10")
-        println("时间" + l)
+        var i = 2
+        var l = 3 * (i - 1) + 1
+        println("数据数据数据:" + l)
     }
 
 

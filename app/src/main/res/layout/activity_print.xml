@@ -19,4 +19,10 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="蓝牙打印" />
+
+    <Button
+        android:id="@+id/print"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="打印图片" />
 </LinearLayout>
