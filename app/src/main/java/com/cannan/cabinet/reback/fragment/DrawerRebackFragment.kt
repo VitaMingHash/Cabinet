@@ -214,6 +214,7 @@ class DrawerRebackFragment(
                     if (open) {
                         if (backNum >= 4) {
                             MainLooper.runOnUiThread {
+                                (activity as MainActivity).closeDrawerLight()
                                 activity?.onBackPressed()
                             }
                         }

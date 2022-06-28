@@ -681,15 +681,16 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
      *
      * 抽屉号
      */
-    fun closeDrawerLight(drawer: Int) {
+    fun closeGridLight(drawer: Int) {
         var list = arrayListOf<Int>()
         for (index in 0..63) {
-            list.add(0)
+            list.add(0x00)
         }
+
         SmartControlEntrance.getInstance().sendMessage(
             SmartSendInfo.Builder().multipleLightControl(
                 cabinetList[0],
-                drawer,
+                drawer + 1,
                 list
             ).build()
         )
@@ -715,6 +716,7 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
             if (time >= 2) {
                 pt.cancel(false)
             }
+            LogUtil.e("格子亮灯", gridCode)
             openDrawerLight(drawer, gridCode, box)
             time++
         }

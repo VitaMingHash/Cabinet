@@ -146,13 +146,16 @@ class PickDrawerFragment(
                 }
 
 //                LogUtil.e("计算最近效期")
+                // TODO: 显示问题 
                 //取药单取药 取出指定数量时关灯
-                if(iscloseLight && need_add_num.text.toString()!=null && need_add_num.text.toString()!=""
-                    && need_add_num.text.toString()==added_num.text.toString()){
+                if (iscloseLight && need_add_num.text.toString() != null && need_add_num.text.toString() != ""
+                    && need_add_num.text.toString() == added_num.text.toString()
+                ) {
                     //关闭抽屉灯
-                    (activity as MainActivity).closeDrawerLight()
+                    (activity as MainActivity).closeGridLight(position)
+                } else {
+                    showMin()
                 }
-                showMin()
 
                 //获取效期最近的
 //                var dt: String? = null
@@ -287,7 +290,6 @@ class PickDrawerFragment(
             minList.forEach { min ->
                 val bean = putMap[min.code]
                 if (bean != null) {
-                    LogUtil.e("格子亮灯", min.code)
                     if (drawerBean.width == 2) {
                         (activity as MainActivity).openGridLight(position, min.code, true)
                     } else {
