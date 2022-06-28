@@ -218,6 +218,7 @@ class PickDrawerFragment(
     }
 
     fun startVerfy(list: GridBeanList) {
+        (activity as MainActivity).closeDrawerLight()
         val intent = Intent(activity, VerifyPickActivity::class.java)
         intent.putExtra(DATA, list)
         intent.putExtra(DATA2, drawerBean)

@@ -32,7 +32,9 @@
         <EditText
             android:id="@+id/person_add_username"
             style="@style/EditInputStyle"
-            android:hint="请输入用户名" />
+            android:hint="请输入用户名"
+            android:imeOptions="actionDone"
+            android:inputType="text" />
 
         <LinearLayout style="@style/EditTitleContainerStyle">
 
@@ -50,7 +52,9 @@
         <EditText
             android:id="@+id/person_add_name"
             style="@style/EditInputStyle"
-            android:hint="请输入姓名" />
+            android:hint="请输入姓名"
+            android:imeOptions="actionDone"
+            android:inputType="text" />
 
         <LinearLayout style="@style/EditTitleContainerStyle">
 
@@ -68,7 +72,9 @@
         <EditText
             android:id="@+id/person_add_psw"
             style="@style/EditInputStyle"
-            android:hint="请输入密码" />
+            android:hint="请输入密码"
+            android:imeOptions="actionDone"
+            android:inputType="text" />
 
 
         <LinearLayout style="@style/EditTitleContainerStyle">
@@ -93,8 +99,8 @@
             <com.cannan.cabinet.view.ClickableEditText
                 android:id="@+id/person_add_office"
                 style="@style/BaseEditInputStyle"
-                android:gravity="center_vertical"
                 android:enabled="false"
+                android:gravity="center_vertical"
                 android:hint="请选择科室"
                 android:paddingLeft="14px"
                 android:paddingRight="30px" />
@@ -134,8 +140,8 @@
             <com.cannan.cabinet.view.ClickableEditText
                 android:id="@+id/person_add_role"
                 style="@style/BaseEditInputStyle"
-                android:gravity="center_vertical"
                 android:enabled="false"
+                android:gravity="center_vertical"
                 android:hint="请选择角色"
                 android:paddingLeft="14px"
                 android:paddingRight="30px" />
