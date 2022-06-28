@@ -209,11 +209,6 @@
             android:name=".camera.CameraDialogAvtivity"
             android:exported="false"
             android:theme="@style/dialog_style" />
-        <activity
-            android:name=".print.PrintActivity"
-            android:exported="true">
-
-        </activity>
 
         <service
             android:name=".monitor.MonitorService"

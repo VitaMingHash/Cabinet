@@ -77,7 +77,7 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
 
     companion object {
         var userCode = "001"
-        var userName = "zhangsan"
+        var userName = "default"
         var userBean: UserBean? = null
     }
 

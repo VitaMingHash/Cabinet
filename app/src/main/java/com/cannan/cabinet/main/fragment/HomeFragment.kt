@@ -37,7 +37,7 @@ class HomeFragment : BaseFragment() {
 //                activity.openCabinet()
 //                activity.showFragment(AddMainFragment())
 //                activity.startTime()
-//                activity.openCabinetLight()
+//                activity.openCabinetLight(true)
 //            })
 //        }
 //
@@ -46,7 +46,7 @@ class HomeFragment : BaseFragment() {
 //                activity.openCabinet()
 //                activity.showFragment(PickMainFragment())
 //                activity.startTime()
-//                activity.openCabinetLight()
+//                activity.openCabinetLight(true)
 //            })
 //        }
 //
@@ -55,7 +55,7 @@ class HomeFragment : BaseFragment() {
 //                activity.openCabinet()
 //                activity.showFragment(RebackMainFragment())
 //                activity.startTime()
-//                activity.openCabinetLight()
+//                activity.openCabinetLight(true)
 //            })
 //        }
 //
@@ -64,7 +64,7 @@ class HomeFragment : BaseFragment() {
 //                activity.openCabinet()
 //                activity.showFragment(CheckMainFragment())
 //                activity.startTime()
-//                activity.openCabinetLight()
+//                activity.openCabinetLight(true)
 //            })
 //        }
 //
@@ -73,16 +73,14 @@ class HomeFragment : BaseFragment() {
 //                activity.openCabinet()
 //                activity.showFragment(RecycleMainFragment())
 //                activity.startTime()
-//                activity.openCabinetLight()
+//                activity.openCabinetLight(true)
 //            })
 //        }
 //
 //        search.clickSingle {
 //            activity.showFragment(MainFragment {
-//                activity.openCabinet()
 //                activity.showFragment(SearchMainFragment())
 //                activity.startTime()
-//                activity.openCabinetLight()
 //            })
 //        }
 
@@ -122,10 +120,8 @@ class HomeFragment : BaseFragment() {
         }
 
         search.clickSingle {
-            //activity.openCabinet()
             activity.showFragment(SearchMainFragment())
             activity.startTime()
-            activity.openCabinetLight(true)
         }
 
 
@@ -145,7 +141,6 @@ class HomeFragment : BaseFragment() {
     override fun initData() {
         (activity as MainActivity).loginSuccess()
     }
-
 
 
 }
