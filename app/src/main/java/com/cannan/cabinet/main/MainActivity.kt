@@ -514,12 +514,14 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
 
         }
 
-
         /**
          * 温度感应
          */
         override fun onGetBoxTemperature(p0: String?, p1: Float) {
-//            LogUtil.e("1111", )
+            MainLooper.runOnUiThread {
+                val df = DecimalFormat("#.0")
+                boxtem_content.text = "制冷抽屉温度${df.format(p1)}"
+            }
         }
 
 
@@ -922,6 +924,13 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
             poolWith(0, 10000) {
                 SmartControlEntrance.getInstance().sendMessage(
                     SmartSendInfo.Builder().getTemperatureHumidity(cabinetList[0], 1).build()
+                )
+            }
+        }
+        pool(200) {
+            poolWith(0, 10000) {
+                SmartControlEntrance.getInstance().sendMessage(
+                    SmartSendInfo.Builder().getBoxTemperature(cabinetList[0]).build()
                 )
             }
         }

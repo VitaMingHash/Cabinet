@@ -194,13 +194,13 @@ public class SplashActivity : BaseActivity() {
             cabinetDao.insert(DatatFactory.createCabinet("01", "1号柜子"))
 
             var argumentList = mutableListOf<ArgumentBean>()
-            val ar1 = ArgumentBean(WARNING_TEM_UP, 1, "10")
-            val ar2 = ArgumentBean(WARNING_TEM_DOWN, 1, "30")
+            val ar1 = ArgumentBean(WARNING_TEM_UP, 1, "30")
+            val ar2 = ArgumentBean(WARNING_TEM_DOWN, 1, "10")
             val ar3 = ArgumentBean(WARNING_TEM_TIME, 1, "30")
             val ar4 = ArgumentBean(WARNING_TEM, 1, "0")
 
-            val ar5 = ArgumentBean(WARNING_HUM_UP, 1, "20")
-            val ar6 = ArgumentBean(WARNING_HUM_DOWN, 1, "50")
+            val ar5 = ArgumentBean(WARNING_HUM_UP, 1, "50")
+            val ar6 = ArgumentBean(WARNING_HUM_DOWN, 1, "20")
             val ar7 = ArgumentBean(WARNING_HUM_TIME, 1, "30")
             val ar8 = ArgumentBean(WARNING_HUM, 1, "1")
 

@@ -202,10 +202,6 @@ class PickDrawerFragment(
         }
     }
 
-    private fun showLight() {
-
-    }
-
     override fun onResume() {
         super.onResume()
         var num = 0
@@ -284,8 +280,8 @@ class PickDrawerFragment(
             minList.forEach { min ->
                 val bean = putMap[min.code]
                 if (bean != null) {
+                    LogUtil.e("格子亮灯", min.code)
                     if (drawerBean.width == 2) {
-                        LogUtil.e("显示格子", min.code)
                         (activity as MainActivity).openGridLight(position, min.code, true)
                     } else {
                         (activity as MainActivity).openGridLight(position, min.code - 1, false)

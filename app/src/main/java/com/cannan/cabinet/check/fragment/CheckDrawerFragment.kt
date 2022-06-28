@@ -238,7 +238,6 @@ class CheckDrawerFragment(
 //                                    }
 
                                 }
-
                             }
                         }
                         backNum++
