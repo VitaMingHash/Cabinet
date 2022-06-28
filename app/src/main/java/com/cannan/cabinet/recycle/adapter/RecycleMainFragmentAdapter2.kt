@@ -4,24 +4,13 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
-import android.widget.Toast
-import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.cannan.cabinet.R
-import com.cannan.cabinet.add.adapter.AddFragmentMainListAdapter
-import com.cannan.cabinet.data.CabinetData
 import com.cannan.cabinet.room.bean.CabinetBean
 import com.cannan.cabinet.room.bean.DataBean
-import com.cannan.cabinet.room.bean.DrugBean
-import com.cannan.cabinet.room.bean.UnAddBillAll
-import com.cannan.cabinet.toast
-import com.cannan.cabinet.utils.aop.AlertUtil
 import com.cannan.cabinet.utils.aop.toast.ToastType
 import com.cannan.cabinet.utils.aop.toast.ToastUtil
 import com.cannan.lib.clickSingle
-import com.cannan.lib.utils.DtUtil
-import com.cannan.lib.utils.LogUtil
-import com.cannan.lib.utils.TimeUtil
 
 /**
  * @author Ming
@@ -35,11 +24,18 @@ class RecycleMainFragmentAdapter2(
     RecyclerView.Adapter<RecycleMainFragmentAdapter2.Holder>() {
     var list: MutableList<CabinetBean> = mutableListOf()
     var mutableMap: MutableMap<String, List<DataBean>> = mutableMapOf()
+    var currentnumMap: MutableMap<String, Int> = mutableMapOf()
 
     fun setData(list: MutableList<CabinetBean>, mutableMap: MutableMap<String, List<DataBean>>) {
         this.list.clear()
         this.list.addAll(list)
         this.mutableMap = mutableMap
+        mutableMap.forEach {
+            var n = currentnumMap[it.key]
+            if(n == null){
+                currentnumMap[it.key] = it.value.size
+            }
+        }
         notifyDataSetChanged()
     }
 
@@ -53,6 +49,7 @@ class RecycleMainFragmentAdapter2(
     override fun onBindViewHolder(holder: Holder, position: Int) {
         holder.title.text = list[position].deviceName
         holder.num.text = mutableMap[list[position].deviceCode]?.size.toString()
+        holder.currentnum.text = (mutableMap[list[position].deviceCode]?.size?.minus(currentnumMap[list[position].deviceCode]!!)).toString()
         holder.recycler.clickSingle {
 //            if (holder.num.text == "0") {
 //                ToastUtil.create(ToastType.COMMON, "该抽屉空瓶数量为0", holder.num.context)
