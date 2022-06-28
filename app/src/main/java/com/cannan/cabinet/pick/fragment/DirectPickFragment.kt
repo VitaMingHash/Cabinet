@@ -104,7 +104,8 @@ class DirectPickFragment() : BaseMVPFragment<DirectPickPresenter>() {
                         position,
                         drawerBean,
                         null,
-                        list
+                        list,
+                        false
                     )
                 )
 

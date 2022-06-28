@@ -126,7 +126,8 @@ class StartPickFragment(var bean: UnPickBillAll?) : BaseMVPFragment<StartPickPre
                         position,
                         drawerBean,
                         unAdd,
-                        list
+                        list,
+                        true
                     )
                 )
             }, {
