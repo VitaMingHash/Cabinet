@@ -24,6 +24,7 @@ import com.cannan.lib.fc
 import com.cannan.lib.framework.BaseActivity
 import cpcl.PrinterHelper
 import kotlinx.android.synthetic.main.activity_drugmsg.*
+import kotlinx.android.synthetic.main.activity_drugmsgbyscan.*
 
 
 class DrugMsgActivity : BaseActivity() {
@@ -32,8 +33,11 @@ class DrugMsgActivity : BaseActivity() {
     var year = ""
     var month = ""
     var day = ""
-    var qrcode = "";
-    var qrcodeNum = 1;
+    var qrcode = ""
+    var qrcodeNum = 1
+    var batch: String = ""
+    var validity: String = ""
+    var factory: String = ""
     lateinit var parameterList: List<ParameterBean>
     var bluetooth: Bluetooth? = null
 
@@ -238,6 +242,14 @@ class DrugMsgActivity : BaseActivity() {
         SplashActivity.mTts?.startSpeaking("请输入药品信息",null)
         getFactory()
         type = intent.getIntExtra("type", 0)
+        batch = intent.getStringExtra("batch").toString()
+        validity = intent.getStringExtra("validity").toString()
+        factory = intent.getStringExtra("factory").toString()
+        if(batch!=null && batch!=""){
+            validityEd.setText(validity)
+            batchEd.setText(batch)
+            factoryEd.setText(factory)
+        }
         var win = this.window
         win.setDimAmount(0f)
         win.getDecorView().setPadding(0, 0, 0, 0);

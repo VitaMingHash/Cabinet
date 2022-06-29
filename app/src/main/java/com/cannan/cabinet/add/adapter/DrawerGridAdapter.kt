@@ -173,6 +173,7 @@ class DrawerGridAdapter() : RecyclerView.Adapter<DrawerGridAdapter.Holder>() {
                 return@clickSingle
             }
             list[position].clicked = !list[position].clicked
+
             notifyDataSetChanged()
         }
     }
