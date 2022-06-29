@@ -80,10 +80,10 @@ class HomeFragment : BaseFragment() {
 //        }
 //
 //        search.clickSingle {
-//            activity.showFragment(MainFragment {
-//                activity.showFragment(SearchMainFragment())
-//                activity.startTime()
-//            })
+////            activity.showFragment(MainFragment {
+//            activity.showFragment(SearchMainFragment())
+//            activity.startTime()
+////            })
 //        }
 
         add.clickSingle {
@@ -125,12 +125,8 @@ class HomeFragment : BaseFragment() {
             activity.showFragment(SearchMainFragment())
             activity.startTime()
         }
-//
 
-//        warning.clickSingle {
-//            var intent = Intent(activity, WarnActivity::class.java)
-//            startActivity(intent)
-//        }
+
     }
 
 
@@ -142,6 +138,8 @@ class HomeFragment : BaseFragment() {
 
     override fun initData() {
         (activity as MainActivity).loginSuccess()
+        (activity as MainActivity).getWarningMsg()
+
     }
 
 

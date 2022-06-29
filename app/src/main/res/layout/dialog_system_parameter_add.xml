@@ -52,10 +52,11 @@
                 <EditText
                     android:id="@+id/key"
                     android:layout_width="match_parent"
-                    android:imeOptions="actionDone"
                     android:layout_height="wrap_content"
                     android:layout_marginLeft="15dp"
                     android:background="@drawable/item_stroke_1_666666"
+                    android:imeOptions="actionDone"
+                    android:inputType="text"
                     android:padding="3dp" />
             </LinearLayout>
 
@@ -74,11 +75,12 @@
 
                 <EditText
                     android:id="@+id/value"
-                    android:imeOptions="actionDone"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginLeft="15dp"
                     android:background="@drawable/item_stroke_1_666666"
+                    android:imeOptions="actionDone"
+                    android:inputType="text"
                     android:padding="3dp" />
             </LinearLayout>
 
@@ -119,11 +121,12 @@
 
                 <EditText
                     android:id="@+id/order"
-                    android:imeOptions="actionDone"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginLeft="15dp"
                     android:background="@drawable/item_stroke_1_666666"
+                    android:imeOptions="actionDone"
+                    android:inputType="text"
                     android:padding="3dp" />
             </LinearLayout>
 
@@ -172,11 +175,12 @@
 
                 <EditText
                     android:id="@+id/remark"
-                    android:imeOptions="actionDone"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginLeft="15dp"
                     android:background="@drawable/item_stroke_1_666666"
+                    android:imeOptions="actionDone"
+                    android:inputType="text"
                     android:padding="3dp" />
             </LinearLayout>
 

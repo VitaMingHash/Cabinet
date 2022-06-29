@@ -70,10 +70,9 @@ class LogFragment : BasePageFragment() {
 //    }
 
     override fun showPage(pageNum: Int) {
-
         if (mMaxPageNum >= pageNum) {
             pool {
-                val currentPageUsers = Bs.instance.getLogDao().getAllLogByPage(pageNum)
+                val currentPageUsers = Bs.instance.getLogDao().getAllLog()
                 MainLooper.runOnUiThread {
                     mRecyclerView.addItemDecoration(LineItemDecoration())
                     if (mLogAdapter == null) {

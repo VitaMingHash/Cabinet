@@ -228,7 +228,7 @@ class SearchMainFragment : BaseMVPFragment<AddMainPresenter>() {
                 MainActivity.userBean?.codeName.toString(),
                 MainActivity.userBean?.userName.toString(),
                 SEARCH,
-                startime,
+                System.currentTimeMillis(),
                 System.currentTimeMillis(),
             )
             Bs.instance.getLogDao().insert(logBean)

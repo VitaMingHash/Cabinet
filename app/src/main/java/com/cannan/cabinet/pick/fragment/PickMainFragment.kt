@@ -132,7 +132,7 @@ class PickMainFragment : BaseMVPFragment<PickMainPresenter>() {
                 MainActivity.userBean?.codeName.toString(),
                 MainActivity.userBean?.userName.toString(),
                 PICKDRUG,
-                startTime,
+                System.currentTimeMillis(),
                 System.currentTimeMillis(),
             )
             Bs.instance.getLogDao().insert(logBean)

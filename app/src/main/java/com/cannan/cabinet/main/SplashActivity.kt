@@ -84,6 +84,7 @@ public class SplashActivity : BaseActivity() {
             val bean5 = ParameterBean("管理员", 1, "管理员", 1, 1, true)
             val bean6 = ParameterBean("用户", 2, "用户", 1, 2, true)
 
+            //麻醉
             val bean7 = ParameterBean("2*9", 1, "宽度2 长度9", 5, 1, true)
             val bean8 = ParameterBean("7*9", 2, "宽度7 长度9", 5, 2, true)
             val bean9 = ParameterBean("7*6", 3, "宽度7 长度6", 5, 3, true)
@@ -225,6 +226,7 @@ public class SplashActivity : BaseActivity() {
             val ar23 = ArgumentBean(SYSTEM_TEM, 1, "20")
             val ar24 = ArgumentBean(SYSTEM_HUM, 1, "20")
             val ar25 = ArgumentBean(SYSTEM_TEM_HUM_OPEN, 1, "1")
+            val ar26 = ArgumentBean(CABINET_DOOR_OPEN_TIME, 1, "300")
 
             argumentList.add(ar1)
             argumentList.add(ar2)
@@ -251,6 +253,7 @@ public class SplashActivity : BaseActivity() {
             argumentList.add(ar23)
             argumentList.add(ar24)
             argumentList.add(ar25)
+            argumentList.add(ar26)
             Bs.instance.getArgumentDao().insert(argumentList)
 
         }

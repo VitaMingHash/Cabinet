@@ -119,7 +119,7 @@ class CheckMainFragment : BaseMVPFragment<CheckMainPresenter>() {
                 MainActivity.userBean?.codeName.toString(),
                 MainActivity.userBean?.userName.toString(),
                 CHECKDRUG,
-                startTime,
+                System.currentTimeMillis(),
                 System.currentTimeMillis(),
             )
             Bs.instance.getLogDao().insert(logBean)

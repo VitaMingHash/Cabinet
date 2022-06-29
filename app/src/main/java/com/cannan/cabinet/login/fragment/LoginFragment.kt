@@ -130,24 +130,24 @@ class LoginFragment(
         }
 
         login_btn.clickSingle {
-            pool {
-                passwordUserBean = Bs.instance.getUserDao()
-                    .getUser(username_edit.text.toString(), pwd_edit.text.toString())
-                MainLooper.runOnUiThread {
-                    if (passwordUserBean == null) {
-                        pwd_success.visibility = View.GONE
-                        pwd_err.visibility = View.VISIBLE
-                        SplashActivity.mTts?.startSpeaking("权限无效",null)
-                    } else {
-                        pwd_success.visibility = View.VISIBLE
-                        pwd_err.visibility = View.GONE
-                    }
+//            pool {
+//                passwordUserBean = Bs.instance.getUserDao()
+//                    .getUser(username_edit.text.toString(), pwd_edit.text.toString())
+//                MainLooper.runOnUiThread {
+//                    if (passwordUserBean == null) {
+//                        pwd_success.visibility = View.GONE
+//                        pwd_err.visibility = View.VISIBLE
+//                        SplashActivity.mTts?.startSpeaking("权限无效",null)
+//                    } else {
+//                        pwd_success.visibility = View.VISIBLE
+//                        pwd_err.visibility = View.GONE
+//                    }
+//
+//                    login()
+//                }
+//            }
 
-                    login()
-                }
-            }
-
-//            loginSuccess(null)
+            loginSuccess(null)
 
 
 //            CameraManager().login(activity as MainActivity) {

@@ -54,10 +54,13 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
     lateinit var gridListener: (ArrayList<Boolean>) -> Unit?
     lateinit var gridListenerDrawerCode: (Int, ArrayList<Boolean>) -> Unit?
     lateinit var drawerListener: (ArrayList<Boolean>) -> Unit?
+    lateinit var cabinetListener: (ArrayList<Boolean>) -> Unit?
     lateinit var currentFragment: Fragment
     lateinit var onRecycler: () -> Unit
     var lightOpen = false
 
+
+    var cabinetOpen = false
     var tem1 = 0f
     var hum1 = 0f
     var tem2 = 0f
@@ -127,7 +130,6 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
                 .addSmartDeviceControlListener(mSmartDeviceControlListener)
         }
 
-        getWarningMsg()
 //        LogData.fetchDocs()
 
         Bs.instance.getArgumentDao().getFactory().observe(this) {
@@ -299,7 +301,9 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
             if (isSetTemHum) {
                 isSetTemHum = false
                 setTemHum()
+                initLightStatus()
             }
+            startCabinetDoorTask()
 
 //            startWarningService()
         }
@@ -369,6 +373,9 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
             if (::drawerListener.isInitialized) {
                 drawerListener.invoke(lockStateList)
             }
+            if (::cabinetListener.isInitialized) {
+                cabinetListener.invoke(lockStateList)
+            }
         }
 
         /**
@@ -390,12 +397,14 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
                 LogUtil.e("获取抽屉position", boxNumber)
                 gridListenerDrawerCode.invoke(boxNumber, storeStateList)
             }
+
         }
 
         /**
          * 灯控制
          */
         override fun onLightControl(deviceId: String?, success: Boolean) {
+            LogUtil.e("onLightControl", success.toString())
         }
 
 
@@ -460,7 +469,7 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
             MainLooper.runOnUiThread {
                 val df = DecimalFormat("#.0")
                 tem_content.text =
-                    "温湿度:${df.format(tem1)}°C;${df.format(hum1)}     温湿度:${df.format(tem2)}°C;${
+                    "柜外温湿度:${df.format(tem1)}°C; ${df.format(hum1)}    柜内温湿度:${df.format(tem2)}°C; ${
                         df.format(
                             hum2
                         )
@@ -497,14 +506,14 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
          * 灯亮
          */
         override fun onWarningOutput(deviceId: String?, success: Boolean) {
-//            LogUtil.e("onWarningLight", success.toString())
+            LogUtil.e("onWarningLight", success.toString())
         }
 
         /**
          * 红外感应1，微动2，正常0
          */
         override fun onWarningControl(deviceId: String?, message: Int) {
-            p?.warning(message)
+//            p?.warning(message)
         }
 
         /**
@@ -533,7 +542,6 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
     fun openDrawer(position: Int) {
         if (cabinetList.size > 0) {
             SplashActivity.mTts?.startSpeaking((position + 1).toString() + "号抽屉打开", null)
-            openDrawerLight()
             SmartControlEntrance.getInstance().sendMessage(
                 SmartSendInfo.Builder().lockControl(cabinetList[0], position + 1, 1).build()
             )
@@ -769,6 +777,9 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
             if (taskTimeout <= 0) {
                 // TODO: 重新登录
                 stopTime()
+                showFragment(MainFragment{
+                    startTime()
+                })
             } else {
                 time_tv.text = "锁屏倒计时: ${taskTimeout}"
                 taskTimeout--
@@ -791,13 +802,22 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
         unregisterReceiver(timeChangeReceiver)
     }
 
-    private fun getWarningMsg() {
+    fun getWarningMsg() {
         Bs.instance.getWarningDao().getAll().observe(this) {
             var num = 0
             it.forEach {
                 if (it.status == 0) {
                     num++
                 }
+            }
+
+            if (num != 0) {
+                LogUtil.e("开报警灯")
+                startWarningLight()
+            }
+            if (num == 0) {
+                LogUtil.e("关报警灯")
+                stopWarning()
             }
             warning_num.text = num.toString()
         }
@@ -851,7 +871,7 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
         }
         if (cabinetList.size > 0) {
             var time = 0
-            warningLightTask = poolWith(0, 100) {
+            warningLightTask = poolWith(0, 1000) {
                 if (time > 10) {
                     SmartControlEntrance.getInstance().sendMessage(
                         SmartSendInfo.Builder()
@@ -865,7 +885,7 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
                     SmartSendInfo.Builder()
                         .warningOutput(cabinetList[0], lightOpen, true, false, false, false).build()
                 )
-                pool(50) {
+                pool(500) {
                     SmartControlEntrance.getInstance().sendMessage(
                         SmartSendInfo.Builder()
                             .warningOutput(cabinetList[0], lightOpen, false, true, false, false)
@@ -887,20 +907,18 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
             lightTask.cancel(false)
         }
         if (cabinetList.size > 0) {
-            var time = 0
-            lightTask = poolWith(0, 100) {
+            lightTask = poolWith(0, 1000) {
                 SmartControlEntrance.getInstance().sendMessage(
                     SmartSendInfo.Builder()
-                        .warningOutput(cabinetList[0], lightOpen, true, false, false, false).build()
+                        .warningOutput(cabinetList[0], lightOpen, true, false, true, false).build()
                 )
-                pool(50) {
+                pool(500) {
                     SmartControlEntrance.getInstance().sendMessage(
                         SmartSendInfo.Builder()
-                            .warningOutput(cabinetList[0], lightOpen, false, true, false, false)
+                            .warningOutput(cabinetList[0], lightOpen, false, true, true, false)
                             .build()
                     )
                 }
-                time++
             }
         }
     }
@@ -913,6 +931,13 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
         if (::lightTask.isInitialized) {
             lightTask.cancel(false)
         }
+        pool(1000) {
+            SmartControlEntrance.getInstance().sendMessage(
+                SmartSendInfo.Builder()
+                    .warningOutput(cabinetList[0], lightOpen, false, false, false, false).build()
+            )
+        }
+
     }
 
 
@@ -990,6 +1015,75 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
         SmartControlEntrance.getInstance().sendMessage(
             SmartSendInfo.Builder()
                 .warningOutput(cabinetList[0], lightOpen, false, false, false, false).build()
+        )
+    }
+
+
+    fun startCabinetDoorTask() {
+        MainLooper.runOnUiThread {
+            Bs.instance.getArgumentDao().getCabinetDoor().observe(this) {
+                if (it == null) {
+                    return@observe
+                }
+                startDoorTask(it.value.toInt())
+            }
+        }
+    }
+
+
+    lateinit var doorTask: ScheduledFuture<*>
+
+    fun startDoorTask(time: Int) {
+        var num = 0
+        if (::doorTask.isInitialized) {
+            doorTask.cancel(false)
+        }
+        doorTask = poolAt(0, 1000) {
+            getCabinetStatus {
+                num++
+                if (num >= time && !it[6]) {
+                    //报警
+                    val warningBean =
+                        WarnBillBean(
+                            userName,
+                            "",
+                            WARNING_OPEN_DOOR,
+                            "",
+                            0,
+                            System.currentTimeMillis()
+                        )
+                    Bs.instance.getWarningDao().insert(warningBean)
+                    startDoorTask(time)
+                } else if (it[6]) {
+                    startDoorTask(time)
+                }
+            }
+        }
+
+    }
+
+    /**
+     * 获取报警信息
+     */
+    fun getCabinetStatus(cabinetListener: (ArrayList<Boolean>) -> Unit) {
+        this.cabinetListener = cabinetListener
+        if (cabinetList.size > 0) {
+            SmartControlEntrance.getInstance()
+                .sendMessage(SmartSendInfo.Builder().getLockState(cabinetList[0]).build())
+        }
+    }
+
+
+    /**
+     * 初始化关闭灯
+     */
+    fun initLightStatus(){
+        for (index in 0..5) {
+            closeGridLight(index)
+        }
+        SmartControlEntrance.getInstance().sendMessage(
+            SmartSendInfo.Builder()
+                .warningOutput(cabinetList[0], false, false, false, false, false).build()
         )
     }
 

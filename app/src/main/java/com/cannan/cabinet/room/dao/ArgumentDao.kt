@@ -86,4 +86,8 @@ interface ArgumentDao {
     @Transaction
     @Query("select * from argument where `key`= 'system_tem' or  `key`= 'system_hum' or `key`= 'system_tem_hum_open' ")
     fun getSettingTemHum(): List<ArgumentBean>
+
+    @Transaction
+    @Query("select * from argument where `key`= 'cabinet_door_open_time' ")
+    fun getCabinetDoor(): LiveData<ArgumentBean>
 }

@@ -166,7 +166,7 @@
                         android:layout_centerVertical="true"
                         android:layout_marginLeft="5px"
                         android:gravity="center"
-                        android:textColor="@color/white"
+                        android:textColor="@color/color_262A30"
                         android:textSize="10px" />
 
                     <TextView

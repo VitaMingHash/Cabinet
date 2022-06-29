@@ -19,6 +19,9 @@ interface ParameterDao {
     @Insert
     fun insert(list: List<ParameterBean>)
 
+    @Query("select * from parameter where keyValue = :keyValue  order by id desc")
+    fun getMaxBeanList(keyValue: Int): List<ParameterBean>
+
     @Query("select * from parameter order by id desc")
     fun getAll(): List<ParameterBean>
 

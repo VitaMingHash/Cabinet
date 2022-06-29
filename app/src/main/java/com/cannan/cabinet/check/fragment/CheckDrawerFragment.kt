@@ -20,6 +20,7 @@ import com.cannan.cabinet.check.bean.CheckGridBean
 import com.cannan.cabinet.check.bean.CheckResultBean
 import com.cannan.cabinet.check.presenter.CheckDrawerPresenter
 import com.cannan.cabinet.main.MainActivity
+import com.cannan.cabinet.main.SplashActivity
 import com.cannan.cabinet.room.bean.DataBean
 import com.cannan.cabinet.utils.aop.AlertUtil
 import com.cannan.cabinet.utils.aop.CabinetConversion
@@ -97,6 +98,7 @@ class CheckDrawerFragment(
                     adapter2.list[data2].result = 3
                     adapter2.notifyDataSetChanged()
                 } else if (data == HAS && data2 != null) {
+                    //感应到无药，实际有药
                     adapter2.list[data2].finish = true
                     adapter2.list[data2].result = 4
                     adapter2.list[data2].batch = result.data?.getStringExtra(DATA3).toString()
@@ -195,7 +197,10 @@ class CheckDrawerFragment(
                                 }
                             }
                             if (com) {
-                                (activity as MainActivity).closeDrawerLight()
+                                SplashActivity.mTts?.startSpeaking(
+                                    (position + 1).toString() + "号抽屉关闭",
+                                    null
+                                )
                                 MainLooper.runOnUiThread {
                                     AlertUtil.Builder(activity as MainActivity)
                                         .setTitle("提示")
@@ -218,7 +223,10 @@ class CheckDrawerFragment(
                                 }
                             } else {
                                 pool {
-                                    (activity as MainActivity).closeDrawerLight()
+                                    SplashActivity.mTts?.startSpeaking(
+                                        (position + 1).toString() + "号抽屉关闭",
+                                        null
+                                    )
                                     ver()
                                 }
                             }
@@ -306,39 +314,65 @@ class CheckDrawerFragment(
         var updataList = mutableListOf<DataBean>()
         var addList = mutableListOf<DataBean>()
         adapter2.list.forEach {
-            var data = it.dataBean
-            if (data == null) {
-                return@forEach
-            }
             if (it.finish) {
+                LogUtil.e("111111", it)
                 if (it.result == 3) {
-                    data.type = "0"
+                    var data = it.dataBean
+                    if (data == null) {
+                        return@forEach
+                    }
+                    data?.type = "0"
                     updataList.add(data)
                 }
                 if (it.result == 4) {
-                    data.batch = it.batch
-                    data.validity = it.validity
-                    data.factory = it.factory
-                    data.type = "1"
-                    updataList.add(data)
+                    var data = DataBean(
+                        "",
+                        cabinetName,
+                        drawerBean.drawerCode,
+                        it.code,
+                        drawerBean.drugCode,
+                        "1",
+                        1,
+                        "",
+                        it.batch,
+                        it.validity,
+                        it.factory,
+                        System.currentTimeMillis(),
+                        MainActivity.userName
+                    )
+                    addList.add(data)
                 }
                 if (it.result == 6) {
                     if (it.batch != "" && it.validity != "" && it.factory != "") {
-                        data.batch = it.batch
-                        data.validity = it.validity
-                        data.factory = it.factory
-                        data.type = "1"
+                        var data = DataBean(
+                            "",
+                            cabinetName,
+                            drawerBean.drawerCode,
+                            it.code,
+                            drawerBean.drugCode,
+                            "1",
+                            1,
+                            "",
+                            it.batch,
+                            it.validity,
+                            it.factory,
+                            System.currentTimeMillis(),
+                            MainActivity.userName
+                        )
                         addList.add(data)
                     } else {
-                        data.batch = ""
-                        data.validity = ""
-                        data.factory = ""
-                        data.type = "0"
+                        var data = it.dataBean
+                        if (data == null) {
+                            return@forEach
+                        }
+                        data?.type = "0"
                         updataList.add(data)
                     }
                 }
             }
         }
+        LogUtil.e("1111", updataList)
+        LogUtil.e("1111", addList)
         Bs.instance.getDataDao().updateList(updataList)
         Bs.instance.getDataDao().insertList(addList)
         MainLooper.runOnUiThread {
@@ -398,6 +432,7 @@ class CheckDrawerFragment(
         if (::gridTask.isInitialized) {
             gridTask.cancel(false)
         }
+        (activity as MainActivity).closeGridLight(position)
     }
 
 }

@@ -92,15 +92,17 @@
             android:enabled="false"
             android:gravity="top"
             android:hint="请输入"
-            android:visibility="gone"
-            android:padding="14px" />
+            android:padding="14px"
+            android:visibility="gone" />
+
         <EditText
             android:id="@+id/handle_warn_suggest_1"
             style="@style/EditInputStyle"
             android:layout_height="100px"
-            android:imeOptions="actionDone"
             android:gravity="top"
             android:hint="请输入"
+            android:imeOptions="actionDone"
+            android:inputType="text"
             android:padding="14px" />
 
 

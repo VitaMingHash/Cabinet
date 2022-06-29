@@ -14,6 +14,7 @@ import com.cannan.cabinet.add.adapter.*
 import com.cannan.cabinet.add.bean.*
 import com.cannan.cabinet.camera.CameraManager
 import com.cannan.cabinet.main.MainActivity
+import com.cannan.cabinet.main.SplashActivity
 import com.cannan.cabinet.pick.activity.VerifyPickActivity
 import com.cannan.cabinet.pick.adapter.DrawerPickGridAdapter
 import com.cannan.cabinet.pick.presenter.PickDrawerPresenter
@@ -23,17 +24,12 @@ import com.cannan.cabinet.utils.aop.CabinetConversion
 import com.cannan.cabinet.utils.aop.DateUtil
 import com.cannan.cabinet.utils.aop.loading.LoadingType
 import com.cannan.cabinet.utils.aop.loading.LoadingUtil
-import com.cannan.lib.clickSingle
 import com.cannan.lib.framework.BaseMVPFragment
 import com.cannan.lib.utils.ActivityStackManager
-import com.cannan.lib.utils.LogUtil
 import com.cannan.lib.utils.MainLooper
-import kotlinx.android.synthetic.main.fragment_drawer_add.*
-import kotlinx.android.synthetic.main.fragment_drawer_pick.*
 import kotlinx.android.synthetic.main.fragment_drawer_pick.added_num
 import kotlinx.android.synthetic.main.fragment_drawer_pick.all
 import kotlinx.android.synthetic.main.fragment_drawer_pick.cabinet_name
-import kotlinx.android.synthetic.main.fragment_drawer_pick.camera
 import kotlinx.android.synthetic.main.fragment_drawer_pick.drawerlist
 import kotlinx.android.synthetic.main.fragment_drawer_pick.empty
 import kotlinx.android.synthetic.main.fragment_drawer_pick.kind
@@ -84,10 +80,6 @@ class PickDrawerFragment(
 
         name.text = drawerBean.drugName
         kind.text = "${drawerBean.kindName}(${drawerBean.unitName})"
-
-        camera.clickSingle {
-            CameraManager().login(activity as MainActivity)
-        }
     }
 
 
@@ -183,6 +175,7 @@ class PickDrawerFragment(
                     }
                     if (added_num?.text?.toString()?.toInt() != pickNum) {
                         added_num?.text = pickNum.toString()
+                        empty.text = (drawerBean.emptyNum + pickNum).toString()
                         // TODO: 显示问题
                         //取药单取药 取出指定数量时关灯
                         if (need_add_num?.text?.toString() != "null" && need_add_num?.text?.toString()?.toInt()!! == pickNum) {
@@ -223,7 +216,10 @@ class PickDrawerFragment(
     }
 
     fun startVerfy(list: GridBeanList) {
-        (activity as MainActivity).closeDrawerLight()
+        SplashActivity.mTts?.startSpeaking(
+            (position + 1).toString() + "号抽屉关闭",
+            null
+        )
         val intent = Intent(activity, VerifyPickActivity::class.java)
         intent.putExtra(DATA, list)
         intent.putExtra(DATA2, drawerBean)
@@ -238,12 +234,16 @@ class PickDrawerFragment(
         if (::future.isInitialized) {
             future.cancel(false)
         }
+        (activity as MainActivity).closeGridLight(position)
     }
 
     private val requestDataLauncher =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
             if (result.resultCode == OPEN_DRAWER) {
-                (activity as MainActivity).openDrawer(position)
+                SplashActivity.mTts?.startSpeaking(
+                    (position + 1).toString() + "号抽屉关闭",
+                    null
+                )
             } else if (result.resultCode == RES) {
                 val batch = result.data?.getStringExtra("batch")
                 val validity = result.data?.getStringExtra("validity")

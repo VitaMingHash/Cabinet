@@ -69,6 +69,7 @@ class ParameterFragment : BasePageFragment() {
     override fun showPage(pageNum: Int) {
         if (mMaxPageNum >= pageNum) {
             adapterList.add("温度控制")
+            adapterList.add("大门未关报警(秒)")
             adapterList.add("温度监控")
             adapterList.add("湿度监控")
             adapterList.add("操作超时")

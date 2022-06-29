@@ -28,6 +28,7 @@
         android:layout_marginRight="40px"
         android:background="@drawable/item_stoke_2_f7f8fa"
         android:imeOptions="actionDone"
+        android:inputType="text"
         android:paddingLeft="14px"
         android:textColor="@color/color_262A30"
         android:textColorHint="@color/color_ADB0B8"

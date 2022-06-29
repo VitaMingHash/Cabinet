@@ -54,7 +54,6 @@ class PickDrawerPresenter : BasePresenter() {
             }
             if (list.list.size == 0) {
                 MainLooper.runOnUiThread {
-                    ((v as PickDrawerFragment).activity as MainActivity).closeDrawerLight()
                     (v as PickDrawerFragment).activity?.onBackPressed()
                 }
                 return@pool

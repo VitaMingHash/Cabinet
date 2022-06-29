@@ -25,9 +25,9 @@ class WarnActivity : BaseMVPActivity<WarnPresenter>() {
 
     override fun initView() {
         alert = AlertCheckUtil.Builder(this)
-            .addItem("全部")
             .addItem("未处置")
             .addItem("已处置")
+            .addItem("全部")
             .setSize(172)
             .hideDimAmount(true)
             .setOnItemClickListener { s, i, dialog ->
@@ -43,6 +43,9 @@ class WarnActivity : BaseMVPActivity<WarnPresenter>() {
         }
         add.clickSingle {
             alert.show()
+        }
+        clear_all.clickSingle {
+            PopManager.showEditPop(HandleWarnPopupView(this, "", null))
         }
     }
 
@@ -82,10 +85,6 @@ class WarnActivity : BaseMVPActivity<WarnPresenter>() {
         var showList = mutableListOf<WarnBillBean>()
         when (type) {
             0 -> {
-                showList.addAll(list)
-            }
-
-            1 -> {
                 list.forEach {
                     if (it.status == 0) {
                         showList.add(it)
@@ -93,12 +92,16 @@ class WarnActivity : BaseMVPActivity<WarnPresenter>() {
                 }
             }
 
-            2 -> {
+            1 -> {
                 list.forEach {
                     if (it.status == 1) {
                         showList.add(it)
                     }
                 }
+            }
+
+            2 -> {
+                showList.addAll(list)
             }
         }
         adapter.setData(showList)

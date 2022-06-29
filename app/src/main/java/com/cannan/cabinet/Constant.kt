@@ -21,7 +21,7 @@ const val ROLE = "角色"
 const val LAYOUT = "布局"
 const val FACTORY = "厂家"
 const val DESCRIPTION = "品名"
-const val WARNING_MOVE = 0
+const val WARNING_MOVE = 0//微动
 const val WARNING_LIGHT = 1
 const val WARNING_TEM_OVER = 2//温度过高
 const val WARNING_TEM_LOW = 3//温度过低
@@ -30,6 +30,7 @@ const val WARNING_HUM_LOW = 6//湿度过低
 const val WARNING_TIME_OVER = 7//药品过期
 const val WARNING_SAFESTOCKCOUNT = 8//药品库存
 const val WARNING_VALIDITY = 9//药品效期
+const val WARNING_OPEN_DOOR = 10//大门未关闭
 const val LOGINTYPE = "login_type"
 const val BlueToothIntent = 999
 
@@ -53,6 +54,11 @@ const val WARNING_INTERVAL = 300L
 const val SYSTEM_TEM = "system_tem"
 const val SYSTEM_HUM = "system_hum"
 const val SYSTEM_TEM_HUM_OPEN = "system_tem_hum_open"
+
+/**
+ * 柜子门未关报警时长
+ */
+const val CABINET_DOOR_OPEN_TIME = "cabinet_door_open_time"
 
 /**
  *  温度上下限
@@ -185,6 +191,9 @@ class Constant {
                 }
                 5 -> {
                     return "湿度过低"
+                }
+                10 -> {
+                    return "大门未关闭"
                 }
             }
             return ""
