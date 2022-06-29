@@ -9,6 +9,8 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import com.cannan.cabinet.*
 import com.cannan.cabinet.room.bean.ArgumentBean
+import com.cannan.cabinet.utils.aop.toast.ToastType
+import com.cannan.cabinet.utils.aop.toast.ToastUtil
 import com.cannan.cabinet.view.time.hour.TimeHourAlertUtil
 import com.cannan.lib.clickSingle
 import com.cannan.lib.threadpool.Pool
@@ -57,6 +59,15 @@ class EditParamPopupView(
                     updataList.add(tem)
                 }
             }
+
+            "大门未关报警(秒)" -> {
+                var tem = argumentMap[CABINET_DOOR_OPEN_TIME]
+                tem?.value = edit_aftersale_cabinet_door_open_ed.text.toString()
+                if (tem != null) {
+                    updataList.add(tem)
+                }
+            }
+
             "温度监控" -> {
                 var temup = argumentMap[WARNING_TEM_UP]
                 temup?.value = mTempUpEdit.text.toString()
@@ -92,6 +103,15 @@ class EditParamPopupView(
                 }
             }
             "操作超时" -> {
+                try {
+                    if (edit_p_otime.text.toString().toInt() <= 10) {
+                        ToastUtil.create(ToastType.FALSE, "时间过短", context)
+                        return
+                    }
+                } catch (e: Exception) {
+                    ToastUtil.create(ToastType.FALSE, "类型错误", context)
+                    return
+                }
                 var funciton_time = argumentMap[WARNING_FUNCTION_TIMEOVER]
                 funciton_time?.value = edit_p_otime.text.toString()
                 if (funciton_time != null) {
@@ -134,7 +154,7 @@ class EditParamPopupView(
                 }
             }
 
-            "摄像头信息" -> {
+            "视频信息" -> {
                 val name = argumentMap[CAMERA_NAME]
                 val ip = argumentMap[CAMERA_IP]
                 val port = argumentMap[CAMERA_PORT]
@@ -226,6 +246,11 @@ class EditParamPopupView(
                 edit_aftersale_setting_tem_ed.setText(argumentMap[SYSTEM_TEM]?.value)
             }
 
+            "大门未关报警(秒)" -> {
+                param_aftersale_cabinet_door_open_ll.visibility = View.VISIBLE
+                edit_aftersale_cabinet_door_open_ed.setText(argumentMap[CABINET_DOOR_OPEN_TIME]?.value)
+            }
+
             "温度监控" -> {
                 tempContainer.visibility = View.VISIBLE
                 mTempUpEdit.setText(argumentMap[WARNING_TEM_UP]?.value)
@@ -280,7 +305,7 @@ class EditParamPopupView(
             }
 
 
-            "摄像头信息" -> {
+            "视频信息" -> {
                 param_aftersale_ip_name.visibility = View.VISIBLE
                 param_aftersale_ip.visibility = View.VISIBLE
                 param_aftersale_ip_port.visibility = View.VISIBLE

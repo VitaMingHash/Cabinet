@@ -8,39 +8,41 @@
     tools:context=".MainActivity2">
 
     <LinearLayout
-        android:layout_marginLeft="30px"
-        android:layout_marginRight="30px"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="30px"
+        android:layout_marginRight="30px">
 
         <TextView
-            android:text="用户名"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"/>
+            android:layout_height="wrap_content"
+            android:text="用户名" />
 
         <EditText
             android:id="@+id/username"
-            android:imeOptions="actionDone"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"/>
+            android:layout_height="wrap_content"
+            android:imeOptions="actionDone"
+            android:inputType="text" />
     </LinearLayout>
 
     <LinearLayout
-        android:layout_marginLeft="30px"
-        android:layout_marginRight="30px"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="30px"
+        android:layout_marginRight="30px">
 
         <TextView
-            android:text="密码"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"/>
+            android:layout_height="wrap_content"
+            android:text="密码" />
 
         <EditText
             android:id="@+id/pwd"
-            android:imeOptions="actionDone"
+            android:inputType="text"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"/>
+            android:layout_height="wrap_content"
+            android:imeOptions="actionDone" />
     </LinearLayout>
 
     <Button

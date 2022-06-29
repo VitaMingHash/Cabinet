@@ -51,16 +51,14 @@ class DateUtil {
      */
     fun compareDate(time1: String, time2: String): Boolean {
         val format = SimpleDateFormat("yyyy-MM-dd")
-        if (time1 == "") {
+        if (time1 == null || time1 == "" || time1 == "null") {
             return false
         }
-        if (time2 == "") {
+        if (time2 == null || time2 == "" || time2 == "null") {
             return true
         }
         val date1 = format.parse(time1)
         val date2 = format.parse(time2)
         return date1.time >= date2.time
     }
-
-
 }

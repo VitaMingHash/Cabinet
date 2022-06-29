@@ -20,22 +20,24 @@
     <TextView
         android:id="@+id/warn_type_tv"
         style="@style/ParamItemTextSyle"
-        android:layout_marginLeft="206px"
+        android:layout_marginLeft="250px"
         android:text="红外" />
 
     <TextView
         android:id="@+id/warn_content_tv"
         style="@style/ParamItemTextSyle"
-        android:layout_marginLeft="300px"
+        android:layout_marginLeft="250px"
         android:ellipsize="end"
         android:maxWidth="50px"
-        android:text="有人侵入" />
+        android:text="有人侵入"
+        android:visibility="gone" />
 
     <TextView
         android:id="@+id/warn_handle_person_tv"
         style="@style/ParamItemTextSyle"
         android:layout_marginLeft="352px"
-        android:text="处理人" />
+        android:text="处理人"
+        android:visibility="gone" />
 
     <TextView
         android:id="@+id/warn_handle_time_tv"
@@ -48,7 +50,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center_vertical"
-        android:layout_marginLeft="571px"
+        android:layout_marginLeft="660px"
         android:gravity="center_vertical">
 
         <View
@@ -73,7 +75,8 @@
         android:id="@+id/log_suggest_tv"
         style="@style/ParamItemTextSyle"
         android:layout_marginLeft="670px"
-        android:text="确认正常" />
+        android:text="确认正常"
+        android:visibility="gone" />
 
 
 </FrameLayout>

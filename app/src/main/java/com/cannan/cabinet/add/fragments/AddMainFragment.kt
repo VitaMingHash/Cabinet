@@ -142,7 +142,7 @@ class AddMainFragment : BaseMVPFragment<AddMainPresenter>() {
                 MainActivity.userBean?.codeName.toString(),
                 MainActivity.userBean?.userName.toString(),
                 ADDDRUG,
-                startTime,
+                System.currentTimeMillis(),
                 System.currentTimeMillis()
             )
             Bs.instance.getLogDao().insert(logBean)

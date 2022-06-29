@@ -12,11 +12,13 @@ import android.widget.TextView
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.fragment.app.Fragment
 import com.cannan.cabinet.*
+import com.cannan.cabinet.camera.CameraManager
 import com.cannan.cabinet.data.ParameterData
 import com.cannan.cabinet.event.InfoRecordEvent
 import com.cannan.cabinet.event.UpdateConfigEvent
 import com.cannan.cabinet.login.activity.FaceRegisterActivity
 import com.cannan.cabinet.login.activity.FingerRegisterActivity
+import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.window.EditDrugPopupView
 import com.cannan.cabinet.window.EditPersonPopupView
 import com.cannan.cabinet.window.PopManager
@@ -94,12 +96,13 @@ class SystemManagerFragment : BaseFragment() {
                     0 -> {
                         //新增人员
                         PopManager.showEditPop(EditPersonPopupView(it, null))
-
-
                     }
                     1 -> {
                         PopManager.showEditPop(EditDrugPopupView(it, null))
 
+                    }
+                    7 -> {
+                        CameraManager().login(activity as MainActivity)
                     }
                 }
 
@@ -141,7 +144,7 @@ class SystemManagerFragment : BaseFragment() {
                 null
             )
             menuView.tag = item.index
-            menuView.clickSingle{
+            menuView.clickSingle {
                 menuView?.tag?.let {
                     it as Int
                     mPageIndex = it
@@ -204,12 +207,14 @@ class SystemManagerFragment : BaseFragment() {
         view.background = resources.getDrawable(R.drawable.menu_btn_bg, null)
         mLastSelectedMenu = view
         when (mPageIndex) {
-            0, 1 -> {
+            0, 1, 7 -> {
                 add_param_tv.visibility = View.VISIBLE
                 if (mPageIndex == 0) {
                     add_param_tv.setText("新增人员")
                 } else if (mPageIndex == 1) {
                     add_param_tv.setText("新增药品")
+                } else if (mPageIndex == 7) {
+                    add_param_tv.setText("视频调试")
                 }
                 if (mPageIndex == 1) {
                     initParamKey(null)

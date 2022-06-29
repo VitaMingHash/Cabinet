@@ -89,9 +89,6 @@ class DrawerFragment(
                 .build()
                 .show()
         }
-        camera.clickSingle {
-            CameraManager().login(activity as MainActivity)
-        }
 
         name.text = drawerBean.drugName
         kind.text = "${drawerBean.kindName}(${drawerBean.unitName})"
@@ -187,6 +184,7 @@ class DrawerFragment(
                     }
                     if (added_num?.text?.toString()?.toInt() != pickNum) {
                         added_num?.text = pickNum.toString()
+                        empty.text = (drawerBean.emptyNum - pickNum).toString()
                     }
                     adapter2.setData(list)
                 }
@@ -204,8 +202,10 @@ class DrawerFragment(
                     if (open) {
                         if (backNum >= 4) {
                             MainLooper.runOnUiThread {
-                                (activity as MainActivity).closeDrawerLight()
-                                SplashActivity.mTts?.startSpeaking((position + 1).toString() + "号抽屉关闭", null)
+                                SplashActivity.mTts?.startSpeaking(
+                                    (position + 1).toString() + "号抽屉关闭",
+                                    null
+                                )
                                 activity?.onBackPressed()
                             }
                         }
@@ -221,7 +221,10 @@ class DrawerFragment(
                             lock = it[position]
                             adapter2.list.forEach {
                                 if (it.put && !it.finish) {
-                                    (activity as MainActivity).closeDrawerLight()
+                                    SplashActivity.mTts?.startSpeaking(
+                                        (position + 1).toString() + "号抽屉关闭",
+                                        null
+                                    )
                                     var intent = Intent(activity, DrugMsgActivity::class.java)
                                     intent.putExtra("type", 1)
                                     requestDataLauncher2.launch(intent)
@@ -254,7 +257,10 @@ class DrawerFragment(
     }
 
     fun startVerfy(list: GridBeanList) {
-        (activity as MainActivity).closeDrawerLight()
+        SplashActivity.mTts?.startSpeaking(
+            (position + 1).toString() + "号抽屉关闭",
+            null
+        )
         val intent = Intent(activity, VerifyActivity::class.java)
         intent.putExtra(DATA, list)
         intent.putExtra(DATA2, drawerBean)
@@ -329,6 +335,7 @@ class DrawerFragment(
         if (::future.isInitialized) {
             future.cancel(false)
         }
+        (activity as MainActivity).closeGridLight(position)
     }
 
     private fun showDrawer() {

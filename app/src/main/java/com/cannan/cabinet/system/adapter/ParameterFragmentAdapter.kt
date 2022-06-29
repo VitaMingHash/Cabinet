@@ -65,6 +65,11 @@ class ParameterFragmentAdapter(
                     "温度:${argumentMap[SYSTEM_TEM]?.value}"
             }
 
+            "大门未关报警(秒)" -> {
+                holder.checkBox.visibility = View.GONE
+                holder.valueTv.text = argumentMap[CABINET_DOOR_OPEN_TIME]?.value
+            }
+
             "温度监控" -> {
                 holder.checkBox.visibility = View.VISIBLE
                 val tem = argumentMap[WARNING_TEM]

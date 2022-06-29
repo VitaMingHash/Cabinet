@@ -79,7 +79,7 @@ class RebackMainFragment : BaseMVPFragment<RebackMainPresenter>() {
                 MainActivity.userBean?.codeName.toString(),
                 MainActivity.userBean?.userName.toString(),
                 BACKDRUG,
-                startTime,
+                System.currentTimeMillis(),
                 System.currentTimeMillis(),
             )
             Bs.instance.getLogDao().insert(logBean)

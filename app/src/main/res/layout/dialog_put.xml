@@ -60,6 +60,7 @@
                     android:layout_height="wrap_content"
                     android:gravity="center"
                     android:hint="请输入批号"
+                    android:inputType="text"
                     android:textColor="@color/color_666666"
                     android:textSize="16sp" />
             </LinearLayout>
@@ -89,6 +90,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center"
+                    android:inputType="text"
                     android:hint="请输入效期"
                     android:textColor="@color/color_666666"
                     android:textSize="16sp" />
@@ -117,6 +119,7 @@
                     android:id="@+id/factory_input"
                     android:layout_width="match_parent"
                     android:imeOptions="actionDone"
+                    android:inputType="text"
                     android:layout_height="wrap_content"
                     android:gravity="center"
                     android:hint="请输入生产厂家"

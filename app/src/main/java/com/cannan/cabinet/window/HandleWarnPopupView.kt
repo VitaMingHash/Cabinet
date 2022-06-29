@@ -11,10 +11,12 @@ import com.cannan.cabinet.R
 import com.cannan.cabinet.event.WarnEvent
 import com.cannan.cabinet.room.bean.WarnBillBean
 import com.cannan.lib.clickSingle
+import com.cannan.lib.threadpool.Pool
+import com.cannan.lib.utils.MainLooper
 import com.cannan.lib.utils.TimeUtil
 import org.greenrobot.eventbus.EventBus
 
-class HandleWarnPopupView(context: Context, number: String, warnBillBean: WarnBillBean) :
+class HandleWarnPopupView(context: Context, number: String, warnBillBean: WarnBillBean?) :
     BaseEditPopupView(context) {
 
     lateinit var numberTv: TextView
@@ -22,10 +24,11 @@ class HandleWarnPopupView(context: Context, number: String, warnBillBean: WarnBi
     lateinit var contentEdit: EditText
     lateinit var suggestEdit1: EditText
     lateinit var suggestEdit2: EditText
-    val mWarnBillBean: WarnBillBean
+    val mWarnBillBean: WarnBillBean?
     val mNumberStr: String
     var isHandled = false
     var currentTime = 0L
+    var unDispose = mutableListOf<WarnBillBean>()
 
     init {
         mWarnBillBean = warnBillBean
@@ -51,9 +54,26 @@ class HandleWarnPopupView(context: Context, number: String, warnBillBean: WarnBi
         numberTv.setText(mNumberStr)
         currentTime = System.currentTimeMillis()
         timeTv.setText(TimeUtil.getYMDHm(currentTime))
-        contentEdit.setText(Constant.getWarningType(mWarnBillBean.type))
-        suggestEdit1.setText(mWarnBillBean.remark)
-        suggestEdit2.setText(mWarnBillBean.remark)
+
+        if (mWarnBillBean == null) {
+            Pool.instance.schedule {
+                unDispose = Bs.instance.getWarningDao().getUndisposeAll().toMutableList()
+                if (unDispose.isEmpty()) {
+                    return@schedule
+                }
+                MainLooper.runOnUiThread {
+                    contentEdit.setText(Constant.getWarningType(unDispose[0].type))
+                    suggestEdit1.setText(unDispose[0].remark)
+                    suggestEdit2.setText(unDispose[0].remark)
+                }
+            }
+        } else {
+            contentEdit.setText(Constant.getWarningType(mWarnBillBean.type))
+            suggestEdit1.setText(mWarnBillBean.remark)
+            suggestEdit2.setText(mWarnBillBean.remark)
+        }
+
+
 
         save_tv?.isEnabled = isSaveEnable()
         if (isHandled) {
@@ -75,13 +95,27 @@ class HandleWarnPopupView(context: Context, number: String, warnBillBean: WarnBi
     override fun saveEditInfo() {
         dialog.dismiss()
         submit {
-            mWarnBillBean.apply {
-                updateTime = currentTime
-                detail = contentEdit.text.toString()
-                remark = suggestEdit1.text.toString()
-                status = 1
+            if (mWarnBillBean != null) {
+                mWarnBillBean.apply {
+                    updateTime = currentTime
+                    detail = contentEdit.text.toString()
+                    remark = suggestEdit1.text.toString()
+                    status = 1
+                }
+                Bs.instance.getWarningDao().update(mWarnBillBean)
+            } else {
+                if (unDispose.isEmpty()) {
+                    return@submit
+                }
+                unDispose.apply {
+                    forEach {
+                        it.status = 1
+                        it.updateTime = System.currentTimeMillis()
+                    }
+                }
+                Bs.instance.getWarningDao().update(unDispose)
             }
-            Bs.instance.getWarningDao().update(mWarnBillBean)
+
             EventBus.getDefault().post(WarnEvent())
         }
 

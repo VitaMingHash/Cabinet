@@ -20,6 +20,7 @@ import com.cannan.cabinet.check.bean.CheckGridBean
 import com.cannan.cabinet.check.bean.CheckResultBean
 import com.cannan.cabinet.check.presenter.CheckDrawerPresenter
 import com.cannan.cabinet.main.MainActivity
+import com.cannan.cabinet.main.SplashActivity
 import com.cannan.cabinet.room.bean.DataBean
 import com.cannan.cabinet.utils.aop.AlertUtil
 import com.cannan.cabinet.utils.aop.CabinetConversion
@@ -196,7 +197,10 @@ class CheckDrawerFragment(
                                 }
                             }
                             if (com) {
-                                (activity as MainActivity).closeDrawerLight()
+                                SplashActivity.mTts?.startSpeaking(
+                                    (position + 1).toString() + "号抽屉关闭",
+                                    null
+                                )
                                 MainLooper.runOnUiThread {
                                     AlertUtil.Builder(activity as MainActivity)
                                         .setTitle("提示")
@@ -219,7 +223,10 @@ class CheckDrawerFragment(
                                 }
                             } else {
                                 pool {
-                                    (activity as MainActivity).closeDrawerLight()
+                                    SplashActivity.mTts?.startSpeaking(
+                                        (position + 1).toString() + "号抽屉关闭",
+                                        null
+                                    )
                                     ver()
                                 }
                             }
@@ -425,6 +432,7 @@ class CheckDrawerFragment(
         if (::gridTask.isInitialized) {
             gridTask.cancel(false)
         }
+        (activity as MainActivity).closeGridLight(position)
     }
 
 }

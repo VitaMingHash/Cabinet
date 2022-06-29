@@ -11,7 +11,7 @@ interface LogDao {
     @Insert
     fun insert(bean: LogBean)
 
-    @Query("select * from log")
+    @Query("select * from log order by id desc")
     fun getAllLog(): List<LogBean>
 
     @Query("select * from log  limit 7 offset :pageNum*7-7")

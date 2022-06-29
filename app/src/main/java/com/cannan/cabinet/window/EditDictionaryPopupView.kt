@@ -1,24 +1,24 @@
 package com.cannan.cabinet.window
 
 import android.content.Context
-import android.text.InputType
 import android.text.TextUtils
 import android.view.View
 import android.widget.EditText
-import android.widget.TextView
 import com.cannan.cabinet.Bs
 import com.cannan.cabinet.Constant
 import com.cannan.cabinet.R
 import com.cannan.cabinet.event.UpdateDictionEvent
 import com.cannan.cabinet.room.bean.ParameterBean
 import com.cannan.lib.clickSingle
+import com.cannan.lib.threadpool.Pool
+import com.cannan.lib.utils.MainLooper
 import kotlinx.android.synthetic.main.activity_warn.view.*
+import kotlinx.android.synthetic.main.layout_edit_dictionary.view.*
 import org.greenrobot.eventbus.EventBus
 
 class EditDictionaryPopupView(context: Context) : BaseEditPopupView(context) {
 
     lateinit var paramKeyEdit: EditText
-    lateinit var paramValueEdit: EditText
     lateinit var configTypeEdit: EditText
     lateinit var configWrapEdit: View
     lateinit var remarkEdit: EditText
@@ -36,12 +36,10 @@ class EditDictionaryPopupView(context: Context) : BaseEditPopupView(context) {
 
     override fun initView() {
         paramKeyEdit = findViewById(R.id.edit_param_key)
-        paramValueEdit = findViewById(R.id.edit_param_value)
         configTypeEdit = findViewById(R.id.edit_param_config)
         configWrapEdit = findViewById(R.id.edit_param_config_wrap)
         remarkEdit = findViewById(R.id.edit_param_remark)
         paramKeyEdit.addTextChangedListener(this)
-        paramValueEdit.addTextChangedListener(this)
         configTypeEdit.addTextChangedListener(this)
         remarkEdit.addTextChangedListener(this)
         val paramKey = Constant.getPostKey()
@@ -56,27 +54,38 @@ class EditDictionaryPopupView(context: Context) : BaseEditPopupView(context) {
                 mConfigType, object : PopManager.OnItemSelectListener {
                     override fun onItemSelected(position: Int, content: String) {
                         configTypeEdit.setText(content)
-
+                        getValue(content)
                     }
 
                 })
         }
         mDictionaryConfig?.let {
             paramKeyEdit.setText(it.key)
-            paramValueEdit.setText(it.v.toString())
+            edit_param_value.text = it.v.toString()
             configTypeEdit.setText(Constant.getPostKey()[it.keyValue])
             remarkEdit.setText(it.descrip)
         }
-        paramValueEdit.inputType = InputType.TYPE_CLASS_TEXT
 
+    }
 
+    fun getValue(content: String) {
+        if (content == "") {
+            return
+        }
+        Pool.instance.schedule {
+            val value = Constant.getPostType()[content]
+            var list = Bs.instance.getParameterDao().getMaxBeanList(value!!)
+            MainLooper.runOnUiThread {
+                edit_param_value.text = (list.size + 1).toString()
+            }
+        }
     }
 
     override fun saveEditInfo() {
         dialog.dismiss()
         submit {
             val editKey = paramKeyEdit.text.toString()
-            val editValue = paramValueEdit.text.toString()
+            val editValue = edit_param_value.text.toString()
             val editDescription = remarkEdit.text.toString()
             val configType = configTypeEdit.text.toString()
             val configValue = Constant.getPostType().get(configType)!!
@@ -99,7 +108,7 @@ class EditDictionaryPopupView(context: Context) : BaseEditPopupView(context) {
 
     override fun isSaveEnable(): Boolean {
         return !TextUtils.isEmpty(paramKeyEdit.text)
-                && !TextUtils.isEmpty(paramValueEdit.text)
+                && !TextUtils.isEmpty(edit_param_value.text)
                 && !TextUtils.isEmpty(configTypeEdit.text)
     }
 

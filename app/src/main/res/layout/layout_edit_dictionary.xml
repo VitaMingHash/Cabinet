@@ -69,14 +69,22 @@
 
         </LinearLayout>
 
-
-        <EditText
+        <TextView
             android:id="@+id/edit_param_value"
-            style="@style/EditInputStyle"
+            android:layout_width="match_parent"
+            android:layout_height="48px"
+            android:layout_marginTop="10px"
+            android:background="@drawable/bg_edit_input"
             android:enabled="true"
+            android:gravity="center_vertical"
             android:hint="请输入"
             android:imeOptions="actionDone"
-            android:inputType="number" />
+            android:inputType="number"
+            android:paddingLeft="14px"
+            android:paddingRight="14px"
+            android:textColor="#262A30"
+            android:textColorHint="#CBCFD6"
+            android:textSize="20px" />
 
 
         <LinearLayout style="@style/EditTitleContainerStyle">

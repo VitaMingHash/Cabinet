@@ -21,6 +21,7 @@ import com.cannan.cabinet.add.bean.GridBean
 import com.cannan.cabinet.add.bean.GridBeanList
 import com.cannan.cabinet.camera.CameraManager
 import com.cannan.cabinet.main.MainActivity
+import com.cannan.cabinet.main.SplashActivity
 import com.cannan.cabinet.reback.activity.VerifyRebackActivity
 import com.cannan.cabinet.reback.presenter.DrawerRebackPresenter
 import com.cannan.cabinet.room.bean.UnAddBillAll
@@ -32,16 +33,18 @@ import com.cannan.lib.framework.BaseMVPFragment
 import com.cannan.lib.utils.ActivityStackManager
 import com.cannan.lib.utils.LogUtil
 import com.cannan.lib.utils.MainLooper
+import kotlinx.android.synthetic.main.fragment_drawer_add.*
 import kotlinx.android.synthetic.main.fragment_drawer_pick.*
 import kotlinx.android.synthetic.main.fragment_drawer_reback.*
 import kotlinx.android.synthetic.main.fragment_drawer_reback.added_num
 import kotlinx.android.synthetic.main.fragment_drawer_reback.all
-import kotlinx.android.synthetic.main.fragment_drawer_reback.camera
 import kotlinx.android.synthetic.main.fragment_drawer_reback.drawerlist
 import kotlinx.android.synthetic.main.fragment_drawer_reback.empty
+import kotlinx.android.synthetic.main.fragment_drawer_reback.inputTV
 import kotlinx.android.synthetic.main.fragment_drawer_reback.kind
 import kotlinx.android.synthetic.main.fragment_drawer_reback.name
 import kotlinx.android.synthetic.main.fragment_drawer_reback.need_add_num
+import kotlinx.android.synthetic.main.fragment_drawer_reback.scanInputTV
 import kotlinx.android.synthetic.main.fragment_drawer_reback.tv1
 import kotlinx.android.synthetic.main.fragment_drawer_reback.tv2
 import kotlinx.android.synthetic.main.fragment_drawer_reback.tv3
@@ -107,10 +110,6 @@ class DrawerRebackFragment(
                 }
                 .build()
                 .show()
-        }
-
-        camera.clickSingle {
-            CameraManager().login(activity as MainActivity)
         }
 
         name.text = drawerBean.drugName
@@ -197,6 +196,7 @@ class DrawerRebackFragment(
                     }
                     if (added_num?.text?.toString()?.toInt() != pickNum) {
                         added_num?.text = pickNum.toString()
+                        empty.text = (drawerBean.emptyNum - pickNum).toString()
                     }
                     adapter2.setData(list)
                 }
@@ -214,7 +214,10 @@ class DrawerRebackFragment(
                     if (open) {
                         if (backNum >= 4) {
                             MainLooper.runOnUiThread {
-                                (activity as MainActivity).closeDrawerLight()
+                                SplashActivity.mTts?.startSpeaking(
+                                    (position + 1).toString() + "号抽屉关闭",
+                                    null
+                                )
                                 activity?.onBackPressed()
                             }
                         }
@@ -230,7 +233,10 @@ class DrawerRebackFragment(
                             lock = it[position]
                             adapter2.list.forEach {
                                 if (it.put && !it.finish) {
-                                    (activity as MainActivity).closeDrawerLight()
+                                    SplashActivity.mTts?.startSpeaking(
+                                        (position + 1).toString() + "号抽屉关闭",
+                                        null
+                                    )
                                     var intent = Intent(activity, DrugMsgActivity::class.java)
                                     intent.putExtra("type", 1)
                                     requestDataLauncher2.launch(intent)
@@ -285,7 +291,10 @@ class DrawerRebackFragment(
     }
 
     fun startVerfy(list: GridBeanList) {
-        (activity as MainActivity).closeDrawerLight()
+        SplashActivity.mTts?.startSpeaking(
+            (position + 1).toString() + "号抽屉关闭",
+            null
+        )
         val intent = Intent(activity, VerifyRebackActivity::class.java)
         intent.putExtra(DATA, list)
         intent.putExtra(DATA2, drawerBean)

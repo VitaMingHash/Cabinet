@@ -36,23 +36,18 @@ class WarnFragment : BasePageFragment() {
     }
 
     override fun showPage(pageNum: Int) {
-        if (mMaxPageNum >= pageNum) {
-            pool {
-                val currentPageUsers = Bs.instance.getWarningDao().getAllWarnByPage(pageNum)
-                MainLooper.runOnUiThread {
-                    if (mWarnAdapter == null) {
-                        params_rlv.addItemDecoration(LineItemDecoration())
-                        mWarnAdapter = WarnFragmentAdapter(currentPageUsers.toMutableList())
-                        params_rlv.adapter = mWarnAdapter
-                    } else {
-                        mWarnAdapter?.updateItems(currentPageUsers.toMutableList())
-                    }
+        pool {
+            val currentPageUsers = Bs.instance.getWarningDao().getAlls()
+            MainLooper.runOnUiThread {
+                if (mWarnAdapter == null) {
+                    params_rlv.addItemDecoration(LineItemDecoration())
+                    mWarnAdapter = WarnFragmentAdapter(currentPageUsers.toMutableList())
+                    params_rlv.adapter = mWarnAdapter
+                } else {
+                    mWarnAdapter?.updateItems(currentPageUsers.toMutableList())
                 }
             }
-
         }
-
-
     }
 
     override fun initData() {
