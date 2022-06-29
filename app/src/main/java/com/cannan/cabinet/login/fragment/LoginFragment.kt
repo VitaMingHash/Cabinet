@@ -19,6 +19,7 @@ import com.cannan.cabinet.utils.aop.AlertUtil
 import com.cannan.lib.aop.monitor.Monitor
 import com.cannan.lib.clickSingle
 import com.cannan.lib.framework.BaseFragment
+import com.cannan.lib.utils.LogUtil
 import com.cannan.lib.utils.MainLooper
 import com.wbliot.arcface.activity.FaceActiveActivity
 import com.wbliot.arcface.callback.OnRecognizeCallback
@@ -130,24 +131,29 @@ class LoginFragment(
         }
 
         login_btn.clickSingle {
-//            pool {
-//                passwordUserBean = Bs.instance.getUserDao()
-//                    .getUser(username_edit.text.toString(), pwd_edit.text.toString())
-//                MainLooper.runOnUiThread {
-//                    if (passwordUserBean == null) {
-//                        pwd_success.visibility = View.GONE
-//                        pwd_err.visibility = View.VISIBLE
-//                        SplashActivity.mTts?.startSpeaking("权限无效",null)
-//                    } else {
-//                        pwd_success.visibility = View.VISIBLE
-//                        pwd_err.visibility = View.GONE
-//                    }
-//
-//                    login()
-//                }
-//            }
+            pool {
+                val passwordUserBean = Bs.instance.getUserDao()
+                    .getUser(username_edit.text.toString(), pwd_edit.text.toString())
+                if (MainActivity.userBean == null || passwordUserBean?.userName == "admin" || MainActivity.userBean?.userName ==
+                    "admin" || (MainActivity.userBean.toString() != passwordUserBean.toString())
+                ) {
+                    MainLooper.runOnUiThread {
+                        pwd_success.visibility = View.VISIBLE
+                        pwd_err.visibility = View.GONE
+                        this.passwordUserBean = passwordUserBean
+                        login()
+                    }
+                } else {
+                    MainLooper.runOnUiThread {
+                        pwd_success.visibility = View.GONE
+                        pwd_err.visibility = View.VISIBLE
+                        SplashActivity.mTts?.startSpeaking("权限无效", null)
+                    }
+                }
 
-            loginSuccess(null)
+            }
+
+//            loginSuccess(null)
 
 
 //            CameraManager().login(activity as MainActivity) {
@@ -178,14 +184,23 @@ class LoginFragment(
                         var identifyNum = ZKFingerService.identify(it, bufids, 70, 1)
                         if (identifyNum > 0) {
                             val strRes = String(bufids).split("\t".toRegex()).toTypedArray()
-                            fingerUserBean = Bs.instance.getUserDao().getUser(strRes[0])
-                            fingerPool1 = poolMain(1900) {
-                                successFinger()
-                                if (!pwdLogin && username_edit.text.toString() == "") {
-                                    username_edit.setText(fingerUserBean?.userName)
+                            val fingerUserBean = Bs.instance.getUserDao().getUser(strRes[0])
+                            if (MainActivity.userBean == null || fingerUserBean?.userName == "admin" || MainActivity.userBean?.userName ==
+                                "admin" || (MainActivity.userBean.toString() != fingerUserBean.toString())
+                            ) {
+                                fingerPool1 = poolMain(1900) {
+                                    successFinger()
+                                    if (!pwdLogin && username_edit.text.toString() == "") {
+                                        username_edit.setText(fingerUserBean?.userName)
+                                    }
+                                    SplashActivity.mTts?.startSpeaking("指纹通过", null)
+                                    this.fingerUserBean = fingerUserBean
+                                    login()
                                 }
-                                SplashActivity.mTts?.startSpeaking("指纹通过", null)
-                                login()
+                            } else {
+                                fingerPool2 = poolMain(1900) {
+                                    errFinger()
+                                }
                             }
                         } else {
                             fingerPool2 = poolMain(1900) {
@@ -227,16 +242,19 @@ class LoginFragment(
         width: Int,
         height: Int
     ): String {
-        poolMain(1900) {
-            successFace()
-            pool {
-                faceUserBean = Bs.instance.getUserDao().getUser(bean.getData())
-                MainLooper.runOnUiThread {
+        pool {
+            val faceUserBean = Bs.instance.getUserDao().getUser(bean.getData())
+            if (MainActivity.userBean == null || faceUserBean?.userName == "admin" || MainActivity.userBean?.userName ==
+                "admin" || (MainActivity.userBean.toString() != faceUserBean.toString())
+            ) {
+                poolMain(1900) {
+                    successFace()
                     stopFace()
                     if (!pwdLogin && username_edit.text.toString() == "") {
                         username_edit.setText(faceUserBean?.userName)
                     }
                     SplashActivity.mTts?.startSpeaking("刷脸通过", null)
+                    this.faceUserBean = faceUserBean
                     login()
                 }
             }
