@@ -73,7 +73,6 @@ class DrawerFragment(
         }
 
         scanInputTV.clickSingle {
-            var inputCode = EditText(activity)
 
             AlertEditUtil.Builder(activity as MainActivity)
                 .setTitle("请确认条形码")

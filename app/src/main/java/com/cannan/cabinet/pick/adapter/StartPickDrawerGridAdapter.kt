@@ -140,7 +140,6 @@ class StartPickDrawerGridAdapter(
 
                 if (list[position].checked || bean == null) {
                     activity.openDrawer(position)
-                    activity.openDrawer(7)
                     clickItem.invoke(list[position], position)
                 }
             }

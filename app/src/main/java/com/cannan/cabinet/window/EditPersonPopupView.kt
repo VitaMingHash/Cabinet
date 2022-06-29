@@ -3,8 +3,10 @@ package com.cannan.cabinet.window
 import android.content.Context
 import android.graphics.Color
 import android.text.TextUtils
+import android.util.Log
 import android.view.View
 import android.widget.EditText
+import android.widget.LinearLayout
 import android.widget.TextView
 import com.cannan.cabinet.*
 import com.cannan.cabinet.data.ParameterData
@@ -14,6 +16,8 @@ import com.cannan.cabinet.room.bean.ParameterBean
 import com.cannan.cabinet.room.bean.UserBean
 import com.cannan.cabinet.utils.aop.AlertCheckUtil
 import com.cannan.cabinet.utils.aop.AlertUtil
+import com.cannan.cabinet.utils.aop.toast.ToastType
+import com.cannan.cabinet.utils.aop.toast.ToastUtil
 import com.cannan.lib.framework.BaseActivity
 import com.cannan.lib.threadpool.Pool
 import com.cannan.lib.utils.LogUtil
@@ -162,23 +166,45 @@ class EditPersonPopupView(context: Context, user: UserBean?) : BaseEditPopupView
 
 
     override fun saveEditInfo() {
-
-        AlertUtil.Builder(context)
-            .setTitle("保存确认")
-            .setContent("用户「" + nameEdit.text.toString() + "」的信息将被保存覆盖，是否确定保存？")
-            .setLeft("取消")
-            .setLeftClickListener {
-                it.dismiss()
+        var isRepeat: Boolean = false
+        //判断用户名是否存在
+        (context as BaseActivity).pool{
+            var userDao = Bs.instance.getUserDao()
+            if(userDao.getAllUser().stream().anyMatch { drawit -> drawit.userName == userNameEdit.text.toString() }){
+                isRepeat = true
             }
-            .setRight("确定")
-            .setRightClickListener {
-                it.dismiss()
+            MainLooper.runOnUiThread{
+                if(isRepeat){
+                    AlertUtil.Builder(context)
+                        .setTitle("保存确认")
+                        .setContent("用户「" + userNameEdit.text.toString() + "」已存在")
+                        .setCenter("确定")
+                        .setCenterClickListener {
+                            it.dismiss()
+                        }.build().show()
+                }else{
+                    if(mUserInfo != null){//编辑
+                        AlertUtil.Builder(context)
+                            .setTitle("保存确认")
+                            .setContent("用户「" + nameEdit.text.toString() + "」的信息将被保存覆盖，是否确定保存？")
+                            .setLeft("取消")
+                            .setLeftClickListener {
+                                it.dismiss()
+                            }
+                            .setRight("确定")
+                            .setRightClickListener {
+                                it.dismiss()
 
-                saveUserData()
+                                saveUserData()
 
-            }.build().show()
-
-
+                            }.build().show()
+                    }
+                    else{
+                        saveUserData()
+                    }
+                }
+            }
+        }
     }
 
     private fun saveUserData() {

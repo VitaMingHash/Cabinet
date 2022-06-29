@@ -12,6 +12,8 @@ import androidx.recyclerview.widget.RecyclerView
 import com.cannan.cabinet.R
 import com.cannan.cabinet.add.bean.GridBean
 import com.cannan.cabinet.add.bean.PutBean
+import com.cannan.cabinet.utils.aop.AlertUtil
+import com.cannan.lib.clickSingle
 import com.cannan.lib.utils.LogUtil
 import com.cannan.lib.view.dialog.ClickBean
 import com.cannan.lib.view.dialog.ContentType
@@ -81,7 +83,18 @@ class DrawerPickGridAdapter: RecyclerView.Adapter<DrawerPickGridAdapter.Holder>(
                 )
             }
         }
-
+        holder.itemView.clickSingle {
+            AlertUtil.Builder(holder.itemView.context)
+                .setTitle("药品信息")
+                .setContent("批号："+list[position].batch+"\n"+"效期："+list[position].validity+"\n"+"厂家："+
+                        list[position].factory)
+                .setCenter("确认")
+                .setCenterClickListener {
+                    it.dismiss()
+                }
+                .build()
+                .show()
+        }
     }
 
     override fun getItemCount(): Int {

@@ -12,6 +12,7 @@ import android.view.WindowManager
 import androidx.core.app.ActivityCompat
 import com.cannan.cabinet.*
 import com.cannan.cabinet.Constant.Companion.getPostType
+import com.cannan.cabinet.add.activity.Bluetooth.toData
 import com.cannan.cabinet.main.SplashActivity
 import com.cannan.cabinet.room.bean.ParameterBean
 import com.cannan.cabinet.utils.aop.AlertCheckUtil
@@ -34,7 +35,7 @@ class DrugMsgActivity : BaseActivity() {
     var qrcode = "";
     var qrcodeNum = 1;
     lateinit var parameterList: List<ParameterBean>
-
+    var bluetooth: Bluetooth? = null
 
 
     override fun getLayoutId(): Int? {
@@ -62,12 +63,10 @@ class DrugMsgActivity : BaseActivity() {
 
         }
 
+        connectBlue.visibility = View.GONE;
         if (!PrinterHelper.IsOpened()) {
-            connectBlue.visibility = View.VISIBLE;
-            print.visibility = View.GONE;
-        } else {
-            connectBlue.visibility = View.GONE;
-            print.visibility = View.VISIBLE;
+            //自动连接蓝牙打印机
+            connectBlue()
         }
 
         close.clickSingle {
@@ -117,10 +116,14 @@ class DrugMsgActivity : BaseActivity() {
             qrcode = str1 + str2;
 
             qrcodeNum = str4.toInt();
-            for (index in 1..qrcodeNum) {
-                printLabel(qrcode + (index - 1));
+            if (PrinterHelper.IsOpened()){
+                for (index in 1..qrcodeNum) {
+                    printLabel(qrcode + (index - 1));
+                }
             }
 
+            //打码后 自动录入信息
+            //success()
         }
 
         choice_factory.setOnClickListener {
@@ -199,13 +202,18 @@ class DrugMsgActivity : BaseActivity() {
             ToastUtil.create(ToastType.FALSE, "蓝牙权限获取失败", this)
             return@connectBlue
         }
-        var intent = Intent(this, BTActivity::class.java)
-        intent.putExtra("TAG", 0);
-        startActivityForResult(intent, 0);
+//        var intent = Intent(this, BTActivity::class.java)
+//        intent.putExtra("TAG", 0);
+//        startActivityForResult(intent, 0);
+
+        bluetooth = Bluetooth.getBluetooth(this)
+        bluetooth?.doDiscovery()
+        bluetooth?.getData(toData { bluetoothDevice ->
+            connectBT(bluetoothDevice.address);
+        })
     }
 
     private fun printLabel(rootstring: String) {
-        Log.e("code", rootstring);
         PrinterHelper.printAreaSize("0", "100", "100", "150", "1");
         PrinterHelper.PageWidth("400");
         PrinterHelper.Barcode(

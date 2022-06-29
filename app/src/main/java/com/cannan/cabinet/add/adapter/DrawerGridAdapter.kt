@@ -158,22 +158,18 @@ class DrawerGridAdapter() : RecyclerView.Adapter<DrawerGridAdapter.Holder>() {
 //            holder.gridbg.background = ContextCompat.getDrawable(holder.itemView.context, R.drawable.item_radius_10_white_2_e9ecf0)
         }
 
-        holder.itemView.setOnLongClickListener{
-            AlertUtil.Builder(it.context)
-                .setTitle("提示")
-                .setContent("批号："+it.batch.text.toString()+"\n"+"效期："+it.validity.text.toString()+"\n"+"厂家："+
-                        it.factory.text.toString())
-                .setCenter("确认")
-                .setCenterClickListener {
-                    it.dismiss()
-                }
-                .build()
-                .show()
-            true
-        }
-
         holder.itemView.clickSingle {
             if (!list[position].finish) {
+                AlertUtil.Builder(holder.itemView.context)
+                    .setTitle("药品信息")
+                    .setContent("批号："+list[position].batch+"\n"+"效期："+list[position].validity+"\n"+"厂家："+
+                            list[position].factory)
+                    .setCenter("确认")
+                    .setCenterClickListener {
+                        it.dismiss()
+                    }
+                    .build()
+                    .show()
                 return@clickSingle
             }
             list[position].clicked = !list[position].clicked
