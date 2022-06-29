@@ -32,7 +32,8 @@
         android:paddingLeft="14px"
         android:textColor="@color/color_262A30"
         android:textColorHint="@color/color_ADB0B8"
-        android:textSize="18px" />
+        android:textSize="18px"
+        android:maxLines="1"/>
 
     <View
         android:layout_width="0px"

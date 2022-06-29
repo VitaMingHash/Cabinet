@@ -3,6 +3,7 @@ package com.cannan.cabinet.utils.aop
 import android.app.Activity
 import android.app.AlertDialog
 import android.content.Context
+import android.util.Log
 import android.view.View
 import android.widget.EditText
 import android.widget.FrameLayout
@@ -137,6 +138,9 @@ class AlertEditUtil(var context: Context) {
         } else {
             center_ll.visibility = View.VISIBLE
             right_ll.visibility = View.GONE
+        }
+        view.setOnFocusChangeListener{view,it ->
+            Log.e("content",content.text.toString())
         }
         dialog.setView(view)
     }

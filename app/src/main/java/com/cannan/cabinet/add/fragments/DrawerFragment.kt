@@ -53,6 +53,9 @@ class DrawerFragment(
     var lock = true
     var lockNum = 0
     var backNum = 0
+    var batch: String = ""
+    var validity: String = ""
+    var factory: String = ""
 
     override fun getLayoutId(): Int {
         return R.layout.fragment_drawer_add
@@ -69,11 +72,15 @@ class DrawerFragment(
         inputTV.clickSingle {
             var intent = Intent(activity, DrugMsgActivity::class.java)
             intent.putExtra("type", 0)
+            if(batch!="" && batch!=null){
+                intent.putExtra("batch", batch)
+                intent.putExtra("validity", validity)
+                intent.putExtra("factory", factory)
+            }
             requestDataLauncher2.launch(intent)
         }
 
         scanInputTV.clickSingle {
-            var inputCode = EditText(activity)
 
             AlertEditUtil.Builder(activity as MainActivity)
                 .setTitle("请确认条形码")
@@ -283,17 +290,17 @@ class DrawerFragment(
             if (result.resultCode == OPEN_DRAWER) {
                 (activity as MainActivity).openDrawer(position)
             } else if (result.resultCode == PUT) {
-                val batch = result.data?.getStringExtra("batch")
-                val validity = result.data?.getStringExtra("validity")
-                val factory = result.data?.getStringExtra("factory")
+                batch = result.data?.getStringExtra("batch").toString()
+                validity = result.data?.getStringExtra("validity").toString()
+                factory = result.data?.getStringExtra("factory").toString()
                 val qrcode = result.data?.getStringExtra("qrcode")
                 val type = result.data?.getIntExtra("type", 0)
                 var position = 0;
                 adapter2.list.forEach {
                     if ((it.put && !it.finish) || (it.clicked && it.finish)) {
-                        it.batch = batch.toString()
-                        it.validity = validity.toString()
-                        it.factory = factory.toString()
+                        it.batch = batch
+                        it.validity = validity
+                        it.factory = factory
                         it.qrcode = qrcode.toString() + position
                         it.input = true
                         it.put = false
@@ -306,16 +313,16 @@ class DrawerFragment(
                     p?.verify()
                 }
             } else if (result.resultCode == PUTSCAN) {
-                val batch = result.data?.getStringExtra("batch")
-                val validity = result.data?.getStringExtra("validity")
-                val factory = result.data?.getStringExtra("factory")
+                batch = result.data?.getStringExtra("batch").toString()
+                validity = result.data?.getStringExtra("validity").toString()
+                factory = result.data?.getStringExtra("factory").toString()
                 val qrcode = result.data?.getStringExtra("qrcode")
                 val type = result.data?.getIntExtra("type", 0)
                 adapter2.list.forEach {
                     if ((it.put && !it.finish) || (it.clicked && it.finish)) {
-                        it.batch = batch.toString()
-                        it.validity = validity.toString()
-                        it.factory = factory.toString()
+                        it.batch = batch
+                        it.validity = validity
+                        it.factory = factory
                         it.qrcode = qrcode.toString()
                         it.input = true
                         it.put = false

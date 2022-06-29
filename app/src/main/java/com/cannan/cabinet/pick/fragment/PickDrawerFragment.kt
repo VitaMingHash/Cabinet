@@ -2,6 +2,7 @@ package com.cannan.cabinet.pick.fragment
 
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 import android.widget.TextView
 import androidx.activity.result.contract.ActivityResultContracts
@@ -61,6 +62,7 @@ class PickDrawerFragment(
     var lock = true
     var lockNum = 0
     var backNum = 0
+    var closeLightNum = 0
     lateinit var lightGridBean: GridBean
     var minList = mutableListOf<GridBean>()
 
@@ -176,10 +178,9 @@ class PickDrawerFragment(
                         empty.text = (drawerBean.emptyNum + pickNum).toString()
                         // TODO: 显示问题
                         //取药单取药 取出指定数量时关灯
-                        if (need_add_num?.text?.toString() != "null" && added_num?.text?.toString()
-                                ?.toInt()!! >= pickNum
-                        ) {
+                        if (need_add_num?.text?.toString() != "null" && need_add_num?.text?.toString()?.toInt()!! == pickNum) {
                             //关闭抽屉灯
+                            Log.e("closeLightNum",closeLightNum.toString())
                             (activity as MainActivity).closeGridLight(position)
                         }
                     }
@@ -291,6 +292,7 @@ class PickDrawerFragment(
                     if (drawerBean.width == 2) {
                         (activity as MainActivity).openGridLight(position, min.code, true)
                     } else {
+                        closeLightNum = min.code - 1
                         (activity as MainActivity).openGridLight(position, min.code - 1, false)
                     }
                     return@loop
