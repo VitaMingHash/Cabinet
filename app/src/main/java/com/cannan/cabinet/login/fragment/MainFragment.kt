@@ -147,12 +147,23 @@ class MainFragment(var loginSuccess: (UserBean?) -> Unit) : BaseFragment() {
             }
         }
         if (num == 2) {
-            login_rl.background = ContextCompat.getDrawable(activity as Context, R.mipmap.login_btn)
-            login_rl.isClickable = true
+            if (MainActivity.userBean != null){
+                login_rl.background = ContextCompat.getDrawable(activity as Context, R.mipmap.second_login_btn)
+                login_rl.isClickable = true
+            }else{
+                login_rl.background = ContextCompat.getDrawable(activity as Context, R.mipmap.login_btn)
+                login_rl.isClickable = true
+            }
         } else {
-            login_rl.background =
-                ContextCompat.getDrawable(activity as Context, R.mipmap.main_login_btn)
-            login_rl.isClickable = false
+            if (MainActivity.userBean != null){
+                login_rl.background =
+                    ContextCompat.getDrawable(activity as Context, R.mipmap.second_main_login_btn)
+                login_rl.isClickable = false
+            }else{
+                login_rl.background =
+                    ContextCompat.getDrawable(activity as Context, R.mipmap.main_login_btn)
+                login_rl.isClickable = false
+            }
         }
 
     }

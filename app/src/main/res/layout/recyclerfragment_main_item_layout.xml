@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="422px"
-    android:layout_height="116px"
+    android:layout_height="176px"
     android:background="@drawable/item_radius_10_white"
     android:orientation="vertical"
     android:paddingLeft="10px"
@@ -78,7 +78,7 @@
     <LinearLayout
         android:layout_width="250px"
         android:layout_height="40px"
-        android:layout_marginTop="10px">
+        android:layout_marginTop="50px">
 
         <TextView
             android:id="@+id/recycler"
