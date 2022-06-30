@@ -295,8 +295,6 @@ class SystemManagerFragment : BaseFragment() {
             if (result.resultCode == FACE_CODE) {
                 val faceTokenStr = result.data?.getStringExtra(DATA) ?: ""
                 val headerUrl = result.data?.getStringExtra(DATA2) ?: ""
-                LogUtil.e("1111", faceTokenStr)
-                LogUtil.e("2222", headerUrl)
                 mPersonEditPopView?.setFaceInfo(faceTokenStr, headerUrl)
             }
         }

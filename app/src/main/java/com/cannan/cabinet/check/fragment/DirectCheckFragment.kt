@@ -10,6 +10,7 @@ import com.cannan.cabinet.add.fragments.DirectAddFragment
 import com.cannan.cabinet.check.adapter.CheckDirectDrawerGridAdapter
 import com.cannan.cabinet.check.bean.CheckBean
 import com.cannan.cabinet.check.bean.CheckDrawerBean
+import com.cannan.cabinet.check.bean.CheckGridResultBean
 import com.cannan.cabinet.check.bean.CheckResultBean
 import com.cannan.cabinet.check.presenter.DirectCheckPresenter
 import com.cannan.cabinet.main.MainActivity
@@ -20,6 +21,7 @@ import com.cannan.cabinet.utils.aop.MergeCheckResult
 import com.cannan.cabinet.utils.aop.loading.LoadingType
 import com.cannan.cabinet.utils.aop.loading.LoadingUtil
 import com.cannan.lib.clickSingle
+import com.cannan.lib.framework.BaseFragment
 import com.cannan.lib.framework.BaseMVPFragment
 import com.cannan.lib.utils.LogUtil
 import com.cannan.lib.utils.MainLooper
@@ -92,7 +94,6 @@ class DirectCheckFragment(var cabinetName: String, var cabinetBean: CabinetBean)
                         drawerBean
                     )
                 )
-
             }
         recyclerview2.adapter = adapterDrawer
         pool {
@@ -166,26 +167,9 @@ class DirectCheckFragment(var cabinetName: String, var cabinetBean: CabinetBean)
     @Subscribe(threadMode = ThreadMode.MAIN)
     fun Event(checkResultBean: CheckResultBean) {
         adapterDrawer.list[checkResultBean.position].finish = true
-        adapterDrawer.notifyDataSetChanged()
-//        var errnum = 0
-//        var normal = 0
-//        adapterDrawer.list.forEach {
-//            if (!it.err || it.finish) {
-//                normal++
-//            } else {
-//                errnum++
-//            }
-//        }
 
-//        normal_num.text = normal.toString()
-//        if (errnum == 0) {
-//            err_ll.visibility = View.GONE
-//            notmal_img.visibility = View.VISIBLE
-//        } else {
-//            notmal_img.visibility = View.GONE
-//            err_ll.visibility = View.VISIBLE
-//            err_num.text = errnum.toString()
-//        }
+
+        adapterDrawer.notifyDataSetChanged()
     }
 
     override fun onDestroy() {

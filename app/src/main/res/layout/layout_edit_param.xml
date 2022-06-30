@@ -529,12 +529,37 @@
 
                 <TextView
                     style="@style/EditTitleStyle"
-                    android:text="温度" />
+                    android:text="大门未关报警(秒)" />
 
             </LinearLayout>
 
             <EditText
                 android:id="@+id/edit_aftersale_cabinet_door_open_ed"
+                style="@style/EditInputStyle"
+                android:gravity="center_vertical"
+                android:hint="请输入温度"
+                android:imeOptions="actionDone"
+                android:inputType="text" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/param_aftersale_recycle_num_ll"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <LinearLayout style="@style/EditTitleContainerStyle">
+
+                <TextView
+                    style="@style/EditTitleStyle"
+                    android:text="大门未关报警(秒)" />
+
+            </LinearLayout>
+
+            <EditText
+                android:id="@+id/edit_aftersale_recycle_num_ed"
                 style="@style/EditInputStyle"
                 android:gravity="center_vertical"
                 android:hint="请输入温度"

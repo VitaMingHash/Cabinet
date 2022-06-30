@@ -31,6 +31,7 @@ const val WARNING_TIME_OVER = 7//药品过期
 const val WARNING_SAFESTOCKCOUNT = 8//药品库存
 const val WARNING_VALIDITY = 9//药品效期
 const val WARNING_OPEN_DOOR = 10//大门未关闭
+const val RECYCLE_OVER = 11//回收抽屉超上线
 const val LOGINTYPE = "login_type"
 const val BlueToothIntent = 999
 
@@ -59,6 +60,11 @@ const val SYSTEM_TEM_HUM_OPEN = "system_tem_hum_open"
  * 柜子门未关报警时长
  */
 const val CABINET_DOOR_OPEN_TIME = "cabinet_door_open_time"
+
+/**
+ * 回收抽屉到达上限
+ */
+const val RECYCLE_MUN_WARNING = "recycle_num_warning"
 
 /**
  *  温度上下限
@@ -168,6 +174,9 @@ class Constant {
                 WARNING_FUNCTION_TIMEOVER -> {
                     return "操作超时"
                 }
+                WARNING_FUNCTION_TIMEOVER -> {
+                    return "回收抽屉超过上限"
+                }
             }
             return ""
         }
@@ -194,6 +203,9 @@ class Constant {
                 }
                 10 -> {
                     return "大门未关闭"
+                }
+                11 -> {
+                    return "回收抽屉超过上限"
                 }
             }
             return ""

@@ -139,8 +139,8 @@ class AddMainFragment : BaseMVPFragment<AddMainPresenter>() {
     private fun createLog() {
         pool {
             var logBean = LogBean(
-                MainActivity.userBean?.codeName.toString(),
                 MainActivity.userBean?.userName.toString(),
+                MainActivity.userBean?.codeName.toString(),
                 ADDDRUG,
                 System.currentTimeMillis(),
                 System.currentTimeMillis()

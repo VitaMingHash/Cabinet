@@ -19,6 +19,7 @@ import com.cannan.cabinet.room.bean.LogBean
 import com.cannan.cabinet.view.time.day.TimeDayAlertUtil
 import com.cannan.lib.clickSingle
 import com.cannan.lib.framework.BaseMVPFragment
+import com.cannan.lib.utils.LogUtil
 import kotlinx.android.synthetic.main.activity_drugmsg.*
 import kotlinx.android.synthetic.main.fragment_search_main.*
 
@@ -40,8 +41,8 @@ class SearchMainFragment : BaseMVPFragment<AddMainPresenter>() {
 
     override fun initView(view: View, savedInstanceState: Bundle?) {
         createLog()
-        var usbPrinter = USBPrinter.getInstance();
-        usbPrinter.initPrinter(activity as MainActivity);
+//        var usbPrinter = USBPrinter.getInstance();
+//        usbPrinter.initPrinter(activity as MainActivity);
 
         back.clickSingle {
             activity?.onBackPressed()
@@ -83,24 +84,36 @@ class SearchMainFragment : BaseMVPFragment<AddMainPresenter>() {
             }
         }
 
-        queryByCreate.clickSingle{
-            when(position){
+
+
+        queryByCreate.clickSingle {
+            var start = ""
+            var end = ""
+            if (startTime.text.toString() != null && startTime.text.toString() != "开始时间"
+                && endTime.text.toString() != null && endTime.text.toString() != "结束时间"
+            ) {
+                LogUtil.e("1111", start)
+                LogUtil.e("2222", end)
+                start = startTime.text.toString()
+                end = endTime.text.toString()
+            }
+            when (position) {
                 0 -> {
-                    showFragment(SearchAddFragment())
+                    showFragment(SearchAddFragment(start, end))
                 }
                 1 -> {
-                    showFragment(SearchPickFragment())
+                    showFragment(SearchPickFragment(start, end))
                 }
                 2 -> {
-                    showFragment(SearchBackFragment())
+                    showFragment(SearchBackFragment(start, end))
                 }
                 3 -> {
-                    showFragment(SearchCheckFragment())
+                    showFragment(SearchCheckFragment(start, end))
                 }
             }
         }
 
-        printByUsb.clickSingle{
+        printByUsb.clickSingle {
 //            startActivity(Intent(activity as MainActivity, PrintActivity::class.java))
 //            usbPrinter.bold(true);
 //            usbPrinter.setTextSize(3);
@@ -131,7 +144,7 @@ class SearchMainFragment : BaseMVPFragment<AddMainPresenter>() {
         ll4.setOnClickListener {
             click(3)
         }
-        showFragment(SearchAddFragment())
+        showFragment(SearchAddFragment("", ""))
     }
 
     override fun initData() {
@@ -141,7 +154,6 @@ class SearchMainFragment : BaseMVPFragment<AddMainPresenter>() {
 
     override fun onDestroy() {
         super.onDestroy()
-        USBPrinter.getInstance().close()
         (activity as MainActivity).stopTime()
     }
 
@@ -170,12 +182,34 @@ class SearchMainFragment : BaseMVPFragment<AddMainPresenter>() {
                         R.color.color_297FF9
                     )
                 )
-                showFragment(SearchAddFragment())
+                if (startTime.text.toString() != null && startTime.text.toString() != "开始时间"
+                    && endTime.text.toString() != null && endTime.text.toString() != "结束时间"
+                ) {
+                    showFragment(
+                        SearchAddFragment(
+                            startTime.text.toString(),
+                            endTime.text.toString()
+                        )
+                    )
+                } else {
+                    showFragment(SearchAddFragment("", ""))
+                }
             }
             1 -> {
                 ll2.background =
                     ContextCompat.getDrawable(activity as Context, R.drawable.menu_btn_bg)
-                showFragment(SearchPickFragment())
+                if (startTime.text.toString() != null && startTime.text.toString() != "开始时间"
+                    && endTime.text.toString() != null && endTime.text.toString() != "结束时间"
+                ) {
+                    showFragment(
+                        SearchPickFragment(
+                            startTime.text.toString(),
+                            endTime.text.toString()
+                        )
+                    )
+                } else {
+                    showFragment(SearchPickFragment("", ""))
+                }
                 tv2.setTextColor(
                     ContextCompat.getColor(
                         activity as MainActivity,
@@ -186,7 +220,18 @@ class SearchMainFragment : BaseMVPFragment<AddMainPresenter>() {
             2 -> {
                 ll3.background =
                     ContextCompat.getDrawable(activity as Context, R.drawable.menu_btn_bg)
-                showFragment(SearchBackFragment())
+                if (startTime.text.toString() != null && startTime.text.toString() != "开始时间"
+                    && endTime.text.toString() != null && endTime.text.toString() != "结束时间"
+                ) {
+                    showFragment(
+                        SearchBackFragment(
+                            startTime.text.toString(),
+                            endTime.text.toString()
+                        )
+                    )
+                } else {
+                    showFragment(SearchBackFragment("", ""))
+                }
                 tv3.setTextColor(
                     ContextCompat.getColor(
                         activity as MainActivity,
@@ -197,7 +242,19 @@ class SearchMainFragment : BaseMVPFragment<AddMainPresenter>() {
             3 -> {
                 ll4.background =
                     ContextCompat.getDrawable(activity as Context, R.drawable.menu_btn_bg)
-                showFragment(SearchCheckFragment())
+                if (startTime.text.toString() != null && startTime.text.toString() != "开始时间"
+                    && endTime.text.toString() != null && endTime.text.toString() != "结束时间"
+                ) {
+                    showFragment(
+                        SearchCheckFragment(
+                            startTime.text.toString(),
+                            endTime.text.toString()
+                        )
+                    )
+                } else {
+                    showFragment(SearchCheckFragment("", ""))
+                }
+
                 tv4.setTextColor(
                     ContextCompat.getColor(
                         activity as MainActivity,
@@ -210,13 +267,6 @@ class SearchMainFragment : BaseMVPFragment<AddMainPresenter>() {
 
 
     private fun showFragment(fragment: Fragment) {
-        if(startTime.text.toString()!=null && startTime.text.toString()!="开始时间"
-            && endTime.text.toString()!=null && endTime.text.toString()!="结束时间"){
-            val bundle = Bundle()
-            bundle.putString("startTime", startTime.text.toString())
-            bundle.putString("endTime", endTime.text.toString())
-            fragment.arguments = bundle
-        }
         activity?.supportFragmentManager?.beginTransaction()?.replace(R.id.search_content, fragment)
             ?.commit()
     }
@@ -225,8 +275,8 @@ class SearchMainFragment : BaseMVPFragment<AddMainPresenter>() {
     private fun createLog() {
         pool {
             var logBean = LogBean(
-                MainActivity.userBean?.codeName.toString(),
                 MainActivity.userBean?.userName.toString(),
+                MainActivity.userBean?.codeName.toString(),
                 SEARCH,
                 System.currentTimeMillis(),
                 System.currentTimeMillis(),

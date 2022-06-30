@@ -181,6 +181,14 @@ class EditParamPopupView(
                     updataList.add(pwd)
                 }
             }
+
+            "回收上限" -> {
+                var tem = argumentMap[RECYCLE_MUN_WARNING]
+                tem?.value = edit_aftersale_recycle_num_ed.text.toString()
+                if (tem != null) {
+                    updataList.add(tem)
+                }
+            }
         }
         if (updataList.isNotEmpty()) {
             Pool.instance.schedule {
@@ -317,6 +325,11 @@ class EditParamPopupView(
                 edit_aftersale_ip_port.setText(argumentMap[CAMERA_PORT]?.value)
                 edit_aftersale_ip_username.setText(argumentMap[CAMERA_USERNAME]?.value)
                 edit_aftersale_ip_pwd.setText(argumentMap[CAMERA_PWD]?.value)
+            }
+
+            "回收上限" -> {
+                param_aftersale_recycle_num_ll.visibility = View.VISIBLE
+                edit_aftersale_recycle_num_ed.setText(argumentMap[RECYCLE_MUN_WARNING]?.value)
             }
         }
 

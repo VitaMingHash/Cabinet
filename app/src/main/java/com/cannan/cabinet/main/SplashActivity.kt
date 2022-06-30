@@ -71,23 +71,29 @@ public class SplashActivity : BaseActivity() {
             this.add("用户")
         }
         val parameters = Bs.instance.getParameterDao().getFind(list)
-        if (parameters.size == 6) {
-            return
-        } else {
+        if (parameters.size == 0) {
             initDa()
             val bean1 = ParameterBean("支", 1, "支", 3, 1, true)
             val bean2 = ParameterBean("盒", 2, "盒", 3, 2, true)
 
-            val bean3 = ParameterBean("西林", 1, "盒", 2, 1, true)
-            val bean4 = ParameterBean("安瓿", 2, "盒", 2, 2, true)
+            val bean3 = ParameterBean("西林瓶", 1, "", 2, 1, true)
+            val bean4 = ParameterBean("安瓿瓶", 2, "", 2, 2, true)
 
-            val bean5 = ParameterBean("管理员", 1, "管理员", 1, 1, true)
-            val bean6 = ParameterBean("用户", 2, "用户", 1, 2, true)
+            val bean5 = ParameterBean("麻醉室", 1, "", 1, 1, true)
+            val bean6 = ParameterBean("药房", 2, "", 1, 2, true)
 
             //麻醉
             val bean7 = ParameterBean("2*9", 1, "宽度2 长度9", 5, 1, true)
             val bean8 = ParameterBean("7*9", 2, "宽度7 长度9", 5, 2, true)
             val bean9 = ParameterBean("7*6", 3, "宽度7 长度6", 5, 3, true)
+
+            val bean10 = ParameterBean("手术室", 3, "", 1, 1, true)
+            val bean11 = ParameterBean("西林盒", 3, "", 2, 1, true)
+            val bean12 = ParameterBean("安瓿盒", 4, "", 2, 1, true)
+            val bean13 = ParameterBean("芬太尼", 1, "", 7, 1, true)
+            val bean14 = ParameterBean("人福药业", 1, "", 6, 1, true)
+            val bean15 = ParameterBean("康泰", 2, "", 6, 1, true)
+
             val beanlist = mutableListOf<ParameterBean>().apply {
                 this.add(bean1)
                 this.add(bean2)
@@ -98,6 +104,12 @@ public class SplashActivity : BaseActivity() {
                 this.add(bean7)
                 this.add(bean8)
                 this.add(bean9)
+                this.add(bean10)
+                this.add(bean11)
+                this.add(bean12)
+                this.add(bean13)
+                this.add(bean14)
+                this.add(bean15)
             }
             Bs.instance.getParameterDao().insert(beanlist)
         }
@@ -226,7 +238,8 @@ public class SplashActivity : BaseActivity() {
             val ar23 = ArgumentBean(SYSTEM_TEM, 1, "20")
             val ar24 = ArgumentBean(SYSTEM_HUM, 1, "20")
             val ar25 = ArgumentBean(SYSTEM_TEM_HUM_OPEN, 1, "1")
-            val ar26 = ArgumentBean(CABINET_DOOR_OPEN_TIME, 1, "300")
+            val ar26 = ArgumentBean(CABINET_DOOR_OPEN_TIME, 1, "1800")
+            val ar27 = ArgumentBean(RECYCLE_MUN_WARNING, 1, "30")
 
             argumentList.add(ar1)
             argumentList.add(ar2)
@@ -254,6 +267,7 @@ public class SplashActivity : BaseActivity() {
             argumentList.add(ar24)
             argumentList.add(ar25)
             argumentList.add(ar26)
+            argumentList.add(ar27)
             Bs.instance.getArgumentDao().insert(argumentList)
 
         }

@@ -22,18 +22,14 @@ import java.text.SimpleDateFormat
  * 2022/6/20
  *
  */
-class SearchCheckFragment : BaseFragment() {
+class SearchCheckFragment(var startTime: String,var  endTime: String) : BaseFragment() {
     lateinit var adapter: CheckFragmentMainRecordListAdapter
-    var startTime = ""
-    var endTime = ""
 
     override fun getLayoutId(): Int {
         return R.layout.fragment_search_check_main
     }
 
     override fun initView(view: View, savedInstanceState: Bundle?) {
-        startTime = arguments?.getString("startTime").toString()
-        endTime = arguments?.getString("endTime").toString()
         recycler_record_add.layoutManager = LinearLayoutManager(activity)
         adapter = CheckFragmentMainRecordListAdapter {
         }

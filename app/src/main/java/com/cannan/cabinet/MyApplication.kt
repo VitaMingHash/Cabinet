@@ -1,5 +1,6 @@
 package com.cannan.cabinet
 
+import com.cannan.cabinet.utils.aop.CrashHandler
 import com.cannan.lib.framework.BaseApplication
 import com.tencent.mmkv.MMKV
 import kotlin.properties.Delegates
@@ -20,6 +21,7 @@ class MyApplication : BaseApplication() {
         instance = this
         Bs.instance
         MMKV.initialize(this)
+//        Thread.setDefaultUncaughtExceptionHandler(CrashHandler.getInstance())
     }
 
 }

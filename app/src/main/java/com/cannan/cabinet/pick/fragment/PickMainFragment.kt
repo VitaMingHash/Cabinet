@@ -129,8 +129,8 @@ class PickMainFragment : BaseMVPFragment<PickMainPresenter>() {
     private fun createLog() {
         pool {
             var logBean = LogBean(
-                MainActivity.userBean?.codeName.toString(),
                 MainActivity.userBean?.userName.toString(),
+                MainActivity.userBean?.codeName.toString(),
                 PICKDRUG,
                 System.currentTimeMillis(),
                 System.currentTimeMillis(),

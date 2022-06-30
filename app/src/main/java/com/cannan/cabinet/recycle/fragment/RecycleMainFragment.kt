@@ -13,6 +13,8 @@ import com.cannan.cabinet.recycle.adapter.RecycleMainFragmentAdapter2
 import com.cannan.cabinet.room.bean.CabinetBean
 import com.cannan.cabinet.room.bean.DataBean
 import com.cannan.cabinet.room.bean.LogBean
+import com.cannan.cabinet.room.bean.WarnBillBean
+import com.cannan.cabinet.warning.WarningBean
 import com.cannan.lib.clickSingle
 import com.cannan.lib.framework.BaseFragment
 import com.cannan.lib.utils.LogUtil
@@ -111,6 +113,15 @@ class RecycleMainFragment : BaseFragment() {
                     MainActivity.userCode
                 )
             Bs.instance.getDataDao().insert(bean)
+            val empty = Bs.instance.getArgumentDao().getEmpty()
+            val emptyData = Bs.instance.getDataDao().getEmptyDrugByDrawerCode(drawer.deviceCode)
+            if (emptyData.isEmpty() || empty == null) {
+                return@getRecycleCount
+            }
+            if (empty.value.toInt() >= emptyData.size) {
+                val warningBean = WarnBillBean("", "", WARNING_MOVE, "", 0, System.currentTimeMillis())
+
+            }
         }
     }
 
@@ -144,8 +155,8 @@ class RecycleMainFragment : BaseFragment() {
     private fun createLog() {
         pool {
             var logBean = LogBean(
-                MainActivity.userBean?.codeName.toString(),
                 MainActivity.userBean?.userName.toString(),
+                MainActivity.userBean?.codeName.toString(),
                 RECYCLEDRUG,
                 System.currentTimeMillis(),
                 System.currentTimeMillis(),

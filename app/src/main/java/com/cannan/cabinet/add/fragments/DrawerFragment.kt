@@ -53,9 +53,11 @@ class DrawerFragment(
     var lock = true
     var lockNum = 0
     var backNum = 0
+    var finish = false
     var batch: String = ""
     var validity: String = ""
     var factory: String = ""
+    var firstGridList = mutableListOf<GridBean>()
 
     override fun getLayoutId(): Int {
         return R.layout.fragment_drawer_add
@@ -72,7 +74,7 @@ class DrawerFragment(
         inputTV.clickSingle {
             var intent = Intent(activity, DrugMsgActivity::class.java)
             intent.putExtra("type", 0)
-            if(batch!="" && batch!=null){
+            if (batch != "" && batch != null) {
                 intent.putExtra("batch", batch)
                 intent.putExtra("validity", validity)
                 intent.putExtra("factory", factory)
@@ -114,6 +116,9 @@ class DrawerFragment(
     }
 
     fun showGridList(list: MutableList<GridBean>) {
+        if (firstGridList.isEmpty()) {
+            firstGridList = list
+        }
         adapter2.setData(list)
     }
 
@@ -121,132 +126,155 @@ class DrawerFragment(
         future = poolWith(0, 200) {
             var pickNum = 0
             (activity as MainActivity).getGridStatus(position + 1) {
-                var butten = StringBuilder()
-                it.forEachIndexed { index, b ->
-                    if (!b) {
-                        butten.append(index.toString() + ",")
+                if (!finish) {
+                    var butten = StringBuilder()
+                    it.forEachIndexed { index, b ->
+                        if (!b) {
+                            butten.append(index.toString() + ",")
+                        }
                     }
-                }
 
-                var calculateList: MutableList<Boolean>
-                if (drawerBean.width == 2 && drawerBean.height == 9) {
-                    calculateList = CabinetConversion(CabinetConversion.Type.A).calculate(it)
-                } else {
-                    calculateList = it
-                }
-
-                if (adapter2.list.size == 0) {
-                    return@getGridStatus
-                }
-                if (gridList.size > 0 && calculateList.size > 0 && (gridList.toString() == calculateList.toString())) {
-                    return@getGridStatus
-                }
-                gridList = calculateList
-
-                var addNum = 0
-                adapter2.list.forEach {
-                    if (it.put || it.finish) {
-                        addNum++
+                    var calculateList: MutableList<Boolean>
+                    if (drawerBean.width == 2 && drawerBean.height == 9) {
+                        calculateList = CabinetConversion(CabinetConversion.Type.A).calculate(it)
+                    } else {
+                        calculateList = it
                     }
-                }
+
+                    if (adapter2.list.size == 0) {
+                        return@getGridStatus
+                    }
+                    if (gridList.size > 0 && calculateList.size > 0 && (gridList.toString() == calculateList.toString())) {
+                        return@getGridStatus
+                    }
+
+                    //取药报警
+                    var isWarning = false
+                    calculateList.forEachIndexed { index, b ->
+                        val gridBean = firstGridList[index]
+                        if (gridBean.validity != "" && gridBean.batch != "" && gridBean.factory != "" && !b) {
+                            isWarning = true
+                        }
+                    }
+                    if (isWarning) {
+                        (activity as MainActivity).startWarningLight()
+                    } else {
+                        (activity as MainActivity).stopWarning()
+                    }
+
+
+                    gridList = calculateList
+
+                    var addNum = 0
+                    adapter2.list.forEach {
+                        if (it.put || it.finish) {
+                            addNum++
+                        }
+                    }
 //                if (unAddBillBean != null && addNum >= needAddNum) {
 //                    return@getGridStatus
 //                }
 
-                var list = adapter2.list
-                calculateList.forEachIndexed { index, b ->
-                    if (index < list.size) {
-                        val bean = list[index]
-                        if (!bean.put && !bean.finish && bean.batch != "" && bean.validity != "" && bean.factory != "" && !bean.input) {
+                    var list = adapter2.list
+                    calculateList.forEachIndexed { index, b ->
+                        if (index < list.size) {
+                            val bean = list[index]
+                            if (!bean.put && !bean.finish && bean.batch != "" && bean.validity != "" && bean.factory != "" && !bean.input) {
 
-                        } else if (!bean.put && !bean.finish && bean.batch != "" && bean.validity != "" && bean.factory != "" && bean.input) {
-                            bean.put = false
-                            bean.finish = true
-                        } else if (bean.finish && !b) {
+                            } else if (!bean.put && !bean.finish && bean.batch != "" && bean.validity != "" && bean.factory != "" && bean.input) {
+                                bean.put = false
+                                bean.finish = true
+                            } else if (bean.finish && !b) {
 //                            bean.batch = ""
 //                            bean.validity = ""
 //                            bean.factory = ""
-                            bean.put = false
-                            bean.finish = false
-                        } else if (bean.put && !b) {
+                                bean.put = false
+                                bean.finish = false
+                            } else if (bean.put && !b) {
 //                            bean.batch = ""
 //                            bean.validity = ""
 //                            bean.factory = ""
-                            bean.put = false
-                            bean.finish = false
-                        } else {
-                            bean.put = b
+                                bean.put = false
+                                bean.finish = false
+                            } else {
+                                bean.put = b
+                            }
                         }
                     }
-                }
 
-                list.forEach {
-                    if (it.put || it.finish) {
-                        pickNum++
+                    list.forEach {
+                        if (it.put || it.finish) {
+                            pickNum++
+                        }
                     }
-                }
-                MainLooper.runOnUiThread {
-                    if (added_num?.text?.toString() == "null") {
-                        return@runOnUiThread
+                    MainLooper.runOnUiThread {
+                        if (added_num?.text?.toString() == "null") {
+                            return@runOnUiThread
+                        }
+                        if (added_num?.text?.toString()?.toInt() != pickNum) {
+                            added_num?.text = pickNum.toString()
+                            empty.text = (drawerBean.emptyNum - pickNum).toString()
+                        }
+                        adapter2.setData(list)
                     }
-                    if (added_num?.text?.toString()?.toInt() != pickNum) {
-                        added_num?.text = pickNum.toString()
-                        empty.text = (drawerBean.emptyNum - pickNum).toString()
-                    }
-                    adapter2.setData(list)
                 }
             }
             var open = true
             //关抽屉感应
             (activity as MainActivity).getDrawerStatus {
-                if (it[position] && !lock) {
-                    adapter2.list.forEach {
-                        if (it.put || it.finish || it.clicked) {
-                            open = false
-                            return@forEach
-                        }
-                    }
-                    if (open) {
-                        if (backNum >= 4) {
-                            MainLooper.runOnUiThread {
-                                SplashActivity.mTts?.startSpeaking(
-                                    (position + 1).toString() + "号抽屉关闭",
-                                    null
-                                )
-                                activity?.onBackPressed()
+                if (!finish) {
+                    if (it[position] && !lock) {
+                        adapter2.list.forEach {
+                            if (it.put || it.finish || it.clicked) {
+                                open = false
+                                return@forEach
                             }
                         }
-                        backNum++
-                        return@getDrawerStatus
-                    }
-                    backNum = 0
-                    if (!ActivityStackManager.instance.containActivity(DrugMsgActivity::class.java) && !ActivityStackManager.instance.containActivity(
-                            VerifyActivity::class.java
-                        )
-                    ) {
-                        if (lockNum >= 3) {
-                            lock = it[position]
-                            adapter2.list.forEach {
-                                if (it.put && !it.finish) {
+                        if (open) {
+                            if (backNum >= 4) {
+                                MainLooper.runOnUiThread {
+                                    LogUtil.e("1111")
                                     SplashActivity.mTts?.startSpeaking(
                                         (position + 1).toString() + "号抽屉关闭",
                                         null
                                     )
-                                    var intent = Intent(activity, DrugMsgActivity::class.java)
-                                    intent.putExtra("type", 1)
-                                    requestDataLauncher2.launch(intent)
-                                    return@getDrawerStatus
+                                    activity?.onBackPressed()
                                 }
+                            } else {
+                                backNum++
                             }
-                            p?.verify()
+                            return@getDrawerStatus
                         }
-                        lockNum++
-                    } else {
-                        lockNum = 0
-                    }
+                        backNum = 0
+                        if (!ActivityStackManager.instance.containActivity(DrugMsgActivity::class.java) && !ActivityStackManager.instance.containActivity(
+                                VerifyActivity::class.java
+                            )
+                        ) {
+                            if (lockNum >= 3) {
+                                lock = it[position]
+                                adapter2.list.forEach {
+                                    if (it.put && !it.finish) {
+                                        LogUtil.e("1111")
+                                        SplashActivity.mTts?.startSpeaking(
+                                            (position + 1).toString() + "号抽屉关闭",
+                                            null
+                                        )
+                                        var intent = Intent(activity, DrugMsgActivity::class.java)
+                                        intent.putExtra("type", 1)
+                                        requestDataLauncher2.launch(intent)
+                                        return@getDrawerStatus
+                                    }
+                                }
+                                p?.verify()
+                            }
+                            lockNum++
+                        } else {
+                            lockNum = 0
+                        }
 
-                } else if (!it[position] && lock) {
-                    lock = it[position]
+                    } else if (!it[position] && lock) {
+                        lock = it[position]
+                    }
                 }
             }
         }
@@ -342,6 +370,7 @@ class DrawerFragment(
         if (::future.isInitialized) {
             future.cancel(false)
         }
+        finish = true
         (activity as MainActivity).closeGridLight(position)
     }
 

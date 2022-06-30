@@ -169,11 +169,11 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
             }
 
             showFragment(HomeFragment())
-//            if (userBean?.role == 1) {
-//                system.visibility = View.VISIBLE
-//            } else {
-//                system.visibility = View.INVISIBLE
-//            }
+            if (userBean?.role == 1) {
+                system.visibility = View.VISIBLE
+            } else {
+                system.visibility = View.INVISIBLE
+            }
         })
     }
 
@@ -777,7 +777,7 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
             if (taskTimeout <= 0) {
                 // TODO: 重新登录
                 stopTime()
-                showFragment(MainFragment{
+                showFragment(MainFragment {
                     startTime()
                 })
             } else {
@@ -903,24 +903,28 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
      * 开闪光灯
      */
     fun startWarningLight() {
-        if (::lightTask.isInitialized) {
-            lightTask.cancel(false)
-        }
-        if (cabinetList.size > 0) {
-            lightTask = poolWith(0, 1000) {
-                SmartControlEntrance.getInstance().sendMessage(
-                    SmartSendInfo.Builder()
-                        .warningOutput(cabinetList[0], lightOpen, true, false, true, false).build()
-                )
-                pool(500) {
-                    SmartControlEntrance.getInstance().sendMessage(
-                        SmartSendInfo.Builder()
-                            .warningOutput(cabinetList[0], lightOpen, false, true, true, false)
-                            .build()
-                    )
-                }
-            }
-        }
+        stopWarning()
+//        if (cabinetList.size > 0) {
+//            lightTask = poolWith(0, 1000) {
+//                SmartControlEntrance.getInstance().sendMessage(
+//                    SmartSendInfo.Builder()
+//                        .warningOutput(cabinetList[0], lightOpen, false, false, true, true).build()
+//                )
+//                pool(500) {
+//                    SmartControlEntrance.getInstance().sendMessage(
+//                        SmartSendInfo.Builder()
+//                            .warningOutput(cabinetList[0], lightOpen, false, false, false, false)
+//                            .build()
+//                    )
+//                }
+//            }
+//        }
+        //临时调整
+        SmartControlEntrance.getInstance().sendMessage(
+            SmartSendInfo.Builder()
+                .warningOutput(cabinetList[0], lightOpen, false, false, true, true)
+                .build()
+        )
     }
 
 
@@ -928,15 +932,22 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
      * 关闭闪光灯
      */
     fun stopWarning() {
-        if (::lightTask.isInitialized) {
-            lightTask.cancel(false)
-        }
-        pool(1000) {
-            SmartControlEntrance.getInstance().sendMessage(
-                SmartSendInfo.Builder()
-                    .warningOutput(cabinetList[0], lightOpen, false, false, false, false).build()
-            )
-        }
+//        if (::lightTask.isInitialized) {
+//            lightTask.cancel(false)
+//        }
+//        pool(1000) {
+//            SmartControlEntrance.getInstance().sendMessage(
+//                SmartSendInfo.Builder()
+//                    .warningOutput(cabinetList[0], lightOpen, false, false, false, false).build()
+//            )
+//        }
+
+        //临时调整
+        SmartControlEntrance.getInstance().sendMessage(
+            SmartSendInfo.Builder()
+                .warningOutput(cabinetList[0], lightOpen, false, false, false, false)
+                .build()
+        )
 
     }
 
@@ -1053,8 +1064,10 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
                             System.currentTimeMillis()
                         )
                     Bs.instance.getWarningDao().insert(warningBean)
+                    doorTask.cancel(false)
                     startDoorTask(time)
                 } else if (it[6]) {
+                    doorTask.cancel(false)
                     startDoorTask(time)
                 }
             }
@@ -1077,7 +1090,7 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
     /**
      * 初始化关闭灯
      */
-    fun initLightStatus(){
+    fun initLightStatus() {
         for (index in 0..5) {
             closeGridLight(index)
         }

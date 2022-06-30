@@ -75,6 +75,7 @@ object MainAlert {
                 }
                 .setRightClickListener {
                     it.dismiss()
+                    MainActivity.userBean = null
                     context.mainHint()
                     context.login()
                 }

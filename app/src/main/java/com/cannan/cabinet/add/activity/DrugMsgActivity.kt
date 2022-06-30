@@ -120,7 +120,7 @@ class DrugMsgActivity : BaseActivity() {
             qrcode = str1 + str2;
 
             qrcodeNum = str4.toInt();
-            if (PrinterHelper.IsOpened()){
+            if (PrinterHelper.IsOpened()) {
                 for (index in 1..qrcodeNum) {
                     printLabel(qrcode + (index - 1));
                 }
@@ -239,13 +239,13 @@ class DrugMsgActivity : BaseActivity() {
     }
 
     override fun initData() {
-        SplashActivity.mTts?.startSpeaking("请输入药品信息",null)
+        SplashActivity.mTts?.startSpeaking("请输入药品信息", null)
         getFactory()
         type = intent.getIntExtra("type", 0)
         batch = intent.getStringExtra("batch").toString()
         validity = intent.getStringExtra("validity").toString()
         factory = intent.getStringExtra("factory").toString()
-        if(batch!=null && batch!=""){
+        if (batch != null && batch != "null" && batch != "") {
             validityEd.setText(validity)
             batchEd.setText(batch)
             factoryEd.setText(factory)

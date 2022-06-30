@@ -43,6 +43,12 @@ object TimeDayConstant {
             }
             list3.add(time)
         }
+        list1.add("")
+        list1.add("")
+        list2.add("")
+        list2.add("")
+        list3.add("")
+        list3.add("")
     }
 
 }

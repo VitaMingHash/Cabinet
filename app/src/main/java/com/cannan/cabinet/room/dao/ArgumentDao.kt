@@ -42,6 +42,10 @@ interface ArgumentDao {
     fun getTem(): List<ArgumentBean>
 
     @Transaction
+    @Query("select * from argument where `key`= 'recycle_num_warning' ")
+    fun getEmpty(): ArgumentBean
+
+    @Transaction
     @Query("select * from argument where `key`= 'tem' or  `key`= 'hum' or `key`= 'ahead' or `key`= 'over' or `key`= 'function' ")
     fun getStatus(): List<ArgumentBean>
 

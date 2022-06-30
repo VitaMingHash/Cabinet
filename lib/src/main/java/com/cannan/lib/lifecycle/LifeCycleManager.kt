@@ -38,13 +38,17 @@ class LifeCycleManager {
     fun createEmptyFragment(activity: FragmentActivity, callBack: LifecycleCallBack) {
         if (lifeCycleMap[activity.hashCode()] == null) {
             lifeCycleMap[activity.hashCode()] = mutableListOf(callBack)
-            activity.supportFragmentManager.beginTransaction().add(EmptyFragment(activity.hashCode(), callBack), TAG).commit()
+            activity.supportFragmentManager.beginTransaction()
+                .add(EmptyFragment(activity.hashCode(), callBack), TAG).commit()
         } else {
             if (lifeCycleMap[activity.hashCode()]!!.contains(callBack)) {
                 return
             }
             lifeCycleMap[activity.hashCode()]!!.add(callBack)
-            setLifecycleCallBack(activity.supportFragmentManager.fragments, lifeCycleMap[activity.hashCode()]!!)
+            setLifecycleCallBack(
+                activity.supportFragmentManager.fragments,
+                lifeCycleMap[activity.hashCode()]!!
+            )
         }
     }
 
@@ -54,18 +58,27 @@ class LifeCycleManager {
     fun createEmptyFragment(fragment: Fragment, callBack: LifecycleCallBack) {
         if (lifeCycleMap[fragment.hashCode()] == null) {
             lifeCycleMap[fragment.hashCode()] = mutableListOf(callBack)
-            fragment.childFragmentManager.beginTransaction().add(EmptyFragment(fragment.hashCode(), callBack), TAG).commit()
+            fragment.childFragmentManager.beginTransaction()
+                .add(EmptyFragment(fragment.hashCode(), callBack), TAG).commit()
         } else {
             if (lifeCycleMap[fragment.hashCode()]!!.contains(callBack)) {
                 return
             }
             lifeCycleMap[fragment.hashCode()]!!.add(callBack)
-            setLifecycleCallBack(fragment.childFragmentManager.fragments, lifeCycleMap[fragment.hashCode()]!!)
+            setLifecycleCallBack(
+                fragment.childFragmentManager.fragments,
+                lifeCycleMap[fragment.hashCode()]!!
+            )
         }
     }
 
-    private fun setLifecycleCallBack(fragments: List<Fragment>, lifecycleCallBackList: MutableList<LifecycleCallBack>) {
-        fragments.forEach {
+    private fun setLifecycleCallBack(
+        fragments: List<Fragment>,
+        lifecycleCallBackList: MutableList<LifecycleCallBack>
+    ) {
+        val iterator = fragments.iterator()
+        while (iterator.hasNext()) {
+            val it = iterator.next()
             if (it is EmptyFragment) {
                 it.callBack = object : LifecycleCallBack {
                     override fun onStart() {
@@ -87,7 +100,6 @@ class LifeCycleManager {
                         }
                     }
                 }
-                return@forEach
             }
         }
     }

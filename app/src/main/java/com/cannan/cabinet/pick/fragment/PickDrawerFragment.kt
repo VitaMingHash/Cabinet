@@ -61,7 +61,12 @@ class PickDrawerFragment(
     var needAddNum = 0
     var lock = true
     var lockNum = 0
+    var finish = false
     var backNum = 0
+
+    //亮灯位置 -1为关灯
+    var gridLightPosition = -1
+
     var closeLightNum = 0
     lateinit var lightGridBean: GridBean
     var minList = mutableListOf<GridBean>()
@@ -107,99 +112,103 @@ class PickDrawerFragment(
         future = poolAt(0, 200) {
             var pickNum = 0
             (activity as MainActivity).getGridStatus(position + 1) {
-                var calculateList: MutableList<Boolean>
-                if (drawerBean.width == 2 && drawerBean.height == 9) {
-                    calculateList = CabinetConversion(CabinetConversion.Type.A).calculate(it)
-                } else {
-                    calculateList = it
-                }
-                if (adapter2.list.size == 0) {
-                    return@getGridStatus
-                }
-                if (gridList.size > 0 && it.size > 0 && (gridList.toString() == calculateList.toString())) {
-                    return@getGridStatus
-                }
-                gridList = calculateList
-                pickNum = 0
-
-                var list = adapter2.list
-                calculateList.forEachIndexed { index, b ->
-                    if (index < list.size) {
-                        val bean = list[index]
-                        if (bean.batch != "" && bean.validity != "" && bean.factory != "") {
-                            bean.put = !b
+                if (!finish) {
+                    var calculateList: MutableList<Boolean>
+                    if (drawerBean.width == 2 && drawerBean.height == 9) {
+                        calculateList = CabinetConversion(CabinetConversion.Type.A).calculate(it)
+                    } else {
+                        calculateList = it
+                    }
+                    if (adapter2.list.size == 0) {
+                        return@getGridStatus
+                    }
+                    if (gridList.size > 0 && it.size > 0 && (gridList.toString() == calculateList.toString())) {
+                        return@getGridStatus
+                    }
+                    //判断是否取多
+                    var isWarning = false
+                    if (gridLightPosition == -1) {
+                        calculateList.forEachIndexed { index, b ->
+                            if (!b && gridList[index]) {
+                                isWarning = true
+                            }
                         }
                     }
-                }
 
-                list.forEach {
-                    if (it.put) {
-                        pickNum++
-                    }
-                }
 
-//                LogUtil.e("计算最近效期")
-
-                showMin()
-                //获取效期最近的
-//                var dt: String? = null
-//                var dtPosition = 0
-//                list.forEach {
-//                    if (it.batch == "" || it.validity == "" || it.factory == "") {
-//                        return@forEach
-//                    }
-//                    if (dt == null) {
-//                        LogUtil.e("空空空", it)
-//                        dt = it.validity
-//                        dtPosition = it.code
-//                    } else {
-//                        if (!DateUtil().compareDate(dt!!, it.validity)) {
-//                            LogUtil.e("小小小")
-//                            dt = it.validity
-//                            dtPosition = it.code
-//                        }
-//                    }
-//                }
-//                LogUtil.e("时间", dtPosition)
-//
-//                (activity as MainActivity).closeDrawerLight(position)
-//                if (drawerBean.width == 2) {
-//                    (activity as MainActivity).openDrawerLight(position, dtPosition, true)
-//                } else {
-//                    (activity as MainActivity).openDrawerLight(position, dtPosition, false)
-//                }
-
-                MainLooper.runOnUiThread {
-                    if (added_num?.text?.toString() == "null") {
-                        return@runOnUiThread
-                    }
-                    if (added_num?.text?.toString()?.toInt() != pickNum) {
-                        added_num?.text = pickNum.toString()
-                        empty.text = (drawerBean.emptyNum + pickNum).toString()
-                        // TODO: 显示问题
-                        //取药单取药 取出指定数量时关灯
-                        if (need_add_num?.text?.toString() != "null" && need_add_num?.text?.toString()?.toInt()!! == pickNum) {
-                            //关闭抽屉灯
-                            Log.e("closeLightNum",closeLightNum.toString())
-                            (activity as MainActivity).closeGridLight(position)
+                    //取错药
+                    var isWarning2 = false
+                    if (gridLightPosition != -1) {
+                        calculateList.forEachIndexed { index, b ->
+                            if (!b && gridList[index] && gridLightPosition != index) {
+                                isWarning2 = true
+                            }
                         }
                     }
-                    adapter2.setData(list)
+
+                    if (isWarning || isWarning2) {
+                        (activity as MainActivity).startWarningLight()
+                    } else {
+                        (activity as MainActivity).stopWarning()
+                    }
+
+                    gridList = calculateList
+                    pickNum = 0
+
+                    var list = adapter2.list
+                    calculateList.forEachIndexed { index, b ->
+                        if (index < list.size) {
+                            val bean = list[index]
+                            if (bean.batch != "" && bean.validity != "" && bean.factory != "") {
+                                bean.put = !b
+                            }
+                        }
+                    }
+
+                    list.forEach {
+                        if (it.put) {
+                            pickNum++
+                        }
+                    }
+
+                    MainLooper.runOnUiThread {
+                        if (added_num?.text?.toString() == "null") {
+                            return@runOnUiThread
+                        }
+                        if (added_num?.text?.toString()?.toInt() != pickNum) {
+                            added_num?.text = pickNum.toString()
+                            empty.text = (drawerBean.emptyNum + pickNum).toString()
+
+                            //取药单取药 取出指定数量时关灯
+                            if (need_add_num?.text?.toString() != "" && need_add_num?.text?.toString()
+                                    ?.toInt()!! == pickNum
+                            ) {
+                                //关闭抽屉灯
+                                (activity as MainActivity).closeGridLight(position)
+                                gridLightPosition = -1
+                            } else {
+                                showMin()
+                            }
+                        }
+                        adapter2.setData(list)
+                    }
                 }
             }
             (activity as MainActivity).getDrawerStatus {
-                if (!ActivityStackManager.instance.containActivity(VerifyPickActivity::class.java)) {
-                    if (lockNum >= 3) {
-                        if (it[position] && !lock) {
-                            p?.verify()
+                if (!finish) {
+                    if (!ActivityStackManager.instance.containActivity(VerifyPickActivity::class.java)) {
+                        if (lockNum >= 3) {
+                            if (it[position] && !lock) {
+                                p?.verify()
+                            }
                         }
-                    }
-                    lockNum++
+                        lockNum++
 
-                } else {
-                    lockNum = 0
+                    } else {
+                        lockNum = 0
+                    }
+                    lock = it[position]
                 }
-                lock = it[position]
             }
         }
     }
@@ -234,6 +243,7 @@ class PickDrawerFragment(
         if (::future.isInitialized) {
             future.cancel(false)
         }
+        finish = true
         (activity as MainActivity).closeGridLight(position)
     }
 
@@ -291,9 +301,11 @@ class PickDrawerFragment(
                 if (bean != null) {
                     if (drawerBean.width == 2) {
                         (activity as MainActivity).openGridLight(position, min.code, true)
+                        gridLightPosition = min.code
                     } else {
                         closeLightNum = min.code - 1
                         (activity as MainActivity).openGridLight(position, min.code - 1, false)
+                        gridLightPosition = min.code
                     }
                     return@loop
                 }

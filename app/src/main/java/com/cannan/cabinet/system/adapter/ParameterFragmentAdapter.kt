@@ -131,6 +131,11 @@ class ParameterFragmentAdapter(
                 val port = argumentMap[CAMERA_PORT]?.value
                 holder.valueTv.text = "IP地址  $ip:$port"
             }
+
+            "回收上限" -> {
+                holder.checkBox.visibility = View.GONE
+                holder.valueTv.text = argumentMap[RECYCLE_MUN_WARNING]?.value
+            }
         }
         holder.keyTV.text = item
         holder.editTv.clickSingle() {

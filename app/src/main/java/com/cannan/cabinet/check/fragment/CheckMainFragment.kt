@@ -116,8 +116,8 @@ class CheckMainFragment : BaseMVPFragment<CheckMainPresenter>() {
     private fun createLog() {
         pool {
             var logBean = LogBean(
-                MainActivity.userBean?.codeName.toString(),
                 MainActivity.userBean?.userName.toString(),
+                MainActivity.userBean?.codeName.toString(),
                 CHECKDRUG,
                 System.currentTimeMillis(),
                 System.currentTimeMillis(),

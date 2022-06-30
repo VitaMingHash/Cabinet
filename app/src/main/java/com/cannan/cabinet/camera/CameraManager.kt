@@ -224,8 +224,7 @@ class CameraManager {
                     }
                 }
             }
-
-            if (name != "" && ip != "" && port != "" && username != "" && pwd != "") {
+            if (name == "" || ip == "" || port == "" || username == "" || pwd == "") {
                 ToastUtil.create(ToastType.FALSE, "请在系统管理-参数配置中设置摄像头信息", context)
                 return@schedule
             }
@@ -237,7 +236,6 @@ class CameraManager {
                 if (deviceItem.m_szDevName.isEmpty()) {
                     deviceItem.m_szDevName = deviceItem.m_struNetInfo.m_szIp
                 }
-
                 if (SDKGuider.g_sdkGuider.m_comDMGuider.login_v40_jna(
                         deviceItem.m_szDevName,
                         deviceItem.m_struNetInfo

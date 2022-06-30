@@ -371,12 +371,13 @@ class CheckDrawerFragment(
                 }
             }
         }
-        LogUtil.e("1111", updataList)
-        LogUtil.e("1111", addList)
         Bs.instance.getDataDao().updateList(updataList)
         Bs.instance.getDataDao().insertList(addList)
+        var allList = mutableListOf<DataBean>()
+        allList.addAll(updataList)
+        allList.addAll(addList)
         MainLooper.runOnUiThread {
-            EventBus.getDefault().post(CheckResultBean(position))
+            EventBus.getDefault().post(CheckResultBean(position, allList))
             activity?.onBackPressed()
         }
     }

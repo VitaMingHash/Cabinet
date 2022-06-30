@@ -35,6 +35,11 @@ class MainFragment(var loginSuccess: (UserBean?) -> Unit) : BaseFragment() {
     }
 
     override fun initView(view: View, savedInstanceState: Bundle?) {
+        if (MainActivity.userBean != null) {
+            (activity as MainActivity).hintSystemIcon()
+        } else {
+            (activity as MainActivity).showSystemIcon()
+        }
         val mmkv = MMKV.defaultMMKV()
         var i = mmkv?.decodeInt(LOGINTYPE)
         if (i != null) {

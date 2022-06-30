@@ -78,6 +78,7 @@ class ParameterFragment : BasePageFragment() {
             adapterList.add("公司名称")
             adapterList.add("售后电话")
             adapterList.add("视频信息")
+            adapterList.add("回收上限")
             Bs.instance.getArgumentDao().getAllLive().observe(this) {
                 var map = mutableMapOf<String, ArgumentBean>()
                 it.forEach {

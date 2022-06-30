@@ -56,7 +56,7 @@ class LoginFragment(
     lateinit var fingerPool1: ScheduledFuture<*>
     lateinit var fingerPool2: ScheduledFuture<*>
     lateinit var alertUtil: AlertUtil
-
+    var finish = false
     override fun getLayoutId(): Int {
         return R.layout.login_fragment
     }
@@ -66,6 +66,7 @@ class LoginFragment(
     }
 
     override fun onResume() {
+        finish = false
         super.onResume()
     }
 
@@ -73,8 +74,8 @@ class LoginFragment(
     override fun initView(view: View, savedInstanceState: Bundle?) {
         pool {
             var logBean = LogBean(
-                MainActivity.userBean?.codeName.toString(),
                 MainActivity.userBean?.userName.toString(),
+                MainActivity.userBean?.codeName.toString(),
                 type,
                 System.currentTimeMillis(),
             )
@@ -132,9 +133,15 @@ class LoginFragment(
 
         login_btn.clickSingle {
             pool {
+                if (username_edit.text.toString() == "" || pwd_edit.text.toString() == "") {
+                    return@pool
+                }
                 val passwordUserBean = Bs.instance.getUserDao()
                     .getUser(username_edit.text.toString(), pwd_edit.text.toString())
-                if (MainActivity.userBean == null || passwordUserBean?.userName == "admin" || MainActivity.userBean?.userName ==
+                if (passwordUserBean == null) {
+                    return@pool
+                }
+                if (MainActivity.userBean == null || passwordUserBean.userName == "admin" || MainActivity.userBean?.userName ==
                     "admin" || (MainActivity.userBean.toString() != passwordUserBean.toString())
                 ) {
                     MainLooper.runOnUiThread {
@@ -175,6 +182,10 @@ class LoginFragment(
             saveFingerMsg()
             if (list.contains(1)) {
                 ZKFingerEntrance.getInstance().setOnFingerPrintInputListener {
+                    if (finish) {
+                        return@setOnFingerPrintInputListener
+                    }
+                    LogUtil.e("指纹", finish)
                     if (fingerClick) {
                         fingerClick = false
                         MainLooper.runOnUiThread {
@@ -242,6 +253,9 @@ class LoginFragment(
         width: Int,
         height: Int
     ): String {
+        if (finish) {
+            return bean.getData()
+        }
         pool {
             val faceUserBean = Bs.instance.getUserDao().getUser(bean.getData())
             if (MainActivity.userBean == null || faceUserBean?.userName == "admin" || MainActivity.userBean?.userName ==
@@ -324,7 +338,9 @@ class LoginFragment(
         loginSuccess.invoke(userBean)
         (activity as MainActivity).removeFragment(fragment)
         (activity as MainActivity).removeFragment(this)
-
+        if (MainActivity.userBean?.role == 1) {
+            (activity as MainActivity).showSystemIcon()
+        }
     }
 
     /**
@@ -476,6 +492,11 @@ class LoginFragment(
         ZKFingerEntrance.getInstance()?.close()
         unRegister()
         faceCameraView?.destroy()
+    }
+
+    override fun onPause() {
+        super.onPause()
+        finish = true
     }
 
     private fun stopFace() {

@@ -103,7 +103,7 @@ class PersonFragmentAdapter : RecyclerView.Adapter<PersonFragmentAdapter.Holder>
                 updateStatus(it, isChecked)
             }
 
-            if (it.role == 1) {
+            if (it.role == 1 && it.userName == "admin") {
                 holder.delete_img.visibility = View.INVISIBLE
             } else {
                 holder.delete_img.visibility = View.VISIBLE

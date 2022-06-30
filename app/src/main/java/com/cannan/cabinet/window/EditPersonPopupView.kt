@@ -166,40 +166,38 @@ class EditPersonPopupView(context: Context, user: UserBean?) : BaseEditPopupView
 
 
     override fun saveEditInfo() {
-        var isRepeat: Boolean = false
-        //判断用户名是否存在
-        (context as BaseActivity).pool{
-            var userDao = Bs.instance.getUserDao()
-            if(userDao.getAllUser().stream().anyMatch { drawit -> drawit.userName == userNameEdit.text.toString() }){
-                isRepeat = true
-            }
-            MainLooper.runOnUiThread{
-                if(isRepeat){
-                    AlertUtil.Builder(context)
-                        .setTitle("保存确认")
-                        .setContent("用户「" + userNameEdit.text.toString() + "」已存在")
-                        .setCenter("确定")
-                        .setCenterClickListener {
-                            it.dismiss()
-                        }.build().show()
-                }else{
-                    if(mUserInfo != null){//编辑
+        var isRepeat = false
+        if (mUserInfo != null) {//编辑
+            AlertUtil.Builder(context)
+                .setTitle("保存确认")
+                .setContent("用户「" + nameEdit.text.toString() + "」的信息将被保存覆盖，是否确定保存？")
+                .setLeft("取消")
+                .setLeftClickListener {
+                    it.dismiss()
+                }
+                .setRight("确定")
+                .setRightClickListener {
+                    it.dismiss()
+                    saveUserData()
+                }.build().show()
+        } else {
+            Pool.instance.schedule {
+                var userDao = Bs.instance.getUserDao()
+                if (userDao.getAllUser().stream()
+                        .anyMatch { drawit -> drawit.userName == userNameEdit.text.toString() }
+                ) {
+                    isRepeat = true
+                }
+                MainLooper.runOnUiThread {
+                    if (isRepeat) {
                         AlertUtil.Builder(context)
                             .setTitle("保存确认")
-                            .setContent("用户「" + nameEdit.text.toString() + "」的信息将被保存覆盖，是否确定保存？")
-                            .setLeft("取消")
-                            .setLeftClickListener {
+                            .setContent("用户「" + userNameEdit.text.toString() + "」已存在")
+                            .setCenter("确定")
+                            .setCenterClickListener {
                                 it.dismiss()
-                            }
-                            .setRight("确定")
-                            .setRightClickListener {
-                                it.dismiss()
-
-                                saveUserData()
-
                             }.build().show()
-                    }
-                    else{
+                    } else {
                         saveUserData()
                     }
                 }
