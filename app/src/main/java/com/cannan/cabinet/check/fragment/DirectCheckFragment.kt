@@ -167,8 +167,15 @@ class DirectCheckFragment(var cabinetName: String, var cabinetBean: CabinetBean)
     @Subscribe(threadMode = ThreadMode.MAIN)
     fun Event(checkResultBean: CheckResultBean) {
         adapterDrawer.list[checkResultBean.position].finish = true
-
-
+        adapterDrawer.list[checkResultBean.position].dataList.forEach { checkBean ->
+            checkResultBean.list.forEach {
+                if (it.gridCode == checkBean.code) {
+                    checkBean.result = 0
+                    checkBean.dataBean = it
+                    return
+                }
+            }
+        }
         adapterDrawer.notifyDataSetChanged()
     }
 

@@ -36,8 +36,6 @@ class CheckDirectDrawerGridAdapter(
 ) : RecyclerView.Adapter<CheckDirectDrawerGridAdapter.Holder>() {
     var emptyNum = 0
     var list: MutableList<CheckBean> = mutableListOf()
-    lateinit var future: ScheduledFuture<*>
-    lateinit var future2: ScheduledFuture<*>
 
     fun setData(emptyNum: Int, list: MutableList<CheckBean>) {
         this.list = list
@@ -65,8 +63,6 @@ class CheckDirectDrawerGridAdapter(
             }
         }
 
-
-
         if (list[position].type == 4) {
             holder.fixed.visibility = View.GONE
             holder.normal.visibility = View.GONE
@@ -76,6 +72,18 @@ class CheckDirectDrawerGridAdapter(
                 holder.fixed.visibility = View.VISIBLE
                 holder.normal.visibility = View.GONE
                 holder.err.visibility = View.GONE
+
+                var allCheck = true
+                list[position].dataList.forEach {
+                    if (it.result != 0) {
+                        allCheck = false
+                    }
+                }
+                if (allCheck) {
+                    holder.fixed.text = "已修改"
+                } else {
+                    holder.fixed.text = "部分修改"
+                }
             } else {
                 if (list[position].err) {
                     holder.fixed.visibility = View.GONE
@@ -134,11 +142,25 @@ class CheckDirectDrawerGridAdapter(
                 if (!list[position].err) {
                     ToastUtil.create(ToastType.COMMON, "该抽屉数据正常", holder.itemView.context)
                     return@clickSingle
+                } else {
+                    if (!list[position].finish) {
+
+                    } else {
+                        var allCheck = true
+                        list[position].dataList.forEach {
+                            if (it.result != 0) {
+                                allCheck = false
+                            }
+                        }
+                        if (allCheck) {
+                            ToastUtil.create(ToastType.COMMON, "该抽屉数据已修复", holder.itemView.context)
+                        } else {
+                            ToastUtil.create(ToastType.COMMON, "该抽屉数据部分修复", holder.itemView.context)
+                            return@clickSingle
+                        }
+                    }
                 }
-                if (list[position].finish) {
-                    ToastUtil.create(ToastType.COMMON, "该抽屉数据已修复", holder.itemView.context)
-                    return@clickSingle
-                }
+
                 activity.openDrawer(position)
                 clickItem.invoke(list[position], position)
             }

@@ -76,6 +76,10 @@ class LifeCycleManager {
         fragments: List<Fragment>,
         lifecycleCallBackList: MutableList<LifecycleCallBack>
     ) {
+        var startList = mutableListOf<LifecycleCallBack>()
+        var pauseList = mutableListOf<LifecycleCallBack>()
+        var destroyList = mutableListOf<DestroyBean>()
+
         val iterator = fragments.iterator()
         while (iterator.hasNext()) {
             val it = iterator.next()
@@ -83,24 +87,42 @@ class LifeCycleManager {
                 it.callBack = object : LifecycleCallBack {
                     override fun onStart() {
                         lifecycleCallBackList.forEach {
-                            it.onStart()
+                            startList.add(it)
                         }
                     }
 
                     override fun onPause() {
                         lifecycleCallBackList.forEach {
-                            it.onPause()
+                            pauseList.add(it)
                         }
                     }
 
                     override fun onDestory(code: Int) {
                         lifecycleCallBackList.forEach {
-                            it.onDestory(code)
-                            defaultLifecycleCallBack.onDestory(code)
+                            destroyList.add(DestroyBean(it,code))
                         }
                     }
                 }
             }
+        }
+
+        val startIterator = startList.iterator()
+        while (startIterator.hasNext()) {
+            val it = startIterator.next()
+            it.onStart()
+        }
+
+        val pauseIterator = pauseList.iterator()
+        while (pauseIterator.hasNext()) {
+            val it = pauseIterator.next()
+            it.onPause()
+        }
+
+        val destoryIterator = destroyList.iterator()
+        while (destoryIterator.hasNext()) {
+            val it = destoryIterator.next()
+            it.lifecycleCallBack.onDestory(it.code)
+            defaultLifecycleCallBack.onDestory(it.code)
         }
     }
 
