@@ -347,9 +347,9 @@ class DrawerFragment(
                     p?.verify()
                 }
             } else if (result.resultCode == PUTSCAN) {
-                batch = result.data?.getStringExtra("batch").toString()
-                validity = result.data?.getStringExtra("validity").toString()
-                factory = result.data?.getStringExtra("factory").toString()
+                batch = result.data?.getStringExtra("batchbyscan").toString()
+                validity = result.data?.getStringExtra("validitybyscan").toString()
+                factory = result.data?.getStringExtra("factorybyscan").toString()
                 val qrcode = result.data?.getStringExtra("qrcode")
                 val type = result.data?.getIntExtra("type", 0)
                 adapter2.list.forEach {
