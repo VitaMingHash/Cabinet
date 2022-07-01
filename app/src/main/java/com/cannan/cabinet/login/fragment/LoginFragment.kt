@@ -351,9 +351,9 @@ class LoginFragment(
         AlertUtil.Builder(activity as MainActivity)
             .setTitle("提示")
             .setContent("登录失败")
-            .setCenter("右侧")
+            .setCenter("确认")
             .setCenterClickListener {
-                activity?.onBackPressed()
+                it.dismiss()
             }
             .build()
             .show()

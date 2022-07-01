@@ -941,14 +941,14 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
 //                    .warningOutput(cabinetList[0], lightOpen, false, false, false, false).build()
 //            )
 //        }
-
-        //临时调整
-        SmartControlEntrance.getInstance().sendMessage(
-            SmartSendInfo.Builder()
-                .warningOutput(cabinetList[0], lightOpen, false, false, false, false)
-                .build()
-        )
-
+        if(cabinetList.size>0){
+            //临时调整
+            SmartControlEntrance.getInstance().sendMessage(
+                SmartSendInfo.Builder()
+                    .warningOutput(cabinetList[0], lightOpen, false, false, false, false)
+                    .build()
+            )
+        }
     }
 
 
