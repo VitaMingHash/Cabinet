@@ -554,7 +554,7 @@
 
                 <TextView
                     style="@style/EditTitleStyle"
-                    android:text="大门未关报警(秒)" />
+                    android:text="回收上限数量" />
 
             </LinearLayout>
 
@@ -562,7 +562,7 @@
                 android:id="@+id/edit_aftersale_recycle_num_ed"
                 style="@style/EditInputStyle"
                 android:gravity="center_vertical"
-                android:hint="请输入温度"
+                android:hint="请输入回收上限"
                 android:imeOptions="actionDone"
                 android:inputType="text" />
 

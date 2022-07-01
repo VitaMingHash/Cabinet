@@ -72,15 +72,6 @@ class LoginFragment(
 
 
     override fun initView(view: View, savedInstanceState: Bundle?) {
-        pool {
-            var logBean = LogBean(
-                MainActivity.userBean?.userName.toString(),
-                MainActivity.userBean?.codeName.toString(),
-                type,
-                System.currentTimeMillis(),
-            )
-            Bs.instance.getLogDao().insert(logBean)
-        }
 
 
         back = view.findViewById(R.id.back)
@@ -138,10 +129,14 @@ class LoginFragment(
                 }
                 val passwordUserBean = Bs.instance.getUserDao()
                     .getUser(username_edit.text.toString(), pwd_edit.text.toString())
+
                 if (passwordUserBean == null) {
-                    return@pool
-                }
-                if (MainActivity.userBean == null || passwordUserBean.userName == "admin" || MainActivity.userBean?.userName ==
+                    MainLooper.runOnUiThread {
+                        pwd_success.visibility = View.GONE
+                        pwd_err.visibility = View.VISIBLE
+                        SplashActivity.mTts?.startSpeaking("权限无效", null)
+                    }
+                } else if (MainActivity.userBean == null || passwordUserBean.userName == "admin" || MainActivity.userBean?.userName ==
                     "admin" || (MainActivity.userBean.toString() != passwordUserBean.toString())
                 ) {
                     MainLooper.runOnUiThread {
@@ -185,7 +180,6 @@ class LoginFragment(
                     if (finish) {
                         return@setOnFingerPrintInputListener
                     }
-                    LogUtil.e("指纹", finish)
                     if (fingerClick) {
                         fingerClick = false
                         MainLooper.runOnUiThread {
@@ -325,8 +319,6 @@ class LoginFragment(
                 loginFailed()
             }
         }
-
-
     }
 
 
@@ -334,6 +326,15 @@ class LoginFragment(
      * 登录成功
      */
     fun loginSuccess(userBean: UserBean?) {
+        pool {
+            var logBean = LogBean(
+                userBean?.userName.toString(),
+                userBean?.codeName.toString(),
+                type,
+                System.currentTimeMillis(),
+            )
+            Bs.instance.getLogDao().insert(logBean)
+        }
         SplashActivity.mTts?.startSpeaking(userBean?.name + "登录成功", null)
         loginSuccess.invoke(userBean)
         (activity as MainActivity).removeFragment(fragment)

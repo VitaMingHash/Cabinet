@@ -21,7 +21,7 @@ class MyApplication : BaseApplication() {
         instance = this
         Bs.instance
         MMKV.initialize(this)
-//        Thread.setDefaultUncaughtExceptionHandler(CrashHandler.getInstance())
+        Thread.setDefaultUncaughtExceptionHandler(CrashHandler.getInstance())
     }
 
 }

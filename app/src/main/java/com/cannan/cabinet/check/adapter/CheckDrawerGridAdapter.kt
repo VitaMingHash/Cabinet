@@ -48,9 +48,8 @@ class CheckDrawerGridAdapter(var onItemClick: (Int, Int) -> Unit) :
         holder.validity.text = list[position].validity
         holder.factory.text = "${list[position].factory}"
 
-
         if (!list[position].finish && list[position].result == 0) {
-            if (list[position].batch == "" && list[position].validity == "" && list[position].factory == "") {
+            if (list[position].dataBean?.batch == "" && list[position].dataBean?.validity == "" && list[position].dataBean?.factory == "" || list[position].dataBean?.type == "0") {
                 holder.detailll.visibility = View.GONE
                 holder.emptytv.visibility = View.VISIBLE
                 holder.err.visibility = View.GONE

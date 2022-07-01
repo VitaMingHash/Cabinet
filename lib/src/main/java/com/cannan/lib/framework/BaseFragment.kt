@@ -32,6 +32,11 @@ abstract class BaseFragment : RxDialogFragment() {
         initData()
     }
 
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        userVisibleHint = true
+    }
+
     /**
      * 初始化 加载布局前调用
      */

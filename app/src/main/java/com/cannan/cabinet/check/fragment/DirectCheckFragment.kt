@@ -51,7 +51,7 @@ class DirectCheckFragment(var cabinetName: String, var cabinetBean: CabinetBean)
 
     override fun initView(view: View, savedInstanceState: Bundle?) {
         LogUtil.e("初始化布局")
-        LoadingUtil.create(LoadingType.LOADING, activity as MainActivity, "盘点中").show()
+        LoadingUtil.create(LoadingType.LOADING, activity as MainActivity, "盘点中").timeShow()
         back.clickSingle {
             if (err_num.text == "") {
                 activity?.onBackPressed()
@@ -166,17 +166,25 @@ class DirectCheckFragment(var cabinetName: String, var cabinetBean: CabinetBean)
 
     @Subscribe(threadMode = ThreadMode.MAIN)
     fun Event(checkResultBean: CheckResultBean) {
-        adapterDrawer.list[checkResultBean.position].finish = true
-        adapterDrawer.list[checkResultBean.position].dataList.forEach { checkBean ->
-            checkResultBean.list.forEach {
-                if (it.gridCode == checkBean.code) {
-                    checkBean.result = 0
-                    checkBean.dataBean = it
-                    return
+        if (checkResultBean.list.isEmpty()) {
+
+        } else {
+            adapterDrawer.list[checkResultBean.position].finish = true
+            adapterDrawer.list[checkResultBean.position].dataList.forEachIndexed { index, checkBean ->
+                checkResultBean.list.forEach {
+                    if (it.gridCode == index + 1) {
+                        checkBean.result = 0
+                        checkBean.dataBean = it
+                        checkBean.code = index + 1
+                        LogUtil.e(
+                            "1111",
+                            adapterDrawer.list[checkResultBean.position].dataList[index]
+                        )
+                    }
                 }
             }
+            adapterDrawer.notifyDataSetChanged()
         }
-        adapterDrawer.notifyDataSetChanged()
     }
 
     override fun onDestroy() {

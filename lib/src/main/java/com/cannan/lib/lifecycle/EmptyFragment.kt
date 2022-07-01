@@ -16,11 +16,6 @@ class EmptyFragment(var code: Int, var callBack: LifecycleCallBack) : Fragment()
         callBack.onStart()
     }
 
-    override fun onPause() {
-        super.onPause()
-        callBack.onPause()
-    }
-
 
     override fun onDestroy() {
         callBack.onDestory(code)

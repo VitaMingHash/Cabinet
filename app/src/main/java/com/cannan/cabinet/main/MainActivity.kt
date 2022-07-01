@@ -394,7 +394,6 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
                 gridListener.invoke(storeStateList)
             }
             if (::gridListenerDrawerCode.isInitialized) {
-                LogUtil.e("获取抽屉position", boxNumber)
                 gridListenerDrawerCode.invoke(boxNumber, storeStateList)
             }
 
@@ -920,11 +919,13 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
 //            }
 //        }
         //临时调整
-        SmartControlEntrance.getInstance().sendMessage(
-            SmartSendInfo.Builder()
-                .warningOutput(cabinetList[0], lightOpen, false, false, true, true)
-                .build()
-        )
+        if (cabinetList.size > 0) {
+            SmartControlEntrance.getInstance().sendMessage(
+                SmartSendInfo.Builder()
+                    .warningOutput(cabinetList[0], lightOpen, true, false, true, true)
+                    .build()
+            )
+        }
     }
 
 
@@ -943,12 +944,14 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
 //        }
 
         //临时调整
-        SmartControlEntrance.getInstance().sendMessage(
-            SmartSendInfo.Builder()
-                .warningOutput(cabinetList[0], lightOpen, false, false, false, false)
-                .build()
-        )
+        if (cabinetList.size > 0) {
+            SmartControlEntrance.getInstance().sendMessage(
+                SmartSendInfo.Builder()
+                    .warningOutput(cabinetList[0], lightOpen, false, false, false, false)
+                    .build()
+            )
 
+        }
     }
 
 

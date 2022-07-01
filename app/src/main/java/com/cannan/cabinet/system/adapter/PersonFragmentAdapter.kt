@@ -20,6 +20,8 @@ import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.pool
 import com.cannan.cabinet.room.bean.UserBean
 import com.cannan.cabinet.utils.aop.AlertUtil
+import com.cannan.cabinet.utils.aop.toast.ToastType
+import com.cannan.cabinet.utils.aop.toast.ToastUtil
 import com.cannan.cabinet.window.EditPersonPopupView
 import com.cannan.cabinet.window.PopManager
 import com.cannan.lib.clickSingle
@@ -111,11 +113,8 @@ class PersonFragmentAdapter : RecyclerView.Adapter<PersonFragmentAdapter.Holder>
 
             holder.delete_img.clickSingle {
                 val user = list[position]
-                if (user.role == 1) {
-                    AlertToastUtil().shortToast(
-                        mContext,
-                        "无法删除管理员"
-                    )
+                if (user.userName == "admin") {
+                    ToastUtil.create(ToastType.FALSE, "管理员无法删除", mContext)
                     return@clickSingle
                 }
                 AlertUtil.Builder(mContext)

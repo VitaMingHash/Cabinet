@@ -75,7 +75,7 @@ class CheckDirectDrawerGridAdapter(
 
                 var allCheck = true
                 list[position].dataList.forEach {
-                    if (it.result != 0) {
+                    if (it.result != 0 && it.result != 3 && it.result != 4 && it.result != 5 && it.result != 6) {
                         allCheck = false
                     }
                 }
@@ -154,8 +154,6 @@ class CheckDirectDrawerGridAdapter(
                         }
                         if (allCheck) {
                             ToastUtil.create(ToastType.COMMON, "该抽屉数据已修复", holder.itemView.context)
-                        } else {
-                            ToastUtil.create(ToastType.COMMON, "该抽屉数据部分修复", holder.itemView.context)
                             return@clickSingle
                         }
                     }

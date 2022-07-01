@@ -133,36 +133,42 @@ class DrawerFragment(
                             butten.append(index.toString() + ",")
                         }
                     }
-
                     var calculateList: MutableList<Boolean>
                     if (drawerBean.width == 2 && drawerBean.height == 9) {
                         calculateList = CabinetConversion(CabinetConversion.Type.A).calculate(it)
                     } else {
                         calculateList = it
                     }
-
                     if (adapter2.list.size == 0) {
                         return@getGridStatus
                     }
                     if (gridList.size > 0 && calculateList.size > 0 && (gridList.toString() == calculateList.toString())) {
                         return@getGridStatus
                     }
-
                     //取药报警
-                    var isWarning = false
-                    calculateList.forEachIndexed { index, b ->
-                        val gridBean = firstGridList[index]
-                        if (gridBean.validity != "" && gridBean.batch != "" && gridBean.factory != "" && !b) {
-                            isWarning = true
-                        }
-                    }
-                    if (isWarning) {
-                        (activity as MainActivity).startWarningLight()
-                    } else {
-                        (activity as MainActivity).stopWarning()
-                    }
+//                    var isWarning = false
+//                    LogUtil.e("长度", calculateList.toString())
+//                    calculateList.forEachIndexed { index, b ->
+//                        val gridBean = firstGridList[index]
+//                        LogUtil.e("gridBean", gridBean)
+//                        if (gridBean.validity != "" && gridBean.batch != "" && gridBean.factory != "" && !b) {
+//                            isWarning = true
+//                        }
+//                        if (index == calculateList.size - 2) {
+//                            return@forEachIndexed
+//                        }
+//                    }
+//
+//                    LogUtil.e("开报警")
+//                    if (isWarning) {
+//                        LogUtil.e("开报警")
+//                        (activity as MainActivity).startWarningLight()
+//                    } else {
+//                        LogUtil.e("关报警")
+//                        (activity as MainActivity).stopWarning()
+//                    }
 
-
+                    LogUtil.e("111111")
                     gridList = calculateList
 
                     var addNum = 0

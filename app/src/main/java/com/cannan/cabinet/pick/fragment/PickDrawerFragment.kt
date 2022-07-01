@@ -125,32 +125,32 @@ class PickDrawerFragment(
                     if (gridList.size > 0 && it.size > 0 && (gridList.toString() == calculateList.toString())) {
                         return@getGridStatus
                     }
-                    //判断是否取多
-                    var isWarning = false
-                    if (gridLightPosition == -1) {
-                        calculateList.forEachIndexed { index, b ->
-                            if (!b && gridList[index]) {
-                                isWarning = true
-                            }
-                        }
-                    }
-
-
-                    //取错药
-                    var isWarning2 = false
-                    if (gridLightPosition != -1) {
-                        calculateList.forEachIndexed { index, b ->
-                            if (!b && gridList[index] && gridLightPosition != index) {
-                                isWarning2 = true
-                            }
-                        }
-                    }
-
-                    if (isWarning || isWarning2) {
-                        (activity as MainActivity).startWarningLight()
-                    } else {
-                        (activity as MainActivity).stopWarning()
-                    }
+//                    //判断是否取多
+//                    var isWarning = false
+//                    if (gridLightPosition == -1) {
+//                        calculateList.forEachIndexed { index, b ->
+//                            if (!b && gridList[index]) {
+//                                isWarning = true
+//                            }
+//                        }
+//                    }
+//
+//
+//                    //取错药
+//                    var isWarning2 = false
+//                    if (gridLightPosition != -1) {
+//                        calculateList.forEachIndexed { index, b ->
+//                            if (!b && gridList[index] && gridLightPosition != index) {
+//                                isWarning2 = true
+//                            }
+//                        }
+//                    }
+//
+//                    if (isWarning || isWarning2) {
+//                        (activity as MainActivity).startWarningLight()
+//                    } else {
+//                        (activity as MainActivity).stopWarning()
+//                    }
 
                     gridList = calculateList
                     pickNum = 0

@@ -23,9 +23,6 @@ class LifeCycleManager {
         override fun onStart() {
         }
 
-        override fun onPause() {
-        }
-
         override fun onDestory(code: Int) {
             lifeCycleMap.remove(code)
         }
@@ -77,7 +74,6 @@ class LifeCycleManager {
         lifecycleCallBackList: MutableList<LifecycleCallBack>
     ) {
         var startList = mutableListOf<LifecycleCallBack>()
-        var pauseList = mutableListOf<LifecycleCallBack>()
         var destroyList = mutableListOf<DestroyBean>()
 
         val iterator = fragments.iterator()
@@ -88,12 +84,6 @@ class LifeCycleManager {
                     override fun onStart() {
                         lifecycleCallBackList.forEach {
                             startList.add(it)
-                        }
-                    }
-
-                    override fun onPause() {
-                        lifecycleCallBackList.forEach {
-                            pauseList.add(it)
                         }
                     }
 
@@ -112,11 +102,6 @@ class LifeCycleManager {
             it.onStart()
         }
 
-        val pauseIterator = pauseList.iterator()
-        while (pauseIterator.hasNext()) {
-            val it = pauseIterator.next()
-            it.onPause()
-        }
 
         val destoryIterator = destroyList.iterator()
         while (destoryIterator.hasNext()) {

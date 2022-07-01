@@ -315,7 +315,6 @@ class CheckDrawerFragment(
         var addList = mutableListOf<DataBean>()
         adapter2.list.forEach {
             if (it.finish) {
-                LogUtil.e("111111", it)
                 if (it.result == 3) {
                     var data = it.dataBean
                     if (data == null) {
@@ -371,11 +370,11 @@ class CheckDrawerFragment(
                 }
             }
         }
-        Bs.instance.getDataDao().updateList(updataList)
-        Bs.instance.getDataDao().insertList(addList)
         var allList = mutableListOf<DataBean>()
         allList.addAll(updataList)
         allList.addAll(addList)
+        Bs.instance.getDataDao().updateList(updataList)
+        Bs.instance.getDataDao().insertList(addList)
         MainLooper.runOnUiThread {
             EventBus.getDefault().post(CheckResultBean(position, allList))
             activity?.onBackPressed()

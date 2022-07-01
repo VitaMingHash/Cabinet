@@ -72,6 +72,17 @@ object LoadingUtil {
         dialog_ll.layoutParams = lp
     }
 
+
+    fun timeShow() {
+        dialog.show()
+        dialog.setCanceledOnTouchOutside(false)
+        var lp = dialog_ll?.layoutParams as FrameLayout.LayoutParams
+        lp.width = 240
+        lp.height = 240
+        dialog_ll.layoutParams = lp
+        dismissTask()
+    }
+
     fun dismiss() {
         if (LoadingUtil::dialog.isInitialized) {
             dialog.dismiss()
@@ -79,8 +90,11 @@ object LoadingUtil {
     }
 
     private fun dismissTask() {
-        disTask = Pool.instance.scheduleMain(10000) {
-            dialog.dismiss()
+        disTask = Pool.instance.scheduleMain(8000) {
+            if (dialog.isShowing) {
+                dialog.dismiss()
+                disTask.cancel(false)
+            }
         }
     }
 

@@ -119,8 +119,9 @@ class RecycleMainFragment : BaseFragment() {
                 return@getRecycleCount
             }
             if (empty.value.toInt() >= emptyData.size) {
-                val warningBean = WarnBillBean("", "", WARNING_MOVE, "", 0, System.currentTimeMillis())
-
+                val warningBean =
+                    WarnBillBean("", "", WARNING_MOVE, "", 0, System.currentTimeMillis())
+                Bs.instance.getWarningDao().insert(warningBean)
             }
         }
     }

@@ -345,9 +345,9 @@ class Pool {
 
             }
 
-            override fun onPause() {
-
-            }
+//            override fun onPause() {
+//
+//            }
 
             override fun onDestory(code: Int) {
                 futureTask.cancel(false)
@@ -364,9 +364,9 @@ class Pool {
 
             }
 
-            override fun onPause() {
-
-            }
+//            override fun onPause() {
+//
+//            }
 
             override fun onDestory(code: Int) {
                 futureTask.cancel(false)
