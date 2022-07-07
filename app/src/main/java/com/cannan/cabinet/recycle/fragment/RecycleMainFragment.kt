@@ -118,9 +118,9 @@ class RecycleMainFragment : BaseFragment() {
             if (emptyData.isEmpty() || empty == null) {
                 return@getRecycleCount
             }
-            if (empty.value.toInt() >= emptyData.size) {
+            if (emptyData.size >= empty.value.toInt()) {
                 val warningBean =
-                    WarnBillBean("", "", WARNING_MOVE, "", 0, System.currentTimeMillis())
+                    WarnBillBean("", "", RECYCLE_OVER, "", 0, System.currentTimeMillis())
                 Bs.instance.getWarningDao().insert(warningBean)
             }
         }
@@ -132,7 +132,6 @@ class RecycleMainFragment : BaseFragment() {
         list?.forEach {
             if (it.type == 4) {
                 emptyList.add(it)
-
             }
         }
         var map = mutableMapOf<String, List<DataBean>>()

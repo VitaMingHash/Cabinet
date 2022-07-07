@@ -5,30 +5,23 @@ import android.view.View
 import androidx.recyclerview.widget.GridLayoutManager
 import com.cannan.cabinet.Bs
 import com.cannan.cabinet.R
-import com.cannan.cabinet.add.bean.DrawerBean
-import com.cannan.cabinet.add.fragments.DirectAddFragment
 import com.cannan.cabinet.check.adapter.CheckDirectDrawerGridAdapter
 import com.cannan.cabinet.check.bean.CheckBean
-import com.cannan.cabinet.check.bean.CheckDrawerBean
-import com.cannan.cabinet.check.bean.CheckGridResultBean
 import com.cannan.cabinet.check.bean.CheckResultBean
-import com.cannan.cabinet.check.presenter.DirectCheckPresenter
+import com.cannan.cabinet.check.presenter.DirectCheckVPresenter
 import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.pool
 import com.cannan.cabinet.room.bean.*
 import com.cannan.cabinet.utils.aop.AlertUtil
-import com.cannan.cabinet.utils.aop.MergeCheckResult
 import com.cannan.cabinet.utils.aop.loading.LoadingType
 import com.cannan.cabinet.utils.aop.loading.LoadingUtil
 import com.cannan.lib.clickSingle
-import com.cannan.lib.framework.BaseFragment
-import com.cannan.lib.framework.BaseMVPFragment
+import com.cannan.lib.framework.BaseVPFragment
 import com.cannan.lib.utils.LogUtil
 import com.cannan.lib.utils.MainLooper
 import kotlinx.android.synthetic.main.fragment_check_direct.*
 import kotlinx.android.synthetic.main.fragment_check_direct.back
 import kotlinx.android.synthetic.main.fragment_check_direct.recyclerview2
-import kotlinx.android.synthetic.main.fragment_start_direct.*
 import org.greenrobot.eventbus.EventBus
 import org.greenrobot.eventbus.Subscribe
 import org.greenrobot.eventbus.ThreadMode
@@ -39,7 +32,7 @@ import org.greenrobot.eventbus.ThreadMode
  *
  */
 class DirectCheckFragment(var cabinetName: String, var cabinetBean: CabinetBean) :
-    BaseMVPFragment<DirectCheckPresenter>() {
+    BaseVPFragment<DirectCheckVPresenter>() {
     var bean: UnAddBillAll? = null
     lateinit var adapterDrawer: CheckDirectDrawerGridAdapter
     var errnum = 0

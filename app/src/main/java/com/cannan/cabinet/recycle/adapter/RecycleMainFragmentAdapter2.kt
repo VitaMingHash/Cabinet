@@ -32,7 +32,7 @@ class RecycleMainFragmentAdapter2(
         this.mutableMap = mutableMap
         mutableMap.forEach {
             var n = currentnumMap[it.key]
-            if(n == null){
+            if (n == null) {
                 currentnumMap[it.key] = it.value.size
             }
         }
@@ -49,7 +49,13 @@ class RecycleMainFragmentAdapter2(
     override fun onBindViewHolder(holder: Holder, position: Int) {
         holder.title.text = list[position].deviceName
         holder.num.text = mutableMap[list[position].deviceCode]?.size.toString()
-        holder.currentnum.text = (mutableMap[list[position].deviceCode]?.size?.minus(currentnumMap[list[position].deviceCode]!!)).toString()
+        if (mutableMap[list[position].deviceCode]?.size == 0) {
+            currentnumMap[list[position].deviceCode] = 0
+            holder.currentnum.text = "0"
+        } else {
+            holder.currentnum.text =
+                (mutableMap[list[position].deviceCode]?.size?.minus(currentnumMap[list[position].deviceCode]!!)).toString()
+        }
         holder.recycler.clickSingle {
 //            if (holder.num.text == "0") {
 //                ToastUtil.create(ToastType.COMMON, "该抽屉空瓶数量为0", holder.num.context)

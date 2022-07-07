@@ -193,3 +193,15 @@ pool{
     var dao = TestDatabase.instance.getTestDao()
     dao.insertAll(test)
 }
+
+频繁任务
+FrequentTaskManager.bind(it.hashCode(), object : OnBind<TestBean> {
+    override fun bind(t: TestBean) {
+        Log.e("0000", t.string)
+    }
+})
+
+长时任务
+EnduringTaskManager.startTask(FUNCTIONLOCK, 500, 1000) {
+    LogUtil.e("1111")
+}

@@ -1,0 +1,70 @@
+package com.cannan.cabinet.main.presneter
+
+import com.cannan.cabinet.*
+import com.cannan.cabinet.main.MainActivity
+import com.cannan.cabinet.room.bean.WarnBillBean
+import com.cannan.lib.framework.BaseVPresenter
+import com.cannan.lib.threadpool.Pool
+
+
+/**
+ * @author Ming
+ * 2022/5/10
+ * 计算药柜Presenter
+ */
+class MainVPresenter : BaseVPresenter() {
+    var createWarningLight = true
+    var temup = 0.0f
+    var temdown = 0.0f
+    var humup = 0.0f
+    var humdown = 0.0f
+
+    fun getFunctionTimeOut() {
+        Bs.instance.getArgumentDao().getTimeOver().observe(v as MainActivity) {
+            (v as MainActivity).timeout = it.value.toInt()
+        }
+    }
+
+
+    /**
+     * 红外感应1，微动2，正常0
+     * 判断时间，是否在感应时间
+     */
+    fun warning(message: Int) {
+        if (message == 2 && createWarningLight) {
+            pauseCreate()
+            val warningBean = WarnBillBean("", "", WARNING_MOVE, "", 0, System.currentTimeMillis())
+            Bs.instance.getWarningDao().insert(warningBean)
+            createWarningLight = false
+        }
+    }
+
+    private fun pauseCreate() {
+        Pool.instance.schedule(WARNING_INTERVAL) {
+            createWarningLight = true
+        }
+    }
+
+//    fun getTemHum() {
+//        Bs.instance.getArgumentDao().getTemHum().observe(v as MainActivity) {
+//            it.forEach {
+//                when (it.key) {
+//                    WARNING_TEM_UP -> {
+//                        temup = it.value.toFloat()
+//                    }
+//                    WARNING_TEM_DOWN -> {
+//                        temdown = it.value.toFloat()
+//                    }
+//                    WARNING_HUM_UP -> {
+//                        humup = it.value.toFloat()
+//                    }
+//                    WARNING_HUM_DOWN -> {
+//                        humdown = it.value.toFloat()
+//                    }
+//                }
+//            }
+//        }
+//    }
+
+
+}

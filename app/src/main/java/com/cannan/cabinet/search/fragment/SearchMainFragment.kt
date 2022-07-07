@@ -1,26 +1,18 @@
 package com.cannan.cabinet.search.fragment
 
-import android.annotation.SuppressLint
 import android.content.Context
 import android.os.Bundle
-import android.os.CancellationSignal
-import android.os.ParcelFileDescriptor
-import android.print.*
-import android.util.Log
 import android.view.View
 import androidx.core.content.ContextCompat
-import androidx.core.content.ContextCompat.getSystemService
 import androidx.fragment.app.Fragment
 import com.cannan.cabinet.*
-import com.cannan.cabinet.add.presenter.AddMainPresenter
+import com.cannan.cabinet.add.presenter.AddMainVPresenter
 import com.cannan.cabinet.main.MainActivity
-import com.cannan.cabinet.print.USBPrinter
 import com.cannan.cabinet.room.bean.LogBean
 import com.cannan.cabinet.view.time.day.TimeDayAlertUtil
 import com.cannan.lib.clickSingle
-import com.cannan.lib.framework.BaseMVPFragment
+import com.cannan.lib.framework.BaseVPFragment
 import com.cannan.lib.utils.LogUtil
-import kotlinx.android.synthetic.main.activity_drugmsg.*
 import kotlinx.android.synthetic.main.fragment_search_main.*
 
 /**
@@ -28,7 +20,7 @@ import kotlinx.android.synthetic.main.fragment_search_main.*
  * 2022/5/20
  *
  */
-class SearchMainFragment : BaseMVPFragment<AddMainPresenter>() {
+class SearchMainFragment : BaseVPFragment<AddMainVPresenter>() {
     var startime = 0L
     var position = 0
     var year = ""

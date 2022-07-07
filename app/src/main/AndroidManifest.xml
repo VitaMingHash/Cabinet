@@ -29,25 +29,34 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
         <activity
+            android:name=".controltask.frequent.ControlActivity"
+            android:exported="true" >
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+
+        <activity
             android:name=".main.TestActivity"
             android:exported="true">
 
-            <!--            <intent-filter>-->
-            <!--                <action android:name="android.intent.action.MAIN" />-->
+            <!-- <intent-filter> -->
+            <!-- <action android:name="android.intent.action.MAIN" /> -->
 
-            <!--                <category android:name="android.intent.category.LAUNCHER" />-->
-            <!--            </intent-filter>-->
+
+            <!-- <category android:name="android.intent.category.LAUNCHER" /> -->
+            <!-- </intent-filter> -->
         </activity>
         <activity
             android:name=".main.SplashActivity"
             android:configChanges="keyboard|keyboardHidden|navigation"
             android:exported="true"
             android:theme="@style/AppTheme.SplashTheme">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
 
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
         </activity>
         <activity
             android:name=".add.activity.ChoiceActivity"
@@ -204,7 +213,6 @@
             android:name=".camera.FragPreviewBySurfaceView"
             android:exported="false"
             android:theme="@style/dialog_style" />
-
         <activity
             android:name=".camera.CameraDialogAvtivity"
             android:exported="false"
@@ -217,7 +225,6 @@
             android:name=".warning.WarningService"
             android:process=":warning" />
         <service android:name=".warning.AcceptWarningService" />
-
     </application>
 
 </manifest>

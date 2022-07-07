@@ -10,7 +10,7 @@ import com.cannan.cabinet.add.adapter.StartDrawerGridAdapter
 import com.cannan.cabinet.add.adapter.StartDrugContentListAdapter
 import com.cannan.cabinet.add.adapter.StartDrugGridAdapter
 import com.cannan.cabinet.add.bean.AddCabinetBean
-import com.cannan.cabinet.add.presenter.StartAddPresenter
+import com.cannan.cabinet.add.presenter.StartAddVPresenter
 import com.cannan.lib.clickSingle
 import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.pool
@@ -20,9 +20,7 @@ import com.cannan.cabinet.room.bean.UnAddBillAll
 import com.cannan.cabinet.room.bean.UnAddBillBean
 import com.cannan.cabinet.utils.aop.AlertUtil
 import com.cannan.lib.fc
-import com.cannan.lib.framework.BaseMVPFragment
-import com.cannan.lib.threadpool.Pool
-import com.cannan.lib.utils.LogUtil
+import com.cannan.lib.framework.BaseVPFragment
 import com.cannan.lib.utils.MainLooper
 import kotlinx.android.synthetic.main.fragment_start_add.*
 
@@ -31,7 +29,7 @@ import kotlinx.android.synthetic.main.fragment_start_add.*
  * 2022/5/20
  *
  */
-class StartAddFragment(var bean: UnAddBillAll?) : BaseMVPFragment<StartAddPresenter>() {
+class StartAddFragment(var bean: UnAddBillAll?) : BaseVPFragment<StartAddVPresenter>() {
     lateinit var adapterDrug: StartDrugGridAdapter
     lateinit var adapterCabinet: StartDrugContentListAdapter
     lateinit var adapterDrawer: StartDrawerGridAdapter

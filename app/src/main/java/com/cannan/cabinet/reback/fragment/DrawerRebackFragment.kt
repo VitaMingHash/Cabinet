@@ -11,7 +11,6 @@ import androidx.recyclerview.widget.GridLayoutManager
 import com.cannan.cabinet.*
 import com.cannan.cabinet.add.activity.DrugMsgActivity
 import com.cannan.cabinet.add.activity.DrugMsgByScanActivity
-import com.cannan.cabinet.add.activity.VerifyActivity
 import com.cannan.cabinet.add.adapter.DrawerFragmentCabinetListAdapter
 import com.cannan.cabinet.add.adapter.DrawerGridAdapter
 import com.cannan.cabinet.add.adapter.GridAdapterItemDecoration
@@ -19,23 +18,19 @@ import com.cannan.cabinet.add.bean.AddCabinetBean
 import com.cannan.cabinet.add.bean.DrawerBean
 import com.cannan.cabinet.add.bean.GridBean
 import com.cannan.cabinet.add.bean.GridBeanList
-import com.cannan.cabinet.camera.CameraManager
 import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.main.SplashActivity
 import com.cannan.cabinet.reback.activity.VerifyRebackActivity
-import com.cannan.cabinet.reback.presenter.DrawerRebackPresenter
+import com.cannan.cabinet.reback.presenter.DrawerRebackVPresenter
 import com.cannan.cabinet.room.bean.UnAddBillAll
 import com.cannan.cabinet.room.bean.UnAddBillBean
 import com.cannan.cabinet.utils.aop.AlertEditUtil
 import com.cannan.cabinet.utils.aop.CabinetConversion
 import com.cannan.lib.clickSingle
-import com.cannan.lib.framework.BaseMVPFragment
+import com.cannan.lib.framework.BaseVPFragment
 import com.cannan.lib.utils.ActivityStackManager
 import com.cannan.lib.utils.LogUtil
 import com.cannan.lib.utils.MainLooper
-import kotlinx.android.synthetic.main.fragment_drawer_add.*
-import kotlinx.android.synthetic.main.fragment_drawer_pick.*
-import kotlinx.android.synthetic.main.fragment_drawer_reback.*
 import kotlinx.android.synthetic.main.fragment_drawer_reback.added_num
 import kotlinx.android.synthetic.main.fragment_drawer_reback.all
 import kotlinx.android.synthetic.main.fragment_drawer_reback.drawerlist
@@ -65,7 +60,7 @@ class DrawerRebackFragment(
     var drawerBean: DrawerBean,
     var unAddBillBean: UnAddBillBean?,
     var cabinetList: MutableList<AddCabinetBean>
-) : BaseMVPFragment<DrawerRebackPresenter>() {
+) : BaseVPFragment<DrawerRebackVPresenter>() {
     lateinit var adapter: DrawerFragmentCabinetListAdapter
     lateinit var adapter2: DrawerGridAdapter
     var needAddNum = 0
@@ -349,9 +344,9 @@ class DrawerRebackFragment(
                     p?.verify()
                 }
             } else if (result.resultCode == PUTSCAN) {
-                val batch = result.data?.getStringExtra("batch")
-                val validity = result.data?.getStringExtra("validity")
-                val factory = result.data?.getStringExtra("factory")
+                val batch = result.data?.getStringExtra("batchbyscan")
+                val validity = result.data?.getStringExtra("validitybyscan")
+                val factory = result.data?.getStringExtra("factorybyscan")
                 val qrcode = result.data?.getStringExtra("qrcode")
                 val type = result.data?.getIntExtra("type", 0)
                 adapter2.list.forEach {

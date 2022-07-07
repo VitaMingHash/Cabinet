@@ -1,19 +1,11 @@
 package com.cannan.cabinet.add.activity
 
-import androidx.recyclerview.widget.GridLayoutManager
-import com.cannan.cabinet.DATA
 import com.cannan.cabinet.R
-import com.cannan.cabinet.add.adapter.DrawerGridAdapter
 import com.cannan.cabinet.add.bean.PutAddBean
-import com.cannan.cabinet.add.bean.PutBean
-import com.cannan.cabinet.add.presenter.DrawerPresenter
-import com.cannan.lib.framework.BaseMVPActivity
-import com.cannan.lib.toKind
-import com.cannan.lib.toUnit
-import kotlinx.android.synthetic.main.activity_drawer.*
-import kotlinx.android.synthetic.main.fragment_drawer_add.*
+import com.cannan.cabinet.add.presenter.DrawerVPresenter
+import com.cannan.lib.framework.BaseVPActivity
 
-class DrawerActivity : BaseMVPActivity<DrawerPresenter>() {
+class DrawerActivity : BaseVPActivity<DrawerVPresenter>() {
     lateinit var putAddBean: PutAddBean
 
 

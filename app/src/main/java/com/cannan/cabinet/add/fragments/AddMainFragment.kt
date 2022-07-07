@@ -3,31 +3,22 @@ package com.cannan.cabinet.add.fragments
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
-import android.view.LayoutInflater
 import android.view.View
-import android.view.ViewGroup
 import androidx.core.content.ContextCompat
-import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.cannan.cabinet.*
 import com.cannan.cabinet.add.activity.AddBillActivity
 import com.cannan.cabinet.add.activity.AddBillDetailActivity
 import com.cannan.cabinet.add.activity.AddBillRecordDetailActivity
-import com.cannan.cabinet.add.adapter.AddBillGridAdapter
 import com.cannan.cabinet.add.adapter.AddFragmentMainListAdapter
 import com.cannan.cabinet.add.adapter.AddFragmentMainRecordListAdapter
-import com.cannan.cabinet.add.presenter.AddMainPresenter
-import com.cannan.cabinet.add.presenter.AddPresenter
+import com.cannan.cabinet.add.presenter.AddMainVPresenter
 import com.cannan.lib.clickSingle
 import com.cannan.cabinet.main.MainActivity
-import com.cannan.cabinet.room.bean.AddBillAll
 import com.cannan.cabinet.room.bean.DrugBean
 import com.cannan.cabinet.room.bean.LogBean
 import com.cannan.cabinet.room.bean.UnAddBillAll
-import com.cannan.lib.framework.BaseMVPFragment
-import com.cannan.lib.log
-import com.cannan.lib.utils.LogUtil
-import kotlinx.android.synthetic.main.activity_add_bill.*
+import com.cannan.lib.framework.BaseVPFragment
 import kotlinx.android.synthetic.main.fragment_add_main.*
 import kotlinx.android.synthetic.main.fragment_add_main.add_bill
 
@@ -36,7 +27,7 @@ import kotlinx.android.synthetic.main.fragment_add_main.add_bill
  * 2022/5/20
  *
  */
-class AddMainFragment : BaseMVPFragment<AddMainPresenter>() {
+class AddMainFragment : BaseVPFragment<AddMainVPresenter>() {
     var clicked = 1
     var startTime = 0L
     lateinit var adapter: AddFragmentMainListAdapter

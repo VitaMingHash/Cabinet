@@ -6,15 +6,12 @@ import com.cannan.cabinet.DATA
 import com.cannan.cabinet.R
 import com.cannan.cabinet.add.activity.DrawerActivity
 import com.cannan.cabinet.add.adapter.AddActivityListAdapter
-import com.cannan.cabinet.add.bean.AddBillMainBean
 import com.cannan.cabinet.add.bean.PutAddBean
-import com.cannan.cabinet.add.presenter.AddPresenter
 import com.cannan.cabinet.pick.bean.PickBillMainBean
-import com.cannan.cabinet.pick.presenter.PickPresenter
-import com.cannan.cabinet.room.bean.UnAddBillBean
+import com.cannan.cabinet.pick.presenter.PickVPresenter
 import com.cannan.cabinet.room.bean.UnPickBillBean
 import com.cannan.lib.clickSingle
-import com.cannan.lib.framework.BaseMVPActivity
+import com.cannan.lib.framework.BaseVPActivity
 import com.cannan.lib.utils.LogUtil
 import com.cannan.lib.utils.MainLooper
 import com.cannan.lib.view.dialog.ClickBean
@@ -22,7 +19,7 @@ import com.cannan.lib.view.dialog.ContentType
 import com.cannan.lib.view.dialog.DialogTool
 import kotlinx.android.synthetic.main.activity_add.*
 
-class PickActivity : BaseMVPActivity<PickPresenter>() {
+class PickActivity : BaseVPActivity<PickVPresenter>() {
     lateinit var checkBean: PickBillMainBean<UnPickBillBean>
     lateinit var adapter: AddActivityListAdapter
 

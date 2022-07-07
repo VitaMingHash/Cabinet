@@ -3,11 +3,8 @@ package com.cannan.cabinet.pick.fragment
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
-import android.view.LayoutInflater
 import android.view.View
-import android.view.ViewGroup
 import androidx.core.content.ContextCompat
-import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.cannan.cabinet.*
 import com.cannan.cabinet.main.MainActivity
@@ -16,10 +13,10 @@ import com.cannan.cabinet.pick.activity.PickBillDetailActivity
 import com.cannan.cabinet.pick.activity.PickBillRecordDetailActivity
 import com.cannan.cabinet.pick.adapter.PickFragmentMainListAdapter
 import com.cannan.cabinet.pick.adapter.PickFragmentMainRecordListAdapter
-import com.cannan.cabinet.pick.presenter.PickMainPresenter
+import com.cannan.cabinet.pick.presenter.PickMainVPresenter
 import com.cannan.cabinet.room.bean.*
 import com.cannan.lib.clickSingle
-import com.cannan.lib.framework.BaseMVPFragment
+import com.cannan.lib.framework.BaseVPFragment
 import kotlinx.android.synthetic.main.fragment_pick_main.*
 
 /**
@@ -27,7 +24,7 @@ import kotlinx.android.synthetic.main.fragment_pick_main.*
  * 2022/5/20
  *
  */
-class PickMainFragment : BaseMVPFragment<PickMainPresenter>() {
+class PickMainFragment : BaseVPFragment<PickMainVPresenter>() {
     var clicked = 1
     var startTime = 0L
     lateinit var adapter: PickFragmentMainListAdapter

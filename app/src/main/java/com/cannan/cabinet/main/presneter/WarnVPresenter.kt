@@ -1,0 +1,22 @@
+package com.cannan.cabinet.main.presneter
+
+import com.cannan.cabinet.Bs
+import com.cannan.cabinet.main.WarnActivity
+import com.cannan.lib.framework.BaseVPresenter
+
+
+/**
+ * @author Ming
+ * 2022/5/10
+ * 计算药柜Presenter
+ */
+class WarnVPresenter : BaseVPresenter() {
+
+    fun getWarningNum() {
+        Bs.instance.getWarningDao().getAll().observe(v as WarnActivity) {
+            (v as WarnActivity).showList(it)
+        }
+    }
+
+
+}

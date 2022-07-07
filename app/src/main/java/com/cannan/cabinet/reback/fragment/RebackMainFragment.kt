@@ -8,13 +8,12 @@ import com.cannan.cabinet.*
 import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.reback.activity.RebackBillRecordDetailActivity
 import com.cannan.cabinet.reback.adapter.RebackFragmentMainRecordListAdapter
-import com.cannan.cabinet.reback.presenter.RebackMainPresenter
+import com.cannan.cabinet.reback.presenter.RebackMainVPresenter
 import com.cannan.cabinet.room.bean.DrugBean
 import com.cannan.cabinet.room.bean.LogBean
 import com.cannan.cabinet.room.bean.UnAddBillAll
 import com.cannan.lib.clickSingle
-import com.cannan.lib.framework.BaseMVPFragment
-import com.cannan.lib.utils.MainLooper
+import com.cannan.lib.framework.BaseVPFragment
 import kotlinx.android.synthetic.main.fragment_reback_main.*
 
 /**
@@ -22,7 +21,7 @@ import kotlinx.android.synthetic.main.fragment_reback_main.*
  * 2022/5/20
  *
  */
-class RebackMainFragment : BaseMVPFragment<RebackMainPresenter>() {
+class RebackMainFragment : BaseVPFragment<RebackMainVPresenter>() {
     var clicked = 1
     var startTime = 0L
     lateinit var adapter2: RebackFragmentMainRecordListAdapter

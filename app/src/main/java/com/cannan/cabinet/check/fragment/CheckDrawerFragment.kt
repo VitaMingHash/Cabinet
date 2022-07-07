@@ -11,21 +11,19 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.cannan.cabinet.*
 import com.cannan.cabinet.add.adapter.*
 import com.cannan.cabinet.add.bean.*
-import com.cannan.cabinet.add.fragments.StartAddFragment
 import com.cannan.cabinet.check.activity.*
 import com.cannan.cabinet.check.adapter.CheckDrawerGridAdapter
 import com.cannan.cabinet.check.bean.ChangeGridBean
 import com.cannan.cabinet.check.bean.CheckBean
 import com.cannan.cabinet.check.bean.CheckGridBean
 import com.cannan.cabinet.check.bean.CheckResultBean
-import com.cannan.cabinet.check.presenter.CheckDrawerPresenter
+import com.cannan.cabinet.check.presenter.CheckDrawerVPresenter
 import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.main.SplashActivity
 import com.cannan.cabinet.room.bean.DataBean
 import com.cannan.cabinet.utils.aop.AlertUtil
 import com.cannan.cabinet.utils.aop.CabinetConversion
-import com.cannan.lib.framework.BaseMVPFragment
-import com.cannan.lib.utils.LogUtil
+import com.cannan.lib.framework.BaseVPFragment
 import com.cannan.lib.utils.MainLooper
 import kotlinx.android.synthetic.main.fragment_drawer_check.*
 import org.greenrobot.eventbus.EventBus
@@ -40,7 +38,7 @@ class CheckDrawerFragment(
     var cabinetName: String,
     var position: Int,
     var drawerBean: CheckBean
-) : BaseMVPFragment<CheckDrawerPresenter>() {
+) : BaseVPFragment<CheckDrawerVPresenter>() {
     lateinit var adapter: DrawerFragmentCabinetListAdapter
     lateinit var adapter2: CheckDrawerGridAdapter
     var gridList = arrayListOf<Boolean>()

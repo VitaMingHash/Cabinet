@@ -111,8 +111,12 @@ class Pool {
     /**
      * 重复任务 子线程 任务之间没有关联
      */
-    fun scheduleAtFixedRate(initialDelay: Long, delay: Long, runnable: Runnable) {
-        initScheduledPool().scheduleAtFixedRate(
+    fun scheduleAtFixedRate(
+        initialDelay: Long,
+        delay: Long,
+        runnable: Runnable
+    ): ScheduledFuture<*> {
+        return initScheduledPool().scheduleAtFixedRate(
             runnable,
             initialDelay,
             delay,

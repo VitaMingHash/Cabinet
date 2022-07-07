@@ -7,37 +7,31 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.cannan.cabinet.Bs
 import com.cannan.cabinet.R
 import com.cannan.cabinet.add.bean.AddCabinetBean
-import com.cannan.cabinet.add.fragments.DirectAddFragment
 import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.pick.adapter.StartPickDrawerGridAdapter
 import com.cannan.cabinet.pick.adapter.StartPickDrugContentListAdapter
 import com.cannan.cabinet.pick.adapter.StartPickDrugGridAdapter
-import com.cannan.cabinet.pick.presenter.StartPickPresenter
-import com.cannan.cabinet.pool
+import com.cannan.cabinet.pick.presenter.StartPickVPresenter
 import com.cannan.cabinet.room.bean.*
 import com.cannan.cabinet.utils.aop.AlertUtil
 import com.cannan.lib.clickSingle
 import com.cannan.lib.fc
-import com.cannan.lib.framework.BaseMVPFragment
+import com.cannan.lib.framework.BaseVPFragment
 import com.cannan.lib.threadpool.Pool
-import com.cannan.lib.utils.LogUtil
 import com.cannan.lib.utils.MainLooper
-import kotlinx.android.synthetic.main.fragment_start_direct.*
 import kotlinx.android.synthetic.main.fragment_start_pick.*
 import kotlinx.android.synthetic.main.fragment_start_pick.add_bill
 import kotlinx.android.synthetic.main.fragment_start_pick.back
 import kotlinx.android.synthetic.main.fragment_start_pick.cabinet_ll
 import kotlinx.android.synthetic.main.fragment_start_pick.recyclerview1
 import kotlinx.android.synthetic.main.fragment_start_pick.recyclerview2
-import org.greenrobot.eventbus.Subscribe
-import org.greenrobot.eventbus.ThreadMode
 
 /**
  * @author Ming
  * 2022/5/20
  *
  */
-class StartPickFragment(var bean: UnPickBillAll?) : BaseMVPFragment<StartPickPresenter>() {
+class StartPickFragment(var bean: UnPickBillAll?) : BaseVPFragment<StartPickVPresenter>() {
     lateinit var adapterDrug: StartPickDrugGridAdapter
     lateinit var adapterCabinet: StartPickDrugContentListAdapter
     lateinit var adapterDrawer: StartPickDrawerGridAdapter

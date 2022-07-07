@@ -6,18 +6,15 @@ import android.view.View
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.cannan.cabinet.*
-import com.cannan.cabinet.add.bean.AddCabinetBean
 import com.cannan.cabinet.check.adapter.CheckFragmentMainListAdapter
 import com.cannan.cabinet.check.adapter.CheckFragmentMainRecordListAdapter
-import com.cannan.cabinet.check.presenter.CheckMainPresenter
+import com.cannan.cabinet.check.presenter.CheckMainVPresenter
 import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.room.bean.CabinetBean
 import com.cannan.cabinet.room.bean.CheckDrugBean
 import com.cannan.cabinet.room.bean.LogBean
 import com.cannan.lib.clickSingle
-import com.cannan.lib.framework.BaseMVPFragment
-import com.cannan.lib.utils.LogUtil
-import kotlinx.android.synthetic.main.fragment_add_main.*
+import com.cannan.lib.framework.BaseVPFragment
 import kotlinx.android.synthetic.main.fragment_check_main.*
 import kotlinx.android.synthetic.main.fragment_check_main.back
 import kotlinx.android.synthetic.main.fragment_check_main.content1
@@ -31,7 +28,7 @@ import kotlinx.android.synthetic.main.fragment_check_main.recycler_record_add
  * 2022/5/20
  *
  */
-class CheckMainFragment : BaseMVPFragment<CheckMainPresenter>() {
+class CheckMainFragment : BaseVPFragment<CheckMainVPresenter>() {
     var clicked = 1
     var startTime = 0L
     lateinit var adapter: CheckFragmentMainListAdapter

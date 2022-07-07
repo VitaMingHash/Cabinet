@@ -1,6 +1,5 @@
 package com.cannan.cabinet.add.fragments
 
-import android.content.Context
 import android.os.Bundle
 import android.view.View
 import androidx.recyclerview.widget.GridLayoutManager
@@ -9,20 +8,14 @@ import com.cannan.cabinet.Bs
 import com.cannan.cabinet.R
 import com.cannan.cabinet.add.adapter.*
 import com.cannan.cabinet.add.bean.AddCabinetBean
-import com.cannan.cabinet.add.presenter.DirectAddPresenter
+import com.cannan.cabinet.add.presenter.DirectAddVPresenter
 import com.cannan.lib.clickSingle
 import com.cannan.cabinet.main.MainActivity
-import com.cannan.cabinet.main.SplashActivity
 import com.cannan.cabinet.pick.bean.DirectBean
-import com.cannan.cabinet.pick.fragment.DirectPickFragment
 import com.cannan.cabinet.pool
 import com.cannan.cabinet.room.bean.*
 import com.cannan.cabinet.utils.aop.AlertUtil
-import com.cannan.cabinet.utils.aop.TextToSpeechUtil
-import com.cannan.lib.framework.BaseMVPFragment
-import com.cannan.lib.utils.LogUtil
-import kotlinx.android.synthetic.main.fragment_pick_direct.*
-import kotlinx.android.synthetic.main.fragment_start_direct.*
+import com.cannan.lib.framework.BaseVPFragment
 import kotlinx.android.synthetic.main.fragment_start_direct.add_bill
 import kotlinx.android.synthetic.main.fragment_start_direct.back
 import kotlinx.android.synthetic.main.fragment_start_direct.cabinet_ll
@@ -37,7 +30,7 @@ import org.greenrobot.eventbus.ThreadMode
  * 2022/5/30
  *
  */
-class DirectAddFragment() : BaseMVPFragment<DirectAddPresenter>() {
+class DirectAddFragment() : BaseVPFragment<DirectAddVPresenter>() {
     var bean: UnAddBillAll? = null
 
     companion object {

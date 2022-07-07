@@ -2,7 +2,6 @@ package com.cannan.cabinet.pick.fragment
 
 import android.content.Intent
 import android.os.Bundle
-import android.util.Log
 import android.view.View
 import android.widget.TextView
 import androidx.activity.result.contract.ActivityResultContracts
@@ -12,19 +11,18 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.cannan.cabinet.*
 import com.cannan.cabinet.add.adapter.*
 import com.cannan.cabinet.add.bean.*
-import com.cannan.cabinet.camera.CameraManager
 import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.main.SplashActivity
 import com.cannan.cabinet.pick.activity.VerifyPickActivity
 import com.cannan.cabinet.pick.adapter.DrawerPickGridAdapter
-import com.cannan.cabinet.pick.presenter.PickDrawerPresenter
+import com.cannan.cabinet.pick.presenter.PickDrawerVPresenter
 import com.cannan.cabinet.room.bean.UnPickBillAll
 import com.cannan.cabinet.room.bean.UnPickBillBean
 import com.cannan.cabinet.utils.aop.CabinetConversion
 import com.cannan.cabinet.utils.aop.DateUtil
 import com.cannan.cabinet.utils.aop.loading.LoadingType
 import com.cannan.cabinet.utils.aop.loading.LoadingUtil
-import com.cannan.lib.framework.BaseMVPFragment
+import com.cannan.lib.framework.BaseVPFragment
 import com.cannan.lib.utils.ActivityStackManager
 import com.cannan.lib.utils.MainLooper
 import kotlinx.android.synthetic.main.fragment_drawer_pick.added_num
@@ -54,7 +52,7 @@ class PickDrawerFragment(
     var drawerBean: DrawerBean,
     var unPickBillBean: UnPickBillBean?,
     var cabinetList: MutableList<AddCabinetBean>
-) : BaseMVPFragment<PickDrawerPresenter>() {
+) : BaseVPFragment<PickDrawerVPresenter>() {
     lateinit var adapter2: DrawerPickGridAdapter
     lateinit var future: ScheduledFuture<*>
     var gridList = arrayListOf<Boolean>()

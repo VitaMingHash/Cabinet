@@ -8,26 +8,21 @@ import com.cannan.cabinet.Bs
 import com.cannan.cabinet.R
 import com.cannan.cabinet.add.adapter.*
 import com.cannan.cabinet.add.bean.AddCabinetBean
-import com.cannan.cabinet.add.fragments.DirectAddFragment
-import com.cannan.cabinet.add.presenter.DirectAddPresenter
 import com.cannan.lib.clickSingle
 import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.pick.adapter.PickDirectDrawerGridAdapter
 import com.cannan.cabinet.pick.adapter.PickDirectDrugGridAdapter
 import com.cannan.cabinet.pick.bean.DirectBean
-import com.cannan.cabinet.pick.presenter.DirectPickPresenter
+import com.cannan.cabinet.pick.presenter.DirectPickVPresenter
 import com.cannan.cabinet.pool
 import com.cannan.cabinet.room.bean.*
 import com.cannan.cabinet.utils.aop.AlertUtil
-import com.cannan.lib.framework.BaseMVPFragment
-import com.cannan.lib.utils.LogUtil
-import kotlinx.android.synthetic.main.fragment_pick_direct.*
+import com.cannan.lib.framework.BaseVPFragment
 import kotlinx.android.synthetic.main.fragment_pick_direct.add_bill
 import kotlinx.android.synthetic.main.fragment_pick_direct.back
 import kotlinx.android.synthetic.main.fragment_pick_direct.cabinet_ll
 import kotlinx.android.synthetic.main.fragment_pick_direct.recyclerview1
 import kotlinx.android.synthetic.main.fragment_pick_direct.recyclerview2
-import kotlinx.android.synthetic.main.fragment_start_direct.*
 import org.greenrobot.eventbus.EventBus
 import org.greenrobot.eventbus.Subscribe
 import org.greenrobot.eventbus.ThreadMode
@@ -37,7 +32,7 @@ import org.greenrobot.eventbus.ThreadMode
  * 2022/5/30
  *
  */
-class DirectPickFragment() : BaseMVPFragment<DirectPickPresenter>() {
+class DirectPickFragment() : BaseVPFragment<DirectPickVPresenter>() {
     var bean: UnPickBillAll? = null
 
     companion object {

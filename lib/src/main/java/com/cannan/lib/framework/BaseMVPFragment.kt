@@ -9,7 +9,7 @@ import java.lang.reflect.ParameterizedType
  * 2022/5/6
  *
  */
-abstract class BaseMVPFragment<P:BasePresenter> : BaseFragment() {
+abstract class BaseMVPFragment<P : BaseMVPresenter<*>> : BaseFragment() {
     protected var p: P? = null
 
     protected fun initPresenter() {

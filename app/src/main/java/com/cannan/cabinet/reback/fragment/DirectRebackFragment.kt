@@ -8,15 +8,14 @@ import com.cannan.cabinet.Bs
 import com.cannan.cabinet.R
 import com.cannan.cabinet.add.adapter.*
 import com.cannan.cabinet.add.bean.AddCabinetBean
-import com.cannan.cabinet.add.fragments.DirectAddFragment
 import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.pick.bean.DirectBean
 import com.cannan.cabinet.pool
-import com.cannan.cabinet.reback.presenter.DirectRebackPresenter
+import com.cannan.cabinet.reback.presenter.DirectRebackVPresenter
 import com.cannan.cabinet.room.bean.*
 import com.cannan.cabinet.utils.aop.AlertUtil
 import com.cannan.lib.clickSingle
-import com.cannan.lib.framework.BaseMVPFragment
+import com.cannan.lib.framework.BaseVPFragment
 import kotlinx.android.synthetic.main.fragment_start_direct.*
 import org.greenrobot.eventbus.EventBus
 import org.greenrobot.eventbus.Subscribe
@@ -27,7 +26,7 @@ import org.greenrobot.eventbus.ThreadMode
  * 2022/5/30
  *
  */
-class DirectRebackFragment() : BaseMVPFragment<DirectRebackPresenter>() {
+class DirectRebackFragment() : BaseVPFragment<DirectRebackVPresenter>() {
     var bean: UnAddBillAll? = null
 
     companion object {

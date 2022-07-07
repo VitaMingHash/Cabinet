@@ -5,21 +5,20 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.cannan.cabinet.R
 import com.cannan.cabinet.pick.adapter.CreatePickAdapter
 import com.cannan.cabinet.pick.bean.CreatePickBean
-import com.cannan.cabinet.pick.presenter.CreatePickPresenter
+import com.cannan.cabinet.pick.presenter.CreatePickVPresenter
 import com.cannan.cabinet.room.bean.DrugBean
 import com.cannan.lib.clickSingle
 import com.cannan.lib.fd
-import com.cannan.lib.framework.BaseMVPActivity
+import com.cannan.lib.framework.BaseVPActivity
 import com.cannan.lib.toKind
 import com.cannan.lib.toUnit
 import com.cannan.lib.utils.LogUtil
 import com.cannan.lib.view.bubblewindow.BubbleWindow
 import com.cannan.lib.view.bubblewindow.Direction
 import com.cannan.lib.view.bubblewindow.itemview.TextItemView
-import kotlinx.android.synthetic.main.activity_create_add_bill.*
 import kotlinx.android.synthetic.main.activity_create_pick.*
 
-class CreatePickActivity : BaseMVPActivity<CreatePickPresenter>() {
+class CreatePickActivity : BaseVPActivity<CreatePickVPresenter>() {
     lateinit var adapter: CreatePickAdapter
     lateinit var drugSet: MutableSet<String>
     lateinit var drugToBeanMap: MutableMap<String, DrugBean>

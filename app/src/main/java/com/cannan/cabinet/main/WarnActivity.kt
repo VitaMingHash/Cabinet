@@ -5,16 +5,16 @@ import android.view.WindowManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.cannan.cabinet.*
 import com.cannan.cabinet.main.adapter.WarningListAdapter
-import com.cannan.cabinet.main.presneter.WarnPresenter
+import com.cannan.cabinet.main.presneter.WarnVPresenter
 import com.cannan.cabinet.room.bean.*
 import com.cannan.cabinet.utils.aop.AlertCheckUtil
 import com.cannan.cabinet.window.HandleWarnPopupView
 import com.cannan.cabinet.window.PopManager
 import com.cannan.lib.clickSingle
-import com.cannan.lib.framework.BaseMVPActivity
+import com.cannan.lib.framework.BaseVPActivity
 import kotlinx.android.synthetic.main.activity_warn.*
 
-class WarnActivity : BaseMVPActivity<WarnPresenter>() {
+class WarnActivity : BaseVPActivity<WarnVPresenter>() {
     lateinit var alert: AlertCheckUtil
     lateinit var adapter: WarningListAdapter
     var list = listOf<WarnBillBean>()

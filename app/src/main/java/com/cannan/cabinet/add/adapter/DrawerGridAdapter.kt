@@ -54,6 +54,7 @@ class DrawerGridAdapter() : RecyclerView.Adapter<DrawerGridAdapter.Holder>() {
         if (list[position].batch == "" && list[position].validity == "" && list[position].factory == "") {
             holder.emptytv.visibility = View.VISIBLE
             holder.contain.visibility = View.GONE
+            holder.puted.visibility = View.GONE
             holder.title_bg.setBackgroundColor(
                 ContextCompat.getColor(
                     holder.itemView.context,
@@ -69,6 +70,7 @@ class DrawerGridAdapter() : RecyclerView.Adapter<DrawerGridAdapter.Holder>() {
         } else if (list[position].input && !list[position].finish) {
             holder.emptytv.visibility = View.VISIBLE
             holder.contain.visibility = View.GONE
+            holder.puted.visibility = View.GONE
             holder.title_bg.setBackgroundColor(
                 ContextCompat.getColor(
                     holder.itemView.context,
@@ -84,6 +86,7 @@ class DrawerGridAdapter() : RecyclerView.Adapter<DrawerGridAdapter.Holder>() {
         } else if (!list[position].finish && !list[position].put) {
             holder.emptytv.visibility = View.GONE
             holder.contain.visibility = View.VISIBLE
+            holder.puted.visibility = View.GONE
             holder.title_bg.setBackgroundColor(
                 ContextCompat.getColor(
                     holder.itemView.context,
@@ -126,6 +129,7 @@ class DrawerGridAdapter() : RecyclerView.Adapter<DrawerGridAdapter.Holder>() {
             holder.putTV.visibility = View.GONE
             holder.emptytv.visibility = View.GONE
             holder.puted.visibility = View.VISIBLE
+            holder.contain.visibility = View.GONE
             holder.code.setTextColor(
                 ContextCompat.getColor(
                     holder.code.context,
@@ -138,6 +142,7 @@ class DrawerGridAdapter() : RecyclerView.Adapter<DrawerGridAdapter.Holder>() {
             holder.putTV.visibility = View.VISIBLE
             holder.emptytv.visibility = View.GONE
             holder.puted.visibility = View.GONE
+            holder.contain.visibility = View.GONE
             holder.code.setTextColor(
                 ContextCompat.getColor(
                     holder.code.context,

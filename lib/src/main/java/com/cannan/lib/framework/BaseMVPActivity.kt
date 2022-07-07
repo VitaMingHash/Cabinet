@@ -9,7 +9,7 @@ import java.lang.reflect.ParameterizedType
  * 2022/5/6
  *
  */
-abstract class BaseMVPActivity<P : BasePresenter> : BaseActivity(){
+abstract class BaseMVPActivity<P : BaseMVPresenter<*>> : BaseActivity(){
     protected var p: P? = null
 
     protected fun initPresenter() {
@@ -27,7 +27,7 @@ abstract class BaseMVPActivity<P : BasePresenter> : BaseActivity(){
             val superclass = javaClass.genericSuperclass
             var parameterizedType: ParameterizedType? = null
             if (superclass is ParameterizedType) {
-                parameterizedType = superclass as ParameterizedType
+                parameterizedType = superclass
                 val typeArray = parameterizedType!!.actualTypeArguments
                 if (typeArray != null && typeArray.size > 0) {
                     val clazz = typeArray[0] as Class<P>

@@ -1,32 +1,27 @@
 package com.cannan.cabinet.add.fragments
 
-import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
-import android.widget.EditText
 import android.widget.TextView
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.GridLayoutManager
-import androidx.recyclerview.widget.LinearLayoutManager
 import com.cannan.cabinet.*
 import com.cannan.cabinet.add.activity.DrugMsgActivity
 import com.cannan.cabinet.add.activity.DrugMsgByScanActivity
 import com.cannan.cabinet.add.activity.VerifyActivity
 import com.cannan.cabinet.add.adapter.*
 import com.cannan.cabinet.add.bean.*
-import com.cannan.cabinet.add.presenter.DrawerPresenter
-import com.cannan.cabinet.camera.CameraManager
+import com.cannan.cabinet.add.presenter.DrawerVPresenter
 import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.main.SplashActivity
 import com.cannan.cabinet.room.bean.UnAddBillAll
 import com.cannan.cabinet.room.bean.UnAddBillBean
 import com.cannan.cabinet.utils.aop.AlertEditUtil
-import com.cannan.cabinet.utils.aop.AlertUtil
 import com.cannan.cabinet.utils.aop.CabinetConversion
 import com.cannan.lib.clickSingle
-import com.cannan.lib.framework.BaseMVPFragment
+import com.cannan.lib.framework.BaseVPFragment
 import com.cannan.lib.utils.ActivityStackManager
 import com.cannan.lib.utils.LogUtil
 import com.cannan.lib.utils.MainLooper
@@ -45,7 +40,7 @@ class DrawerFragment(
     var drawerBean: DrawerBean,
     var unAddBillBean: UnAddBillBean?,
     var cabinetList: MutableList<AddCabinetBean>
-) : BaseMVPFragment<DrawerPresenter>() {
+) : BaseVPFragment<DrawerVPresenter>() {
     lateinit var adapter2: DrawerGridAdapter
     lateinit var future: ScheduledFuture<*>
     var needAddNum = 0

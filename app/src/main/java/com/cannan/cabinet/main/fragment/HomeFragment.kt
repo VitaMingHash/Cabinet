@@ -38,7 +38,7 @@ class HomeFragment : BaseFragment() {
             activity.showFragment(MainFragment {
                 activity.openCabinet()
                 activity.showFragment(AddMainFragment())
-                activity.startTime()
+//                activity.startTime()
                 activity.openCabinetLight(true)
             })
         }
@@ -47,7 +47,7 @@ class HomeFragment : BaseFragment() {
             activity.showFragment(MainFragment {
                 activity.openCabinet()
                 activity.showFragment(PickMainFragment())
-                activity.startTime()
+//                activity.startTime()
                 activity.openCabinetLight(true)
             })
         }
@@ -56,7 +56,7 @@ class HomeFragment : BaseFragment() {
             activity.showFragment(MainFragment {
                 activity.openCabinet()
                 activity.showFragment(RebackMainFragment())
-                activity.startTime()
+//                activity.startTime()
                 activity.openCabinetLight(true)
             })
         }
@@ -65,7 +65,7 @@ class HomeFragment : BaseFragment() {
             activity.showFragment(MainFragment {
                 activity.openCabinet()
                 activity.showFragment(CheckMainFragment())
-                activity.startTime()
+//                activity.startTime()
                 activity.openCabinetLight(true)
             })
         }
@@ -74,7 +74,7 @@ class HomeFragment : BaseFragment() {
             activity.showFragment(MainFragment {
                 activity.openCabinet()
                 activity.showFragment(RecycleMainFragment())
-                activity.startTime()
+//                activity.startTime()
                 activity.openCabinetLight(true)
             })
         }
@@ -82,7 +82,7 @@ class HomeFragment : BaseFragment() {
         search.clickSingle {
 //            activity.showFragment(MainFragment {
             activity.showFragment(SearchMainFragment())
-            activity.startTime()
+//            activity.startTime()
 //            })
         }
 

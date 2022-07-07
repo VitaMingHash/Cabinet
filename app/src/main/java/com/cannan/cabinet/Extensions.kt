@@ -8,7 +8,7 @@ import com.cannan.cabinet.utils.aop.toast.ToastType
 import com.cannan.cabinet.utils.aop.toast.ToastUtil
 import com.cannan.lib.framework.BaseActivity
 import com.cannan.lib.framework.BaseFragment
-import com.cannan.lib.framework.BasePresenter
+import com.cannan.lib.framework.BaseVPresenter
 import com.cannan.lib.threadpool.Pool
 import java.util.concurrent.ScheduledFuture
 
@@ -22,7 +22,7 @@ import java.util.concurrent.ScheduledFuture
 /**
  * 单次执行
  */
-fun BasePresenter.pool(runnable: Runnable) {
+fun BaseVPresenter.pool(runnable: Runnable) {
     if (this.v is Activity) {
         Pool.instance.schedule(this.v as FragmentActivity, runnable)
     } else if (this.v is Fragment) {
@@ -34,7 +34,7 @@ fun BasePresenter.pool(runnable: Runnable) {
 /**
  * 单次定时执行
  */
-fun BasePresenter.pool(delay: Long, runnable: Runnable): ScheduledFuture<*>? {
+fun BaseVPresenter.pool(delay: Long, runnable: Runnable): ScheduledFuture<*>? {
     if (this.v is Activity) {
         return Pool.instance.schedule(this.v as FragmentActivity, delay, runnable)
     } else if (this.v is Fragment) {

@@ -11,12 +11,11 @@ import com.cannan.cabinet.*
 import com.cannan.cabinet.add.bean.RemoveBean
 import com.cannan.cabinet.login.fragment.MainFragment
 import com.cannan.cabinet.main.fragment.HomeFragment
-import com.cannan.cabinet.main.presneter.MainPresenter
+import com.cannan.cabinet.main.presneter.MainVPresenter
 import com.cannan.cabinet.main.view.MainAlert
 import com.cannan.cabinet.room.bean.UserBean
 import com.cannan.cabinet.room.bean.WarnBillBean
 import com.cannan.cabinet.system.fragment.SystemManagerFragment
-import com.cannan.cabinet.utils.aop.TextToSpeechUtil
 import com.cannan.cabinet.utils.aop.loading.LoadingType
 import com.cannan.cabinet.utils.aop.loading.LoadingUtil
 import com.cannan.cabinet.warning.HUM
@@ -25,7 +24,7 @@ import com.cannan.cabinet.warning.WarningBean
 import com.cannan.cabinet.warning.WarningService
 import com.cannan.lib.clickSingle
 import com.cannan.lib.framework.BaseFragment
-import com.cannan.lib.framework.BaseMVPActivity
+import com.cannan.lib.framework.BaseVPActivity
 import com.cannan.lib.utils.LogUtil
 import com.cannan.lib.utils.MainLooper
 import com.cannan.lib.utils.TimeUtil
@@ -35,7 +34,6 @@ import com.wbliot.smart.callback.SmartDeviceControlListener
 import com.wbliot.smart.callback.SmartDeviceInfoListener
 import kotlinx.android.synthetic.main.activity_main.*
 import kotlinx.android.synthetic.main.activity_main.time
-import kotlinx.android.synthetic.main.warning_item_layout.*
 import org.greenrobot.eventbus.EventBus
 import org.greenrobot.eventbus.Subscribe
 import org.greenrobot.eventbus.ThreadMode
@@ -48,7 +46,7 @@ import java.util.concurrent.ScheduledFuture
  * @author Ming
  * 4/28/22
  */
-class MainActivity : BaseMVPActivity<MainPresenter>() {
+class MainActivity : BaseVPActivity<MainVPresenter>() {
     var timeChangeReceiver = TimeChangeReceiver()
     var cabinetList = mutableListOf<String>()
     lateinit var gridListener: (ArrayList<Boolean>) -> Unit?
@@ -303,7 +301,7 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
                 setTemHum()
                 initLightStatus()
             }
-            startCabinetDoorTask()
+//            startCabinetDoorTask()
 
 //            startWarningService()
         }
@@ -387,8 +385,11 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
             storeStateList: ArrayList<Boolean>
         ) {
             if (storeStateList[7]) {
+                LogUtil.e("开")
                 //SplashActivity.mTts?.startSpeaking("门已打开",null)
                 //SplashActivity.mTts?.stopSpeaking()
+            } else {
+                LogUtil.e("关")
             }
             if (::gridListener.isInitialized) {
                 gridListener.invoke(storeStateList)
@@ -766,25 +767,28 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
         )
     }
 
-    fun startTime() {
-        time_tv.visibility = View.VISIBLE
-        taskTimeout = timeout
-        if (::timeFuture.isInitialized) {
-            timeFuture.cancel(false)
-        }
-        timeFuture = poolMainAt(0, 1000) {
-            if (taskTimeout <= 0) {
-                // TODO: 重新登录
-                stopTime()
-                showFragment(MainFragment {
-                    startTime()
-                })
-            } else {
-                time_tv.text = "锁屏倒计时: ${taskTimeout}"
-                taskTimeout--
-            }
-        }
-    }
+    /**
+     * 功能超时
+     */
+//    fun startTime() {
+//        time_tv.visibility = View.VISIBLE
+//        taskTimeout = timeout
+//        if (::timeFuture.isInitialized) {
+//            timeFuture.cancel(false)
+//        }
+//        timeFuture = poolMainAt(0, 1000) {
+//            if (taskTimeout <= 0) {
+//                // TODO: 重新登录
+//                stopTime()
+//                showFragment(MainFragment {
+//                    startTime()
+//                })
+//            } else {
+//                time_tv.text = "锁屏倒计时: ${taskTimeout}"
+//                taskTimeout--
+//            }
+//        }
+//    }
 
     fun stopTime() {
         time_tv.visibility = View.INVISIBLE
@@ -1033,6 +1037,9 @@ class MainActivity : BaseMVPActivity<MainPresenter>() {
     }
 
 
+    /**
+     * 大门未关闭报警
+     */
     fun startCabinetDoorTask() {
         MainLooper.runOnUiThread {
             Bs.instance.getArgumentDao().getCabinetDoor().observe(this) {

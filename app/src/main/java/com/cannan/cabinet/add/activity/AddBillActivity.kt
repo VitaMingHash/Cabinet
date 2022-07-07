@@ -6,16 +6,14 @@ import androidx.recyclerview.widget.GridLayoutManager
 import com.cannan.cabinet.R
 import com.cannan.cabinet.add.adapter.AddBillGridAdapter
 import com.cannan.cabinet.add.bean.AddBillListBean
-import com.cannan.cabinet.add.presenter.AddBillPresenter
-import com.cannan.cabinet.utils.aop.AlertUtil
+import com.cannan.cabinet.add.presenter.AddBillVPresenter
 import com.cannan.cabinet.utils.aop.toast.ToastType
 import com.cannan.cabinet.utils.aop.toast.ToastUtil
 import com.cannan.lib.clickSingle
-import com.cannan.lib.framework.BaseMVPActivity
-import com.cannan.lib.utils.LogUtil
+import com.cannan.lib.framework.BaseVPActivity
 import kotlinx.android.synthetic.main.activity_add_bill.*
 
-class AddBillActivity : BaseMVPActivity<AddBillPresenter>() {
+class AddBillActivity : BaseVPActivity<AddBillVPresenter>() {
     lateinit var adapter: AddBillGridAdapter
 
     override fun getLayoutId(): Int {

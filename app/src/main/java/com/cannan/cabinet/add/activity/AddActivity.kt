@@ -7,17 +7,17 @@ import com.cannan.cabinet.R
 import com.cannan.cabinet.add.adapter.AddActivityListAdapter
 import com.cannan.cabinet.add.bean.AddBillMainBean
 import com.cannan.cabinet.add.bean.PutAddBean
-import com.cannan.cabinet.add.presenter.AddPresenter
+import com.cannan.cabinet.add.presenter.AddVPresenter
 import com.cannan.cabinet.room.bean.UnAddBillBean
 import com.cannan.lib.clickSingle
-import com.cannan.lib.framework.BaseMVPActivity
+import com.cannan.lib.framework.BaseVPActivity
 import com.cannan.lib.utils.MainLooper
 import com.cannan.lib.view.dialog.ClickBean
 import com.cannan.lib.view.dialog.ContentType
 import com.cannan.lib.view.dialog.DialogTool
 import kotlinx.android.synthetic.main.activity_add.*
 
-class AddActivity : BaseMVPActivity<AddPresenter>() {
+class AddActivity : BaseVPActivity<AddVPresenter>() {
     lateinit var checkBean: AddBillMainBean<UnAddBillBean>
     lateinit var adapter: AddActivityListAdapter
 
