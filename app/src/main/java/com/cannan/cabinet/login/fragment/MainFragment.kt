@@ -11,7 +11,7 @@ import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.poolMain
 import com.cannan.cabinet.room.bean.UserBean
 import com.cannan.lib.clickSingle
-import com.cannan.lib.framework.BaseFragment
+import com.cannan.lib.framework.mvc.BaseFragment
 import com.tencent.mmkv.MMKV
 import kotlinx.android.synthetic.main.login_fragment_main.*
 

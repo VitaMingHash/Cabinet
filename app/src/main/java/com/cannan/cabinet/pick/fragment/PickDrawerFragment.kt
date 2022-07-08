@@ -22,7 +22,7 @@ import com.cannan.cabinet.utils.aop.CabinetConversion
 import com.cannan.cabinet.utils.aop.DateUtil
 import com.cannan.cabinet.utils.aop.loading.LoadingType
 import com.cannan.cabinet.utils.aop.loading.LoadingUtil
-import com.cannan.lib.framework.BaseVPFragment
+import com.cannan.lib.framework.vp.BaseVPFragment
 import com.cannan.lib.utils.ActivityStackManager
 import com.cannan.lib.utils.MainLooper
 import kotlinx.android.synthetic.main.fragment_drawer_pick.added_num

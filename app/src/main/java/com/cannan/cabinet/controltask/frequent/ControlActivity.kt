@@ -1,21 +1,28 @@
 package com.cannan.cabinet.controltask.frequent
 
 import android.util.Log
+import androidx.lifecycle.LifecycleOwner
 import com.cannan.cabinet.R
 import com.cannan.cabinet.controltask.enduring.EnduringTaskManager
 import com.cannan.cabinet.controltask.enduring.FUNCTIONLOCK
-import com.cannan.lib.framework.BaseMVPActivity
-import com.cannan.lib.framework.BaseVPActivity
+import com.cannan.cabinet.pool
+import com.cannan.lib.framework.mvc.BaseActivity
+import com.cannan.lib.framework.mvp.BaseMVPActivity
+import com.cannan.lib.framework.mvp.BaseMVPresenter
+import com.cannan.lib.framework.mvp.IModel
 import com.cannan.lib.utils.LogUtil
 import kotlinx.android.synthetic.main.activity_control.*
 
-class ControlActivity : BaseMVPActivity<TestVPresenter>() {
+class ControlActivity : BaseActivity() {
 
     override fun getLayoutId(): Int? {
         return R.layout.activity_control
     }
 
     override fun initView() {
+        pool(10000){
+            LogUtil.e("1111", "执行任务")
+        }
     }
 
     override fun initData() {
@@ -25,8 +32,8 @@ class ControlActivity : BaseMVPActivity<TestVPresenter>() {
 
 
         bind1.setOnClickListener {
-            val t = p?.test()
-            LogUtil.e("1111", t.toString())
+            finish()
+
 //            LogUtil.e("点击")
 //            EnduringTaskManager.startTask(FUNCTIONLOCK, 5000) {
 //                LogUtil.e("1111")
@@ -64,6 +71,11 @@ class ControlActivity : BaseMVPActivity<TestVPresenter>() {
         var res = "RESULT"
         Log.e("", "--------")
         FrequentTaskManager.send(res)
+    }
+
+
+    fun reg(t: String) {
+        LogUtil.e("1111", t.toString())
     }
 
 }

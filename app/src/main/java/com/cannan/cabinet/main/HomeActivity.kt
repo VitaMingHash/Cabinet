@@ -9,7 +9,7 @@ import android.widget.LinearLayout
 import com.cannan.cabinet.R
 import com.cannan.cabinet.add.activity.VerifyActivity
 import com.cannan.lib.clickSingle
-import com.cannan.lib.framework.BaseActivity
+import com.cannan.lib.framework.mvc.BaseActivity
 import kotlinx.android.synthetic.main.activity_home.*
 
 class HomeActivity : BaseActivity() {

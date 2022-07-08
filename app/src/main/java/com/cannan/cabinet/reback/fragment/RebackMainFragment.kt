@@ -13,7 +13,7 @@ import com.cannan.cabinet.room.bean.DrugBean
 import com.cannan.cabinet.room.bean.LogBean
 import com.cannan.cabinet.room.bean.UnAddBillAll
 import com.cannan.lib.clickSingle
-import com.cannan.lib.framework.BaseVPFragment
+import com.cannan.lib.framework.vp.BaseVPFragment
 import kotlinx.android.synthetic.main.fragment_reback_main.*
 
 /**

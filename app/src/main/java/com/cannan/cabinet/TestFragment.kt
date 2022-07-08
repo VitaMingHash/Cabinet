@@ -2,14 +2,9 @@ package com.cannan.cabinet
 
 import android.os.Bundle
 import android.view.View
-import androidx.fragment.app.FragmentActivity
-import com.bumptech.glide.Glide
-import com.cannan.lib.framework.BaseFragment
-import com.cannan.lib.lifecycle.EmptyFragment
-import com.cannan.lib.lifecycle.LifecycleCallBack
+import com.cannan.lib.framework.mvc.BaseFragment
 import com.cannan.lib.threadpool.Pool
 import com.cannan.lib.utils.LogUtil
-import kotlinx.android.synthetic.main.activity_main3.*
 
 /**
  * @author Ming

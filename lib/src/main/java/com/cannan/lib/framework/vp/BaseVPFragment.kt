@@ -1,7 +1,8 @@
-package com.cannan.lib.framework
+package com.cannan.lib.framework.vp
 
 import android.os.Bundle
 import android.util.Log
+import com.cannan.lib.framework.mvc.BaseFragment
 import java.lang.reflect.ParameterizedType
 
 /**

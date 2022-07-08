@@ -7,16 +7,14 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.cannan.cabinet.Bs
 import com.cannan.cabinet.DATA
 import com.cannan.cabinet.R
-import com.cannan.cabinet.add.activity.AddBillRecordDetailActivity
 import com.cannan.cabinet.data.DrugData
 import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.pool
 import com.cannan.cabinet.reback.activity.RebackBillRecordDetailActivity
 import com.cannan.cabinet.reback.adapter.RebackFragmentMainRecordListAdapter
-import com.cannan.cabinet.reback.fragment.RebackMainFragment
 import com.cannan.cabinet.room.bean.DrugBean
 import com.cannan.cabinet.room.bean.UnAddBillAll
-import com.cannan.lib.framework.BaseFragment
+import com.cannan.lib.framework.mvc.BaseFragment
 import com.cannan.lib.utils.MainLooper
 import kotlinx.android.synthetic.main.fragment_search_back_main.*
 import java.text.SimpleDateFormat

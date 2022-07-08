@@ -11,7 +11,7 @@ import com.cannan.cabinet.room.bean.AddBillBean
 import com.cannan.cabinet.room.bean.DrugBean
 import com.cannan.cabinet.room.bean.UnAddBillBean
 import com.cannan.lib.clickSingle
-import com.cannan.lib.framework.BaseActivity
+import com.cannan.lib.framework.mvc.BaseActivity
 import com.cannan.lib.toKind
 import com.cannan.lib.toUnit
 import com.cannan.lib.utils.TimeUtil

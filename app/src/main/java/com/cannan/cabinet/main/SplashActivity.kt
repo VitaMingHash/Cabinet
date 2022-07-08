@@ -5,8 +5,7 @@ import android.util.Log
 import com.cannan.cabinet.*
 import com.cannan.cabinet.data.DatatFactory
 import com.cannan.cabinet.room.bean.*
-import com.cannan.cabinet.utils.aop.TextToSpeechUtil
-import com.cannan.lib.framework.BaseActivity
+import com.cannan.lib.framework.mvc.BaseActivity
 import com.cannan.lib.utils.ActivityStackManager
 import com.iflytek.cloud.*
 import com.iflytek.cloud.util.ResourceUtil

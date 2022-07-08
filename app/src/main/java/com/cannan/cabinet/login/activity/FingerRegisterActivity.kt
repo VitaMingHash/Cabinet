@@ -2,15 +2,13 @@ package com.cannan.cabinet.login.activity
 
 import android.content.BroadcastReceiver
 import android.content.Intent
-import android.content.IntentFilter
-import android.hardware.usb.UsbManager
 import android.util.Base64
 import android.view.Gravity
 import android.view.View
 import android.view.WindowManager
 import com.cannan.cabinet.*
 import com.cannan.cabinet.main.SplashActivity
-import com.cannan.lib.framework.BaseActivity
+import com.cannan.lib.framework.mvc.BaseActivity
 import com.cannan.lib.utils.LogUtil
 import com.cannan.lib.utils.MainLooper
 import com.wbliot.finger.ZKFingerEntrance

@@ -15,7 +15,7 @@ import com.cannan.cabinet.reback.presenter.DirectRebackVPresenter
 import com.cannan.cabinet.room.bean.*
 import com.cannan.cabinet.utils.aop.AlertUtil
 import com.cannan.lib.clickSingle
-import com.cannan.lib.framework.BaseVPFragment
+import com.cannan.lib.framework.vp.BaseVPFragment
 import kotlinx.android.synthetic.main.fragment_start_direct.*
 import org.greenrobot.eventbus.EventBus
 import org.greenrobot.eventbus.Subscribe

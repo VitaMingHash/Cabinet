@@ -18,11 +18,10 @@ import com.cannan.cabinet.system.adapter.CabinetNavigationAdapter
 import com.cannan.cabinet.window.EditCabinetPopupView
 import com.cannan.cabinet.window.PopManager
 import com.cannan.lib.clickSingle
-import com.cannan.lib.framework.BaseActivity
-import com.cannan.lib.framework.BaseFragment
+import com.cannan.lib.framework.mvc.BaseActivity
+import com.cannan.lib.framework.mvc.BaseFragment
 import com.cannan.lib.utils.MainLooper
 import kotlinx.android.synthetic.main.fragment_cabinet.*
-import kotlinx.android.synthetic.main.fragment_cabinet.view.*
 import org.greenrobot.eventbus.EventBus
 import org.greenrobot.eventbus.Subscribe
 import org.greenrobot.eventbus.ThreadMode

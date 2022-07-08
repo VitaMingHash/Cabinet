@@ -10,7 +10,7 @@ import com.cannan.cabinet.pick.presenter.PickBillVPresenter
 import com.cannan.cabinet.utils.aop.toast.ToastType
 import com.cannan.cabinet.utils.aop.toast.ToastUtil
 import com.cannan.lib.clickSingle
-import com.cannan.lib.framework.BaseVPActivity
+import com.cannan.lib.framework.vp.BaseVPActivity
 import kotlinx.android.synthetic.main.activity_add_bill.*
 
 class PickBillActivity : BaseVPActivity<PickBillVPresenter>() {

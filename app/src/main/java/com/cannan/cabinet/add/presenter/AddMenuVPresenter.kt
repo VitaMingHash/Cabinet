@@ -2,7 +2,7 @@ package com.cannan.cabinet.add.presenter
 
 import com.cannan.cabinet.Bs
 import com.cannan.cabinet.pool
-import com.cannan.lib.framework.BaseVPresenter
+import com.cannan.lib.framework.vp.BaseVPresenter
 import com.cannan.lib.utils.LogUtil
 
 /**

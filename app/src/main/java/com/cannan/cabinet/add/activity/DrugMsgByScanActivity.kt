@@ -13,7 +13,7 @@ import com.cannan.cabinet.utils.aop.toast.ToastUtil
 import com.cannan.cabinet.view.time.day.TimeDayAlertUtil
 import com.cannan.lib.clickSingle
 import com.cannan.lib.fc
-import com.cannan.lib.framework.BaseActivity
+import com.cannan.lib.framework.mvc.BaseActivity
 import kotlinx.android.synthetic.main.activity_drugmsgbyscan.*
 
 

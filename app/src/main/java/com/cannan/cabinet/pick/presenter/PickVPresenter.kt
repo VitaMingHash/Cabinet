@@ -6,7 +6,7 @@ import com.cannan.cabinet.Bs
 import com.cannan.cabinet.pick.bean.PickBillMainBean
 import com.cannan.cabinet.room.bean.UnPickBillBean
 import com.cannan.lib.fa
-import com.cannan.lib.framework.BaseVPresenter
+import com.cannan.lib.framework.vp.BaseVPresenter
 
 
 /**

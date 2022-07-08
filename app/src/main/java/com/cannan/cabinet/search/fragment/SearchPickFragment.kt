@@ -11,11 +11,10 @@ import com.cannan.cabinet.data.DrugData
 import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.pick.activity.PickBillRecordDetailActivity
 import com.cannan.cabinet.pick.adapter.PickFragmentMainRecordListAdapter
-import com.cannan.cabinet.pick.fragment.PickMainFragment
 import com.cannan.cabinet.pool
 import com.cannan.cabinet.room.bean.DrugBean
 import com.cannan.cabinet.room.bean.UnPickBillAll
-import com.cannan.lib.framework.BaseFragment
+import com.cannan.lib.framework.mvc.BaseFragment
 import com.cannan.lib.utils.MainLooper
 import kotlinx.android.synthetic.main.fragment_search_pick_main.*
 import java.text.SimpleDateFormat

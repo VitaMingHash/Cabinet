@@ -1,7 +1,11 @@
-package com.cannan.lib.framework
+package com.cannan.lib.framework.mvp
 
+import android.app.Activity
 import android.os.Bundle
 import android.util.Log
+import androidx.lifecycle.LifecycleOwner
+import com.cannan.lib.framework.mvc.BaseActivity
+import com.cannan.lib.utils.LogUtil
 import java.lang.reflect.ParameterizedType
 
 /**
@@ -9,10 +13,11 @@ import java.lang.reflect.ParameterizedType
  * 2022/5/6
  *
  */
-abstract class BaseVPActivity<P : BaseVPresenter> : BaseActivity(){
+abstract class BaseMVPActivity<P : BaseMVPresenter<out LifecycleOwner, out IModel>> :
+    BaseActivity() {
     protected var p: P? = null
 
-    protected fun initPresenter() {
+    private fun initPresenter() {
         p = getInstanceP()
         p?.attachView(this)
     }
@@ -25,16 +30,15 @@ abstract class BaseVPActivity<P : BaseVPresenter> : BaseActivity(){
     private fun getInstanceP(): P? {
         return try {
             val superclass = javaClass.genericSuperclass
-            var parameterizedType: ParameterizedType? = null
+            var parameterizedType: ParameterizedType?
             if (superclass is ParameterizedType) {
                 parameterizedType = superclass
-                val typeArray = parameterizedType!!.actualTypeArguments
-                if (typeArray != null && typeArray.size > 0) {
-                    val clazz = typeArray[0] as Class<P>
-                    clazz.newInstance()
-                } else {
+                val typeArray = parameterizedType.actualTypeArguments
+                if (typeArray.isNullOrEmpty()) {
                     null
                 }
+                val clazz = typeArray[0] as Class<P>
+                clazz.newInstance()
             } else {
                 null
             }

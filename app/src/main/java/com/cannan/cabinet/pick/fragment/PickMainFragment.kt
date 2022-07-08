@@ -16,7 +16,7 @@ import com.cannan.cabinet.pick.adapter.PickFragmentMainRecordListAdapter
 import com.cannan.cabinet.pick.presenter.PickMainVPresenter
 import com.cannan.cabinet.room.bean.*
 import com.cannan.lib.clickSingle
-import com.cannan.lib.framework.BaseVPFragment
+import com.cannan.lib.framework.vp.BaseVPFragment
 import kotlinx.android.synthetic.main.fragment_pick_main.*
 
 /**

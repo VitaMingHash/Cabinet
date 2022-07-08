@@ -23,8 +23,8 @@ import com.cannan.cabinet.warning.TEM
 import com.cannan.cabinet.warning.WarningBean
 import com.cannan.cabinet.warning.WarningService
 import com.cannan.lib.clickSingle
-import com.cannan.lib.framework.BaseFragment
-import com.cannan.lib.framework.BaseVPActivity
+import com.cannan.lib.framework.mvc.BaseFragment
+import com.cannan.lib.framework.vp.BaseVPActivity
 import com.cannan.lib.utils.LogUtil
 import com.cannan.lib.utils.MainLooper
 import com.cannan.lib.utils.TimeUtil

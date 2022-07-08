@@ -1,12 +1,11 @@
 package com.cannan.cabinet.check.presenter
 
 import com.cannan.cabinet.pool
-import com.cannan.cabinet.add.bean.*
 import com.cannan.cabinet.check.bean.CheckBean
 import com.cannan.cabinet.check.bean.CheckGridBean
 import com.cannan.cabinet.check.fragment.CheckDrawerFragment
 import com.cannan.cabinet.room.bean.DataBean
-import com.cannan.lib.framework.BaseVPresenter
+import com.cannan.lib.framework.vp.BaseVPresenter
 import com.cannan.lib.utils.MainLooper
 
 

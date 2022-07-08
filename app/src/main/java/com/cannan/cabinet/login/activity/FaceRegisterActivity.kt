@@ -1,23 +1,18 @@
 package com.cannan.cabinet.login.activity
 
 import android.content.Intent
-import android.graphics.BitmapFactory
 import android.util.Base64
 import com.arcsoft.face.FaceInfo
 import com.cannan.cabinet.*
 import com.cannan.cabinet.utils.aop.BitmapUtil
-import com.cannan.lib.framework.BaseActivity
-import com.cannan.lib.utils.LogUtil
+import com.cannan.lib.framework.mvc.BaseActivity
 import com.wbliot.arcface.activity.FaceActiveActivity
 import com.wbliot.arcface.callback.OnRecognizeCallback
 import com.wbliot.arcface.configuration.FaceFeatureDataBean
-import com.wbliot.arcface.databinding.ActivityFaceActiveBinding
 import com.wbliot.arcface.face.FaceActive
 import com.wbliot.arcface.face.FaceServerManager
 import com.wbliot.arcface.model.RecognizeInfo
-import kotlinx.android.synthetic.main.activity_face_register.*
 import kotlinx.android.synthetic.main.activity_face_register.faceCameraView
-import java.io.File
 
 /**
  * @author Ming

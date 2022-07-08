@@ -13,7 +13,7 @@ import com.cannan.cabinet.pick.adapter.PickBillRecordDetailListAdapter
 import com.cannan.cabinet.pool
 import com.cannan.cabinet.room.bean.UnPickBillAll
 import com.cannan.lib.*
-import com.cannan.lib.framework.BaseActivity
+import com.cannan.lib.framework.mvc.BaseActivity
 import com.cannan.lib.utils.MainLooper
 import kotlinx.android.synthetic.main.activity_pick_bill_record_detail.*
 

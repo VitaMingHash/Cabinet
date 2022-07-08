@@ -1,19 +1,14 @@
 package com.cannan.cabinet.search.fragment
 
 import android.os.Bundle
-import android.util.Log
 import android.view.View
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.cannan.cabinet.Bs
 import com.cannan.cabinet.R
 import com.cannan.cabinet.check.adapter.CheckFragmentMainRecordListAdapter
-import com.cannan.cabinet.check.fragment.CheckMainFragment
 import com.cannan.cabinet.main.MainActivity
-import com.cannan.cabinet.pool
 import com.cannan.cabinet.room.bean.CheckDrugBean
-import com.cannan.lib.framework.BaseFragment
-import com.cannan.lib.utils.LogUtil
-import com.cannan.lib.utils.MainLooper
+import com.cannan.lib.framework.mvc.BaseFragment
 import kotlinx.android.synthetic.main.fragment_search_check_main.*
 import java.text.SimpleDateFormat
 

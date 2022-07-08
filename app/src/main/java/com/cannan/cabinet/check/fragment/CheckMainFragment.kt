@@ -14,7 +14,7 @@ import com.cannan.cabinet.room.bean.CabinetBean
 import com.cannan.cabinet.room.bean.CheckDrugBean
 import com.cannan.cabinet.room.bean.LogBean
 import com.cannan.lib.clickSingle
-import com.cannan.lib.framework.BaseVPFragment
+import com.cannan.lib.framework.vp.BaseVPFragment
 import kotlinx.android.synthetic.main.fragment_check_main.*
 import kotlinx.android.synthetic.main.fragment_check_main.back
 import kotlinx.android.synthetic.main.fragment_check_main.content1

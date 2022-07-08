@@ -1,9 +1,7 @@
 package com.cannan.cabinet.add.activity
 
-import androidx.appcompat.app.AppCompatActivity
-import android.os.Bundle
 import com.cannan.cabinet.R
-import com.cannan.lib.framework.BaseActivity
+import com.cannan.lib.framework.mvc.BaseActivity
 
 class ChoiceActivity : BaseActivity() {
     override fun getLayoutId(): Int {

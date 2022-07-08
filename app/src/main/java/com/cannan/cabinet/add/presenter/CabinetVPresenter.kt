@@ -3,7 +3,7 @@ package com.cannan.cabinet.add.presenter
 import com.cannan.cabinet.pool
 import com.cannan.cabinet.Bs
 import com.cannan.cabinet.room.bean.*
-import com.cannan.lib.framework.BaseVPresenter
+import com.cannan.lib.framework.vp.BaseVPresenter
 
 
 /**

@@ -21,7 +21,7 @@ import com.cannan.cabinet.room.bean.UnAddBillBean
 import com.cannan.cabinet.utils.aop.AlertEditUtil
 import com.cannan.cabinet.utils.aop.CabinetConversion
 import com.cannan.lib.clickSingle
-import com.cannan.lib.framework.BaseVPFragment
+import com.cannan.lib.framework.vp.BaseVPFragment
 import com.cannan.lib.utils.ActivityStackManager
 import com.cannan.lib.utils.LogUtil
 import com.cannan.lib.utils.MainLooper

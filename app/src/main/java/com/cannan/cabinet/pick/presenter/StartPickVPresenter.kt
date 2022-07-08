@@ -9,7 +9,7 @@ import com.cannan.cabinet.data.DrugData
 import com.cannan.cabinet.data.ParameterData
 import com.cannan.cabinet.pick.fragment.StartPickFragment
 import com.cannan.cabinet.room.bean.*
-import com.cannan.lib.framework.BaseVPresenter
+import com.cannan.lib.framework.vp.BaseVPresenter
 import com.cannan.lib.utils.MainLooper
 
 /**

@@ -6,7 +6,7 @@ import com.cannan.cabinet.add.adapter.PickBillRecordListAdapter
 import com.cannan.cabinet.pick.bean.PickBillMainBean
 import com.cannan.cabinet.pick.presenter.PickMainVPresenter
 import com.cannan.cabinet.room.bean.*
-import com.cannan.lib.framework.BaseVPActivity
+import com.cannan.lib.framework.vp.BaseVPActivity
 
 
 class PickMainActivity : BaseVPActivity<PickMainVPresenter>() {

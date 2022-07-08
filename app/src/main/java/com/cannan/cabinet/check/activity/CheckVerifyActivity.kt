@@ -9,7 +9,7 @@ import com.cannan.cabinet.*
 import com.cannan.cabinet.check.bean.ChangeGridBean
 import com.cannan.cabinet.view.time.day.TimeDayAlertUtil
 import com.cannan.lib.clickSingle
-import com.cannan.lib.framework.BaseActivity
+import com.cannan.lib.framework.mvc.BaseActivity
 import com.cannan.lib.utils.LogUtil
 import kotlinx.android.synthetic.main.activity_check_verify.*
 import org.greenrobot.eventbus.EventBus

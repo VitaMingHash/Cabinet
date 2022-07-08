@@ -23,7 +23,7 @@ import com.cannan.cabinet.main.SplashActivity
 import com.cannan.cabinet.room.bean.DataBean
 import com.cannan.cabinet.utils.aop.AlertUtil
 import com.cannan.cabinet.utils.aop.CabinetConversion
-import com.cannan.lib.framework.BaseVPFragment
+import com.cannan.lib.framework.vp.BaseVPFragment
 import com.cannan.lib.utils.MainLooper
 import kotlinx.android.synthetic.main.fragment_drawer_check.*
 import org.greenrobot.eventbus.EventBus

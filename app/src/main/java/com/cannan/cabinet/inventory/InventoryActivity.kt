@@ -1,13 +1,9 @@
 package com.cannan.cabinet.inventory
 
-import com.cannan.cabinet.Bs
 import com.cannan.cabinet.R
 import com.cannan.cabinet.pool
-import com.cannan.cabinet.room.bean.CabinetBean
-import com.cannan.cabinet.room.bean.DataBean
 import com.cannan.lib.clickSingle
-import com.cannan.lib.fa
-import com.cannan.lib.framework.BaseActivity
+import com.cannan.lib.framework.mvc.BaseActivity
 import kotlinx.android.synthetic.main.activity_inventory.*
 
 class InventoryActivity : BaseActivity() {

@@ -3,10 +3,8 @@ package com.cannan.cabinet.window
 import android.content.Context
 import android.graphics.Color
 import android.text.TextUtils
-import android.util.Log
 import android.view.View
 import android.widget.EditText
-import android.widget.LinearLayout
 import android.widget.TextView
 import com.cannan.cabinet.*
 import com.cannan.cabinet.data.ParameterData
@@ -16,9 +14,7 @@ import com.cannan.cabinet.room.bean.ParameterBean
 import com.cannan.cabinet.room.bean.UserBean
 import com.cannan.cabinet.utils.aop.AlertCheckUtil
 import com.cannan.cabinet.utils.aop.AlertUtil
-import com.cannan.cabinet.utils.aop.toast.ToastType
-import com.cannan.cabinet.utils.aop.toast.ToastUtil
-import com.cannan.lib.framework.BaseActivity
+import com.cannan.lib.framework.mvc.BaseActivity
 import com.cannan.lib.threadpool.Pool
 import com.cannan.lib.utils.LogUtil
 import com.cannan.lib.utils.MainLooper

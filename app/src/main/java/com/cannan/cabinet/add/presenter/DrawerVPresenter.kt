@@ -4,7 +4,7 @@ import com.cannan.cabinet.pool
 import com.cannan.cabinet.add.bean.*
 import com.cannan.cabinet.add.fragments.DrawerFragment
 import com.cannan.cabinet.room.bean.DataBean
-import com.cannan.lib.framework.BaseVPresenter
+import com.cannan.lib.framework.vp.BaseVPresenter
 import com.cannan.lib.utils.MainLooper
 
 

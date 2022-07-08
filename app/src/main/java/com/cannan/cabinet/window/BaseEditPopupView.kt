@@ -11,7 +11,7 @@ import android.widget.TextView
 import com.cannan.cabinet.R
 import com.cannan.cabinet.pool
 import com.cannan.lib.clickSingle
-import com.cannan.lib.framework.BaseActivity
+import com.cannan.lib.framework.mvc.BaseActivity
 import com.lxj.xpopup.core.DrawerPopupView
 
 abstract class BaseEditPopupView(context: Context) : DrawerPopupView(context), TextWatcher {

@@ -12,7 +12,7 @@ import com.cannan.cabinet.data.ParameterData
 import com.cannan.cabinet.pool
 import com.cannan.cabinet.room.bean.UnAddBillAll
 import com.cannan.lib.clickSingle
-import com.cannan.lib.framework.BaseActivity
+import com.cannan.lib.framework.mvc.BaseActivity
 import com.cannan.lib.utils.MainLooper
 import kotlinx.android.synthetic.main.activity_add_bill.*
 import org.greenrobot.eventbus.EventBus

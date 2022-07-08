@@ -9,7 +9,7 @@ import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.pick.activity.PickBillActivity
 import com.cannan.cabinet.pick.bean.PickBillListBean
 import com.cannan.cabinet.room.bean.*
-import com.cannan.lib.framework.BaseVPresenter
+import com.cannan.lib.framework.vp.BaseVPresenter
 import com.cannan.lib.utils.MainLooper
 import com.cannan.lib.utils.TimeUtil
 

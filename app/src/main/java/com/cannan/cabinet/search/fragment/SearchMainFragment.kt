@@ -11,7 +11,7 @@ import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.room.bean.LogBean
 import com.cannan.cabinet.view.time.day.TimeDayAlertUtil
 import com.cannan.lib.clickSingle
-import com.cannan.lib.framework.BaseVPFragment
+import com.cannan.lib.framework.vp.BaseVPFragment
 import com.cannan.lib.utils.LogUtil
 import kotlinx.android.synthetic.main.fragment_search_main.*
 

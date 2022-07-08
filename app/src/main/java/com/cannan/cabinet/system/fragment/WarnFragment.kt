@@ -10,7 +10,6 @@ import com.cannan.cabinet.event.WarnEvent
 import com.cannan.cabinet.pool
 import com.cannan.cabinet.system.adapter.WarnFragmentAdapter
 import com.cannan.cabinet.view.LineItemDecoration
-import com.cannan.lib.framework.BaseActivity
 import com.cannan.lib.utils.MainLooper
 import kotlinx.android.synthetic.main.fragment_parameter.*
 import kotlinx.android.synthetic.main.layout_system_warn_nav.*

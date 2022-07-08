@@ -6,7 +6,7 @@ import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.pool
 import com.cannan.cabinet.room.bean.AddBillBean
 import com.cannan.cabinet.room.bean.UnAddBillBean
-import com.cannan.lib.framework.BaseVPresenter
+import com.cannan.lib.framework.vp.BaseVPresenter
 import com.cannan.lib.utils.TimeUtil
 
 /**

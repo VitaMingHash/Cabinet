@@ -1,4 +1,4 @@
-package com.cannan.lib.framework
+package com.cannan.lib.framework.mvc
 
 import android.os.Bundle
 import com.cannan.lib.utils.ActivityStackManager

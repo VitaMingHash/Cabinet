@@ -1,4 +1,4 @@
-package com.cannan.lib.framework
+package com.cannan.lib.framework.vp
 
 import android.util.Log
 import androidx.lifecycle.LifecycleOwner

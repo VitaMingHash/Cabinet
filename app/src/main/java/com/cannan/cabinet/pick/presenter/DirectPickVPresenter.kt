@@ -11,7 +11,7 @@ import com.cannan.cabinet.pick.bean.DirectBean
 import com.cannan.cabinet.pick.fragment.DirectPickFragment
 import com.cannan.cabinet.room.bean.*
 import com.cannan.lib.fc
-import com.cannan.lib.framework.BaseVPresenter
+import com.cannan.lib.framework.vp.BaseVPresenter
 import com.cannan.lib.utils.MainLooper
 
 /**

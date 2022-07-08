@@ -1,7 +1,6 @@
 package com.cannan.cabinet.system.adapter
 
 import android.content.Context
-import android.graphics.BitmapFactory
 import android.graphics.Color
 import android.os.Environment
 import android.text.TextUtils
@@ -16,7 +15,6 @@ import com.bumptech.glide.Glide
 import com.cannan.cabinet.Bs
 import com.cannan.cabinet.R
 import com.cannan.cabinet.data.ParameterData
-import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.pool
 import com.cannan.cabinet.room.bean.UserBean
 import com.cannan.cabinet.utils.aop.AlertUtil
@@ -25,9 +23,8 @@ import com.cannan.cabinet.utils.aop.toast.ToastUtil
 import com.cannan.cabinet.window.EditPersonPopupView
 import com.cannan.cabinet.window.PopManager
 import com.cannan.lib.clickSingle
-import com.cannan.lib.framework.BaseActivity
+import com.cannan.lib.framework.mvc.BaseActivity
 import com.cannan.lib.utils.MainLooper
-import com.cannan.lib.view.alert.AlertToastUtil
 import java.io.File
 
 /**

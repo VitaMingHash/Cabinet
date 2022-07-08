@@ -11,7 +11,7 @@ import com.cannan.cabinet.pick.bean.PickBillMainBean
 import com.cannan.cabinet.pick.presenter.PickVPresenter
 import com.cannan.cabinet.room.bean.UnPickBillBean
 import com.cannan.lib.clickSingle
-import com.cannan.lib.framework.BaseVPActivity
+import com.cannan.lib.framework.vp.BaseVPActivity
 import com.cannan.lib.utils.LogUtil
 import com.cannan.lib.utils.MainLooper
 import com.cannan.lib.view.dialog.ClickBean

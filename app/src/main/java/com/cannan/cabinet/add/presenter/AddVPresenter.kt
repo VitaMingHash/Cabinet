@@ -10,7 +10,7 @@ import com.cannan.cabinet.data.CabinetData
 import com.cannan.cabinet.data.DrugData
 import com.cannan.cabinet.room.bean.CabinetBean
 import com.cannan.cabinet.room.bean.UnAddBillBean
-import com.cannan.lib.framework.BaseVPresenter
+import com.cannan.lib.framework.vp.BaseVPresenter
 import com.cannan.lib.utils.LogUtil
 import com.cannan.lib.view.dialog.ClickBean
 import com.cannan.lib.view.dialog.ContentType

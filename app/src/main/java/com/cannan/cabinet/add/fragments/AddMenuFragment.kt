@@ -4,7 +4,7 @@ import android.os.Bundle
 import android.view.View
 import com.cannan.cabinet.R
 import com.cannan.cabinet.add.presenter.AddMenuVPresenter
-import com.cannan.lib.framework.BaseVPFragment
+import com.cannan.lib.framework.vp.BaseVPFragment
 
 /**
  * @author Ming

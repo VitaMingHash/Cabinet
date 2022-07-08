@@ -1,7 +1,8 @@
-package com.cannan.lib.framework
+package com.cannan.lib.framework.vp
 
 import android.os.Bundle
 import android.util.Log
+import com.cannan.lib.framework.mvc.BaseActivity
 import java.lang.reflect.ParameterizedType
 
 /**
@@ -9,10 +10,10 @@ import java.lang.reflect.ParameterizedType
  * 2022/5/6
  *
  */
-abstract class BaseMVPActivity<P : BaseMVPresenter<*>> : BaseActivity(){
+abstract class BaseVPActivity<P : BaseVPresenter> : BaseActivity(){
     protected var p: P? = null
 
-    protected fun initPresenter() {
+    fun initPresenter() {
         p = getInstanceP()
         p?.attachView(this)
     }

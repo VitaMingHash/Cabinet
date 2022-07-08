@@ -2,16 +2,12 @@ package com.cannan.cabinet.system.fragment
 
 import android.os.Bundle
 import android.view.View
-import android.widget.BaseAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.cannan.cabinet.*
 import com.cannan.cabinet.event.AppLOG
-import com.cannan.cabinet.room.bean.LogBean
 import com.cannan.cabinet.system.adapter.LogFragmentAdapter
 import com.cannan.cabinet.view.LineItemDecoration
-import com.cannan.lib.framework.BaseFragment
 import com.cannan.lib.utils.MainLooper
-import kotlinx.android.synthetic.main.fragment_parameter.*
 
 class LogFragment : BasePageFragment() {
     lateinit var mRecyclerView: RecyclerView

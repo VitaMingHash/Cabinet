@@ -11,7 +11,7 @@ import com.cannan.cabinet.utils.aop.AlertCheckUtil
 import com.cannan.cabinet.window.HandleWarnPopupView
 import com.cannan.cabinet.window.PopManager
 import com.cannan.lib.clickSingle
-import com.cannan.lib.framework.BaseVPActivity
+import com.cannan.lib.framework.vp.BaseVPActivity
 import kotlinx.android.synthetic.main.activity_warn.*
 
 class WarnActivity : BaseVPActivity<WarnVPresenter>() {

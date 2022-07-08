@@ -9,7 +9,7 @@ import com.cannan.cabinet.event.UpdateCabinetEvent
 import com.cannan.cabinet.pool
 import com.cannan.cabinet.room.bean.CabinetBean
 import com.cannan.lib.clickSingle
-import com.cannan.lib.framework.BaseActivity
+import com.cannan.lib.framework.mvc.BaseActivity
 import com.lxj.xpopup.core.AttachPopupView
 import org.greenrobot.eventbus.EventBus
 

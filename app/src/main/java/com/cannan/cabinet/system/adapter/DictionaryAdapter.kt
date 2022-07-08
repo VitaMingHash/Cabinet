@@ -14,8 +14,7 @@ import com.cannan.cabinet.view.multisteList.ViewHolder
 import com.cannan.cabinet.window.EditDictionaryPopupView
 import com.cannan.cabinet.window.PopManager
 import com.cannan.lib.clickSingle
-import com.cannan.lib.framework.BaseActivity
-import com.cannan.lib.utils.MainLooper
+import com.cannan.lib.framework.mvc.BaseActivity
 import org.greenrobot.eventbus.EventBus
 
 class DictionaryAdapter : BaseSecondListAdapter<ParameterBean>() {

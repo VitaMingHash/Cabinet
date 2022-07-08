@@ -15,7 +15,7 @@ import com.cannan.cabinet.pick.bean.DirectBean
 import com.cannan.cabinet.pool
 import com.cannan.cabinet.room.bean.*
 import com.cannan.cabinet.utils.aop.AlertUtil
-import com.cannan.lib.framework.BaseVPFragment
+import com.cannan.lib.framework.vp.BaseVPFragment
 import kotlinx.android.synthetic.main.fragment_start_direct.add_bill
 import kotlinx.android.synthetic.main.fragment_start_direct.back
 import kotlinx.android.synthetic.main.fragment_start_direct.cabinet_ll

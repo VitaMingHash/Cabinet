@@ -3,7 +3,7 @@ package com.cannan.cabinet.system.activity
 import com.cannan.cabinet.R
 import com.cannan.cabinet.system.fragment.*
 import com.cannan.lib.clickSingle
-import com.cannan.lib.framework.BaseActivity
+import com.cannan.lib.framework.mvc.BaseActivity
 import kotlinx.android.synthetic.main.activity_system_main.*
 
 /**

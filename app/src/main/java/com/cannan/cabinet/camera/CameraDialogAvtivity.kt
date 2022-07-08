@@ -2,13 +2,11 @@ package com.cannan.cabinet.camera
 
 import android.graphics.PixelFormat
 import android.view.*
-import android.widget.AdapterView
 import android.widget.ArrayAdapter
-import android.widget.Spinner
 import android.widget.Toast
 import com.cannan.cabinet.R
 import com.cannan.lib.clickSingle
-import com.cannan.lib.framework.BaseActivity
+import com.cannan.lib.framework.mvc.BaseActivity
 import com.hikvision.netsdk.NET_DVR_PREVIEWINFO
 import kotlinx.android.synthetic.main.activity_camera_dialog.*
 import java.util.regex.Pattern

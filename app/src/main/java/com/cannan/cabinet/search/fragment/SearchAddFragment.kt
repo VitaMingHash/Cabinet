@@ -14,12 +14,11 @@ import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.pool
 import com.cannan.cabinet.room.bean.DrugBean
 import com.cannan.cabinet.room.bean.UnAddBillAll
-import com.cannan.lib.framework.BaseFragment
+import com.cannan.lib.framework.mvc.BaseFragment
 import com.cannan.lib.utils.LogUtil
 import com.cannan.lib.utils.MainLooper
 import kotlinx.android.synthetic.main.fragment_search_add_main.*
 import java.text.SimpleDateFormat
-import java.util.*
 
 /**
  * @author Ming

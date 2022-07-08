@@ -9,7 +9,7 @@ import com.cannan.cabinet.pick.presenter.CreatePickVPresenter
 import com.cannan.cabinet.room.bean.DrugBean
 import com.cannan.lib.clickSingle
 import com.cannan.lib.fd
-import com.cannan.lib.framework.BaseVPActivity
+import com.cannan.lib.framework.vp.BaseVPActivity
 import com.cannan.lib.toKind
 import com.cannan.lib.toUnit
 import com.cannan.lib.utils.LogUtil

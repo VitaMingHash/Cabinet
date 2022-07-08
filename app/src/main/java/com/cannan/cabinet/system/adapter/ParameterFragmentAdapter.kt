@@ -1,6 +1,5 @@
 package com.cannan.cabinet.system.adapter
 
-import android.content.Context
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -14,7 +13,6 @@ import com.cannan.cabinet.window.BaseEditPopupView
 import com.cannan.cabinet.window.EditParamPopupView
 import com.cannan.cabinet.window.PopManager
 import com.cannan.lib.clickSingle
-import com.cannan.lib.framework.BaseActivity
 import com.cannan.lib.threadpool.Pool
 import com.cannan.lib.utils.LogUtil
 import com.cannan.lib.utils.MainLooper

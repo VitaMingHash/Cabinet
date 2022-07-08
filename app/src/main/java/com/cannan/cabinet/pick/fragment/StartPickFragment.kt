@@ -16,7 +16,7 @@ import com.cannan.cabinet.room.bean.*
 import com.cannan.cabinet.utils.aop.AlertUtil
 import com.cannan.lib.clickSingle
 import com.cannan.lib.fc
-import com.cannan.lib.framework.BaseVPFragment
+import com.cannan.lib.framework.vp.BaseVPFragment
 import com.cannan.lib.threadpool.Pool
 import com.cannan.lib.utils.MainLooper
 import kotlinx.android.synthetic.main.fragment_start_pick.*

@@ -18,7 +18,7 @@ import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.room.bean.DrugBean
 import com.cannan.cabinet.room.bean.LogBean
 import com.cannan.cabinet.room.bean.UnAddBillAll
-import com.cannan.lib.framework.BaseVPFragment
+import com.cannan.lib.framework.vp.BaseVPFragment
 import kotlinx.android.synthetic.main.fragment_add_main.*
 import kotlinx.android.synthetic.main.fragment_add_main.add_bill
 

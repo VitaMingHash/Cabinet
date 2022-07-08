@@ -10,7 +10,7 @@ import com.cannan.cabinet.add.bean.PutAddBean
 import com.cannan.cabinet.add.presenter.AddVPresenter
 import com.cannan.cabinet.room.bean.UnAddBillBean
 import com.cannan.lib.clickSingle
-import com.cannan.lib.framework.BaseVPActivity
+import com.cannan.lib.framework.vp.BaseVPActivity
 import com.cannan.lib.utils.MainLooper
 import com.cannan.lib.view.dialog.ClickBean
 import com.cannan.lib.view.dialog.ContentType

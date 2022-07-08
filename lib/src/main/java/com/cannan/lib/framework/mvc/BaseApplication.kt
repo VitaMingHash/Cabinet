@@ -1,4 +1,4 @@
-package com.cannan.lib.framework
+package com.cannan.lib.framework.mvc
 
 import android.app.Application
 import com.cannan.lib.utils.DefActivityLifecycleCallback

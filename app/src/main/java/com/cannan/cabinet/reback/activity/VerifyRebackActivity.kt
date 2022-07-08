@@ -11,11 +11,9 @@ import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.room.bean.*
 import com.cannan.lib.clickSingle
 import com.cannan.lib.fc
-import com.cannan.lib.framework.BaseActivity
+import com.cannan.lib.framework.mvc.BaseActivity
 import com.cannan.lib.utils.MainLooper
 import com.cannan.lib.utils.TimeUtil
-import kotlinx.android.synthetic.main.activity_verify.*
-import kotlinx.android.synthetic.main.activity_verify_reback.*
 import kotlinx.android.synthetic.main.activity_verify_reback.added_num
 import kotlinx.android.synthetic.main.activity_verify_reback.close
 import kotlinx.android.synthetic.main.activity_verify_reback.code

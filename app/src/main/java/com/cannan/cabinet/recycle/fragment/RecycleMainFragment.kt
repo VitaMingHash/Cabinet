@@ -1,7 +1,6 @@
 package com.cannan.cabinet.recycle.fragment
 
 import android.os.Bundle
-import android.util.Log
 import android.view.View
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -14,13 +13,10 @@ import com.cannan.cabinet.room.bean.CabinetBean
 import com.cannan.cabinet.room.bean.DataBean
 import com.cannan.cabinet.room.bean.LogBean
 import com.cannan.cabinet.room.bean.WarnBillBean
-import com.cannan.cabinet.warning.WarningBean
 import com.cannan.lib.clickSingle
-import com.cannan.lib.framework.BaseFragment
-import com.cannan.lib.utils.LogUtil
+import com.cannan.lib.framework.mvc.BaseFragment
 import com.cannan.lib.utils.MainLooper
 import kotlinx.android.synthetic.main.recycler_fragment.*
-import java.util.concurrent.ScheduledFuture
 
 /**
  * @author Ming

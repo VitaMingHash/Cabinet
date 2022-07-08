@@ -3,7 +3,7 @@ package com.cannan.cabinet.system.fragment
 import android.os.Bundle
 import android.view.View
 import com.cannan.cabinet.R
-import com.cannan.lib.framework.BaseFragment
+import com.cannan.lib.framework.mvc.BaseFragment
 
 /**
  * @author Ming

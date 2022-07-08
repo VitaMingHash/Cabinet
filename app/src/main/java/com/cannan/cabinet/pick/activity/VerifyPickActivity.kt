@@ -4,7 +4,6 @@ import android.content.Intent
 import android.view.Gravity
 import android.view.WindowManager
 import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.room.Ignore
 import com.cannan.cabinet.*
 import com.cannan.cabinet.add.adapter.VerifyAdapter
 import com.cannan.cabinet.add.bean.*
@@ -12,8 +11,7 @@ import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.room.bean.*
 import com.cannan.lib.clickSingle
 import com.cannan.lib.fc
-import com.cannan.lib.framework.BaseActivity
-import com.cannan.lib.utils.LogUtil
+import com.cannan.lib.framework.mvc.BaseActivity
 import com.cannan.lib.utils.MainLooper
 import com.cannan.lib.utils.TimeUtil
 import kotlinx.android.synthetic.main.activity_verify_pick.*

@@ -1,6 +1,6 @@
 package com.cannan.cabinet
 
-import com.cannan.lib.framework.BaseVPresenter
+import com.cannan.lib.framework.vp.BaseVPresenter
 import com.cannan.lib.utils.LogUtil
 
 /**

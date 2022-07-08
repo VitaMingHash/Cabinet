@@ -16,13 +16,10 @@ import com.cannan.cabinet.event.AppLOG
 import com.cannan.cabinet.event.UpdateDrugEvent
 import com.cannan.cabinet.room.bean.DrugBean
 import com.cannan.cabinet.utils.aop.AlertCheckUtil
-import com.cannan.lib.fa
-import com.cannan.lib.fc
-import com.cannan.lib.framework.BaseActivity
+import com.cannan.lib.framework.mvc.BaseActivity
 import com.cannan.lib.threadpool.Pool
 import com.cannan.lib.utils.MainLooper
 import com.cannan.lib.view.alert.AlertToastUtil
-import kotlinx.android.synthetic.main.drug_fragment_item.view.*
 import kotlinx.android.synthetic.main.layout_edit_drug.view.*
 import org.greenrobot.eventbus.EventBus
 

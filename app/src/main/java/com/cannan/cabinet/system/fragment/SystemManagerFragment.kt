@@ -23,9 +23,8 @@ import com.cannan.cabinet.window.EditDrugPopupView
 import com.cannan.cabinet.window.EditPersonPopupView
 import com.cannan.cabinet.window.PopManager
 import com.cannan.lib.clickSingle
-import com.cannan.lib.framework.BaseActivity
-import com.cannan.lib.framework.BaseFragment
-import com.cannan.lib.utils.LogUtil
+import com.cannan.lib.framework.mvc.BaseActivity
+import com.cannan.lib.framework.mvc.BaseFragment
 import kotlinx.android.synthetic.main.fragment_system_manager.*
 import org.greenrobot.eventbus.EventBus
 import org.greenrobot.eventbus.Subscribe

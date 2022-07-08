@@ -2,26 +2,14 @@ package com.cannan.cabinet.main.activity
 
 import android.view.Gravity
 import android.view.WindowManager
-import androidx.recyclerview.widget.GridLayoutManager
-import androidx.recyclerview.widget.LinearLayoutManager
 import com.cannan.cabinet.*
-import com.cannan.cabinet.add.adapter.AddBillGridAdapter
 import com.cannan.cabinet.add.adapter.VerifyAdapter
 import com.cannan.cabinet.add.bean.*
-import com.cannan.cabinet.add.fragments.StartAddFragment
 import com.cannan.cabinet.main.MainActivity
-import com.cannan.cabinet.room.bean.AddBillBean
-import com.cannan.cabinet.room.bean.AddDetailBean
-import com.cannan.cabinet.room.bean.DataBean
 import com.cannan.cabinet.room.bean.UnAddBillBean
 import com.cannan.lib.clickSingle
-import com.cannan.lib.fc
-import com.cannan.lib.framework.BaseActivity
-import com.cannan.lib.utils.LogUtil
-import com.cannan.lib.utils.MainLooper
-import com.cannan.lib.utils.TimeUtil
+import com.cannan.lib.framework.mvc.BaseActivity
 import kotlinx.android.synthetic.main.activity_change_pwd.*
-import org.greenrobot.eventbus.EventBus
 
 class ChangePwdActivity : BaseActivity() {
     lateinit var adapter: VerifyAdapter

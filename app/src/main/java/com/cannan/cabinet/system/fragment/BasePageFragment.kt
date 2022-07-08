@@ -3,7 +3,7 @@ package com.cannan.cabinet.system.fragment
 import android.os.Bundle
 import android.view.View
 import com.cannan.lib.clickSingle
-import com.cannan.lib.framework.BaseFragment
+import com.cannan.lib.framework.mvc.BaseFragment
 import kotlinx.android.synthetic.main.layout_page_switch.*
 
 abstract class BasePageFragment : BaseFragment() {

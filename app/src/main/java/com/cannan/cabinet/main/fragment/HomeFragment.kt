@@ -2,21 +2,17 @@ package com.cannan.cabinet.main.fragment
 
 import android.os.Bundle
 import android.view.View
-import com.cannan.cabinet.Bs
 import com.cannan.cabinet.R
 import com.cannan.cabinet.add.fragments.AddMainFragment
 import com.cannan.cabinet.check.fragment.CheckMainFragment
-import com.cannan.cabinet.data.CabinetData
 import com.cannan.cabinet.login.fragment.MainFragment
 import com.cannan.lib.clickSingle
 import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.pick.fragment.PickMainFragment
-import com.cannan.cabinet.pool
 import com.cannan.cabinet.reback.fragment.RebackMainFragment
 import com.cannan.cabinet.recycle.fragment.RecycleMainFragment
-import com.cannan.cabinet.room.bean.LogBean
 import com.cannan.cabinet.search.fragment.SearchMainFragment
-import com.cannan.lib.framework.BaseFragment
+import com.cannan.lib.framework.mvc.BaseFragment
 import com.cannan.lib.utils.LogUtil
 import kotlinx.android.synthetic.main.home_fragment.*
 

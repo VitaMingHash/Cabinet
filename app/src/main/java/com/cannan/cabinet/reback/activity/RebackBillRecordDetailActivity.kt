@@ -1,32 +1,22 @@
 package com.cannan.cabinet.reback.activity
 
-import android.app.Activity
-import android.content.Intent
-import android.os.Bundle
 import android.view.Gravity
 import android.view.WindowManager
 import androidx.recyclerview.widget.GridLayoutManager
-import androidx.recyclerview.widget.LinearLayoutManager
 import com.cannan.cabinet.Bs
 import com.cannan.cabinet.DATA
 import com.cannan.cabinet.R
-import com.cannan.cabinet.add.adapter.AddBillDetailGridAdapter
 import com.cannan.cabinet.add.adapter.AddBillRecordDetailListAdapter
-import com.cannan.cabinet.add.bean.AddBillDetailBean
 import com.cannan.cabinet.add.bean.AddRecordBean
-import com.cannan.cabinet.add.fragments.StartAddFragment
 import com.cannan.cabinet.data.DrugData
 import com.cannan.cabinet.data.ParameterData
 import com.cannan.cabinet.pool
-import com.cannan.cabinet.room.bean.AddBillAll
-import com.cannan.cabinet.room.bean.AddDetailBean
 import com.cannan.cabinet.room.bean.UnAddBillAll
 import com.cannan.lib.*
-import com.cannan.lib.framework.BaseActivity
+import com.cannan.lib.framework.mvc.BaseActivity
 import com.cannan.lib.utils.LogUtil
 import com.cannan.lib.utils.MainLooper
 import kotlinx.android.synthetic.main.activity_add_bill_record_detail.*
-import org.greenrobot.eventbus.EventBus
 
 class RebackBillRecordDetailActivity : BaseActivity() {
     var bean: UnAddBillAll? = null

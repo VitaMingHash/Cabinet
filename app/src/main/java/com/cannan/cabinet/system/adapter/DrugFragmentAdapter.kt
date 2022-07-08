@@ -12,16 +12,13 @@ import androidx.recyclerview.widget.RecyclerView
 import com.cannan.cabinet.*
 import com.cannan.cabinet.data.DrugData
 import com.cannan.cabinet.data.ParameterData
-import com.cannan.cabinet.event.UpdateDrugEvent
 import com.cannan.cabinet.room.bean.DrugBean
-import com.cannan.cabinet.system.fragment.DrugFragment
 import com.cannan.cabinet.utils.aop.AlertUtil
 import com.cannan.cabinet.window.EditDrugPopupView
 import com.cannan.cabinet.window.PopManager
 import com.cannan.lib.clickSingle
-import com.cannan.lib.framework.BaseActivity
+import com.cannan.lib.framework.mvc.BaseActivity
 import com.cannan.lib.utils.MainLooper
-import org.greenrobot.eventbus.EventBus
 
 /**
  * @author Ming

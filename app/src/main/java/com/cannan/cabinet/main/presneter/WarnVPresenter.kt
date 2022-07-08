@@ -2,7 +2,7 @@ package com.cannan.cabinet.main.presneter
 
 import com.cannan.cabinet.Bs
 import com.cannan.cabinet.main.WarnActivity
-import com.cannan.lib.framework.BaseVPresenter
+import com.cannan.lib.framework.vp.BaseVPresenter
 
 
 /**

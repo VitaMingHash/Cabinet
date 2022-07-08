@@ -6,9 +6,9 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentActivity
 import com.cannan.cabinet.utils.aop.toast.ToastType
 import com.cannan.cabinet.utils.aop.toast.ToastUtil
-import com.cannan.lib.framework.BaseActivity
-import com.cannan.lib.framework.BaseFragment
-import com.cannan.lib.framework.BaseVPresenter
+import com.cannan.lib.framework.mvc.BaseActivity
+import com.cannan.lib.framework.mvc.BaseFragment
+import com.cannan.lib.framework.vp.BaseVPresenter
 import com.cannan.lib.threadpool.Pool
 import java.util.concurrent.ScheduledFuture
 

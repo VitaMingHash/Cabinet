@@ -18,8 +18,7 @@ import com.cannan.cabinet.room.bean.UserBean
 import com.cannan.cabinet.utils.aop.AlertUtil
 import com.cannan.lib.aop.monitor.Monitor
 import com.cannan.lib.clickSingle
-import com.cannan.lib.framework.BaseFragment
-import com.cannan.lib.utils.LogUtil
+import com.cannan.lib.framework.mvc.BaseFragment
 import com.cannan.lib.utils.MainLooper
 import com.wbliot.arcface.activity.FaceActiveActivity
 import com.wbliot.arcface.callback.OnRecognizeCallback

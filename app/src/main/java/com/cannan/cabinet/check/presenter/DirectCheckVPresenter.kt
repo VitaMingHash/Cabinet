@@ -14,7 +14,7 @@ import com.cannan.cabinet.utils.aop.CabinetConversion
 import com.cannan.cabinet.utils.aop.MergeCheckResult
 import com.cannan.cabinet.utils.aop.QueueMutableList
 import com.cannan.cabinet.utils.aop.loading.LoadingUtil
-import com.cannan.lib.framework.BaseVPresenter
+import com.cannan.lib.framework.vp.BaseVPresenter
 import com.cannan.lib.utils.LogUtil
 import com.cannan.lib.utils.MainLooper
 import java.util.concurrent.ScheduledFuture

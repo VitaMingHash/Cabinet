@@ -21,10 +21,9 @@ import com.cannan.cabinet.utils.aop.toast.ToastUtil
 import com.cannan.cabinet.view.time.day.TimeDayAlertUtil
 import com.cannan.lib.clickSingle
 import com.cannan.lib.fc
-import com.cannan.lib.framework.BaseActivity
+import com.cannan.lib.framework.mvc.BaseActivity
 import cpcl.PrinterHelper
 import kotlinx.android.synthetic.main.activity_drugmsg.*
-import kotlinx.android.synthetic.main.activity_drugmsgbyscan.*
 
 
 class DrugMsgActivity : BaseActivity() {

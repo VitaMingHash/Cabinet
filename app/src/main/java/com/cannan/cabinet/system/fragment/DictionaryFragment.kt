@@ -8,7 +8,6 @@ import com.cannan.cabinet.R
 import com.cannan.cabinet.data.ParameterData
 import com.cannan.cabinet.event.UpdateConfigEvent
 import com.cannan.cabinet.event.UpdateDictionEvent
-import com.cannan.cabinet.event.UpdateDrugData
 import com.cannan.cabinet.pool
 import com.cannan.cabinet.room.bean.DictionTypeBean
 import com.cannan.cabinet.room.bean.ParameterBean
@@ -17,12 +16,11 @@ import com.cannan.cabinet.view.LineItemDecoration
 import com.cannan.cabinet.window.EditDictionaryPopupView
 import com.cannan.cabinet.window.PopManager
 import com.cannan.lib.clickSingle
-import com.cannan.lib.framework.BaseFragment
+import com.cannan.lib.framework.mvc.BaseFragment
 import com.cannan.lib.utils.MainLooper
 import org.greenrobot.eventbus.EventBus
 import org.greenrobot.eventbus.Subscribe
 import org.greenrobot.eventbus.ThreadMode
-import java.util.*
 
 /**
  * 字典配置

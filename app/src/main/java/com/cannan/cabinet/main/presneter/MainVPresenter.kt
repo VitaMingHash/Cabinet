@@ -3,7 +3,7 @@ package com.cannan.cabinet.main.presneter
 import com.cannan.cabinet.*
 import com.cannan.cabinet.main.MainActivity
 import com.cannan.cabinet.room.bean.WarnBillBean
-import com.cannan.lib.framework.BaseVPresenter
+import com.cannan.lib.framework.vp.BaseVPresenter
 import com.cannan.lib.threadpool.Pool
 
 
