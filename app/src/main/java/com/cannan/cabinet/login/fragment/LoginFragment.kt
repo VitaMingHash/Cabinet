@@ -2,6 +2,7 @@ package com.cannan.cabinet.login.fragment
 
 import android.app.Activity
 import android.content.BroadcastReceiver
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.text.InputType
@@ -16,6 +17,8 @@ import com.cannan.cabinet.main.SplashActivity
 import com.cannan.cabinet.room.bean.LogBean
 import com.cannan.cabinet.room.bean.UserBean
 import com.cannan.cabinet.utils.aop.AlertUtil
+import com.cannan.cabinet.utils.aop.toast.ToastType
+import com.cannan.cabinet.utils.aop.toast.ToastUtil
 import com.cannan.lib.aop.monitor.Monitor
 import com.cannan.lib.clickSingle
 import com.cannan.lib.framework.mvc.BaseFragment
@@ -122,13 +125,17 @@ class LoginFragment(
         }
 
         login_btn.clickSingle {
+            if (username_edit.text.toString() == "") {
+                ToastUtil.create(ToastType.FALSE, "请输入用户名", activity as Context)
+                return@clickSingle
+            }
+            if (pwd_edit.text.toString() == "") {
+                ToastUtil.create(ToastType.FALSE, "请输入密码", activity as Context)
+                return@clickSingle
+            }
             pool {
-                if (username_edit.text.toString() == "" || pwd_edit.text.toString() == "") {
-                    return@pool
-                }
                 val passwordUserBean = Bs.instance.getUserDao()
                     .getUser(username_edit.text.toString(), pwd_edit.text.toString())
-
                 if (passwordUserBean == null) {
                     MainLooper.runOnUiThread {
                         pwd_success.visibility = View.GONE

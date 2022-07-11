@@ -1,5 +1,6 @@
 package com.cannan.cabinet.utils.aop.toast
 
+import android.app.Activity
 import android.app.AlertDialog
 import android.app.Dialog
 import android.content.Context
@@ -9,8 +10,11 @@ import android.view.View
 import android.view.WindowManager
 import android.widget.*
 import androidx.core.content.ContextCompat
+import androidx.fragment.app.FragmentActivity
 import com.cannan.cabinet.R
+import com.cannan.lib.aop.click.ClickSingle
 import com.cannan.lib.threadpool.Pool
+import com.cannan.lib.utils.LogUtil
 import java.util.concurrent.ScheduledFuture
 
 /**
@@ -22,22 +26,12 @@ object ToastUtil {
     lateinit var dialog: AlertDialog
     lateinit var dialog_ll: LinearLayout
     lateinit var dismissFuture: ScheduledFuture<*>
-    var time: Long = 0
-
 
     fun create(type: ToastType, content: String, context: Context) {
         if (::dialog.isInitialized && dialog.isShowing) {
-            if (::dismissFuture.isInitialized) {
-                dismissFuture.cancel(false)
-            }
-            dialog.dismiss()
-            Pool.instance.scheduleMain(800) {
-                createInner(type, content, context)
-            }
-        } else {
-            time = System.currentTimeMillis()
-            createInner(type, content, context)
+            return
         }
+        createInner(type, content, context)
     }
 
     private fun createInner(type: ToastType, content: String, context: Context) {
@@ -88,7 +82,7 @@ object ToastUtil {
         attr.flags = WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL
         window.setAttributes(attr)
         dialog.show()
-        dismissFuture = Pool.instance.scheduleMain(2800) {
+        dismissFuture = Pool.instance.scheduleMain(1200) {
             if (dialog != null && dialog.isShowing) {
                 dialog.dismiss()
             }

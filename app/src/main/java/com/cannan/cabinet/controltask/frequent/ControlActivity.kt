@@ -16,7 +16,6 @@ import com.cannan.lib.utils.LogUtil
 import kotlinx.android.synthetic.main.activity_control.*
 
 class ControlActivity : BaseActivity() {
-    private val testt: View? = View(this)
 
     override fun getLayoutId(): Int? {
         return R.layout.activity_control
