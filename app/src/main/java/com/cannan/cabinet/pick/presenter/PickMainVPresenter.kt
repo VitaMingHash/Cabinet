@@ -3,6 +3,7 @@ package com.cannan.cabinet.pick.presenter
 import com.cannan.cabinet.Bs
 import com.cannan.cabinet.data.DrugData
 import com.cannan.cabinet.main.MainActivity
+import com.cannan.cabinet.pick.activity.PickMainActivity
 import com.cannan.cabinet.pick.fragment.PickMainFragment
 import com.cannan.cabinet.pool
 import com.cannan.lib.framework.vp.BaseVPresenter
@@ -13,7 +14,7 @@ import com.cannan.lib.utils.MainLooper
  * 2022/5/16
  *
  */
-class PickMainVPresenter : BaseVPresenter() {
+class PickMainVPresenter : BaseVPresenter<PickMainActivity>() {
 
     fun getAddBill() {
         pool {

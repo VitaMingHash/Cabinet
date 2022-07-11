@@ -12,7 +12,7 @@ import com.cannan.lib.threadpool.Pool
  * 2022/5/10
  * 计算药柜Presenter
  */
-class MainVPresenter : BaseVPresenter() {
+class MainVPresenter : BaseVPresenter<MainActivity>() {
     var createWarningLight = true
     var temup = 0.0f
     var temdown = 0.0f

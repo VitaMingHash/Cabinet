@@ -21,7 +21,7 @@ import com.cannan.lib.utils.MainLooper
  * 2022/5/20
  *
  */
-class DirectRebackVPresenter : BaseVPresenter() {
+class DirectRebackVPresenter : BaseVPresenter<DirectRebackFragment>() {
 
     fun getList(billCode: String) {
         pool {

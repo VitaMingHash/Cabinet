@@ -19,7 +19,7 @@ import com.cannan.lib.utils.TimeUtil
  * 2022/5/10
  * 计算药柜Presenter
  */
-class PickBillVPresenter : BaseVPresenter() {
+class PickBillVPresenter : BaseVPresenter<PickBillActivity>() {
 
     fun getDrugList() {
         pool {

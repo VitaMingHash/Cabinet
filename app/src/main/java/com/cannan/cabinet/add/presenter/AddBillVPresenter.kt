@@ -20,7 +20,7 @@ import com.cannan.lib.utils.TimeUtil
  * 2022/5/10
  * 计算药柜Presenter
  */
-class AddBillVPresenter : BaseVPresenter() {
+class AddBillVPresenter : BaseVPresenter<AddBillActivity>() {
 
     fun getDrugList() {
         pool {
@@ -38,12 +38,12 @@ class AddBillVPresenter : BaseVPresenter() {
                 bean.unit = it.unit
                 bean.unitName = map?.get(UNIT)?.get(it.unit)!!.key
                 var isok = drawList.stream().anyMatch { drawit -> drawit.drugCode == it.drugCode }
-                if(isok){
+                if (isok) {
                     drugList.add(bean)
                 }
             }
             MainLooper.runOnUiThread {
-                (v as AddBillActivity).showList(drugList)
+                v?.showList(drugList)
             }
         }
     }
@@ -56,20 +56,39 @@ class AddBillVPresenter : BaseVPresenter() {
             return
         }
         pool {
-            var addBillBean = AddBillBean(TimeUtil.getCurrentTime(), MainActivity.userCode, MainActivity.userName, MainActivity.userCode, System.currentTimeMillis(), 0, System.currentTimeMillis(), 1, 0)
+            var addBillBean = AddBillBean(
+                TimeUtil.getCurrentTime(),
+                MainActivity.userCode,
+                MainActivity.userName,
+                MainActivity.userCode,
+                System.currentTimeMillis(),
+                0,
+                System.currentTimeMillis(),
+                1,
+                0
+            )
             Bs.instance.getAddBillDao().insert(addBillBean)
 
             var unaddList = mutableListOf<UnAddBillBean>()
             list.forEach {
                 if (it.clicked) {
-                    var bean = UnAddBillBean(addBillBean.addBillCode, MainActivity.userCode, it.drugCode, it.name, it.kind, it.unit, it.num, 0)
+                    var bean = UnAddBillBean(
+                        addBillBean.addBillCode,
+                        MainActivity.userCode,
+                        it.drugCode,
+                        it.name,
+                        it.kind,
+                        it.unit,
+                        it.num,
+                        0
+                    )
                     unaddList.add(bean)
                 }
             }
             Bs.instance.getUnAddBillDao().insert(unaddList)
         }
         MainLooper.runOnUiThread {
-            (v as AddBillActivity).finish()
+            v?.finish()
         }
     }
 

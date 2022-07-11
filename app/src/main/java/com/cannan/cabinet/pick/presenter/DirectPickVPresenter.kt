@@ -19,7 +19,7 @@ import com.cannan.lib.utils.MainLooper
  * 2022/5/20
  *
  */
-class DirectPickVPresenter : BaseVPresenter() {
+class DirectPickVPresenter : BaseVPresenter<DirectPickFragment>() {
 
     fun getList(billCode: String) {
         pool {

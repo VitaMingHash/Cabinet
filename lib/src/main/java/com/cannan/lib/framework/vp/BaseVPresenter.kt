@@ -10,13 +10,13 @@ import java.lang.reflect.ParameterizedType
  * 2022/5/6
  *
  */
-abstract class BaseVPresenter {
-    var v: LifecycleOwner? = null
+abstract class BaseVPresenter<V : LifecycleOwner> {
+    var v: V? = null
     private var mViewRef: WeakReference<LifecycleOwner>? = null
 
-    fun attachView(view: LifecycleOwner) {
-        mViewRef = WeakReference(view)
-        v = if (mViewRef != null) mViewRef!!.get() else null
+    fun attachView(owner: LifecycleOwner) {
+        mViewRef = WeakReference(owner)
+        v = mViewRef?.get() as V
     }
 
     fun detachView() {

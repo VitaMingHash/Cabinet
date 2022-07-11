@@ -19,7 +19,7 @@ import com.cannan.lib.utils.MainLooper
  * 2022/5/20
  *
  */
-class StartAddVPresenter : BaseVPresenter() {
+class StartAddVPresenter : BaseVPresenter<StartAddFragment>() {
 
     fun getList(billCode: String) {
         pool {

@@ -22,7 +22,7 @@ import java.util.concurrent.ScheduledFuture
 /**
  * 单次执行
  */
-fun BaseVPresenter.pool(runnable: Runnable) {
+fun BaseVPresenter<*>.pool(runnable: Runnable) {
     if (this.v is Activity) {
         Pool.instance.schedule(this.v as FragmentActivity, runnable)
     } else if (this.v is Fragment) {
@@ -30,11 +30,20 @@ fun BaseVPresenter.pool(runnable: Runnable) {
     }
 }
 
+/**
+ * 判断Presenter中的v是否为空
+ * @receiver BaseVPresenter<*>
+ * @return Boolean
+ */
+fun BaseVPresenter<*>.vNotNull(): Boolean {
+    return this.v != null
+}
+
 
 /**
  * 单次定时执行
  */
-fun BaseVPresenter.pool(delay: Long, runnable: Runnable): ScheduledFuture<*>? {
+fun BaseVPresenter<*>.pool(delay: Long, runnable: Runnable): ScheduledFuture<*>? {
     if (this.v is Activity) {
         return Pool.instance.schedule(this.v as FragmentActivity, delay, runnable)
     } else if (this.v is Fragment) {

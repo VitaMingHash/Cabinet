@@ -24,7 +24,7 @@ import java.util.concurrent.ScheduledFuture
  * 2022/5/20
  *
  */
-class DirectCheckVPresenter : BaseVPresenter() {
+class DirectCheckVPresenter : BaseVPresenter<DirectCheckFragment>() {
     var gridTask: ScheduledFuture<*>? = null
     var isGetingStatus = true
 

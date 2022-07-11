@@ -14,7 +14,7 @@ import com.cannan.lib.utils.TimeUtil
  * 2022/5/20
  *
  */
-class CheckMainVPresenter : BaseVPresenter() {
+class CheckMainVPresenter : BaseVPresenter<CheckMainFragment>() {
 
     fun addBill() {
         pool {

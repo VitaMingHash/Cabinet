@@ -13,7 +13,7 @@ import com.cannan.lib.utils.MainLooper
  * 2022/5/10
  * 计算药柜Presenter
  */
-class PickDrawerVPresenter : BaseVPresenter() {
+class PickDrawerVPresenter : BaseVPresenter<PickDrawerFragment>() {
 
 
     fun getGridList(drawerBean: DrawerBean) {

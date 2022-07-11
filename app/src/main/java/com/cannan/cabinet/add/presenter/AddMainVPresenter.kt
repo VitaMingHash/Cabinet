@@ -17,7 +17,7 @@ import com.cannan.lib.utils.TimeUtil
  * 2022/5/20
  *
  */
-class AddMainVPresenter : BaseVPresenter() {
+class AddMainVPresenter : BaseVPresenter<AddMainFragment>() {
 
     fun addBill() {
         pool {
@@ -26,12 +26,31 @@ class AddMainVPresenter : BaseVPresenter() {
                 LogUtil.e("11111", it)
             }
 
-            val addBillBean = AddBillBean(TimeUtil.getCurrentTime(), MainActivity.userCode, MainActivity.userName, MainActivity.userCode, 0, 0, 0, 1, 0)
+            val addBillBean = AddBillBean(
+                TimeUtil.getCurrentTime(),
+                MainActivity.userCode,
+                MainActivity.userName,
+                MainActivity.userCode,
+                0,
+                0,
+                0,
+                1,
+                0
+            )
             Bs.instance.getAddBillDao().insert(addBillBean)
 
             val unList = mutableListOf<UnAddBillBean>()
             drugList.forEach {
-                val unBillBean = UnAddBillBean(addBillBean.addBillCode, MainActivity.userCode, it.drugCode, it.name, it.kind, it.unit, 2, 0)
+                val unBillBean = UnAddBillBean(
+                    addBillBean.addBillCode,
+                    MainActivity.userCode,
+                    it.drugCode,
+                    it.name,
+                    it.kind,
+                    it.unit,
+                    2,
+                    0
+                )
                 unList.add(unBillBean)
             }
             Bs.instance.getUnAddBillDao().insert(unList)
@@ -44,16 +63,20 @@ class AddMainVPresenter : BaseVPresenter() {
             val list = Bs.instance.getAddBillDao().getUnAddedBill(MainActivity.userCode)
             val map = DrugData().getDrugMap()
             MainLooper.runOnUiThread {
-                list.observe(v as AddMainFragment){
-                    (v as AddMainFragment).showAddBill(it, map)
+                v?.let {
+                    list.observe(it) {
+                        v?.showAddBill(it, map)
+                    }
                 }
             }
 
             val addList = Bs.instance.getAddBillDao().getAddBill(MainActivity.userCode)
             val addmap = DrugData().getDrugMap()
             MainLooper.runOnUiThread {
-                addList.observe(v as AddMainFragment){
-                    (v as AddMainFragment).showAddedBill(it, addmap)
+                v?.let {
+                    addList.observe(it) {
+                        v?.showAddedBill(it, addmap)
+                    }
                 }
             }
         }

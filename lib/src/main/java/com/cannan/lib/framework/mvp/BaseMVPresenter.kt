@@ -14,12 +14,12 @@ import java.lang.reflect.ParameterizedType
 open class BaseMVPresenter<V : LifecycleOwner, M : IModel> {
     var v: V? = null
     var m: M? = null
-    lateinit var mViewRef: WeakReference<LifecycleOwner>
+    private var mViewRef: WeakReference<LifecycleOwner>? = null
 
     fun attachView(owner: LifecycleOwner) {
         initVM()
         mViewRef = WeakReference(owner)
-        v = mViewRef.get() as V
+        v = mViewRef?.get() as V
         m?.v = v
     }
 
@@ -27,7 +27,7 @@ open class BaseMVPresenter<V : LifecycleOwner, M : IModel> {
         if (mViewRef != null) {
             mViewRef?.clear()
         }
-        mViewRef.clear()
+        mViewRef = null
         v = null
         m = null
     }

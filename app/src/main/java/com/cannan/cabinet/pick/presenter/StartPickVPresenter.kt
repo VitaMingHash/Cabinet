@@ -17,7 +17,7 @@ import com.cannan.lib.utils.MainLooper
  * 2022/5/20
  *
  */
-class StartPickVPresenter : BaseVPresenter() {
+class StartPickVPresenter : BaseVPresenter<StartPickFragment>() {
 
     fun getList(billCode: String) {
         pool {

@@ -10,6 +10,7 @@ import com.cannan.cabinet.data.CabinetData
 import com.cannan.cabinet.data.DrugData
 import com.cannan.cabinet.room.bean.CabinetBean
 import com.cannan.cabinet.room.bean.UnAddBillBean
+import com.cannan.cabinet.vNotNull
 import com.cannan.lib.framework.vp.BaseVPresenter
 import com.cannan.lib.utils.LogUtil
 import com.cannan.lib.view.dialog.ClickBean
@@ -22,7 +23,7 @@ import com.cannan.lib.view.dialog.DialogTool
  * 2022/5/10
  * 加药
  */
-class AddVPresenter : BaseVPresenter() {
+class AddVPresenter : BaseVPresenter<AddActivity>() {
     var putBeanList: MutableList<PutAddBean> = mutableListOf()
 
     fun measureDrawer(addBean: AddBillMainBean<UnAddBillBean>) {
@@ -94,20 +95,24 @@ class AddVPresenter : BaseVPresenter() {
             var removeSet = mutableSetOf<String>()
             drugCodeSet.forEach { drugCode ->
                 dataToDrawerMap[drugCode]?.forEach {
-                    val drawerNum = drawerMap[it.drawerCode]!!.width * drawerMap[it.drawerCode]!!.height
+                    val drawerNum =
+                        drawerMap[it.drawerCode]!!.width * drawerMap[it.drawerCode]!!.height
                     //当容量足够
                     if (drawerNum - it.num > drugMaps[drugCode]!!.num) {
                         LogUtil.e("111")
                         val putBean = PutAddBean()
-                        putBean.cabinetCode = drawerMapToParams[drawerMap[it.drawerCode]!!.paramCode]!!.deviceCode
-                        putBean.cabinetName = drawerMapToParams[drawerMap[it.drawerCode]!!.paramCode]!!.deviceName
+                        putBean.cabinetCode =
+                            drawerMapToParams[drawerMap[it.drawerCode]!!.paramCode]!!.deviceCode
+                        putBean.cabinetName =
+                            drawerMapToParams[drawerMap[it.drawerCode]!!.paramCode]!!.deviceName
                         putBean.drawerCode = it.drawerCode
                         putBean.drawerName = drawerMap[it.drawerCode]!!.deviceName
                         putBean.drugCode = drugCode
                         putBean.kind = drugMaps[drugCode]!!.kind
                         putBean.name = drugMaps[drugCode]!!.name
                         putBean.num = drugMaps[drugCode]!!.num
-                        putBean.position = drawerMapToParams[drawerMap[it.drawerCode]!!.paramCode]!!.deviceName + " " + drawerMap[it.drawerCode]!!.deviceName
+                        putBean.position =
+                            drawerMapToParams[drawerMap[it.drawerCode]!!.paramCode]!!.deviceName + " " + drawerMap[it.drawerCode]!!.deviceName
                         putBean.unit = drugMaps[drugCode]!!.unit
                         putBean.cabinetBean = drawerMap[it.drawerCode]!!
                         if (drugMaps[drugCode]!!.status == 0) {
@@ -127,8 +132,7 @@ class AddVPresenter : BaseVPresenter() {
             }
 
 
-
-            (v as AddActivity).showList(putBeanList)
+            v?.showList(putBeanList)
 
 //            /**
 //             * 获取药品规格
@@ -263,7 +267,11 @@ class AddVPresenter : BaseVPresenter() {
     }
 
 
-    fun forDrawer(drawMap: MutableMap<String, MutableList<CabinetBean>>, cabinetMap: MutableMap<String, CabinetBean>, un: UnAddBillBean) {
+    fun forDrawer(
+        drawMap: MutableMap<String, MutableList<CabinetBean>>,
+        cabinetMap: MutableMap<String, CabinetBean>,
+        un: UnAddBillBean
+    ) {
 
         /**
          * 遍历获取合适的抽屉
@@ -281,7 +289,8 @@ class AddVPresenter : BaseVPresenter() {
                     putBean.kind = un.kind
                     putBean.name = un.name
                     putBean.num = un.num
-                    putBean.position = cabinetMap[cabinetBean.paramCode]?.deviceName + " " + cabinetBean.deviceName
+                    putBean.position =
+                        cabinetMap[cabinetBean.paramCode]?.deviceName + " " + cabinetBean.deviceName
                     putBean.unit = un.unit
                     putBean.cabinetBean = cabinetBean
                     putBeanList.add(putBean)
@@ -342,26 +351,29 @@ class AddVPresenter : BaseVPresenter() {
 
         if (drugCodeSet.size > drawerSet.size) {
             DialogTool.Build(v as AddActivity)
-                    .setContentType(ContentType.STR)
-                    .setContentStr("空间不足")
-                    .setCenterButtonMsg(ClickBean("确认") {
-                        DialogTool@ it.dismiss()
-                    })
-                    .setSize(300, 150)
-                    .build()
-                    ?.show()
+                .setContentType(ContentType.STR)
+                .setContentStr("空间不足")
+                .setCenterButtonMsg(ClickBean("确认") {
+                    DialogTool@ it.dismiss()
+                })
+                .setSize(300, 150)
+                .build()
+                ?.show()
         } else {
             drugCodeSet.forEachIndexed { index, s ->
                 val putBean = PutAddBean()
-                putBean.cabinetCode = drawerMap[drawerMap[drawerSet.toList()[index]]!!.paramCode]!!.deviceCode
-                putBean.cabinetName = drawerMap[drawerMap[drawerSet.toList()[index]]!!.paramCode]!!.deviceName
+                putBean.cabinetCode =
+                    drawerMap[drawerMap[drawerSet.toList()[index]]!!.paramCode]!!.deviceCode
+                putBean.cabinetName =
+                    drawerMap[drawerMap[drawerSet.toList()[index]]!!.paramCode]!!.deviceName
                 putBean.drawerCode = drawerSet.toList()[index]
                 putBean.drawerName = drawerMap[drawerSet.toList()[index]]!!.deviceName
                 putBean.drugCode = s
                 putBean.kind = drugMaps[s]!!.kind
                 putBean.name = drugMaps[s]!!.name
                 putBean.num = drugMaps[s]!!.num
-                putBean.position = drawerMap[drawerMap[drawerSet.toList()[index]]!!.paramCode]!!.deviceName + " " + drawerMap[drawerSet.toList()[index]]!!.deviceName
+                putBean.position =
+                    drawerMap[drawerMap[drawerSet.toList()[index]]!!.paramCode]!!.deviceName + " " + drawerMap[drawerSet.toList()[index]]!!.deviceName
                 putBean.unit = drugMaps[s]!!.unit
                 putBean.cabinetBean = drawerMap[drawerSet.toList()[index]]!!
                 if (drugMaps[s]!!.status == 0) {
@@ -376,10 +388,11 @@ class AddVPresenter : BaseVPresenter() {
 
     fun reload() {
         pool {
-            var list = Bs.instance.getUnAddBillDao().getAddBillCode((v as AddActivity).checkBean.addBillCode)
-            (v as AddActivity).checkBean.list = list.toMutableList()
+            var list = Bs.instance.getUnAddBillDao()
+                .getAddBillCode((v as AddActivity).checkBean.addBillCode)
+            v?.checkBean?.list = list.toMutableList()
             LogUtil.e("33sh", (v as AddActivity).checkBean)
-            measureDrawer((v as AddActivity).checkBean)
+            v?.checkBean?.let { measureDrawer(it) }
         }
     }
 
@@ -440,12 +453,6 @@ class AddVPresenter : BaseVPresenter() {
                     }
                 }
             }
-
-
-
-
-
-
 
 
         }

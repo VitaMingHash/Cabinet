@@ -2,6 +2,7 @@ package com.cannan.lib.framework.vp
 
 import android.os.Bundle
 import android.util.Log
+import androidx.lifecycle.LifecycleOwner
 import com.cannan.lib.framework.mvc.BaseActivity
 import java.lang.reflect.ParameterizedType
 
@@ -10,7 +11,7 @@ import java.lang.reflect.ParameterizedType
  * 2022/5/6
  *
  */
-abstract class BaseVPActivity<P : BaseVPresenter> : BaseActivity(){
+abstract class BaseVPActivity<P : BaseVPresenter<out LifecycleOwner>> : BaseActivity(){
     protected var p: P? = null
 
     fun initPresenter() {

@@ -12,7 +12,7 @@ import com.cannan.lib.utils.TimeUtil
  * 2022/5/16
  *
  */
-class CreatePickVPresenter : BaseVPresenter() {
+class CreatePickVPresenter : BaseVPresenter<CreatePickActivity>() {
 
 
     fun getDrugList() {

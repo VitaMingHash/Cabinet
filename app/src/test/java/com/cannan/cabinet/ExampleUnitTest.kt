@@ -1,9 +1,11 @@
 package com.cannan.cabinet
 
+import android.view.View
 import com.cannan.cabinet.utils.aop.DateUtil
 import com.cannan.lib.threadpool.Pool
 import com.cannan.lib.utils.LogUtil
 import org.junit.Test
+import java.math.BigDecimal
 
 import java.text.SimpleDateFormat
 
@@ -15,22 +17,8 @@ import java.text.SimpleDateFormat
 class ExampleUnitTest {
     @Test
     fun addition_isCorrect() {
-//        Pool.instance.scheduleWithFixedDelay(0, 100) {
-            test()
-//        }
-
+        val te: BigDecimal? = null
+        println("1111:"+ te.hashCode())
     }
-
-    fun test() {
-        var list = mutableListOf<Boolean>()
-        for (index in 1..64) {
-            list.add(true)
-        }
-        list.forEachIndexed { index, b ->
-
-        }
-        println("123123213123")
-    }
-
 
 }

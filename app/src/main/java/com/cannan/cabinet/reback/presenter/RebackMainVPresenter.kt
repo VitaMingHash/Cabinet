@@ -13,7 +13,7 @@ import com.cannan.lib.utils.MainLooper
  * 2022/5/20
  *
  */
-class RebackMainVPresenter : BaseVPresenter() {
+class RebackMainVPresenter : BaseVPresenter<RebackMainFragment>() {
 
 
     fun getAddBill() {

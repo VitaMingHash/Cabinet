@@ -14,7 +14,7 @@ import com.cannan.lib.utils.MainLooper
  * 2022/5/10
  * 计算药柜Presenter
  */
-class CheckDrawerVPresenter : BaseVPresenter() {
+class CheckDrawerVPresenter : BaseVPresenter<CheckDrawerFragment>() {
 
     fun getGridList(drawerBean: CheckBean) {
         pool {

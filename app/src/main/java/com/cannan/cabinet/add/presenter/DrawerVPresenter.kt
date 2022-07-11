@@ -1,5 +1,6 @@
 package com.cannan.cabinet.add.presenter
 
+import com.cannan.cabinet.add.activity.DrawerActivity
 import com.cannan.cabinet.pool
 import com.cannan.cabinet.add.bean.*
 import com.cannan.cabinet.add.fragments.DrawerFragment
@@ -13,7 +14,7 @@ import com.cannan.lib.utils.MainLooper
  * 2022/5/10
  * 计算药柜Presenter
  */
-class DrawerVPresenter : BaseVPresenter() {
+class DrawerVPresenter : BaseVPresenter<DrawerActivity>() {
 
     fun getGridList(drawerBean: DrawerBean) {
         pool {

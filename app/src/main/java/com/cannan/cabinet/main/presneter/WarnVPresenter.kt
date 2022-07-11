@@ -10,7 +10,7 @@ import com.cannan.lib.framework.vp.BaseVPresenter
  * 2022/5/10
  * 计算药柜Presenter
  */
-class WarnVPresenter : BaseVPresenter() {
+class WarnVPresenter : BaseVPresenter<WarnActivity>() {
 
     fun getWarningNum() {
         Bs.instance.getWarningDao().getAll().observe(v as WarnActivity) {

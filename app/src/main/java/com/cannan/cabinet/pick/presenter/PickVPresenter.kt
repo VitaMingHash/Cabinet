@@ -3,6 +3,7 @@ package com.cannan.cabinet.pick.presenter
 import com.cannan.cabinet.add.bean.PutAddBean
 import com.cannan.cabinet.pool
 import com.cannan.cabinet.Bs
+import com.cannan.cabinet.pick.activity.PickActivity
 import com.cannan.cabinet.pick.bean.PickBillMainBean
 import com.cannan.cabinet.room.bean.UnPickBillBean
 import com.cannan.lib.fa
@@ -14,7 +15,7 @@ import com.cannan.lib.framework.vp.BaseVPresenter
  * 2022/5/10
  * 加药
  */
-class PickVPresenter : BaseVPresenter() {
+class PickVPresenter : BaseVPresenter<PickActivity>() {
     var putBeanList: MutableList<PutAddBean> = mutableListOf()
 
     fun measureDrawer(bean: PickBillMainBean<UnPickBillBean>) {

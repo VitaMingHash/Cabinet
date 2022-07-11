@@ -1,6 +1,7 @@
 package com.cannan.cabinet.add.presenter
 
 import com.cannan.cabinet.Bs
+import com.cannan.cabinet.add.fragments.AddMenuFragment
 import com.cannan.cabinet.pool
 import com.cannan.lib.framework.vp.BaseVPresenter
 import com.cannan.lib.utils.LogUtil
@@ -10,7 +11,7 @@ import com.cannan.lib.utils.LogUtil
  * 2022/5/20
  *
  */
-class AddMenuVPresenter : BaseVPresenter() {
+class AddMenuVPresenter : BaseVPresenter<AddMenuFragment>() {
 
     fun getBillDetail(addBillCode: String) {
         pool {
