@@ -10,6 +10,6 @@ import java.lang.annotation.RetentionPolicy
  * 2022/4/29
  *
  */
-@Target(AnnotationTarget.FUNCTION)
+@Target(AnnotationTarget.FUNCTION, AnnotationTarget.PROPERTY_GETTER, AnnotationTarget.PROPERTY_SETTER)
 @Retention(RetentionPolicy.RUNTIME)
 annotation class Track()

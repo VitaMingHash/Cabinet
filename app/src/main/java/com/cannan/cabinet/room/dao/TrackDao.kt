@@ -21,7 +21,7 @@ interface TrackDao {
     fun insert(bean: MutableList<TrackBean>)
 
 
-    @Track
+
     @Query("select * from track")
     fun getTrack(): List<TrackBean>
 }

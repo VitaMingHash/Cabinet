@@ -18,13 +18,7 @@ import java.text.SimpleDateFormat
 class ExampleUnitTest {
     @Test
     fun addition_isCorrect() {
-        test()
-
     }
 
-    @Track
-    fun test(){
-
-    }
 
 }
