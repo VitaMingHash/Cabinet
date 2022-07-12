@@ -14,7 +14,11 @@ import com.cannan.lib.threadpool.Pool
  * 2022/5/6
  *
  */
-@Database(entities = [TrackBean::class, ForbiddenGridBean::class, CheckDrugBean::class, ArgumentBean::class, WarnBillBean::class, ParameterBean::class, UnPickBillBean::class, PickBillBean::class, PickDetailBean::class, PutMsgBean::class, Test::class, Test3::class, UnAddBillBean::class, CabinetBean::class, DrugBean::class, UserBean::class, DataBean::class, AddBillBean::class, AddDetailBean::class, LogBean::class], version = 1, exportSchema = false)
+@Database(
+    entities = [CrashBean::class, TrackBean::class, ForbiddenGridBean::class, CheckDrugBean::class, ArgumentBean::class, WarnBillBean::class, ParameterBean::class, UnPickBillBean::class, PickBillBean::class, PickDetailBean::class, PutMsgBean::class, Test::class, Test3::class, UnAddBillBean::class, CabinetBean::class, DrugBean::class, UserBean::class, DataBean::class, AddBillBean::class, AddDetailBean::class, LogBean::class],
+    version = 1,
+    exportSchema = false
+)
 abstract class Bs : RoomDatabase() {
     abstract fun getTestDao(): TestDao
     abstract fun getCabinetDao(): CabinetDao
@@ -35,6 +39,7 @@ abstract class Bs : RoomDatabase() {
     abstract fun getForbiddenGridDao(): ForbiddenGridDao
     abstract fun getLogDao(): LogDao
     abstract fun getTrackDao(): TrackDao
+    abstract fun getCrashDao(): CrashDao
 
     companion object {
         val instance = getInstance.INSTANCE
@@ -42,13 +47,13 @@ abstract class Bs : RoomDatabase() {
 
     private object getInstance {
         val INSTANCE: Bs = Room.databaseBuilder(
-                MyApplication.instance,
-                Bs::class.java,
-                "DY.db"
+            MyApplication.instance,
+            Bs::class.java,
+            "DY.db"
         )
-                .setTransactionExecutor(Pool.instance.initFixedPool())
-                .setQueryExecutor(Pool.instance.initFixedPool())
-                .build()
+            .setTransactionExecutor(Pool.instance.initFixedPool())
+            .setQueryExecutor(Pool.instance.initFixedPool())
+            .build()
     }
 
 }
