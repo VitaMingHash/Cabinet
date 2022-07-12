@@ -43,9 +43,9 @@ android {
     kotlinOptions {
         jvmTarget = '1.8'
     }
-    dexOptions {
-        jumboMode = true
-    }
+//    dexOptions {
+//        jumboMode = true
+//    }
 
     sourceSets {
         main {

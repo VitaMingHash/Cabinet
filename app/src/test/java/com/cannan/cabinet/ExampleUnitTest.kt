@@ -2,6 +2,7 @@ package com.cannan.cabinet
 
 import android.view.View
 import com.cannan.cabinet.utils.aop.DateUtil
+import com.cannan.cabinet.utils.aop.track.Track
 import com.cannan.lib.threadpool.Pool
 import com.cannan.lib.utils.LogUtil
 import org.junit.Test
@@ -17,8 +18,7 @@ import java.text.SimpleDateFormat
 class ExampleUnitTest {
     @Test
     fun addition_isCorrect() {
-        val te: BigDecimal? = null
-        println("1111:"+ te.hashCode())
     }
+
 
 }

@@ -7,7 +7,6 @@ import com.cannan.cabinet.R
 import com.cannan.cabinet.controltask.enduring.EnduringTaskManager
 import com.cannan.cabinet.controltask.enduring.FUNCTIONLOCK
 import com.cannan.cabinet.pool
-import com.cannan.lib.aop.click.ClickSingle
 import com.cannan.lib.framework.mvc.BaseActivity
 import com.cannan.lib.framework.mvp.BaseMVPActivity
 import com.cannan.lib.framework.mvp.BaseMVPresenter
@@ -16,7 +15,6 @@ import com.cannan.lib.utils.LogUtil
 import kotlinx.android.synthetic.main.activity_control.*
 
 class ControlActivity : BaseActivity() {
-    private val testt: View? = View(this)
 
     override fun getLayoutId(): Int? {
         return R.layout.activity_control

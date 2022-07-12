@@ -1,4 +1,4 @@
-package com.cannan.lib.aop.monitor
+package com.cannan.cabinet.utils.aop.monitor
 
 import android.util.Log
 import com.cannan.lib.utils.LogUtil
@@ -28,7 +28,7 @@ class MonitorAspect {
         stringBuffer.append("Method: ")
         stringBuffer.append(proceedingJoinPoint.signature)
         val traceElements = Thread.currentThread().stackTrace
-        val element = traceElements[3]
+        val element = traceElements[4]
         stringBuffer.append(" (" + element.fileName + ":" + element.lineNumber + ") ")
         stringBuffer.append("\t\t")
         stringBuffer.append("Expend Time: ")

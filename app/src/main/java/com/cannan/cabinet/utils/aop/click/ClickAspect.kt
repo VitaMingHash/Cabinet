@@ -1,4 +1,4 @@
-package com.cannan.lib.aop.click
+package com.cannan.cabinet.utils.aop.click
 
 import android.util.Log
 import android.util.LruCache

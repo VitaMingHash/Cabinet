@@ -89,7 +89,7 @@ class MainActivity : BaseVPActivity<MainVPresenter>() {
 
 
     override fun initView() {
-        LoadingUtil.create(LoadingType.LOADING, this, "正在初始化").show()
+//        LoadingUtil.create(LoadingType.LOADING, this, "正在初始化").show()
         system.clickSingle {
             showFragment(SystemManagerFragment())
         }
@@ -1102,7 +1102,7 @@ class MainActivity : BaseVPActivity<MainVPresenter>() {
      */
     fun initLightStatus() {
         for (index in 0..5) {
-            closeGridLight(index)
+             closeGridLight(index)
         }
         SmartControlEntrance.getInstance().sendMessage(
             SmartSendInfo.Builder()

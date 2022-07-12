@@ -1,4 +1,4 @@
-package com.cannan.lib.aop.monitor
+package com.cannan.cabinet.utils.aop.monitor
 
 import java.lang.annotation.Retention
 import java.lang.annotation.RetentionPolicy

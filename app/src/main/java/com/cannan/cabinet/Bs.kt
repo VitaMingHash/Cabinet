@@ -14,7 +14,7 @@ import com.cannan.lib.threadpool.Pool
  * 2022/5/6
  *
  */
-@Database(entities = [ForbiddenGridBean::class, CheckDrugBean::class, ArgumentBean::class, WarnBillBean::class, ParameterBean::class, UnPickBillBean::class, PickBillBean::class, PickDetailBean::class, PutMsgBean::class, Test::class, Test3::class, UnAddBillBean::class, CabinetBean::class, DrugBean::class, UserBean::class, DataBean::class, AddBillBean::class, AddDetailBean::class, LogBean::class], version = 1, exportSchema = false)
+@Database(entities = [TrackBean::class, ForbiddenGridBean::class, CheckDrugBean::class, ArgumentBean::class, WarnBillBean::class, ParameterBean::class, UnPickBillBean::class, PickBillBean::class, PickDetailBean::class, PutMsgBean::class, Test::class, Test3::class, UnAddBillBean::class, CabinetBean::class, DrugBean::class, UserBean::class, DataBean::class, AddBillBean::class, AddDetailBean::class, LogBean::class], version = 1, exportSchema = false)
 abstract class Bs : RoomDatabase() {
     abstract fun getTestDao(): TestDao
     abstract fun getCabinetDao(): CabinetDao
@@ -34,6 +34,7 @@ abstract class Bs : RoomDatabase() {
     abstract fun getCheckDrugDao(): CheckDrugDao
     abstract fun getForbiddenGridDao(): ForbiddenGridDao
     abstract fun getLogDao(): LogDao
+    abstract fun getTrackDao(): TrackDao
 
     companion object {
         val instance = getInstance.INSTANCE
