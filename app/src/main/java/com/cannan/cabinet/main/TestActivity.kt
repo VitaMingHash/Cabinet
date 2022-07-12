@@ -28,8 +28,7 @@ class TestActivity : AppCompatActivity() {
     }
 
     fun test() {
-        Pool.instance.schedule(this) {
-            TrackManager.addTrack(arrayOf("1", "2"))
-        }
+        val s :String? = null
+        s!!.length
     }
 }
