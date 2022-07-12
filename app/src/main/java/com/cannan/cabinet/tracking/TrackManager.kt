@@ -19,9 +19,11 @@ import com.sun.jna.StringArray
  * 埋点上传
  */
 object TrackManager {
-    private var trackManagerList = mutableListOf<TrackBean>()
     lateinit var iTrackAidlInterface: ITrackAidlInterface
 
+    /**
+     * 初始化
+     */
     fun initTrackService() {
         val intentService = Intent(MyApplication.instance, TrackService::class.java)
         MyApplication.instance.bindService(
@@ -48,9 +50,10 @@ object TrackManager {
      * @param parameters Array<String> 参数值
      */
     fun addTrack(method: String, location: String, parameters: Array<String>) {
-        if (ServiceUtil.isServiceRunning(MyApplication.instance, "TrackService")) {
-            initTrackService()
+        var stringBuffer = StringBuffer()
+        for (parameter in parameters) {
+            stringBuffer.append(parameter)
         }
-        iTrackAidlInterface.sendLog(method, location, parameters.toString())
+        iTrackAidlInterface.sendLog(method, location, stringBuffer.toString())
     }
 }

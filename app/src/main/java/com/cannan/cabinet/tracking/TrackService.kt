@@ -8,6 +8,7 @@ import com.cannan.cabinet.IAcceptAidlInterface
 import com.cannan.cabinet.ITrackAidlInterface
 import com.cannan.cabinet.room.bean.TrackBean
 import com.cannan.cabinet.warning.WarningBean
+import com.cannan.lib.threadpool.Pool
 import com.cannan.lib.utils.LogUtil
 import org.greenrobot.eventbus.EventBus
 
@@ -41,6 +42,9 @@ class TrackService : Service() {
         var insertList = mutableListOf<TrackBean>()
         insertList.addAll(trackList)
         trackList.clear()
-        Bs.instance.getTrackDao().insert(insertList)
+        Pool.instance.schedule{
+            Bs.instance.getTrackDao().insert(insertList)
+            insertList.clear()
+        }
     }
 }

@@ -24,4 +24,8 @@ class TrackBean {
     @PrimaryKey(autoGenerate = true)
     @ColumnInfo(name = "code")
     var code: Int = 0
+    override fun toString(): String {
+        return "TrackBean(method='$method', time=$time, persongName='$persongName', persongCode='$persongCode', location='$location', parameters='$parameters', code=$code)"
+    }
+
 }

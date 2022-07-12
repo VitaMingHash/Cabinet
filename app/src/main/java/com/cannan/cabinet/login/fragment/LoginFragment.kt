@@ -17,9 +17,9 @@ import com.cannan.cabinet.main.SplashActivity
 import com.cannan.cabinet.room.bean.LogBean
 import com.cannan.cabinet.room.bean.UserBean
 import com.cannan.cabinet.utils.aop.AlertUtil
+import com.cannan.cabinet.utils.aop.monitor.Monitor
 import com.cannan.cabinet.utils.aop.toast.ToastType
 import com.cannan.cabinet.utils.aop.toast.ToastUtil
-import com.cannan.lib.aop.monitor.Monitor
 import com.cannan.lib.clickSingle
 import com.cannan.lib.framework.mvc.BaseFragment
 import com.cannan.lib.utils.MainLooper

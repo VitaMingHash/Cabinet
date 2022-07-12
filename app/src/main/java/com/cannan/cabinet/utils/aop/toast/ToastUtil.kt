@@ -12,7 +12,6 @@ import android.widget.*
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.FragmentActivity
 import com.cannan.cabinet.R
-import com.cannan.lib.aop.click.ClickSingle
 import com.cannan.lib.threadpool.Pool
 import com.cannan.lib.utils.LogUtil
 import java.util.concurrent.ScheduledFuture

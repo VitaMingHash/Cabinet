@@ -19,7 +19,9 @@ class ServiceUtil {
                 return false
             }
             for (index in 0..seviceList.size) {
-                if (seviceList.get(index).service.className == className) {
+                LogUtil.e("0000", seviceList.size)
+                if (seviceList[index].service.className == className) {
+                    LogUtil.e("1111", seviceList[index].service.className)
                     isRunning = true
                     break
                 }

@@ -1,4 +1,4 @@
-package com.cannan.lib.aop.click
+package com.cannan.cabinet.utils.aop.click
 
 import java.lang.annotation.Retention
 import java.lang.annotation.RetentionPolicy
