@@ -10,6 +10,7 @@ import com.cannan.cabinet.ITrackAidlInterface
 import com.cannan.cabinet.MyApplication
 import com.cannan.cabinet.room.bean.TrackBean
 import com.cannan.cabinet.warning.AcceptWarningService
+import com.cannan.lib.utils.LogUtil
 import com.cannan.lib.utils.ServiceUtil
 import com.sun.jna.StringArray
 
@@ -20,11 +21,13 @@ import com.sun.jna.StringArray
  */
 object TrackManager {
     lateinit var iTrackAidlInterface: ITrackAidlInterface
+    var keepDays = 20
 
     /**
      * 初始化
      */
-    fun initTrackService() {
+    fun initTrackService(days: Int = 20) {
+        keepDays = days
         val intentService = Intent(MyApplication.instance, TrackService::class.java)
         MyApplication.instance.bindService(
             intentService,
@@ -43,17 +46,34 @@ object TrackManager {
         }
     }
 
+
     /**
      * 添加日志
-     * @param method String 方法
-     * @param location String 调用位置
      * @param parameters Array<String> 参数值
      */
-    fun addTrack(method: String, location: String, parameters: Array<String>) {
+    fun addTrack(parameters: Array<String>) {
         var stringBuffer = StringBuffer()
         for (parameter in parameters) {
             stringBuffer.append(parameter)
         }
-        iTrackAidlInterface.sendLog(method, location, stringBuffer.toString())
+        val element = Thread.currentThread().stackTrace[3]
+        iTrackAidlInterface.sendLog("", element.toString(), stringBuffer.toString())
     }
+
+
+    /**
+     * 添加日志
+     * @param remark String 备注
+     * @param parameters Array<String> 参数值
+     */
+    fun addTrack(remark: String, parameters: Array<String>) {
+        var stringBuffer = StringBuffer()
+        for (parameter in parameters) {
+            stringBuffer.append(parameter)
+        }
+        val element = Thread.currentThread().stackTrace[3]
+        iTrackAidlInterface.sendLog(remark, element.toString(), stringBuffer.toString())
+    }
+
+
 }

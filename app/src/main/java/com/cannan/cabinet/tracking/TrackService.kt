@@ -24,15 +24,14 @@ class TrackService : Service() {
         return iTrackAidlInterface as IBinder
     }
 
-
     private val iTrackAidlInterface: ITrackAidlInterface = object : ITrackAidlInterface.Stub() {
         override fun sendLog(method: String, location: String, parameters: String) {
             var trackBean = TrackBean()
-            trackBean.method = method
+            trackBean.remark = method
             trackBean.location = location
             trackBean.parameters = parameters
             trackList.add(trackBean)
-            if (trackList.size >= 30) {
+            if (trackList.size >= 3) {
                 insertList()
             }
         }
@@ -42,9 +41,22 @@ class TrackService : Service() {
         var insertList = mutableListOf<TrackBean>()
         insertList.addAll(trackList)
         trackList.clear()
-        Pool.instance.schedule{
+        Pool.instance.schedule {
             Bs.instance.getTrackDao().insert(insertList)
+            detectKeepDay()
             insertList.clear()
         }
+    }
+
+    /**
+     * 检测保存天数，超过天数删除
+     */
+    private fun detectKeepDay() {
+        var times = System.currentTimeMillis() - TrackManager.keepDays * 24 * 60 * 60
+        var detectList = Bs.instance.getTrackDao().getTrack(times)
+        if(detectList.isEmpty()){
+            return
+        }
+        Bs.instance.getTrackDao().delete(detectList)
     }
 }
