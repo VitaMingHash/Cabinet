@@ -52,7 +52,7 @@ class TrackService : Service() {
      * 检测保存天数，超过天数删除
      */
     private fun detectKeepDay() {
-        var times = System.currentTimeMillis() - TrackManager.keepDays * 24 * 60 * 60
+        var times = System.currentTimeMillis() - TrackManager.keepDays * 86400000
         var detectList = Bs.instance.getTrackDao().getTrack(times)
         if(detectList.isEmpty()){
             return
