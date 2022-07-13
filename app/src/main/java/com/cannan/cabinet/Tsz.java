@@ -2,6 +2,11 @@ package com.cannan.cabinet;
 
 import android.os.Parcel;
 import android.os.Parcelable;
+import android.util.Log;
+
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
 
 /**
  * @author Ming
@@ -64,4 +69,37 @@ public class Tsz implements Parcelable {
             return new Tsz[size];
         }
     };
+
+    public static void copyfile(File fromFile, File toFile, Boolean rewrite) {
+        if (!fromFile.exists()) {
+            return;
+        }
+        if (!fromFile.isFile()) {
+            return;
+        }
+        if (!fromFile.canRead()) {
+            return;
+        }
+        if (!toFile.getParentFile().exists()) {
+            toFile.getParentFile().mkdirs();
+        }
+        if (toFile.exists() && rewrite) {
+            toFile.delete();
+        }
+        try {
+            FileInputStream fosfrom = new FileInputStream(fromFile);
+            FileOutputStream fosto = new FileOutputStream(toFile);
+            byte bt[] = new byte[1024];
+            int c;
+            while ((c = fosfrom.read(bt)) > 0) {
+                fosto.write(bt, 0, c); //将内容写到新文件当中
+            }
+            fosfrom.close();
+            fosto.close();
+        } catch (Exception ex) {
+            Log.e("readfile", ex.getMessage());
+        }
+    }
+
+
 }
