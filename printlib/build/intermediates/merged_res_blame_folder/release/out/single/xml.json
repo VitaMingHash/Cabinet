@@ -1,0 +1,22 @@
+[
+    {
+        "merged": "com.example.printlib-merged_res-20:/xml/standalone_badge.xml",
+        "source": "com.example.printlib-material-1.4.0-3:/xml/standalone_badge.xml"
+    },
+    {
+        "merged": "com.example.printlib-merged_res-20:/xml/standalone_badge_gravity_top_start.xml",
+        "source": "com.example.printlib-material-1.4.0-3:/xml/standalone_badge_gravity_top_start.xml"
+    },
+    {
+        "merged": "com.example.printlib-merged_res-20:/xml/standalone_badge_gravity_bottom_start.xml",
+        "source": "com.example.printlib-material-1.4.0-3:/xml/standalone_badge_gravity_bottom_start.xml"
+    },
+    {
+        "merged": "com.example.printlib-merged_res-20:/xml/standalone_badge_offset.xml",
+        "source": "com.example.printlib-material-1.4.0-3:/xml/standalone_badge_offset.xml"
+    },
+    {
+        "merged": "com.example.printlib-merged_res-20:/xml/standalone_badge_gravity_bottom_end.xml",
+        "source": "com.example.printlib-material-1.4.0-3:/xml/standalone_badge_gravity_bottom_end.xml"
+    }
+]

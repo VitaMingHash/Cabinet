@@ -1,0 +1,14 @@
+[
+    {
+        "merged": "com.example.printlib-merged_res-20:/interpolator-v21/mtrl_linear_out_slow_in.xml",
+        "source": "com.example.printlib-material-1.4.0-3:/interpolator-v21/mtrl_linear_out_slow_in.xml"
+    },
+    {
+        "merged": "com.example.printlib-merged_res-20:/interpolator-v21/mtrl_fast_out_slow_in.xml",
+        "source": "com.example.printlib-material-1.4.0-3:/interpolator-v21/mtrl_fast_out_slow_in.xml"
+    },
+    {
+        "merged": "com.example.printlib-merged_res-20:/interpolator-v21/mtrl_fast_out_linear_in.xml",
+        "source": "com.example.printlib-material-1.4.0-3:/interpolator-v21/mtrl_fast_out_linear_in.xml"
+    }
+]

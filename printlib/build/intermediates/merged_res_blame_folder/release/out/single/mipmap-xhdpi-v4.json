@@ -1,0 +1,10 @@
+[
+    {
+        "merged": "com.example.printlib-merged_res-20:/mipmap-xhdpi-v4/ic_launcher.webp",
+        "source": "com.example.printlib-main-21:/mipmap-xhdpi/ic_launcher.webp"
+    },
+    {
+        "merged": "com.example.printlib-merged_res-20:/mipmap-xhdpi-v4/ic_launcher_round.webp",
+        "source": "com.example.printlib-main-21:/mipmap-xhdpi/ic_launcher_round.webp"
+    }
+]

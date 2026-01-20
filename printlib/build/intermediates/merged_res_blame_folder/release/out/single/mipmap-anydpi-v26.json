@@ -1,0 +1,10 @@
+[
+    {
+        "merged": "com.example.printlib-merged_res-20:/mipmap-anydpi-v26/ic_launcher_round.xml",
+        "source": "com.example.printlib-main-21:/mipmap-anydpi-v26/ic_launcher_round.xml"
+    },
+    {
+        "merged": "com.example.printlib-merged_res-20:/mipmap-anydpi-v26/ic_launcher.xml",
+        "source": "com.example.printlib-main-21:/mipmap-anydpi-v26/ic_launcher.xml"
+    }
+]

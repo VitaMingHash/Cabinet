@@ -1,0 +1,10 @@
+[
+    {
+        "merged": "com.example.printlib-merged_res-20:/layout-v26/mtrl_calendar_month.xml",
+        "source": "com.example.printlib-material-1.4.0-3:/layout-v26/mtrl_calendar_month.xml"
+    },
+    {
+        "merged": "com.example.printlib-merged_res-20:/layout-v26/abc_screen_toolbar.xml",
+        "source": "com.example.printlib-appcompat-1.3.0-15:/layout-v26/abc_screen_toolbar.xml"
+    }
+]
